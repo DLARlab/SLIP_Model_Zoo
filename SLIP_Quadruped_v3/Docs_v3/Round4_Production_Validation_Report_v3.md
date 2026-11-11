@@ -1,5 +1,12 @@
 # Round 4 production validation and bifurcation-completion report
 
+Current-scope note (6 November 2026): this is a historical execution report.
+The current `QuadrupedalContinuationStudy_v3` is an explicit algebraic solver
+diagnostic; its anonymous callback points do not have independent physical
+admission. Current production example refinement uses the shared
+`PeriodicSolutionSolver_v3` nine-gate contract. Historical results below are
+not upgraded by rerunning or reusing the diagnostic study.
+
 Date: 2026-08-11  
 Reference commit: `a683f7f385a8d185517b63754aeb1d628c651d33`
 

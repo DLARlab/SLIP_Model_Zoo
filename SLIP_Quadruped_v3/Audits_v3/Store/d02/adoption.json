@@ -1,0 +1,74 @@
+{
+  "schema": "native-verified-111-core-metadata-exact-byte-bank-adoption-v1",
+  "utc": "2026-11-10T14:23:02.212188+00:00",
+  "actual_native_owner": "f3a125e5-7ed8-442c-a4ad-aa66aad9f8f6",
+  "actual_native_exit_code": 0,
+  "original_file_count": 111,
+  "original_named_bytes": 7222410,
+  "archive_payload_bytes": 1627704,
+  "native_accounted_bytes_bank_manifest_audit_and_both_original_closure_paths": 1742498,
+  "copies": [
+    {
+      "source": {
+        "path": "/private/tmp/slip-new-d111-bank001/manifest.json",
+        "bytes": 23949,
+        "sha256": "ddd3c77c8a2739f5cd5ecc662841d53298744ab5180d6ff016f2e728c1b25d40"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/manifest.json",
+        "bytes": 23949,
+        "sha256": "ddd3c77c8a2739f5cd5ecc662841d53298744ab5180d6ff016f2e728c1b25d40"
+      }
+    },
+    {
+      "source": {
+        "path": "/private/tmp/slip-new-d111-bank001/p01.bin",
+        "bytes": 1627704,
+        "sha256": "301631a54ebb8d5738a5913e24f66a8540a6f2b8f6b61d29ff5a76a1ee956453"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/p01.bin",
+        "bytes": 1627704,
+        "sha256": "301631a54ebb8d5738a5913e24f66a8540a6f2b8f6b61d29ff5a76a1ee956453"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/d02-byte-audit001/audit.mat",
+        "bytes": 34989,
+        "sha256": "ea2ee35b88bcdabc9a54fb05a87e5f8f6fd51f68c19a229777d3b83d30f33967"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/byte-audit.mat",
+        "bytes": 34989,
+        "sha256": "ea2ee35b88bcdabc9a54fb05a87e5f8f6fd51f68c19a229777d3b83d30f33967"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/d02-byte-audit001/actual_audit_closed.mat",
+        "bytes": 27928,
+        "sha256": "3e40e0e4f872b7851738d487d765e5fc589f6dde8241cb4901da9bee5bbf1dae"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/audit-closed.mat",
+        "bytes": 27928,
+        "sha256": "3e40e0e4f872b7851738d487d765e5fc589f6dde8241cb4901da9bee5bbf1dae"
+      }
+    }
+  ],
+  "all111_original_bytes_and222_exact_consumer_aliases_native_verified": true,
+  "wrong_SHA_and_unknown_alias_controls_passed": true,
+  "two_native_audit_readbacks_equal": true,
+  "scientific_MAT_payloads_decoded": 0,
+  "original_reader_paths_modified_or_moved": false,
+  "original111_coldhold_still_requires_current_reader_lease_release": true,
+  "scientific_status_or_runtime_restoration_upgraded": false,
+  "executed_caller_source": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Cleanup/audit_retained_core_metadata_d111_bank001.m",
+    "bytes": 4718,
+    "sha256": "0fd80e2a5b9417c4149c50609509a4dc88f3348976022a6288485ac3d45cc0b7"
+  },
+  "executed_caller_UTF8": "% Exact byte consolidation audit; all111 direct original reader paths remain.\nr=fileparts(mfilename('fullpath'));while ~isfile(fullfile(r,'V3Root_v3.m')),r=fileparts(r);end\naddpath(r);V3AddPaths_v3(r);C=fileparts(fileparts(mfilename('fullpath')));\nassert(strcmp(RoundSHA256_v3(which('AuditRetainedTreeArchive_v3')),'07443f35c24ac5b99c2da856b78e5dedd81cb7fc7c4867a7b3dc850100179595')&& ...\n strcmp(RoundSHA256_v3(which('RetainedTreeArchive_v3')),'79a9fd96ad24234dd59e46badef1475509c58e031bc4f51274507257ac0e528a')&& ...\n strcmp(RoundSHA256_v3(which('ResolveRetainedTreeArtifact_v3')),'4c3d61966dfcdff62b0701ab151a684fa94a709194b57560f7326b9591c45a51'));\nmanifest=id('/private/tmp/slip-new-d111-bank001/manifest.json');\nassert(strcmp(manifest.sha256,'ddd3c77c8a2739f5cd5ecc662841d53298744ab5180d6ff016f2e728c1b25d40')&&manifest.bytes<=8*1024^2);\nm=jsondecode(fileread(manifest.path));assert(numel(m.files)==111&&numel(m.archive.parts)==1&&sum([m.files.bytes])==7222410);\nassert(strcmp(m.original_source_root,fullfile(r,'Research_v3','PKBounding','Core_Audits'))&& ...\n strcmp(m.original_relative_root,'SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits')&& ...\n m.archive.compressed_bytes==1627704&&m.archive.tar_bytes==7311360);\noriginals=cell(1,111);for k=1:111,f=m.files(k);originals{k}=id(fullfile(m.original_source_root,strrep(f.relative_path,'/',filesep)));assert(originals{k}.bytes==f.bytes&&strcmp(originals{k}.sha256,f.sha256));end\npart=id(fullfile(fileparts(manifest.path),m.archive.parts.file));assert(part.bytes==1627704&&strcmp(part.sha256,'301631a54ebb8d5738a5913e24f66a8540a6f2b8f6b61d29ff5a76a1ee956453'));\nself=id([mfilename('fullpath') '.m']);meta=AuditRetainedTreeArchive_v3(struct('Action','methods'));\nrefs=uniqueRefs([{manifest,part,self},originals,meta.sources]);\nfolder=fullfile(r,'Audits_v3','Audits','d02-byte-audit001');assert(~isfolder(folder)&&~isfile(folder));mkdir(folder);out=fullfile(folder,'audit.mat');\nrestoreRoot='/private/tmp/slip-d02-verified111';assert(~isfolder(restoreRoot)&&~isfile(restoreRoot));\no=struct('Action','audit','ManifestSource',manifest,'OriginalRoot',m.original_source_root,'RestoreRoot',restoreRoot, ...\n 'OutputFile',out,'SourceFiles',{refs},'CallerSource',self);\n[audit,~,inv]=RunBG1BE1SearchExtended_v3('execute',struct('Phase','exact111-selected-core-metadata-and-method-epochs-byte-bank-independent-restore-no-payload-load-or-original-move', ...\n 'Function','AuditRetainedTreeArchive_v3','FunctionOptions',o,'MaxWallSeconds',900,'ResultFiles',{{out}}));\nfprintf('D111_BYTE_BANK_AUDIT_OWNER %s\\n',inv.id);\nif isfield(audit,'execution_failure'),disp(audit.execution_failure);end\nassert(~isfield(audit,'execution_failure')&&audit.original_file_count==111&& ...\n audit.all_original_container_bytes_and_fresh_SHA256_equal&&audit.every_original_absolute_and_repository_relative_consumer_alias_verified&& ...\n audit.wrong_SHA_and_unknown_alias_controls_passed&&audit.original_files_retired==0&&audit.scientific_payloads_loaded==0);\nclosedRef=id(fullfile(C,'Invocations',['closed_' inv.id '.mat']));h=whos('-file',closedRef.path);assert(isscalar(h)&&strcmp(h.name,'closed')&&h.bytes<=16*1024^2);z=load(closedRef.path,'closed');closed=z.closed;\nassert(closed.result_manifest_complete&&closed.helper_source_unchanged&&closed.shared_core_epoch_unchanged&& ...\n isempty(fieldnames(closed.failure))&&closed.run_context.map_attempts==0&&closed.run_context.map_unfinished==0&& ...\n strcmp(closed.run_context.identity,audit.run_context.identity)&&numel(closed.result_sources)==1&&same(closed.result_sources{1},id(out)));\ncopy=fullfile(fileparts(out),'actual_audit_closed.mat');assert(~isfile(copy));copyfile(closedRef.path,copy);assert(strcmp(RoundSHA256_v3(copy),closedRef.sha256));\nlisting=dir(fileparts(out));actual=sum([listing(~[listing.isdir]).bytes])+closedRef.bytes+manifest.bytes+part.bytes;\nassert(actual<=8*1024^2,'D111Bank:ActualCapacity','Count complete bank, manifest, actual audit and both actual closure copies.');\nfor k=1:numel(refs),assert(same(id(refs{k}.path),refs{k}));end\nfprintf('D111_BYTE_BANK_ACTUAL_ACCOUNTED_BYTES %d originalsMoved0 payloadLoads0\\n',actual);\nfunction ref=id(p),d=dir(p);assert(isscalar(d)&&~d.isdir);ref=struct('path',char(java.io.File(p).getCanonicalPath()),'bytes',d.bytes,'sha256',RoundSHA256_v3(p));end\nfunction yes=same(a,b),yes=strcmp(a.path,b.path)&&strcmp(a.sha256,b.sha256)&&a.bytes==b.bytes;end\nfunction out=uniqueRefs(refs),refs=reshape(refs,1,[]);[~,order]=sort(cellfun(@(v)v.path,refs,'UniformOutput',false));out={};for k=reshape(order,1,[]),v=refs{k};v=struct('path',v.path,'bytes',v.bytes,'sha256',v.sha256);if ~isempty(out)&&strcmp(out{end}.path,v.path),assert(isequal(out{end},v));else,out{end+1}=v;end,end,end\n",
+  "repository_git_modified": false
+}

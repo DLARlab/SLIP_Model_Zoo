@@ -14,6 +14,7 @@ classdef RootSolver_v3
         MaxIterations = 150
         MaxFunctionEvaluations = 5000
         MaxWallSeconds = Inf
+        RunContext = []              % Shared deadline/physical-map recorder.
         InitialDamping = 1e-6
         InitialTrustRadius = 1
         MinimumTrustRadius = 1e-12
@@ -159,6 +160,9 @@ classdef RootSolver_v3
             iterationJournal = struct([]);
             lastAcceptedIterate = struct();
             lastFiniteEvaluatedBase = struct();
+            bestAdmissibleCandidate = struct();
+            lastFailedProbe = struct();
+            lastFailedEvaluation = struct();
             latestJacobianInfo = struct();
             latestJacobianReliable = false;
             fallbackSource = 'original-seed';
@@ -192,6 +196,9 @@ classdef RootSolver_v3
                 attempt.iterationJournal = iterationJournal;
                 attempt.lastAcceptedIterate = lastAcceptedIterate;
                 attempt.lastFiniteEvaluatedBase = lastFiniteEvaluatedBase;
+                attempt.bestAdmissibleCandidate = bestAdmissibleCandidate;
+                attempt.lastFailedProbe = lastFailedProbe;
+                attempt.lastFailedEvaluation = lastFailedEvaluation;
                 attempt.originalSeedFallback = u0;
                 attempt.fallbackSource = fallbackSource;
                 return
@@ -362,13 +369,19 @@ classdef RootSolver_v3
             attempt.iterationJournal = iterationJournal;
             attempt.lastAcceptedIterate = lastAcceptedIterate;
             attempt.lastFiniteEvaluatedBase = lastFiniteEvaluatedBase;
+            attempt.bestAdmissibleCandidate = bestAdmissibleCandidate;
+            attempt.lastFailedProbe = lastFailedProbe;
+            attempt.lastFailedEvaluation = lastFailedEvaluation;
             attempt.originalSeedFallback = u0;
             attempt.fallbackSource = fallbackSource;
             if attempt.converged
                 attempt.status = 'converged';
+            elseif contains(attempt.finalizationErrorIdentifier,'Budget')||contains(attempt.finalizationErrorIdentifier,'Deadline')
+                attempt.status = 'budget_refusal';
             elseif strcmp(attempt.finalizationErrorIdentifier,'RootSolver_v3:FullClosure')
                 attempt.status = 'failed_full_closure';
-            elseif any(cellfun(@(entry)contains(entry.identifier,'Budget'),invalidEvaluationDiagnostics))
+            elseif any(cellfun(@(entry)contains(entry.identifier,'Budget')|| ...
+                    contains(entry.identifier,'Deadline'),invalidEvaluationDiagnostics))
                 attempt.status = 'budget_refusal';
             elseif ~isempty(attempt.primaryErrorIdentifier)
                 attempt.status = obj.failureStatus(attempt.primaryErrorIdentifier,'correction');
@@ -547,6 +560,7 @@ classdef RootSolver_v3
             end
 
             function [J, fdInfo] = jacobianAt(scaledState, baseline)
+                if ~isempty(obj.RunContext),obj.RunContext.check();end
                 jacobianEvaluations = jacobianEvaluations + 1;
                 latestJacobianReliable = false;
                 evaluatingJacobian = true;
@@ -586,6 +600,7 @@ classdef RootSolver_v3
 
             function [r, valid, info, errorIdentifier, message] = ...
                     evaluateScaled(scaledState, varargin)
+                if ~isempty(obj.RunContext),obj.RunContext.check();end
                 functionEvaluations = functionEvaluations + 1;
                 scaledState = scaledState(:);
                 key = sprintf('%.17g,', scaledState);
@@ -652,10 +667,18 @@ classdef RootSolver_v3
                 row = journalRow(scaledState,r,info,valid,errorIdentifier,message,fromCache,mapSeconds);
                 if isempty(iterationJournal),iterationJournal=row;
                 else,iterationJournal(end+1)=row;end
-                if valid&&~evaluatingJacobian
+                % Final replay of a fallback must not overwrite the last
+                % finite optimizer base at which the failure occurred.
+                if valid&&~evaluatingJacobian&&~strcmp(evaluationPhase,'final-validation')
                     lastFiniteEvaluatedBase = row;
+                    if isempty(fieldnames(bestAdmissibleCandidate)) || ...
+                            row.residual_norm<bestAdmissibleCandidate.residual_norm
+                        bestAdmissibleCandidate=row;
+                    end
                 end
                 if ~valid
+                    lastFailedEvaluation=row;
+                    if evaluatingJacobian,lastFailedProbe=row;end
                     invalidEvaluations = invalidEvaluations + 1;
                     if isempty(message)
                         message = 'Invalid hybrid residual evaluation.';
@@ -908,7 +931,9 @@ classdef RootSolver_v3
             initialJacobianUsed = false;
             J = initialJacobian;
             lastUsableJacobian = J;
-            jacobianReliable = ~isempty(J);
+            % A supplied acquisition matrix has no derivative certificate.
+            jacobianReliable = false;
+            jacobianFreshAtCurrent = false;
             lastJacobianInfo = struct();
 
             try
@@ -947,6 +972,7 @@ classdef RootSolver_v3
                             lastUsableJacobian = J;
                             jacobianReliable = obj.jacobianInfoReliable( ...
                                 lastJacobianInfo);
+                            jacobianFreshAtCurrent = true;
                         catch jacobianError
                             if isempty(J)
                                 exitflag = -3;
@@ -1023,6 +1049,7 @@ classdef RootSolver_v3
                                 'damping',lambda,'trust_radius',trustRadius, ...
                                 'line_search_fraction',alpha, ...
                                 'jacobian_reliable',jacobianReliable));
+                            jacobianFreshAtCurrent=false;
                             if obj.UseBroyden && sameTopology && ...
                                     all(isfinite(acceptedStep))
                                 % A tiny accepted step cannot support a
@@ -1097,7 +1124,9 @@ classdef RootSolver_v3
             else
                 solved.jacobian = J;
             end
-            solved.jacobianReliable = jacobianReliable;
+            % A matrix used before the final accepted step is at a different
+            % base, even when its own finite-difference estimate was sound.
+            solved.jacobianReliable = jacobianReliable&&jacobianFreshAtCurrent;
         end
 
         function r = objectiveValue(obj, residual, u, p, q)
@@ -1502,12 +1531,19 @@ classdef RootSolver_v3
             attempt.iterationJournal = struct([]);
             attempt.lastAcceptedIterate = struct();
             attempt.lastFiniteEvaluatedBase = struct();
+            attempt.bestAdmissibleCandidate = struct();
+            attempt.lastFailedProbe = struct();
+            attempt.lastFailedEvaluation = struct();
+            attempt.candidateAdmissibilityScope = ...
+                'finite valid residual evaluation; no independent physical-orbit admission';
+            attempt.jacobianCertificateScope = ...
+                'root-correction derivative only; no Floquet certificate';
             attempt.originalSeedFallback = [];
             attempt.fallbackSource = 'original-seed';
         end
 
         function status = failureStatus(~,identifier,stage)
-            if contains(identifier,'Budget')
+            if contains(identifier,'Budget')||contains(identifier,'Deadline')
                 status = 'budget_refusal';
             elseif contains(identifier,'Jacobian')||contains(identifier,'Derivative')
                 status = 'derivative_failure';

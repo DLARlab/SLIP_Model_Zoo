@@ -1,0 +1,70 @@
+{
+  "schema": "P1-partial-proof-storage-locator-update-v1",
+  "created_utc": "2026-11-08T19:18:03.495166+00:00",
+  "old_catalog_sha256": "75b2a2e7ced85e2fe43f239e8b94a1b0b1530412e6320b1e852731683b389283",
+  "current_catalog_sha256": "a5f0fe0a8526f70a231e7d29f8e4515fecc4f8a1da27abe1c6753714829b3d48",
+  "old_readme_sha256": "fb87a904931f8fe54e3850ef769693416d133316d7790d67405476f393cbf50d",
+  "current_readme_sha256": "78be2ff6c0b9dd0c50998ab3bea135203306b905f023c91da7306f601926b666",
+  "changes": [
+    {
+      "dataset": "C1_B1graph_10_20_2.mat",
+      "before": {
+        "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification.mat",
+        "sha256": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f"
+      },
+      "after": {
+        "file": "Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification.mat",
+        "sha256": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f",
+        "path_anchor": "catalog_directory"
+      }
+    },
+    {
+      "dataset": "C1_BG1_10_20_2.mat",
+      "before": {
+        "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification.mat",
+        "sha256": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f"
+      },
+      "after": {
+        "file": "Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification.mat",
+        "sha256": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f",
+        "path_anchor": "catalog_directory"
+      }
+    },
+    {
+      "dataset": "C1_BE1_10_20_2.mat",
+      "before": {
+        "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification.mat",
+        "sha256": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f"
+      },
+      "after": {
+        "file": "Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification.mat",
+        "sha256": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f",
+        "path_anchor": "catalog_directory"
+      }
+    },
+    {
+      "dataset": "C1_BM1_10_20_2.mat",
+      "before": {
+        "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification.mat",
+        "sha256": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f"
+      },
+      "after": {
+        "file": "Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification.mat",
+        "sha256": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f",
+        "path_anchor": "catalog_directory"
+      }
+    }
+  ],
+  "native_dataset_sha256_unchanged": {
+    "C1_BM1_10_20_2.mat": "b7af18ec30a452033425928c3bc4d71ec8e071c744b78fce1cb302805a70c472",
+    "C1_B1graph_10_20_2.mat": "0c0bc63b876052c4828c96b9d4dd3828ddf29cfe69d602b33adfe8b78a1f7617",
+    "C1_BE1_10_20_2.mat": "9dae36078b3c153ec820b20405c550c1b379c4b896faee15cbcfe116b0b62c1c",
+    "C1_BG1_10_20_2.mat": "4422ecc4a61c422dc16031c094b953da6beda9e62997c9cb09796e2867898906"
+  },
+  "qualification_sha256_unchanged": "28ce5c31ccdb9d233c867cb060aa8e5ac582b7d920fa81a55fced39ab68ae11f",
+  "reason": "Clone-portable proof locator for only four new partial entries; catalog_directory anchor is explicit. Historical source paths/frozen publication receipts remain unchanged.",
+  "all_unrelated_catalog_content_equal": true,
+  "new_admissions": 0,
+  "new_maps": 0,
+  "new_ODE": 0
+}

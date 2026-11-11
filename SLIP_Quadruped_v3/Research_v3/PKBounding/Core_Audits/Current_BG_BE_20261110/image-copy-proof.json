@@ -1,0 +1,56 @@
+{
+  "schema": "exact-byte-adoption-of-three-Root-viewed-saved-GUI-PNG-v1",
+  "utc": "2026-11-10T15:13:55Z",
+  "copies": [
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Publication/Closed_Public_BG_BE_Native_GUI_001/closed_public_branches_GUI_graphs.png",
+        "bytes": 142076,
+        "sha256": "2bbbf091f6076a077bd73d3fd2833a2221b1d9c8a070910720848fc3de0abbfd"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Current_BG_BE_20261110/graph.png",
+        "bytes": 142076,
+        "sha256": "2bbbf091f6076a077bd73d3fd2833a2221b1d9c8a070910720848fc3de0abbfd"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Publication/Closed_Public_BG_BE_Native_GUI_001/segment_01_saved_frames.png",
+        "bytes": 39498,
+        "sha256": "82fe4b5871221fcbff5c1b166548a44e0f3f1d73eb8fbe1ad0c5a75126ef3469"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Current_BG_BE_20261110/bg.png",
+        "bytes": 39498,
+        "sha256": "82fe4b5871221fcbff5c1b166548a44e0f3f1d73eb8fbe1ad0c5a75126ef3469"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Publication/Closed_Public_BG_BE_Native_GUI_001/segment_02_saved_frames.png",
+        "bytes": 40929,
+        "sha256": "4734c32d966a778e82545f1546436f7d5c3c524c7a875b32c07c01a51566b9d3"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Current_BG_BE_20261110/be.png",
+        "bytes": 40929,
+        "sha256": "4734c32d966a778e82545f1546436f7d5c3c524c7a875b32c07c01a51566b9d3"
+      }
+    }
+  ],
+  "source_GUI_audit": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Publication/Closed_Public_BG_BE_Native_GUI_001/audit.mat",
+    "bytes": 22491,
+    "sha256": "5ff4629f2393193cb5a1757bc9d0f189d4580d13218ff40aa75fe205eeae0eb3"
+  },
+  "source_GUI_closed": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Publication/Closed_Public_BG_BE_Native_GUI_001/actual_GUI_closed.mat",
+    "bytes": 36280,
+    "sha256": "df75f1bd6180cd50ef5ae10758162e968e270eb976f47c162d5b5b247ab83af5"
+  },
+  "parent_Root_actual_visual_review_reported": true,
+  "image_rendering_or_pixel_edits_performed": false,
+  "new_replay_or_physical_qualification_claimed": false,
+  "semantic_scope": "graph: six saved views; bg: generic B stream from BG origin, not new BG/BM canonical credit; be: saved BE1 stream. Two nonedge initializers and literal3/10 new edges remain as published."
+}

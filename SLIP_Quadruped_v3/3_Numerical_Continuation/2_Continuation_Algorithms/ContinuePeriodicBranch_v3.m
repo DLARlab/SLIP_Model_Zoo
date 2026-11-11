@@ -9,11 +9,21 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
 % pair/controller/method epoch. An unknown prepared solver call HOLDs.
 % One BranchSolutionFile plus a small session checkpoint. Default storage
 % omits the qualified orbit's dense trajectory from a CLONE, never its input.
+% RunContext is optional; one is created if absent. Named PointCheck/StopCheck
+% adapters declaring a fourth argument receive that same context; legacy
+% three-argument adapters keep their plain clock interface. PredictorFunction
+% receives the context in options.RunContext. Adapter proofs must stay plain.
     if nargin<4,options=struct();end
     entryUTC=nowUnix();entryMono=nano();
     o=defaults(options);
+    replayOverrides=struct();
+    if ~isempty(o.NumericalProfile),[~,replayOverrides]=PeriodicContinuationNumericalProfile_v3(o.NumericalProfile);end
     budget=runBudget(o,entryUTC,entryMono);
+    [runContext,contextOwnership]=entryRunContext(o,budget);
+    contextEntry=runContext.snapshot();
+    o.RunContext=runContext;
     integrationProfile=struct('RelTol',1e-12,'AbsTol',1e-14,'MaxStep',o.IntegrationMaxStep);
+    if ~isempty(o.NumericalProfile),integrationProfile=o.NumericalProfile.Integration;end
     o.MethodContextSnapshot=methodContext(o,integrationProfile);
     outputFile=canonical(outputFile);sourceFile=canonical(sourceFile);
     assert(~o.InPlace||~strcmp(member(budget,'schema',''),'absolute-UTC-native-budget-v1'), ...
@@ -36,10 +46,10 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
         transaction=member(hold,'service_transaction',struct());
         pendingStage=member(member(hold,'pending_admission',struct()),'stage','');
         if contains(pendingStage,'isolated_append_attempted')
-            summary=hold;summary.checkpoint_stored_native_calls=member(hold,'native_calls',0);summary.native_calls=0;summary.status='isolated_storage_requires_reconciliation';return
+            summary=hold;summary.checkpoint_stored_native_calls=member(hold,'native_calls',0);summary.native_calls=0;summary.status='isolated_storage_requires_reconciliation';summary=startContextRecord(summary,runContext,contextEntry,contextOwnership);return
         end
         if ismember(member(transaction,'phase',''),{'prepared','unknown'})
-            summary=hold;summary.checkpoint_stored_native_calls=member(hold,'native_calls',0);summary.native_calls=0;summary.status='unknown_solver_outcome_requires_reconciliation';return
+            summary=hold;summary.checkpoint_stored_native_calls=member(hold,'native_calls',0);summary.native_calls=0;summary.status='unknown_solver_outcome_requires_reconciliation';summary=startContextRecord(summary,runContext,contextEntry,contextOwnership);return
         end
     end
     lease=writerLease(outputFile); %#ok<NASGU>
@@ -54,6 +64,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
         'PeriodicContinuation:Symmetry','Use an existing native symmetry chart.');
     finish=struct('deadline_unix_seconds',min(budget.research_deadline_unix_seconds,entryUTC+o.MaxWallSeconds), ...
         'deadline_monotonic_ns',min(budget.research_deadline_monotonic_ns,entryMono+o.MaxWallSeconds*1e9));
+    finish=contextLimit(finish,runContext);
     work=finish;work.deadline_unix_seconds=work.deadline_unix_seconds-o.SaveMarginSeconds;
     work.deadline_monotonic_ns=work.deadline_monotonic_ns-o.SaveMarginSeconds*1e9;
     check(work);
@@ -83,7 +94,18 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
             'PeriodicContinuation:SourceContext','Resident selected native views must retain their adopted identities.');
     end
     a=initial{1};b=initial{2};ra=reports{1};rb=reports{2};ma=metadata{1};mb=metadata{2};
-    [~,ea]=admitted(a,ra,o.AllowedClasses);[~,eb]=admitted(b,rb,o.AllowedClasses);
+    if ~isempty(o.SourceCoordinates),assertCoordinateSource(o,sourceFile);end
+    if ~ownedResume&&~isempty(o.SourceCoordinates)
+        assert(numel(o.SourceCoordinates)==2&&numel(o.SourceCoordinateNativeIDs)==2,'PeriodicContinuation:SourceCoordinates','The registered continuation invariant was refused.');
+        sourceOrbits={a,b};sourceReports={ra,rb};
+        for sourceSlot=1:2
+            assert(strcmp(OrbitContentIdentity_v3(sourceOrbits{sourceSlot}),o.SourceCoordinateNativeIDs{sourceSlot}));
+            coordinates=o.SourceCoordinates{sourceSlot};validateattributes(coordinates,{'double'},{'real','column','finite'});
+            sourceReports{sourceSlot}.continuation_coordinates=coordinates;
+        end
+        ra=sourceReports{1};rb=sourceReports{2};reports={ra,rb};
+    end
+    [~,ea]=admitted(a,ra,o.AllowedClasses,allowedCounts(o));[~,eb]=admitted(b,rb,o.AllowedClasses,allowedCounts(o));
     assert(isequaln(ea.configuration,eb.configuration)&& ...
         strcmp(ma.component_identity,mb.component_identity), ...
         'PeriodicContinuation:Pair','The source pair needs one component and identical actual policy.');
@@ -119,6 +141,36 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     config.source_reference=adoptedReference;
     config.initializer_owned_edge=ownedEdge;
     if ownedResume,config.source_native_ids=hold.configuration.source_native_ids;else,config.source_native_ids={OrbitContentIdentity_v3(a),OrbitContentIdentity_v3(b)};end
+    if o.PrepareOnly
+        assert(~isempty(o.NumericalProfile),'PeriodicContinuation:PrepareProfile','Zero-map emission is currently defined for the explicit optional profile.');
+        schema=QuadrupedSchema_v3.shared();
+        preparedMap=PoincareMap_v3(Quadrupedal_Dynamics_v3(),PoincareSection_v3.apex(schema.PhaseIndex), ...
+            HybridSimulator_v3(integration(work,o.IntegrationMaxStep,o.NumericalProfile)),sourcePolicy(rb), ...
+            struct('MaxReturnTime',30,'MaxCycleEvents',1000,'MaxSectionCrossings',64,'RunContext',runContext));
+        preparedFamily=EnergyFamilyResidual_v3(PeriodicOrbitResidual_v3(preparedMap,b.initial_state), ...
+            b.initial_state,b.initial_mode,b.parameter,struct('Symmetry',symmetry));
+        prepared=explicitProblem(preparedFamily,a,b,ra,rb,o.InitialStep,o.InitialDerivativeIndex,o,work,runContext);
+        root=RootSolver_v3(prepared.solver);rootEmission=struct();
+        for name=properties(root).'
+            value=root.(name{1});if strcmp(name{1},'RunContext'),value=struct('identity',runContext.Identity,'handle_serialized',false);
+            elseif strcmp(name{1},'Jacobian'),value=jacobianDescriptor(value);end
+            rootEmission.(name{1})=value;
+        end
+        [primaryOptions,primaryDispositions]=ProjectPointQualificationFacts_v3(rmfield(preparedMap.Simulator.Options,'ODEOptions'),'prepared-primary-options');
+        summary=struct('schema','explicit-periodic-continuation-zero-map-emission-v1','prepared',true, ...
+            'configuration',config,'independent_base_coordinates',prepared.base_coordinates, ...
+            'independent_previous_coordinates',prepared.previous_coordinates,'predictor',prepared.predictor, ...
+            'constraint',prepared.constraint,'locality',prepared.residual.Locality, ...
+            'residual_equation_count',numel(prepared.residual.Base.EquationPositions)+1, ...
+            'unknown_count',numel(prepared.initial_coordinates),'outer_wrapper_augmented',prepared.residual.Augmented, ...
+            'actual_root_properties',rootEmission,'actual_primary_options',primaryOptions, ...
+            'actual_primary_runtime_dispositions',{primaryDispositions}, ...
+            'actual_replay_profile',o.NumericalProfile.ReplayIntegration,'actual_PSS_replay_overrides',replayOverrides, ...
+            'replay_auxiliary_guards_inherited_exactly_from_primary',true,'new_maps',0,'new_ODE',0, ...
+            'new_admission_or_qualification_performed',false,'run_context',runContext.snapshot());
+        assert(summary.unknown_count==summary.residual_equation_count&&~summary.outer_wrapper_augmented);
+        assertMethodEpoch(config.method);return
+    end
     if o.InPlace
         error('PeriodicContinuation:InPlace','Use a new output segment; imported sources remain immutable.');
     elseif isfile(outputFile)
@@ -129,9 +181,9 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     end
     initial={a,b};reports={ra,rb};metadata={ma,mb};
     if numel(ix.points)<2
-        [initial,reports,intakeState]=intakePair(initial,reports,symmetry,o,config,checkpointFile,outputFile,work,finish);
+        [initial,reports,intakeState]=intakePair(initial,reports,symmetry,o,config,checkpointFile,outputFile,work,finish,runContext,contextEntry,contextOwnership);
         if ~intakeState.accepted
-            summary=intakeState;return
+            summary=startContextRecord(intakeState,runContext,contextEntry,contextOwnership);return
         end
         a=initial{1};b=initial{2};ra=reports{1};rb=reports{2};
     else
@@ -158,10 +210,21 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
         assert(isstruct(prior)&&isscalar(prior)&&isequaln(prior.configuration,config), ...
             'PeriodicContinuation:Checkpoint','Existing run evidence belongs to another configuration.');
         if ~isempty(member(prior,'pending_batch',{}))
-            [prior,ix]=reconcileBatch(outputFile,prior,ix,checkpointFile,work,finish);
+            prior.reconciled_source_context=struct('entry',member(prior,'run_context_entry',struct()), ...
+                'ownership',member(prior,'run_context_ownership',struct()), ...
+                'snapshot',member(prior,'run_context',struct()), ...
+                'delta',member(prior,'run_context_delta',struct()), ...
+                'historical_limits',struct('original_budget',member(prior,'original_budget',struct()), ...
+                    'run_limit',member(prior,'run_limit',struct()),'work_limit',member(prior,'work_limit',struct())));
+            prior.current_reconciliation_limits=struct('budget',budget,'finish',finish,'work',work, ...
+                'scope','Current reconciliation custody only; original returned-service timeliness and child clocks are unchanged. Prior invocation limits are retained in reconciled_source_context.historical_limits.');
+            prior.original_budget=budget;prior.run_limit=finish;prior.work_limit=work;
+            prior=startContextRecord(prior,runContext,contextEntry,contextOwnership);
+            [prior,ix]=reconcileBatch(outputFile,prior,ix,checkpointFile,work,finish,runContext);
             summary=prior;summary.status='reconciled_batch_without_solver';
             summary.native_calls=0;summary.persistence_completion_confirmed=left(finish)>0;
-            assertMethodEpoch(config.method);saveCheckpoint(checkpointFile,summary,finish);return
+            summary=startContextRecord(summary,runContext,contextEntry,contextOwnership);
+            assertMethodEpoch(config.method);summary=saveCheckpoint(checkpointFile,summary,finish,runContext);return
         end
         recoveringNative=~isempty(fieldnames(member(prior,'pending_result',struct())));
         assert(~hasNativePending(prior)||recoveringNative,'PeriodicContinuation:Pending', ...
@@ -180,7 +243,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     end
     [resident,residentReports]=BranchSolutionFile_v3.loadSolutions(outputFile,currentPair);
     a=resident{1};b=resident{2};ra=residentReports{1};rb=residentReports{2};
-    [~,ea]=admitted(a,ra,o.AllowedClasses);[pb,eb]=admitted(b,rb,o.AllowedClasses);
+    [~,ea]=admitted(a,ra,o.AllowedClasses,allowedCounts(o));[pb,eb]=admitted(b,rb,o.AllowedClasses,allowedCounts(o));
     if exist('prior','var')&&isfield(prior,'current_pair_records')
         assert(isequaln(pairRecords(a,b,ra,rb),prior.current_pair_records),'PeriodicContinuation:PairDataChanged','Committed current pair data or admission/policy changed.');
     end
@@ -194,7 +257,8 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
         ledger=member(prior,'all_runs_ledger',cell(0,1));
         ledger{end+1,1}=struct('started_utc',prior.started_utc,'status',prior.status, ...
             'new_points',prior.new_points,'current_pair',prior.current_pair, ...
-            'next_step',prior.next_step,'next_derivative_index',prior.next_derivative_index);
+            'next_step',prior.next_step,'next_derivative_index',prior.next_derivative_index, ...
+            'run_context',member(prior,'run_context',struct()));
         if numel(ledger)>16,ledger=ledger(end-15:end);end
     end
     summary=struct('protocol',config.protocol,'output_file',outputFile,'configuration',config, ...
@@ -210,6 +274,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
         'original_budget',budget,'run_limit',finish,'work_limit',work,'current_pair',currentPair, ...
         'next_step',o.InitialStep,'next_derivative_index',o.InitialDerivativeIndex, ...
         'service_transaction',struct(),'pending_result',struct(),'native_calls',0,'recovered_returns',0);
+    summary=startContextRecord(summary,runContext,contextEntry,contextOwnership);
     if exist('prior','var'),summary.source_intake=member(prior,'source_intake',struct());end
     if recoveringNative
         summary.pending_result=prior.pending_result;summary.service_transaction=prior.service_transaction;
@@ -249,14 +314,14 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     summary.next_step=ds;summary.next_derivative_index=method;
     if summary.apex_height_policy.stop||summary.last_stop_requested||member(member(summary,'source_intake',struct()),'stop_requested',false)
         if summary.apex_height_policy.stop,summary.status=summary.apex_height_policy.disposition;else,summary.status='branch_stop_requested';end
-        summary.completed_utc=stamp();saveCheckpoint(checkpointFile,summary,finish);
+        summary.completed_utc=stamp();summary=saveCheckpoint(checkpointFile,summary,finish,runContext);
         summary.persistence_completion_confirmed=left(finish)>0;return
     end
     try
         for attempt=1:o.MaxAttempts
             attemptClock=tic;
             currentAdmission=false;orbit=[];rawReport=struct();row=struct();point=struct();accepted=false;
-            check(work);assert(~hasNativePending(summary),'PeriodicContinuation:Pending','A pending native result must be resolved before another trial.');
+            check(work);runContext.check();assert(~hasNativePending(summary),'PeriodicContinuation:Pending','A pending native result must be resolved before another trial.');
             if summary.qualified_points>=o.MaxAccepted,summary.status='accepted_point_cap';break;end
             if left(work)<=o.TrialSeconds+10,summary.status='whole_child_does_not_fit';break;end
             if ds<o.MinimumStep,summary.status='state_step_resolution';break;end
@@ -270,8 +335,8 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
             schema=QuadrupedSchema_v3.shared();
             map=PoincareMap_v3(Quadrupedal_Dynamics_v3(), ...
                 PoincareSection_v3.apex(schema.PhaseIndex), ...
-                HybridSimulator_v3(integration(child,o.IntegrationMaxStep)),pb, ...
-                struct('MaxReturnTime',30,'MaxCycleEvents',1000,'MaxSectionCrossings',64));
+                HybridSimulator_v3(integration(child,o.IntegrationMaxStep,o.NumericalProfile)),pb, ...
+                struct('MaxReturnTime',30,'MaxCycleEvents',1000,'MaxSectionCrossings',64,'RunContext',runContext));
             family=EnergyFamilyResidual_v3(PeriodicOrbitResidual_v3(map,seed.state), ...
                 seed.state,seed.mode,seed.parameter,struct('Symmetry',symmetry));
             ua=family.packState(a.initial_state);ub=family.packState(b.initial_state);
@@ -301,12 +366,24 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
             end
             seed.provenance.corrector_initialization=initialization;
             constraint=struct('reference',[ub;E],'normal',[tangent./scale;0],'target',ds);
+            augmentedMetric=~isempty(o.NumericalProfile);
+            if augmentedMetric
+                problem=explicitProblem(family,a,b,ra,rb,ds,method,o,child,runContext);
+                wa=problem.previous_coordinates;wb=problem.base_coordinates;scale=problem.scale;
+                tangent=problem.tangent;distance=problem.distance;augmentedPredictor=problem.predictor;
+                predictor=augmentedPredictor(1:end-1);capturePredictor=problem.capture_predictor;
+                seed.state=problem.start_state;E=wb(end);Einitial=problem.initial_coordinates(end);
+                initialCoordinates=problem.initial_coordinates;initialization=problem.initialization;
+                seed.provenance.corrector_initialization=initialization;constraint=problem.constraint;
+            end
             native=ConstrainedEnergyResidual_v3(family,1:numel(ub),constraint,ones(numel(ub)+1,1));
+            if augmentedMetric,native=problem.residual;end
             if strcmp(o.DerivativeMethod,'valid-sided')
                 jacobian=ValidSidedFiniteDifferenceJacobian_v3(struct( ...
                     'RelativeStep',o.FiniteDifferenceSteps(method), ...
                     'DeadlineUnixSeconds',child.deadline_unix_seconds, ...
                     'DeadlineMonotonicNs',child.deadline_monotonic_ns));
+                if augmentedMetric,jacobian=problem.jacobian;end
                 derivativeName='valid-sided-finite-difference';
             else
                 jacobian=FiniteDifferenceJacobian_v3(struct('Method','forward', ...
@@ -318,10 +395,14 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                 'ResidualAcceptanceTolerance',1e-10,'StepTolerance',1e-13, ...
                 'OptimalityTolerance',1e-18,'InitialDamping',1e-12, ...
                 'ReuseJacobian',true,'InitialJacobian',[],'UseBroyden',true, ...
-                'JacobianRefreshInterval',5,'Jacobian',jacobian);
+                'JacobianRefreshInterval',5,'Jacobian',jacobian,'RunContext',runContext);
+            if augmentedMetric
+                solver=problem.solver;
+            end
             settings=struct('Residual',native,'Coordinates',initialCoordinates, ...
                 'AugmentedParameter',[seed.parameter;Einitial],'SolverOptions',solver, ...
-                'MaxWallSeconds',max(.001,left(child)),'TraceFailure',o.TraceFailure);
+                'MaxWallSeconds',max(.001,left(child)),'TraceFailure',o.TraceFailure,'RunContext',runContext);
+            if augmentedMetric,settings.ReplayIntegration=replayOverrides;end
             row=struct('attempt',attempt,'source_point',currentPair(2),'step',ds, ...
                 'derivative_method',o.DerivativeMethod,'relative_step',o.FiniteDifferenceSteps(method), ...
                 'algorithm',o.Algorithm,'predictor_state',capturePredictor,'integration_profile',integrationProfile, ...
@@ -352,7 +433,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                     'kind','state_PAL_correction','pair',currentPair,'step',ds,'derivative_index',method, ...
                     'coordinates',initialCoordinates,'started_utc',stamp());
                 row.transaction_id=summary.service_transaction.id;row.transaction_started_utc=summary.service_transaction.started_utc;
-                saveCheckpoint(checkpointFile,summary,finish);
+                summary=saveCheckpoint(checkpointFile,summary,finish,runContext);
             end
             phaseEvidence=struct();phaseMatrix=[];
             if recoveringNative,phaseEvidence=prior.pending_result.phase_evidence;end
@@ -396,6 +477,15 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
             end
             row.native_service_seconds=toc(nativeCall);
             nativeReturnedTimely=left(child)>0&&left(work)>0;
+            if ~recoveringNative&&~isempty(o.ReturnCaptureFunction)
+                captureLimit=child;captureLimit.return_capture_context=summary.service_transaction;
+                [row.return_capture_passed,row.return_capture]=CapturePeriodicSolutionReturn_v3( ...
+                    o.ReturnCaptureFunction,orbit,report,captureLimit,runContext,o.ReturnCaptureOptions);
+                report.literal_return_capture=row.return_capture;
+            end
+            if augmentedMetric&&isa(orbit,'HybridOrbit_v3')&&nine(report)
+                report.continuation_coordinates=returnedCoordinates(report,family.packState(orbit.initial_state));
+            end
             try
                 rawReport=compactReport(report);
             catch codecProblem
@@ -403,14 +493,18 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                     'phase_evidence',phaseEvidence,'original_timely',nativeReturnedTimely);
                 summary.service_transaction.phase='returned';
                 summary.status='native_return_codec_requires_reconciliation';
-                saveCheckpoint(checkpointFile,summary,finish);rethrow(codecProblem)
+                summary=saveCheckpoint(checkpointFile,summary,finish,runContext);rethrow(codecProblem)
             end
             if ~recoveringNative
                 row.status=report.status;row.timely=nativeReturnedTimely;row.all_nine=nine(report);
                 summary.pending_result=struct('orbit',orbit,'report',rawReport,'row',row, ...
                     'phase_evidence',phaseEvidence,'original_timely',nativeReturnedTimely);
                 summary.service_transaction.phase='returned';
-                saveCheckpoint(checkpointFile,summary,finish);
+                summary=saveCheckpoint(checkpointFile,summary,finish,runContext);
+            end
+            if isfield(row,'return_capture_passed')&&~row.return_capture_passed
+                summary.status='literal_return_capture_resource_frontier';
+                summary=saveCheckpoint(checkpointFile,summary,finish,runContext);break
             end
             nativeOutput=member(member(report,'solver',struct()),'output',struct());
             reuse.actual_initial_jacobian_used=member(nativeOutput,'initialJacobianUsed',[]);
@@ -422,7 +516,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                 summary.pending_admission=struct('orbit',orbit,'raw_report',rawReport, ...
                     'row',row,'point',struct(),'wrapper_accepted',[],'committed',false, ...
                     'stage','native_return_before_wrapper_or_compaction','failure',struct());
-                custody=tic;saveCheckpoint(checkpointFile,summary,finish);row.pending_custody_seconds=toc(custody);
+                custody=tic;summary=saveCheckpoint(checkpointFile,summary,finish,runContext);row.pending_custody_seconds=toc(custody);
             end
             if o.UsePhasePredictor,report.phase_acquisition=phaseEvidence;end
             report.continuation_acquisition=struct( ...
@@ -431,18 +525,29 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
             report.delegated_residual_definition=definition;
             report.options.Residual=[];report.options_residual_runtime_object_omitted=true;
             report.options.SolverOptions.Jacobian=jacobianDescriptor(solver.Jacobian);
-            accepted=false;failure=struct();
+            accepted=false;failure=struct();pointCheckDone=false;pointCheckPass=true;
+            if currentAdmission&&augmentedMetric&&o.NumericalProfile.PointCheckBeforeChart&&~isempty(o.PointCheck)
+                [pointCheckPass,row.point_check]=runAdapter(o.PointCheck,orbit,report,child,'physical PointCheck',runContext);
+                assert(islogical(pointCheckPass)&&isscalar(pointCheckPass),'PeriodicContinuation:PointCheck','The registered continuation invariant was refused.');pointCheckDone=true;
+            end
             if ~isempty(orbit)&&row.all_nine&&row.timely
                 try
-                    [nextPolicy,nextEvidence]=admitted(orbit,report,o.AllowedClasses);
+                    [nextPolicy,nextEvidence]=admitted(orbit,report,o.AllowedClasses,allowedCounts(o));
                     match=MatchingReturnSection_v3(b,orbit,{rb,report});
                     uc=family.packState(orbit.initial_state);
-                    progress=dot(tangent,(uc-ub)./scale);
+                    progress=NaN;if ~augmentedMetric,progress=dot(tangent,(uc-ub)./scale);end
                     stateScale=max(ones(13,1),abs(capturePredictor(2:14)));
                     captureError=norm((orbit.initial_state(2:14)-capturePredictor(2:14))./stateScale,Inf);
-                    separation=norm((uc-ub)./scale,Inf);
-                    correctionRatio=norm((uc-predictor)./scale)/ds;
-                    nextDirection=(uc-ub)./scale;
+                    separation=NaN;correctionRatio=NaN;nextDirection=[];
+                    if ~augmentedMetric
+                        separation=norm((uc-ub)./scale,Inf);correctionRatio=norm((uc-predictor)./scale)/ds;nextDirection=(uc-ub)./scale;
+                    end
+                    if augmentedMetric
+                        wc=returnedCoordinates(report,uc);
+                        progress=dot(tangent,(wc-wb)./scale);separation=norm((wc-wb)./scale,Inf);
+                        correctionRatio=norm((wc-augmentedPredictor)./scale)/ds;nextDirection=(wc-wb)./scale;
+                        assert(strictAdmission(report,o.NumericalProfile.StrictTolerance),'PeriodicContinuation:StrictAdmission','The registered continuation invariant was refused.');
+                    end
                     turn=acosd(max(-1,min(1,dot(tangent,nextDirection)/norm(nextDirection))));
                     row.capture=struct('full13_scaled_inf',captureError,'radius',o.CaptureRadius, ...
                         'achieved_state_progress',progress,'requested_progress',ds, ...
@@ -459,14 +564,15 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                         &&isequal(logical(orbit.initial_mode(:)),logical(b.initial_mode(:))) ...
                         &&captureError<o.CaptureRadius&&separation>1e-8&&progress>1e-8&&abs(progress-ds)<=1e-8 ...
                         &&correctionRatio<=o.MaximumCorrectionStepRatio&&turn<=o.MaximumTurnDegrees&&phaseConsistent;
-                    if accepted&&~isempty(o.PointCheck)
-                        [passed,row.point_check]=runAdapter(o.PointCheck,orbit,report,child,'PointCheck');
+                    accepted=accepted&&pointCheckPass;
+                    if accepted&&~isempty(o.PointCheck)&&~pointCheckDone
+                        [passed,row.point_check]=runAdapter(o.PointCheck,orbit,report,child,'PointCheck',runContext);
                         assert(islogical(passed)&&isscalar(passed),'PeriodicContinuation:PointCheck','PointCheck must return one logical and plain evidence.');
                         accepted=passed;
                     end
                     row.stop_requested=false;row.stop_check=struct();
                     if accepted&&~isempty(o.StopCheck)
-                        [stop,row.stop_check]=runAdapter(o.StopCheck,orbit,report,child,'StopCheck');
+                        [stop,row.stop_check]=runAdapter(o.StopCheck,orbit,report,child,'StopCheck',runContext);
                         assert(islogical(stop)&&isscalar(stop),'PeriodicContinuation:StopCheck','StopCheck must return one logical and plain evidence.');
                         row.stop_requested=stop;
                     end
@@ -476,7 +582,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                     summary.pending_admission.stage='callback_or_capture_refused_after_known_return';
                     summary.pending_admission.row=row;
                     summary.status='known_native_return_requires_review';
-                    saveCheckpoint(checkpointFile,summary,finish);break
+                    summary=saveCheckpoint(checkpointFile,summary,finish,runContext);break
                 end
             end
             if currentAdmission
@@ -517,7 +623,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                 summary.pending_admission=struct('orbit',storedOrbit,'raw_report',stored, ...
                     'compacted_report',stored,'row',row,'point',point,'wrapper_accepted',true,'committed',false, ...
                     'stage','compacted_report_before_append','failure',struct(),'controller_transition',transition);
-                saveCheckpoint(checkpointFile,summary,finish);
+                summary=saveCheckpoint(checkpointFile,summary,finish,runContext);
                 check(child);check(work);
                 currentPair=[currentPair(2),newIndex];summary.current_pair=currentPair;
                 ds=nextDS;method=1;
@@ -526,13 +632,13 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                 summary.pending_admission=struct();
                 % Every accepted object remains recoverable before RAM moves
                 % to the next point; the queue is bounded by BatchSize.
-                saveCheckpoint(checkpointFile,summary,finish);currentAdmission=false;
+                summary=saveCheckpoint(checkpointFile,summary,finish,runContext);currentAdmission=false;
                 summary.qualified_points=summary.qualified_points+1;
                 row.pending_custody_timely=left(work)>0&&left(child)>0;
                 row.storage_timely=[]; % Public batch storage has not returned.
                 if numel(summary.pending_batch)>=o.BatchSize
                     summary.batch_flush_attempted=true;
-                    [summary,ix]=flushBatch(outputFile,summary,ix,checkpointFile,finish);
+                    [summary,ix]=flushBatch(outputFile,summary,ix,checkpointFile,finish,runContext);
                     row.edge_committed=true;row.storage_timely=summary.batch_publications{end}.timely;
                 end
                 a=b;ra=rb;b=orbit;rb=stored;pb=nextPolicy;
@@ -546,30 +652,30 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                     summary.pending_admission.row=row;summary.pending_admission.wrapper_accepted=false;
                     summary.pending_admission.stage='native_all_nine_held_after_clock';summary.pending_admission.failure=failure;
                     summary.attempts{end+1,1}=row;summary.status='native_all_nine_pending_after_clock';
-                    saveCheckpoint(checkpointFile,summary,finish);break
+                    summary=saveCheckpoint(checkpointFile,summary,finish,runContext);break
                 end
                 stored=compactReport(report);
                 if currentAdmission
                     if isempty(o.IsolatedFile)&&~isempty(summary.pending_batch)
                         summary.batch_flush_attempted=true;
-                        [summary,ix]=flushBatch(outputFile,summary,ix,checkpointFile,finish);
+                        [summary,ix]=flushBatch(outputFile,summary,ix,checkpointFile,finish,runContext);
                     end
                     summary.pending_admission.stage='isolated_append_attempted';
-                    saveCheckpoint(checkpointFile,summary,finish);
+                    summary=saveCheckpoint(checkpointFile,summary,finish,runContext);
                     [isolateOrbit,stored]=storageCopy(orbit,stored,o.Storage,checkpointFile,1);
                     [row,isolation]=appendIsolatedNative(isolateOrbit,stored,row,sourceFile,outputFile,pointIndices,config,summary.started_utc,failure,child,work,budget);
                     summary.isolated_native_admissions{end+1,1}=isolation;
                     if strcmp(isolation.file,outputFile),ix=BranchSolutionFile_v3.index(outputFile);end
                     summary.pending_admission.row=row;summary.pending_admission.isolated_reference=isolation;
                     summary.pending_admission.stage='isolated_append_and_readback_confirmed';
-                    saveCheckpoint(checkpointFile,summary,finish);
+                    summary=saveCheckpoint(checkpointFile,summary,finish,runContext);
                     row.isolated_storage_timely=row.isolated_storage_timely&&left(child)>0&&left(work)>0;
                     isolation.storage_timely=row.isolated_storage_timely;summary.isolated_native_admissions{end}=isolation;
                     summary.pending_admission.row=row;summary.pending_admission.isolated_reference=isolation;
                     if ~row.isolated_storage_timely
                         summary.pending_admission.stage='isolated_native_storage_late_held';
                         summary.attempts{end+1,1}=row;summary.status='isolated_native_storage_late';
-                        saveCheckpoint(checkpointFile,summary,finish);break
+                        summary=saveCheckpoint(checkpointFile,summary,finish,runContext);break
                     end
                     summary.pending_admission=struct();
                 end
@@ -598,7 +704,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
             summary.next_step=ds;summary.next_derivative_index=method;
             summary.service_transaction.phase='committed';summary.pending_result=struct();
             recoveredThisAttempt=recoveringNative;recoveringNative=false;
-            saveCheckpoint(checkpointFile,summary,finish);
+            summary=saveCheckpoint(checkpointFile,summary,finish,runContext);
             fprintf('C1 continuation attempt=%d status=%s all9=%d wrapper=%d committed=%d ds=%.9g', ...
                 row.attempt,char(row.status),row.all_nine,accepted,summary.new_points,row.step);
             if accepted
@@ -608,6 +714,9 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
             if recoveredThisAttempt,summary.status='recovered_native_return_without_solver';break;end
             if accepted&&isequal(row.storage_timely,false),break;end
             if row.isolated_committed&&~row.isolated_storage_timely,break;end
+            if row.isolated_committed&&augmentedMetric&&o.NumericalProfile.StopAfterIsolatedAdmission
+                summary.status='isolated_physical_admission_chart_frontier';break
+            end
             if ~row.timely,summary.status='child_or_work_budget_exhausted';break;end
             if accepted&&(summary.apex_height_policy.stop||member(row,'stop_requested',false))
                 check(child);check(work);
@@ -634,7 +743,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     if ~isempty(summary.pending_batch)&&~summary.batch_flush_attempted&&left(finish)>10
         try
             summary.batch_flush_attempted=true;
-            [summary,ix]=flushBatch(outputFile,summary,ix,checkpointFile,finish);
+            [summary,ix]=flushBatch(outputFile,summary,ix,checkpointFile,finish,runContext);
         catch problem
             summary.status='batch_pending_reconciliation';summary.failure=exceptionData(problem);
         end
@@ -646,8 +755,9 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     end
     summary.current_pair=currentPair;summary.current_pair_records=pairRecords(a,b,ra,rb);summary.next_step=ds;summary.next_derivative_index=method;
     assertMethodEpoch(config.method);
+    if ~isempty(o.SourceCoordinates),assertCoordinateSource(o,sourceFile);end
     summary.source_posthash=true;
-    summary.completed_utc=stamp();saveCheckpoint(checkpointFile,summary,finish);
+    summary.completed_utc=stamp();summary=saveCheckpoint(checkpointFile,summary,finish,runContext);
     % The stored checkpoint stays provisional; this fact exists only after
     % its readback, publication and original-clock postguard have returned.
     summary.persistence_completion_confirmed=left(finish)>0; % Expired raw-pending durability is not timely completion.
@@ -687,7 +797,7 @@ function evidence=apexHeightPolicy(orbit,report,fraction)
 end
 
 function o=defaults(value)
-    o=struct('Budget',[],'MaxWallSeconds',600,'TrialSeconds',120,'MaxAccepted',100, ...
+    o=struct('Budget',[],'RunContext',[],'MaxWallSeconds',600,'TrialSeconds',120,'MaxAccepted',100, ...
         'MaxAttempts',300,'InitialStep',.005,'MinimumStep',1e-7,'MaximumStep',.02, ...
         'StepGrowth',1.3,'StepShrink',.5,'CaptureRadius',.02,'SaveMarginSeconds',30, ...
         'MaxSavedFailures',5,'DerivativeMethod','ordinary','FiniteDifferenceSteps',[1e-5,1e-7], ...
@@ -698,11 +808,25 @@ function o=defaults(value)
         'UsePhasePredictor',false,'PhaseSeconds',30,'SourceContext',[], ...
         'Symmetry','none','Storage','compact','DeadlineUTC','', ...
         'PointCheck',[],'StopCheck',[],'PredictorFunction',[],'PredictorCompareFunction',[], ...
-        'MaxSavedAttempts',50,'IsolatedFile','','SeedSeconds',120,'AdapterSources',{{}});
+        'MaxSavedAttempts',50,'IsolatedFile','','SeedSeconds',120,'AdapterSources',{{}}, ...
+        'NumericalProfile',[],'ReturnCaptureFunction',[],'ReturnCaptureOptions',struct(),'PrepareOnly',false,'SourceCoordinates',{{}},'SourceCoordinateNativeIDs',{{}},'SourceCoordinateSource',[],'ExperimentWindow',[]);
     assert(isstruct(value)&&isscalar(value),'PeriodicContinuation:Options','Options must be scalar struct.');
     for key=fieldnames(value).'
         assert(isfield(o,key{1}),'PeriodicContinuation:Options','Unknown option %s.',key{1});o.(key{1})=value.(key{1});
     end
+    if ~isempty(o.NumericalProfile)
+        o.NumericalProfile=PeriodicContinuationNumericalProfile_v3(o.NumericalProfile);
+        assert(~o.UsePhasePredictor&&~strcmp(o.CorrectorInitializer,'predictor-energy'), ...
+            'PeriodicContinuation:ProfileCombination','Explicit augmented metric does not silently alter phase predictors or reconstruct E from H.');
+    end
+    assert(islogical(o.PrepareOnly)&&isscalar(o.PrepareOnly));
+    assert(iscell(o.SourceCoordinates)&&iscell(o.SourceCoordinateNativeIDs)&& ...
+        (isempty(o.SourceCoordinates)==isempty(o.SourceCoordinateNativeIDs)),'PeriodicContinuation:SourceCoordinates','The registered continuation invariant was refused.');
+    assert(isempty(o.SourceCoordinates)||(~isempty(o.NumericalProfile)&&isstruct(o.SourceCoordinateSource)&&isscalar(o.SourceCoordinateSource)), ...
+        'PeriodicContinuation:SourceCoordinates','The registered continuation invariant was refused.');
+    assert(isstruct(o.ReturnCaptureOptions)&&isscalar(o.ReturnCaptureOptions));C1ScientificDigest_v3(o.ReturnCaptureOptions);
+    assert(isempty(o.RunContext)||(isa(o.RunContext,'NumericalRunContext_v3')&&isscalar(o.RunContext)), ...
+        'PeriodicContinuation:RunContext','RunContext must be one existing NumericalRunContext_v3 handle or empty.');
     assert(islogical(o.InPlace)&&isscalar(o.InPlace),'PeriodicContinuation:Options','InPlace must be one logical.');
     assert(islogical(o.TraceFailure)&&isscalar(o.TraceFailure)&&islogical(o.AdaptiveStep)&&isscalar(o.AdaptiveStep) ...
         &&islogical(o.UsePhasePredictor)&&isscalar(o.UsePhasePredictor), ...
@@ -743,7 +867,8 @@ function o=defaults(value)
     for key={'MaxAccepted','MaxAttempts','MaxSavedFailures'}
         v=o.(key{1});assert(isnumeric(v)&&isscalar(v)&&isfinite(v)&&v>=1&&v==fix(v),'PeriodicContinuation:Options','Positive integer %s required.',key{1});
     end
-    assert(o.TrialSeconds<=600&&o.MinimumStep<=o.InitialStep&&o.InitialStep<=o.MaximumStep ...
+    maximumTrial=600;if ~isempty(o.NumericalProfile),maximumTrial=o.NumericalProfile.MaximumRootSeconds;end
+    assert(o.TrialSeconds<=maximumTrial&&o.MinimumStep<=o.InitialStep&&o.InitialStep<=o.MaximumStep ...
         &&o.MaximumStep<=.1&&o.StepGrowth>1&&o.StepShrink>0&&o.StepShrink<1 ...
         &&o.CaptureRadius>0&&o.CaptureRadius<=.02&&o.MaxSavedFailures>=2, ...
         'PeriodicContinuation:Options','Child cap, capture and state-step bounds must remain conservative.');
@@ -763,9 +888,14 @@ function o=defaults(value)
     assert(~o.UsePhasePredictor||(~isempty(o.PredictorFunction)&&~isempty(o.PredictorCompareFunction)),'PeriodicContinuation:PredictorAdapter','Optional acquisition requires both named predictor adapters.');
     assert(~strcmp(o.DerivativeMethod,'valid-sided')||ismember(char(o.Algorithm),{'newton','root-newton'}), ...
         'PeriodicContinuation:Derivative','Valid-sided acquisition requires Newton; fsolve requires classical reliability.');
+    if ~isempty(o.NumericalProfile)
+        assert(strcmp(o.DerivativeMethod,'valid-sided')&&isequal(o.FiniteDifferenceSteps,1e-8)&&~o.ReusePreviousJacobian, ...
+            'PeriodicContinuation:ExplicitDerivative','The registered strict profile uses current FD1e-8 without old Jacobian reuse.');
+    end
 end
 
-function [policy,evidence]=admitted(orbit,report,allowed)
+function [policy,evidence]=admitted(orbit,report,allowed,counts)
+    legacyCount=nargin<4||isempty(counts);if legacyCount,counts=1;end
     assert(isa(orbit,'HybridOrbit_v3')&&isscalar(orbit)&&nine(report), ...
         'PeriodicContinuation:Admission','Only native all-nine admitted objects can initialize or continue.');
     status=member(report,'status',member(report,'native_status',''));
@@ -774,9 +904,13 @@ function [policy,evidence]=admitted(orbit,report,allowed)
     assert(accepted, ...
         'PeriodicContinuation:Admission','Literal successful native admission status is required.');
     g=member(report,'classification',struct());
-    assert(strcmp(member(g,'contract_version',''),'quadruped-gait-v3.5') ...
+    if legacyCount,count=member(g,'flight_count',NaN);else,count=member(g,'primitive_flight_count',NaN);end
+    [~,currentGaitContract]=GaitSemanticTable_v3();
+    supportedContract=strcmp(member(g,'contract_version',''),'quadruped-gait-v3.5') ...
+        ||strcmp(member(g,'contract_version',''),currentGaitContract);
+    assert(supportedContract ...
         &&(isempty(allowed)||ismember(member(g,'validated_gait_type',''),allowed)) ...
-        &&isequal(member(g,'flight_count_certain',false),true)&&member(g,'flight_count',NaN)==1, ...
+        &&isequal(member(g,'flight_count_certain',false),true)&&ismember(count,counts), ...
         'PeriodicContinuation:Family','Require an allowed actual physical C1 family with certain one flight.');
     [policy,evidence]=RecordedReturnPolicy_v3(report);
     assert(evidence.complete&&isa(policy,'BLMarkedApexReturnPolicy_v3') ...
@@ -871,11 +1005,15 @@ function out=jacobianDescriptor(j)
         'source_class',class(j),'settings',settings);
 end
 
-function value=integration(limit,maxStep)
+function value=integration(limit,maxStep,profile)
+    if nargin<3,profile=[];end
     value=struct('RelTol',1e-12,'AbsTol',1e-14,'MaxStep',maxStep, ...
         'ODEOptions',odeset('OutputFcn',@(~,~,~)double(left(limit)<=0)));
+    if ~isempty(profile)
+        value=profile.Integration;value.ODEOptions=odeset('OutputFcn',@(~,~,~)double(left(limit)<=0));
+    end
 end
-function [summary,ix]=flushBatch(file,summary,ix,checkpoint,finish)
+function [summary,ix]=flushBatch(file,summary,ix,checkpoint,finish,runContext)
     queue=summary.pending_batch;count=numel(queue);assert(count>0, ...
         'PeriodicContinuation:Batch','Only a nonempty earned queue may be published.');
     check(finish);before=numel(ix.points);expected=(before+(1:count)).';
@@ -888,7 +1026,7 @@ function [summary,ix]=flushBatch(file,summary,ix,checkpoint,finish)
         publication.attempts(k)=queue{k}.row.attempt;
     end
     summary.batch_publications{end+1,1}=publication;
-    saveCheckpoint(checkpoint,summary,finish);
+    summary=saveCheckpoint(checkpoint,summary,finish,runContext);
     call=tic;[ix,indices]=BranchSolutionFile_v3.appendBatch(file,orbits,reports,points);
     summary.batch_publications{end}.append_returned=true;
     assert(isequal(indices,expected),'PeriodicContinuation:BatchIndices','Published batch indices differ.');
@@ -922,7 +1060,7 @@ function [summary,ix]=flushBatch(file,summary,ix,checkpoint,finish)
     end
     % Clear only after two independent installed reads have returned. If this
     % checkpoint fails, its prior queue/transaction remains recoverable.
-    saveCheckpoint(checkpoint,summary,finish);
+    summary=saveCheckpoint(checkpoint,summary,finish,runContext);
 end
 function [step,evidence]=adaptiveStep(previous,turn,root,o)
     iterations=member(member(root,'output',struct()),'iterations',NaN);
@@ -954,7 +1092,8 @@ function ref=sourceReference(file)
         'PeriodicContinuation:SourceAlias','Adopt the literal source, not a remapped alias.');
     ref=struct('file',file,'sha256',RoundSHA256_v3(file));
 end
-function saveCheckpoint(file,summary,limit)
+function summary=saveCheckpoint(file,summary,limit,runContext)
+    summary=observeContext(summary,runContext);
     durablePending=hasNativePending(summary)||~isempty(member(summary,'pending_batch',{})) ...
         ||~isempty(fieldnames(member(summary,'pending_result',struct()))) ...
         ||strcmp(member(member(summary,'service_transaction',struct()),'phase',''),'returned');
@@ -969,6 +1108,13 @@ function saveCheckpoint(file,summary,limit)
     assert(isequaln(actual,expected),'PeriodicContinuation:Checkpoint','Checkpoint readback differs.');
     if ~durablePending,check(limit);end
     [ok,message]=movefile(stage,file,'f');assert(ok,'PeriodicContinuation:Checkpoint','%s',message);
+    if isfield(summary,'configuration')&&isfield(summary.configuration,'method')&& ...
+            isfield(summary.configuration.method,'NumericalProfile')&&~isempty(summary.configuration.method.NumericalProfile)
+        files=dir(fileparts(file));namedBytes=sum([files(~[files.isdir]).bytes]);
+        assert(namedBytes<=summary.configuration.method.NumericalProfile.MaximumNamedOutputBytes, ...
+            'PeriodicContinuation:OutputResourceFrontier', ...
+            'The literal return and checkpoint are retained; no next service after the registered output allocation.');
+    end
     if ~durablePending,check(limit);end
 end
 function [expected,actual]=checkpointComparison(expected,actual,depth)
@@ -1114,10 +1260,24 @@ function out=storageLabel(g)
 end
 
 function budget=runBudget(o,u,m)
+    experimentEnd=Inf;
+    if ~isempty(o.ExperimentWindow)
+        window=o.ExperimentWindow;assert(isstruct(window)&&isscalar(window)&& ...
+            isequal(sort(fieldnames(window)),sort({'start_utc';'finish_utc'})),'PeriodicContinuation:ExperimentWindow','The registered continuation invariant was refused.');
+        first=posixtime(datetime(window.start_utc,'InputFormat',"yyyy-MM-dd'T'HH:mm:ss'Z'",'TimeZone','UTC'));
+        experimentEnd=posixtime(datetime(window.finish_utc,'InputFormat',"yyyy-MM-dd'T'HH:mm:ss'Z'",'TimeZone','UTC'));
+        assert(isfinite(first)&&isfinite(experimentEnd)&&first<=u&&u<experimentEnd&&experimentEnd-first<=10800, ...
+            'PeriodicContinuation:ExperimentWindow','Keep one immutable finite experiment window across owners and resume.');
+    end
+    assert(isempty(o.NumericalProfile)||isfinite(experimentEnd),'PeriodicContinuation:ExperimentWindow','The registered continuation invariant was refused.');
     if isempty(o.Budget)
-        deadline=u+o.MaxWallSeconds;
+        deadline=min(u+o.MaxWallSeconds,experimentEnd);
         if ~isempty(o.DeadlineUTC)
-            requested=posixtime(datetime(o.DeadlineUTC,'TimeZone','UTC'));
+            if isempty(o.NumericalProfile)
+                requested=posixtime(datetime(o.DeadlineUTC,'TimeZone','UTC'));
+            else
+                requested=posixtime(datetime(o.DeadlineUTC,'InputFormat',"yyyy-MM-dd'T'HH:mm:ss'Z'",'TimeZone','UTC'));
+            end
             assert(isscalar(requested)&&isfinite(requested),'PeriodicContinuation:Deadline','Use one explicit UTC deadline.');
             deadline=min(deadline,requested);
         end
@@ -1139,15 +1299,58 @@ function budget=runBudget(o,u,m)
             assert(budget.capture.pid==feature('getpid'),'PeriodicContinuation:Budget','Explicit monotonic limits must belong to this process.');
         end
     end
+    if isfinite(experimentEnd)
+        budget.research_deadline_unix_seconds=min(budget.research_deadline_unix_seconds,experimentEnd);
+        budget.research_deadline_monotonic_ns=min(budget.research_deadline_monotonic_ns,m+(experimentEnd-u)*1e9);
+    end
+end
+
+function [context,ownership]=entryRunContext(o,budget)
+    context=o.RunContext;created=isempty(context);
+    if created
+        seconds=min([o.MaxWallSeconds,budget.research_deadline_unix_seconds-nowUnix(), ...
+            (budget.research_deadline_monotonic_ns-nano())/1e9]);
+        assert(isfinite(seconds)&&seconds>0,'PeriodicContinuation:Deadline','No current invocation budget remains.');
+        context=NumericalRunContext_v3(['ContinuePeriodicBranch-',char(java.util.UUID.randomUUID())],double(seconds));
+    end
+    context.check();
+    ownership=struct('identity',context.Identity,'inherited',~created,'created_here',created, ...
+        'deadline_reset',false,'handle_serialized',false, ...
+            'scope','One context owns the internally constructed source intake, correction, derivatives, independent replay and BL lookahead. Four-argument PointCheck/StopCheck adapters and PredictorFunction can inherit it; legacy three-argument observational adapters keep plain clocks. Context identity and wall limits are invocation facts, not numerical method identity.');
+end
+
+function limit=contextLimit(limit,context)
+    context.check();snapshot=context.snapshot();remaining=context.MaxWallSeconds-snapshot.elapsed_seconds;
+    assert(remaining>0,'PeriodicContinuation:Deadline','No inherited context time remains.');
+    limit.deadline_unix_seconds=min(limit.deadline_unix_seconds,nowUnix()+remaining);
+    limit.deadline_monotonic_ns=min(limit.deadline_monotonic_ns,nano()+remaining*1e9);
+end
+
+function summary=startContextRecord(summary,context,entry,ownership)
+    summary.run_context_entry=entry;summary.run_context_ownership=ownership;
+    summary=observeContext(summary,context);
+end
+
+function summary=observeContext(summary,context)
+    snapshot=context.snapshot();summary.run_context=snapshot;
+    entry=member(summary,'run_context_entry',struct());
+    if isfield(entry,'identity')&&strcmp(entry.identity,snapshot.identity)
+        summary.run_context_delta=struct('identity',snapshot.identity, ...
+            'map_attempts',snapshot.map_attempts-entry.map_attempts, ...
+            'map_completed',snapshot.map_completed-entry.map_completed, ...
+            'map_unfinished_change',snapshot.map_unfinished-entry.map_unfinished, ...
+            'elapsed_seconds',snapshot.elapsed_seconds-entry.elapsed_seconds, ...
+            'scope','Current entrypoint call only; the shared owner snapshot may include earlier caller work. Recovered old services retain their original evidence owners.');
+    end
 end
 
 function context=methodContext(o,integrationProfile)
     if isfield(o,'MethodContextSnapshot'),context=o.MethodContextSnapshot;return;end
     % Hash small method files once per invocation, never the branch per seed.
-    omitted={'Budget','MaxWallSeconds','TrialSeconds','MaxAccepted','MaxAttempts', ...
+    omitted={'PrepareOnly','Budget','RunContext','MaxWallSeconds','TrialSeconds','MaxAccepted','MaxAttempts', ...
         'SaveMarginSeconds','DeadlineUTC','SourceContext','CheckpointFile','SeedSeconds'};
     context=rmfield(o,intersect(fieldnames(o),omitted));
-    for key={'PointCheck','StopCheck','PredictorFunction','PredictorCompareFunction'}
+    for key={'PointCheck','StopCheck','PredictorFunction','PredictorCompareFunction','ReturnCaptureFunction'}
         value=o.(key{1});
         if isempty(value),context.(key{1})=[];continue;end
         assert(isa(value,'function_handle'),'PeriodicContinuation:Adapter','Use named adapter functions.');
@@ -1163,6 +1366,7 @@ function context=methodContext(o,integrationProfile)
     names={'ContinuePeriodicBranch_v3','ValidatePeriodicContinuationSeed_v3', ...
         'PeriodicSolutionSolver_v3','EnergyFamilyResidual_v3','ConstrainedEnergyResidual_v3', ...
         'RootSolver_v3','FiniteDifferenceJacobian_v3','ValidSidedFiniteDifferenceJacobian_v3', ...
+        'NumericalRunContext_v3', ...
         'PoincareMap_v3','PoincareSection_v3','HybridSimulator_v3','EventDetector_v3', ...
         'GuardFunctions_v3','ResetMap_v3','ContinuousDynamics_v3','QuadrupedAdmissibility_v3', ...
         'GaitIdentification_v3','PrimitiveCycleCheck_v3','BranchSolutionFile_v3', ...
@@ -1172,6 +1376,8 @@ function context=methodContext(o,integrationProfile)
         'ReturnPolicyBase_v3','MatchingReturnSection_v3','HybridOrbit_v3','Trajectory_v3', ...
         'HybridCycleData_v3','EventCluster_v3','CircularPhase_v3','GaitSemanticTable_v3'};
     assert(iscell(o.AdapterSources)&&all(cellfun(@(n)ischar(n)&&isrow(n),o.AdapterSources)),'PeriodicContinuation:AdapterSources','Use names of additional adapter method providers.');
+    if ~isempty(o.NumericalProfile),names=[names,{'PeriodicContinuationNumericalProfile_v3','ContinuationAdmissionResidual_v3','ProjectPointQualificationFacts_v3'}];end
+    if ~isempty(o.ReturnCaptureFunction),names=[names,{'CapturePeriodicSolutionReturn_v3'}];end
     names=unique([names,o.AdapterSources(:).'],'stable');
     context.integration_profile=integrationProfile;context.source_epoch=cell(numel(names),1);
     for k=1:numel(names)
@@ -1219,6 +1425,9 @@ function [out,saved]=storageCopy(orbit,report,mode,checkpoint,slot)
         'retained_orbit_fields',{fieldnames(r.orbit)},'retained_report_fields',{fieldnames(r.report)}, ...
         'retained_method_fields',{fieldnames(r.method)},'native_id_available',~isempty(r.native_id));
     out.schema_metadata=struct('essential_storage',marker);saved.essential_storage=marker;
+    for name={'continuation_coordinates','literal_return_capture'}
+        if isfield(report,name{1}),C1ScientificDigest_v3(report.(name{1}));saved.(name{1})=report.(name{1});end
+    end
     if r.policy.complete
         saved.correction_return_policy=struct('diagnostic_kind','runtime-object-descriptor', ...
             'source_class',r.policy.configuration.source_class,'settings',r.policy.configuration.settings);
@@ -1255,7 +1464,7 @@ function [row,record]=appendIsolatedNative(orbit,report,row,sourceFile,outputFil
         'whole_public_data_readback_verified',true);
 end
 
-function [orbits,reports,state]=intakePair(orbits,reports,symmetry,o,config,checkpoint,output,work,finish)
+function [orbits,reports,state]=intakePair(orbits,reports,symmetry,o,config,checkpoint,output,work,finish,runContext,contextEntry,contextOwnership)
     state=struct('kind','source-intake','output_file',output,'configuration',config, ...
         'accepted',false,'status','source_intake','current_pair',[1,2], ...
         'next_step',o.InitialStep,'next_derivative_index',o.InitialDerivativeIndex, ...
@@ -1267,48 +1476,53 @@ function [orbits,reports,state]=intakePair(orbits,reports,symmetry,o,config,chec
         z=load(checkpoint,'summary');state=z.summary;clear z
         assert(strcmp(member(state,'kind',''),'source-intake')&&isequaln(state.configuration,config), ...
             'PeriodicContinuation:IntakeEpoch','An incomplete intake must resume in the exact source/method epoch.');
-        if strcmp(state.status,'source_intake_refused'),return;end
+        if strcmp(state.status,'source_intake_refused'),state=startContextRecord(state,runContext,contextEntry,contextOwnership);return;end
     end
+    state=startContextRecord(state,runContext,contextEntry,contextOwnership);
     for k=1:2
         if numel(state.records)<k
-            if left(work)<=o.SeedSeconds+5,state.status='source_intake_whole_child_does_not_fit';saveCheckpoint(checkpoint,state,finish);return;end
+            if left(work)<=o.SeedSeconds+5,state.status='source_intake_whole_child_does_not_fit';state=saveCheckpoint(checkpoint,state,finish,runContext);return;end
             child=struct('deadline_unix_seconds',nowUnix()+o.SeedSeconds, ...
                 'deadline_monotonic_ns',nano()+o.SeedSeconds*1e9,'IntegrationMaxStep',o.IntegrationMaxStep);
             state.service_transaction=struct('phase','prepared','id',char(java.util.UUID.randomUUID), ...
                 'kind','literal_fixed_state_intake','source_slot',k,'pair',[1,2], ...
                 'started_utc',stamp(),'limit',child);
-            saveCheckpoint(checkpoint,state,finish);
-            [fresh,report,evidence]=ValidatePeriodicContinuationSeed_v3(orbits{k},reports{k},symmetry,child,[]);
+            state=saveCheckpoint(checkpoint,state,finish,runContext);
+            child.NumericalProfile=o.NumericalProfile;child.ReturnCaptureFunction=o.ReturnCaptureFunction;
+            child.ReturnCaptureOptions=o.ReturnCaptureOptions;child.return_capture_context=state.service_transaction;
+            [fresh,report,evidence]=ValidatePeriodicContinuationSeed_v3(orbits{k},reports{k},symmetry,child,[],runContext);
             state.records{k,1}=struct('orbit',fresh,'report',compactReport(report),'evidence',evidence, ...
                 'original_timely',left(child)>0&&left(work)>0,'point_check_done',false, ...
                 'point_check_pass',false,'point_check',struct());
             state.service_transaction.phase='returned';
-            saveCheckpoint(checkpoint,state,finish); % Native return before optional adapter.
+            state=saveCheckpoint(checkpoint,state,finish,runContext); % Native return before optional adapter.
         end
         row=state.records{k};
-        if row.evidence.accepted&&row.original_timely
+        physicalCheck=~isempty(o.NumericalProfile)&&o.NumericalProfile.PointCheckBeforeChart&& ...
+            isa(row.orbit,'HybridOrbit_v3')&&nine(row.report)&&isequal(member(row.report,'accepted',false),true);
+        if (row.evidence.accepted||physicalCheck)&&row.original_timely
             if ~row.point_check_done
                 pass=true;proof=struct();
                 if ~isempty(o.PointCheck)
                     limit=struct('deadline_unix_seconds',work.deadline_unix_seconds,'deadline_monotonic_ns',work.deadline_monotonic_ns);
-                    [pass,proof]=runAdapter(o.PointCheck,row.orbit,row.report,limit,'source PointCheck');
+                    [pass,proof]=runAdapter(o.PointCheck,row.orbit,row.report,limit,'source PointCheck',runContext);
                     assert(islogical(pass)&&isscalar(pass),'PeriodicContinuation:IntakeCheck','PointCheck must return a logical scalar.');
                 end
                 row.point_check_pass=pass;row.point_check=proof;row.point_check_done=true;
                 row.stop_requested=false;row.stop_check=struct();
                 if pass&&k==2&&~isempty(o.StopCheck)
-                    [row.stop_requested,row.stop_check]=runAdapter(o.StopCheck,row.orbit,row.report,work,'source StopCheck');
+                    [row.stop_requested,row.stop_check]=runAdapter(o.StopCheck,row.orbit,row.report,work,'source StopCheck',runContext);
                     assert(islogical(row.stop_requested)&&isscalar(row.stop_requested),'PeriodicContinuation:IntakeStop','StopCheck must return one logical.');
                 end
-                state.records{k}=row;saveCheckpoint(checkpoint,state,finish);
+                state.records{k}=row;state=saveCheckpoint(checkpoint,state,finish,runContext);
             end
-            if row.point_check_pass
+            if row.point_check_pass&&row.evidence.accepted
                 orbits{k}=row.orbit;reports{k}=row.report;
                 state.service_transaction.phase='committed';continue
             end
         end
         state.status='source_intake_refused';state.service_transaction.phase='returned';
-        saveCheckpoint(checkpoint,state,finish);return
+        state=saveCheckpoint(checkpoint,state,finish,runContext);return
     end
     state.accepted=true;state.status='source_intake_complete';
     state.source_intake=struct('contract','fresh-fixed-state-nonedge-initializers-v1', ...
@@ -1318,7 +1532,7 @@ function [orbits,reports,state]=intakePair(orbits,reports,symmetry,o,config,chec
         'stop_requested',member(state.records{2},'stop_requested',false), ...
         'stop_check',member(state.records{2},'stop_check',struct()));
     state.service_transaction.phase='committed';
-    saveCheckpoint(checkpoint,state,finish);
+    state=saveCheckpoint(checkpoint,state,finish,runContext);
 end
 
 function cleanup=writerLease(output)
@@ -1335,18 +1549,18 @@ function releaseWriterLease(lock,token)
     if isfile(lock)&&strcmp(fileread(lock),token),delete(lock);end
 end
 
-function [summary,index]=reconcileBatch(file,summary,index,checkpoint,work,finish)
+function [summary,index]=reconcileBatch(file,summary,index,checkpoint,work,finish,runContext)
     % A known returned queue can be reconciled without another solver call.
     queue=summary.pending_batch;count=numel(queue);
     if ~summary.batch_flush_attempted
         summary.work_limit=work;
-        [summary,index]=flushBatch(file,summary,index,checkpoint,finish);return
+        [summary,index]=flushBatch(file,summary,index,checkpoint,finish,runContext);return
     end
     assert(~isempty(summary.batch_publications),'PeriodicContinuation:BatchRecovery','Missing append intent; preserve this checkpoint.');
     publication=summary.batch_publications{end};before=publication.before_count;
     if numel(index.points)==before
         summary.batch_flush_attempted=false;summary.work_limit=work;
-        [summary,index]=flushBatch(file,summary,index,checkpoint,finish);return
+        [summary,index]=flushBatch(file,summary,index,checkpoint,finish,runContext);return
     end
     assert(numel(index.points)==before+count,'PeriodicContinuation:BatchRecovery', ...
         'Output count is neither the exact pre-append nor exact returned batch; preserve both for reconciliation.');
@@ -1367,7 +1581,7 @@ function [summary,index]=reconcileBatch(file,summary,index,checkpoint,work,finis
     if returnedQueueMatches(summary,queue)
         summary.pending_admission=struct();summary.pending_result=struct();summary.service_transaction.phase='committed';
     end
-    saveCheckpoint(checkpoint,summary,finish);
+    summary=saveCheckpoint(checkpoint,summary,finish,runContext);
 end
 
 function assertMethodEpoch(context)
@@ -1376,7 +1590,7 @@ function assertMethodEpoch(context)
         assert(strcmp(which(r.name),r.file)&&strcmp(RoundSHA256_v3(r.file),r.sha256), ...
             'PeriodicContinuation:MethodChanged','A method changed during this invocation; preserve its returned data and start a new segment.');
     end
-    for key={'PointCheck','StopCheck','PredictorFunction','PredictorCompareFunction'}
+    for key={'PointCheck','StopCheck','PredictorFunction','PredictorCompareFunction','ReturnCaptureFunction'}
         r=context.(key{1});if isempty(r),continue;end
         assert(strcmp(RoundSHA256_v3(r.file),r.sha256),'PeriodicContinuation:AdapterChanged','A named adapter changed during this invocation.');
     end
@@ -1389,12 +1603,15 @@ function yes=returnedQueueMatches(summary,queue)
         &&strcmp(result.row.transaction_id,queue{end}.row.transaction_id);
 end
 
-function [answer,proof]=runAdapter(callback,orbit,report,limit,label)
+function [answer,proof]=runAdapter(callback,orbit,report,limit,label,runContext)
     % Numeric arrays use MATLAB copy-on-write. Mutable native handles are
     % cloned; runtime report graphs are transported as existing plain data.
     copy=cloneObservation(orbit);view=compactReport(report);assertPlainTransport(view);
     before=observationCore(copy);[~,policyBefore]=RecordedReturnPolicy_v3(view);
-    [answer,proof]=callback(copy,view,limit);
+    runContext.check();
+    required=nargin(callback);if required<0,required=-required-1;end
+    if required>=4,[answer,proof]=callback(copy,view,limit,runContext);
+    else,[answer,proof]=callback(copy,view,limit);end
     assert(islogical(answer)&&isscalar(answer),'PeriodicContinuation:AdapterResult','%s must return one logical.',label);
     assert(isequaln(before,observationCore(copy)),'PeriodicContinuation:AdapterMutation','%s changed its read-only orbit view.',label);
     [~,policyAfter]=RecordedReturnPolicy_v3(view);
@@ -1444,6 +1661,7 @@ function records=pairRecords(a,b,ra,rb)
             'section',sectionRecord(orbit.section_chart),'classification',classificationRecord(reports{k}.classification), ...
             'policy',policy.configuration, ...
             'all_nine',reports{k}.acceptance_gates);
+        if isfield(reports{k},'continuation_coordinates'),records{k}.continuation_coordinates=reports{k}.continuation_coordinates;end
     end
 end
 
@@ -1537,4 +1755,76 @@ function out=classificationRecord(value)
             'canonical_point_label','canonical_label_qualified'}
         if isfield(value,key{1}),out.(key{1})=value.(key{1});end
     end
+end
+
+function counts=allowedCounts(o)
+counts=[];if ~isempty(o.NumericalProfile),counts=o.NumericalProfile.AllowedFlightCounts;end
+end
+function w=returnedCoordinates(report,u)
+if isfield(report,'continuation_coordinates'),w=report.continuation_coordinates;
+else,assert(isfield(report,'final_coordinates'),'PeriodicContinuation:IndependentCoordinates','The registered continuation invariant was refused.');w=report.final_coordinates;end
+assert(isnumeric(w)&&isreal(w)&&numel(w)==numel(u)+1&&all(isfinite(w(:)))&&isequal(w(1:end-1),u(:)), ...
+ 'PeriodicContinuation:IndependentCoordinates','Preserve literal solved coordinates; do not replace E with derived H.');w=w(:);
+end
+function out=overlay(out,value)
+for key=fieldnames(value).',out.(key{1})=value.(key{1});end
+end
+function yes=strictAdmission(report,tolerance)
+yes=nine(report)&&isequal(member(report,'accepted',false),true)&&report.full_closure<=tolerance&& ...
+ report.final_physical_norm<=tolerance&&abs(report.constraint_residual)<=tolerance;
+end
+
+function problem=explicitProblem(family,a,b,ra,rb,ds,method,o,limit,context)
+% This same constructor supplies PrepareOnly and every physical profile call.
+profile=o.NumericalProfile;ua=family.packState(a.initial_state);ub=family.packState(b.initial_state);
+wa=returnedCoordinates(ra,ua);wb=returnedCoordinates(rb,ub);D=profile.MetricScale(:);
+assert(numel(D)==numel(wb),'PeriodicContinuation:MetricDimension','The registered continuation invariant was refused.');
+chord=(wb-wa)./D;distance=norm(chord);assert(isfinite(distance)&&distance>1e-10,'PeriodicContinuation:Chord','The registered continuation invariant was refused.');
+tangent=chord/distance;predictor=wb+D.*(ds*tangent);start=predictor;startState=family.fullState(predictor(1:end-1));
+baseRoundtrip=[];
+if strcmp(o.CorrectorInitializer,'base')
+ baseRoundtrip=isequal(family.fullState(ub),b.initial_state(:));assert(baseRoundtrip,'PeriodicContinuation:BaseRoundtrip','The registered continuation invariant was refused.');
+ start=wb;startState=b.initial_state(:);
+end
+constraint=struct('reference',wb,'normal',tangent./D,'target',ds);
+base=ConstrainedEnergyResidual_v3(family,1:numel(ub),constraint,ones(numel(wb),1));
+locality=struct('predictor',predictor,'base',wb,'scale',D, ...
+ 'predictor_radius',profile.MaximumPredictorFactor*ds,'base_radius',profile.MaximumAdjacentFactor*ds);
+residual=ContinuationAdmissionResidual_v3(base,[b.parameter(:);start(end)],11,[],locality);
+jacobian=ValidSidedFiniteDifferenceJacobian_v3(struct('RelativeStep',o.FiniteDifferenceSteps(method), ...
+ 'DeadlineUnixSeconds',limit.deadline_unix_seconds,'DeadlineMonotonicNs',limit.deadline_monotonic_ns));
+assert(jacobian.MaximumHalvings==profile.MaximumHalvings&&~residual.Augmented);
+solver=profile.SolverOptions;solver.Jacobian=jacobian;solver.RunContext=context;
+solver.MaxWallSeconds=min(profile.MaximumRootSeconds,max(.001,left(limit)));
+initialization=struct('method',o.CorrectorInitializer,'start_state',startState,'start_mode',b.initial_mode, ...
+ 'start_coordinates',start,'capture_predictor_state',family.fullState(predictor(1:end-1)), ...
+ 'base_roundtrip_exact',baseRoundtrip,'coordinate_scope','literal independent augmented coordinates, including solved energy');
+problem=struct('previous_coordinates',wa,'base_coordinates',wb,'scale',D,'tangent',tangent,'distance',distance, ...
+ 'predictor',predictor,'capture_predictor',family.fullState(predictor(1:end-1)),'start_state',startState, ...
+ 'initial_coordinates',start,'initialization',initialization,'constraint',constraint,'residual',residual,'jacobian',jacobian,'solver',solver);
+end
+function policy=sourcePolicy(report)
+[policy,evidence]=RecordedReturnPolicy_v3(report);assert(evidence.complete,'PeriodicContinuation:Policy','The registered continuation invariant was refused.');
+end
+
+function assertCoordinateSource(o,sourceFile)
+ref=o.SourceCoordinateSource;
+assert(all(isfield(ref,{'file','sha256'}))&&strcmp(ref.file,canonical(ref.file))&& ...
+ ~java.nio.file.Files.isSymbolicLink(java.io.File(ref.file).toPath())&&strcmp(RoundSHA256_v3(ref.file),ref.sha256), ...
+ 'PeriodicContinuation:SourceCoordinates','The registered continuation invariant was refused.');
+h=whos('-file',ref.file);assert(isscalar(h)&&strcmp(h.name,'source_coordinates')&& ...
+ strcmp(h.class,'struct')&&isequal(h.size,[1 1])&&h.bytes<=1024^2,'PeriodicContinuation:SourceCoordinateReadCap','The registered continuation invariant was refused.');
+z=load(ref.file,'source_coordinates');v=z.source_coordinates;C1ScientificDigest_v3(v);
+assert(strcmp(v.schema,'native-initializer-independent-coordinate-source-v1')&& ...
+ iscell(v.points)&&numel(v.points)==2&&~v.new_admission_or_qualification_performed&& ...
+ ~v.derived_H_substituted_for_solved_energy,'PeriodicContinuation:SourceCoordinates','The registered continuation invariant was refused.');
+for k=1:2
+ point=v.points{k};assert(strcmp(point.native_id,o.SourceCoordinateNativeIDs{k})&& ...
+  isequaln(point.coordinates,o.SourceCoordinates{k})&&strcmp(C1ScientificDigest_v3(point.coordinates),C1ScientificDigest_v3(o.SourceCoordinates{k})), ...
+  'PeriodicContinuation:SourceCoordinates','Independent source E belongs to its literal coordinate authority, not only its orbit NativeID.');
+end
+source=sourceIndex(sourceFile);versions=source.metadata.source_versions;
+assert(any(cellfun(@(v)strcmp(v.file,ref.file)&&strcmp(v.sha256,ref.sha256),versions)), ...
+ 'PeriodicContinuation:SourceCoordinates','The initializer carrier must bind the independent coordinate companion.');
+assert(strcmp(RoundSHA256_v3(ref.file),ref.sha256),'PeriodicContinuation:SourceCoordinates','The registered continuation invariant was refused.');
 end

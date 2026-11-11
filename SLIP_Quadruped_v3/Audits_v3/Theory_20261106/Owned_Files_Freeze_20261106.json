@@ -1,0 +1,224 @@
+{
+  "schema": "theory-owned-files-freeze-v1",
+  "utc": "2026-11-06T19:15:23.171365+00:00",
+  "all_owned_physical_jobs_closed": true,
+  "no_further_physical_maps": true,
+  "source_files": [
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ContactViabilityAudit_v3.m",
+      "sha256": "1bd4527a8fbe2fab6e875fd96aa36323734d5d7e27fe568323f83d32a918ae8b",
+      "bytes": 5211
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GuardInteriorArmingAudit_v3.m",
+      "sha256": "5fda9820b20ab8b1c07828080977950f07826361d18f5564dcb20e18b8c61987",
+      "bytes": 1143
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/FlightApexObservable_v3.m",
+      "sha256": "1f2ecb343f3eda5b990449e08a090be140e9c9608de86ad828e7c8ef7f03b155",
+      "bytes": 4232
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/PKBoundingSectorAudit_v3.m",
+      "sha256": "f3f4ec4d6a7832949fdcaccdd2344c0690eabe37c4e46f8eafba0929e36e24cb",
+      "bytes": 10466
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RegisterCurrentPKControls_v3.m",
+      "sha256": "73ec2fc18d730b0f9d778c5359b7bdb9fb9b7afc187908117ce52df90e88ee9c",
+      "bytes": 10381
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/CompareBoundingToPKFamily_v3.m",
+      "sha256": "44b48d0976dcd2cdb38835d624fb0dc9fd2ec02bb1a9cdb492201efce635d72b",
+      "bytes": 23750
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/AcquirePKBoundingPredictors_v3.m",
+      "sha256": "79046c8b482f6c9783b61fb4184ee9000b3ee794ebef5114af2c5681b80105eb",
+      "bytes": 18270
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/AuditBoundingSpectrum_v3.m",
+      "sha256": "adbaf9d9b20d46fe3550a2cdd47042ae489fee90fee8166bbd437cf937a57ccf",
+      "bytes": 20808
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/AuditBoundingPhysicalSpectrum_v3.m",
+      "sha256": "6a2a19b3f2aa2d6b571aea1ed5eaa6ff1185b79a82032567b97b4e1b0735dad9",
+      "bytes": 19910
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RunLocalizedPKNormalCandidate_v3.m",
+      "sha256": "53f4c615595f047387d8e01bef57f8dae093c828c3e2c015518969e88e40a900",
+      "bytes": 14952
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RunPKNormalBracket_v3.m",
+      "sha256": "f2804b57757e600925590e6bd4f664ed3e7fe3f0a2a2ee1dd50c728286aaac40",
+      "bytes": 8460
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/QualifyPKNormalBracket_v3.m",
+      "sha256": "5976652ed2d438c923a427c240434da358565b6b5f81ef87cd0285c5e2ee17b7",
+      "bytes": 5326
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/AuditPKCriticalMultiplicity_v3.m",
+      "sha256": "7bc1642e50f6bb840edd3e87926bc5f25323b572cdc1b3933c3ad7f21814f3c6",
+      "bytes": 5294
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/AuditPKResetMechanism_v3.m",
+      "sha256": "12ad506f29de89c210b0a8367e5c055a61a1e0c18d493150a1a2b3579f1615e4",
+      "bytes": 8341
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/PKSaltationOrderAudit_v3.m",
+      "sha256": "25b8472fc5f22cb941eff50467362ea13a0758d1a0cfbc2cbd4ecbb9ccec2f12",
+      "bytes": 1983
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/AuditPKSaltationCohorts_v3.m",
+      "sha256": "1fb56bff9b9ed1436902e28aa949f4e2324c3793ec0770b4f27ca03ec8a45d76",
+      "bytes": 8737
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/SampleNativeApexCoverage_v3.m",
+      "sha256": "c4ed12f6f6b28a88f30b08dafb7760ce917215e456ceca02c534de2b813f4e2b",
+      "bytes": 16030
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/PrepareAttachmentRoutes_v3.m",
+      "sha256": "ba6417b80bca7bbe07fe6b1cc284ced7b16076c39d50781594fe0653483fc3b9",
+      "bytes": 4172
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/DirectTightBoundingRoutes_v3.m",
+      "sha256": "bf00ab0aff08d9f9a79fe1c07e6e771cc1fa93b2c2fb80b75cb9e6868fdeb41c",
+      "bytes": 11694
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RecoverLocalizedPKSigned_v3.m",
+      "sha256": "f1fb1e42f46cc8f91718ddda040f3ed06377cc21ec1e7fcd6496f91890f0d741",
+      "bytes": 8969
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RecoverSignedAcquisitionFrame_v3.m",
+      "sha256": "e325269d686528c8bbd09ada4afd429844f292fb483e37540c730ebe50cfffae",
+      "bytes": 14357
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/Examples_v3/QuadrupedalExample_v3.m",
+      "sha256": "33e40b0e196c23a99245d1305f09b9000f9a0ab02f336608a8990ff92028719d",
+      "bytes": 14278
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/Examples_v3/QuadrupedalContinuationStudy_v3.m",
+      "sha256": "c5f740173119e6505ddd57a4cfa3567c96366672fb7b29b56c30d2f06657c394",
+      "bytes": 67096
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ExampleSharedAdmissionRegression_v3.m",
+      "sha256": "35a611b52c1671094cb8a7c0ad4fd8c93203a7079ff5cb63d9d0b205973f7d61",
+      "bytes": 7563
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/FloquetContextOwnershipRegression_v3.m",
+      "sha256": "007f425ef2118320408324a5d10caf10523f1ae917bf08523c66cf5e0ab7407a",
+      "bytes": 5241
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ContactAndFlightObservableRegression_v3.m",
+      "sha256": "380ea7c7d0d8a2d64cf50918485eac437cdecd7b1122166f0c8993b47db0cb24",
+      "bytes": 4633
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/GaitPairConventionRegression_v3.m",
+      "sha256": "319fd9c2fa6ac85d1bc77a8e5df122c9c013a88b46317562d9fdcf3e008e8e3a",
+      "bytes": 2727
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/3_Bifurcation_Analysis/FloquetAnalysis_v3.m",
+      "sha256": "41ff445df1844069798070de2a70dfe2cb45bb15b81e8ecb9c29953575fddfdd",
+      "bytes": 65152
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/Periodic_Orbit_and_Bifurcation_Theory_v3.md",
+      "sha256": "38adc841ab95cc0f6ba7c582f990114efd0a97bfdd1f0b52ca2ef603380a9590",
+      "bytes": 42263
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/Periodic_Orbit_and_Bifurcation_Theory_v3.tex",
+      "sha256": "a183bd8ae72c370299872d16bccbbf50635558be77786c5317f4c41553b2071e",
+      "bytes": 47625
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/Periodic_Solution_Solver_v3.md",
+      "sha256": "8151c021657a8d52e56fcb686d7b6d12bef312d5f6d347770f84a0468e515324",
+      "bytes": 20783
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/V2_and_V3_Contact_Policies_v3.md",
+      "sha256": "f0dcabf7083aa4c80cd7d9cb52772fee41a2dda853382cb6486e4c0b2e2c6f75",
+      "bytes": 9583
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/Theorem_Assumption_Ledger_v3.md",
+      "sha256": "0dbb3141f21990a2a122f9d0716cb95de538c352ceecebafd75e2b0acb27776e",
+      "bytes": 23482
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/Implementation_Workflow_v3.md",
+      "sha256": "7c82d15e8b9123b023ec3635b59706099342cfc46d2dbd5bbd947d08912a64c7",
+      "bytes": 25182
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/Final_Implementation_Audit_v3.md",
+      "sha256": "381aaf13212c178f674eb5f7a9a4f5307725d3c05946a231d09f2681438f8281",
+      "bytes": 14390
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/Round4_Methods_and_Workflow_v3.md",
+      "sha256": "7ceb689b0424d457bec9f7e9f110aa9802522913ca7555b0d98f8cf651b64d7b",
+      "bytes": 43200
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Docs_v3/Round4_Production_Validation_Report_v3.md",
+      "sha256": "438420a808e9607f1b28a1d4155262f72f01b0536dbb1e1d2906025e2bf08b29",
+      "bytes": 25984
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/README_v3.md",
+      "sha256": "242e728f12a47b26083124f1ae332f1f7468f3164e3c09d35c784bede378ad13",
+      "bytes": 6050
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/README.md",
+      "sha256": "127a25c7c6943bee62a60933e119ed790db152f8f4060b84bca26f592c85800a",
+      "bytes": 15269
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/Examples_v3/Results_v3/README_v3.md",
+      "sha256": "a049cfe119187cd9e935495d48a83af1f69b65947513744e3b9c23bc813f1df0",
+      "bytes": 1658
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Unfired_BG_Guard_20261106/Conditional_Local_Terminal_Criterion_v3.md",
+      "sha256": "2412d8fbe856a1a43ff615e1de0ffd3ec40e5f33f731928ca85b253aa4dd4725",
+      "bytes": 8947
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Theory_20261106/Verification.md",
+      "sha256": "f19ce7d6452e4d7069291fe5f6434800e395fdeaa0650c322859002280ab38b9",
+      "bytes": 8754
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Theory_20261106/Periodic_Orbit_and_Bifurcation_Theory_v3.pdf",
+      "sha256": "111d1af1ad2771b4a2d47e2880bef63a86136598a15d1c92866afb4fc62eb305",
+      "bytes": 374331
+    }
+  ],
+  "scope": "Current sources frozen after all owned invocations close; immutable historical per-phase method_sources preserve executed older wrapper versions."
+}

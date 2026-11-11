@@ -1,0 +1,899 @@
+{
+  "schema": "verified-finite-44-scenario-test-source-external-hold-v1",
+  "utc": "2026-11-10T14:38:07.802712+00:00",
+  "file_count": 44,
+  "bytes": 185874,
+  "retained_new_conformance_source_count": 27,
+  "retained_sources_byte_unchanged": true,
+  "tracked_tests_modified": false,
+  "tests_rerun_or_passing_claimed": false,
+  "external_holding_is_not_clone_content": true,
+  "own_lease_ACKs": [
+    "Root full exact roster approval",
+    "Admission fresh no current/queued44 read/guard/folder lease",
+    "Custody fresh no current/queued44 read/guard/folder lease"
+  ],
+  "ACKs_are_faithful_scope_summaries_not_verbatim": true,
+  "rows": [
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AdmittedBaseAmplitudeStartRegression_v3.m",
+        "bytes": 3634,
+        "sha256": "866262b98654a0f8a5c8e307c84376c3992c95a4536e68690610c1062bb85626",
+        "device": 16777229,
+        "inode": 32971271,
+        "mtime_ns": 1793980151743645985
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AdmittedBaseAmplitudeStartRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AdmittedBaseAmplitudeStartRegression_v3.m",
+        "bytes": 3634,
+        "sha256": "866262b98654a0f8a5c8e307c84376c3992c95a4536e68690610c1062bb85626",
+        "device": 16777229,
+        "inode": 32971271,
+        "mtime_ns": 1793980151743645985
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AmplitudeRegisteredScaleRegression_v3.m",
+        "bytes": 3804,
+        "sha256": "7542de21b066b733f840c782752d27b2a7fc93b5307128d79cfd4790f535400c",
+        "device": 16777229,
+        "inode": 33025481,
+        "mtime_ns": 1794013965780799992
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AmplitudeRegisteredScaleRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AmplitudeRegisteredScaleRegression_v3.m",
+        "bytes": 3804,
+        "sha256": "7542de21b066b733f840c782752d27b2a7fc93b5307128d79cfd4790f535400c",
+        "device": 16777229,
+        "inode": 33025481,
+        "mtime_ns": 1794013965780799992
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AmplitudeRetainedStartRegression_v3.m",
+        "bytes": 3651,
+        "sha256": "e5198dc10e98cec1d7f03a2d988909735e31e6b0bf4ee1f6347a2981fb628ea8",
+        "device": 16777229,
+        "inode": 32976320,
+        "mtime_ns": 1793983343551598042
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AmplitudeRetainedStartRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AmplitudeRetainedStartRegression_v3.m",
+        "bytes": 3651,
+        "sha256": "e5198dc10e98cec1d7f03a2d988909735e31e6b0bf4ee1f6347a2981fb628ea8",
+        "device": 16777229,
+        "inode": 32976320,
+        "mtime_ns": 1793983343551598042
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditBENeighborForward_v3.m",
+        "bytes": 4439,
+        "sha256": "ccebe500945c49d8a1fa7962a94c21de5a3e2ad7b9031c6feb187dd2ed71e5fc",
+        "device": 16777229,
+        "inode": 32987937,
+        "mtime_ns": 1793992608265452845
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditBENeighborForward_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditBENeighborForward_v3.m",
+        "bytes": 4439,
+        "sha256": "ccebe500945c49d8a1fa7962a94c21de5a3e2ad7b9031c6feb187dd2ed71e5fc",
+        "device": 16777229,
+        "inode": 32987937,
+        "mtime_ns": 1793992608265452845
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditBEOutwardRun_v3.m",
+        "bytes": 7537,
+        "sha256": "1be8e50454e6ec9da740b4b34c62aa8978c31aa65cd688be4aa64c059a3b1969",
+        "device": 16777229,
+        "inode": 32981272,
+        "mtime_ns": 1793988166585501442
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditBEOutwardRun_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditBEOutwardRun_v3.m",
+        "bytes": 7537,
+        "sha256": "1be8e50454e6ec9da740b4b34c62aa8978c31aa65cd688be4aa64c059a3b1969",
+        "device": 16777229,
+        "inode": 32981272,
+        "mtime_ns": 1793988166585501442
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditBEWordChart_v3.m",
+        "bytes": 5525,
+        "sha256": "ceab66dcd63a987691e3bbd1a50900020970eaadadb6fffa77770ab6dcff1cd5",
+        "device": 16777229,
+        "inode": 32982150,
+        "mtime_ns": 1793988166568395658
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditBEWordChart_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditBEWordChart_v3.m",
+        "bytes": 5525,
+        "sha256": "ceab66dcd63a987691e3bbd1a50900020970eaadadb6fffa77770ab6dcff1cd5",
+        "device": 16777229,
+        "inode": 32982150,
+        "mtime_ns": 1793988166568395658
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditMarginProbeLifecycle_v3.m",
+        "bytes": 3458,
+        "sha256": "1fdce756e471c1b37d61205783742e3ad6a65852fb0e764cc1ff1eea9656d23a",
+        "device": 16777229,
+        "inode": 32979596,
+        "mtime_ns": 1793986156707202016
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditMarginProbeLifecycle_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditMarginProbeLifecycle_v3.m",
+        "bytes": 3458,
+        "sha256": "1fdce756e471c1b37d61205783742e3ad6a65852fb0e764cc1ff1eea9656d23a",
+        "device": 16777229,
+        "inode": 32979596,
+        "mtime_ns": 1793986156707202016
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditNeighborGuardWords_v3.m",
+        "bytes": 6419,
+        "sha256": "70b14c3b12168974c07473a67dca387ead10993721d279f069a9b157d2f78867",
+        "device": 16777229,
+        "inode": 32979264,
+        "mtime_ns": 1793985978910259877
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditNeighborGuardWords_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditNeighborGuardWords_v3.m",
+        "bytes": 6419,
+        "sha256": "70b14c3b12168974c07473a67dca387ead10993721d279f069a9b157d2f78867",
+        "device": 16777229,
+        "inode": 32979264,
+        "mtime_ns": 1793985978910259877
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditOppositeClosureFailures_v3.m",
+        "bytes": 4146,
+        "sha256": "34e4d664e6dea25b7dd2e61b4f5239f198be8831344cdf2e0a0b2cb9985259a2",
+        "device": 16777229,
+        "inode": 32963362,
+        "mtime_ns": 1793975448925041003
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditOppositeClosureFailures_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditOppositeClosureFailures_v3.m",
+        "bytes": 4146,
+        "sha256": "34e4d664e6dea25b7dd2e61b4f5239f198be8831344cdf2e0a0b2cb9985259a2",
+        "device": 16777229,
+        "inode": 32963362,
+        "mtime_ns": 1793975448925041003
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditResolvedMarginProbe_v3.m",
+        "bytes": 4119,
+        "sha256": "093ca548f1f03294a36e56d8eb3b6d22b98f7d3fbcae15781511a4d199403076",
+        "device": 16777229,
+        "inode": 32980491,
+        "mtime_ns": 1793986707032458184
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditResolvedMarginProbe_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditResolvedMarginProbe_v3.m",
+        "bytes": 4119,
+        "sha256": "093ca548f1f03294a36e56d8eb3b6d22b98f7d3fbcae15781511a4d199403076",
+        "device": 16777229,
+        "inode": 32980491,
+        "mtime_ns": 1793986707032458184
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditRetainedRecoveryResult_v3.m",
+        "bytes": 4044,
+        "sha256": "d31635b8e7fe09711d2ff60a742fbb897c9380b700d890c55a0ce14b32aa08da",
+        "device": 16777229,
+        "inode": 32969375,
+        "mtime_ns": 1793979413845037223
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditRetainedRecoveryResult_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditRetainedRecoveryResult_v3.m",
+        "bytes": 4044,
+        "sha256": "d31635b8e7fe09711d2ff60a742fbb897c9380b700d890c55a0ce14b32aa08da",
+        "device": 16777229,
+        "inode": 32969375,
+        "mtime_ns": 1793979413845037223
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditRetainedShortPKAttempt_v3.m",
+        "bytes": 3444,
+        "sha256": "8752713fa8e9cb70c1efef43e907025767870ce4dc028ba2695a3ac2e77bbe69",
+        "device": 16777229,
+        "inode": 32955295,
+        "mtime_ns": 1793968788098696436
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditRetainedShortPKAttempt_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditRetainedShortPKAttempt_v3.m",
+        "bytes": 3444,
+        "sha256": "8752713fa8e9cb70c1efef43e907025767870ce4dc028ba2695a3ac2e77bbe69",
+        "device": 16777229,
+        "inode": 32955295,
+        "mtime_ns": 1793968788098696436
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/AuditShortPKFailure_v3.m",
+        "bytes": 3162,
+        "sha256": "bedc2a840ba71d0264321cf95654136c478342f91eb06355e341b1ed1784cae5",
+        "device": 16777229,
+        "inode": 32951832,
+        "mtime_ns": 1793966896107222390
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditShortPKFailure_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/AuditShortPKFailure_v3.m",
+        "bytes": 3162,
+        "sha256": "bedc2a840ba71d0264321cf95654136c478342f91eb06355e341b1ed1784cae5",
+        "device": 16777229,
+        "inode": 32951832,
+        "mtime_ns": 1793966896107222390
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/BG24hClosureRegression_v3.m",
+        "bytes": 3154,
+        "sha256": "43dad0e864bb01a83afe66466789bb3e1a96bc00098857f3b7571e2e57531404",
+        "device": 16777229,
+        "inode": 33037370,
+        "mtime_ns": 1794018995140618374
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/BG24hClosureRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/BG24hClosureRegression_v3.m",
+        "bytes": 3154,
+        "sha256": "43dad0e864bb01a83afe66466789bb3e1a96bc00098857f3b7571e2e57531404",
+        "device": 16777229,
+        "inode": 33037370,
+        "mtime_ns": 1794018995140618374
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/CaptureMarginProbeLifecycle_v3.m",
+        "bytes": 5489,
+        "sha256": "66d98fa696cb514ba562491384f62e381a3733a7deca7bf7b4ced8d0a4bc9c91",
+        "device": 16777229,
+        "inode": 32979190,
+        "mtime_ns": 1793985775045230506
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/CaptureMarginProbeLifecycle_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/CaptureMarginProbeLifecycle_v3.m",
+        "bytes": 5489,
+        "sha256": "66d98fa696cb514ba562491384f62e381a3733a7deca7bf7b4ced8d0a4bc9c91",
+        "device": 16777229,
+        "inode": 32979190,
+        "mtime_ns": 1793985775045230506
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/CaptureNeighborGuardWords_v3.m",
+        "bytes": 15716,
+        "sha256": "5b393d8d67ffffc3d2dbac614ed167b33e985019ca1749803313da2b87d8203b",
+        "device": 16777229,
+        "inode": 32978354,
+        "mtime_ns": 1793991296378057772
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/CaptureNeighborGuardWords_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/CaptureNeighborGuardWords_v3.m",
+        "bytes": 15716,
+        "sha256": "5b393d8d67ffffc3d2dbac614ed167b33e985019ca1749803313da2b87d8203b",
+        "device": 16777229,
+        "inode": 32978354,
+        "mtime_ns": 1793991296378057772
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/CompareShortPKFailureAudits_v3.m",
+        "bytes": 7134,
+        "sha256": "b6d398d5ed2ea445a2a39b057a140b847a64df5d449a3d2cbc4b19f9e906b45e",
+        "device": 16777229,
+        "inode": 32952770,
+        "mtime_ns": 1793968086537733538
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/CompareShortPKFailureAudits_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/CompareShortPKFailureAudits_v3.m",
+        "bytes": 7134,
+        "sha256": "b6d398d5ed2ea445a2a39b057a140b847a64df5d449a3d2cbc4b19f9e906b45e",
+        "device": 16777229,
+        "inode": 32952770,
+        "mtime_ns": 1793968086537733538
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/DiagnoseGrowingReturnLifecycle_v3.m",
+        "bytes": 6196,
+        "sha256": "6b1961626b3de7b129e6bbbdde0755ac7c9da1b742e3513568a0bde527263eb6",
+        "device": 16777229,
+        "inode": 32974301,
+        "mtime_ns": 1793982137649388271
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/DiagnoseGrowingReturnLifecycle_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/DiagnoseGrowingReturnLifecycle_v3.m",
+        "bytes": 6196,
+        "sha256": "6b1961626b3de7b129e6bbbdde0755ac7c9da1b742e3513568a0bde527263eb6",
+        "device": 16777229,
+        "inode": 32974301,
+        "mtime_ns": 1793982137649388271
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ExampleSharedAdmissionRegression_v3.m",
+        "bytes": 7563,
+        "sha256": "35a611b52c1671094cb8a7c0ad4fd8c93203a7079ff5cb63d9d0b205973f7d61",
+        "device": 16777229,
+        "inode": 32981957,
+        "mtime_ns": 1793987901977095287
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ExampleSharedAdmissionRegression_v3.m",
+      "reason": "Default or unconditional input is an oldN campaign raw payload; default is not runnable from compact retained checkout.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ExampleSharedAdmissionRegression_v3.m",
+        "bytes": 7563,
+        "sha256": "35a611b52c1671094cb8a7c0ad4fd8c93203a7079ff5cb63d9d0b205973f7d61",
+        "device": 16777229,
+        "inode": 32981957,
+        "mtime_ns": 1793987901977095287
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/FloquetContextOwnershipRegression_v3.m",
+        "bytes": 5241,
+        "sha256": "007f425ef2118320408324a5d10caf10523f1ae917bf08523c66cf5e0ab7407a",
+        "device": 16777229,
+        "inode": 32952098,
+        "mtime_ns": 1793967215164716438
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/FloquetContextOwnershipRegression_v3.m",
+      "reason": "Default or unconditional input is an oldN campaign raw payload; default is not runnable from compact retained checkout.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/FloquetContextOwnershipRegression_v3.m",
+        "bytes": 5241,
+        "sha256": "007f425ef2118320408324a5d10caf10523f1ae917bf08523c66cf5e0ab7407a",
+        "device": 16777229,
+        "inode": 32952098,
+        "mtime_ns": 1793967215164716438
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/HighEnergyPK24hConstructorRegression_v3.m",
+        "bytes": 1374,
+        "sha256": "5ddf7eb122debb1506430a20b57082215579fba03681d9ad4fadf6832df29fb4",
+        "device": 16777229,
+        "inode": 33027711,
+        "mtime_ns": 1794015010755991865
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/HighEnergyPK24hConstructorRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/HighEnergyPK24hConstructorRegression_v3.m",
+        "bytes": 1374,
+        "sha256": "5ddf7eb122debb1506430a20b57082215579fba03681d9ad4fadf6832df29fb4",
+        "device": 16777229,
+        "inode": 33027711,
+        "mtime_ns": 1794015010755991865
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/HighEnergyPKStartFrame24hRegression_v3.m",
+        "bytes": 2924,
+        "sha256": "9d5800f71fa14abc13f858bbeb27496d4bff8a6e9fe3a0208f813d89d6df5415",
+        "device": 16777229,
+        "inode": 33054412,
+        "mtime_ns": 1794027422761506536
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/HighEnergyPKStartFrame24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/HighEnergyPKStartFrame24hRegression_v3.m",
+        "bytes": 2924,
+        "sha256": "9d5800f71fa14abc13f858bbeb27496d4bff8a6e9fe3a0208f813d89d6df5415",
+        "device": 16777229,
+        "inode": 33054412,
+        "mtime_ns": 1794027422761506536
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/HigherPKProfileConstructor24hRegression_v3.m",
+        "bytes": 1859,
+        "sha256": "5e1790ad8e50a2b71897535285d2b1a0536d3a482bd7d1dd5420ccbc3027c69a",
+        "device": 16777229,
+        "inode": 33045772,
+        "mtime_ns": 1794023395047835436
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/HigherPKProfileConstructor24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/HigherPKProfileConstructor24hRegression_v3.m",
+        "bytes": 1859,
+        "sha256": "5e1790ad8e50a2b71897535285d2b1a0536d3a482bd7d1dd5420ccbc3027c69a",
+        "device": 16777229,
+        "inode": 33045772,
+        "mtime_ns": 1794023395047835436
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/LegacyBoundingAuditRegression_v3.m",
+        "bytes": 1405,
+        "sha256": "e79c7a3869ca1f45e2441b082b6d01a5be6ebf6f8fc130d78e801cdd1a5b6786",
+        "device": 16777229,
+        "inode": 32933856,
+        "mtime_ns": 1793956034019382559
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/LegacyBoundingAuditRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/LegacyBoundingAuditRegression_v3.m",
+        "bytes": 1405,
+        "sha256": "e79c7a3869ca1f45e2441b082b6d01a5be6ebf6f8fc130d78e801cdd1a5b6786",
+        "device": 16777229,
+        "inode": 32933856,
+        "mtime_ns": 1793956034019382559
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/LowerKsMargin24hRegression_v3.m",
+        "bytes": 3470,
+        "sha256": "d5e4347524234c2830e0f1f653d6360c78d1f72dce90445bf60d46e467edb2ba",
+        "device": 16777229,
+        "inode": 33026131,
+        "mtime_ns": 1794014616421717401
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/LowerKsMargin24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/LowerKsMargin24hRegression_v3.m",
+        "bytes": 3470,
+        "sha256": "d5e4347524234c2830e0f1f653d6360c78d1f72dce90445bf60d46e467edb2ba",
+        "device": 16777229,
+        "inode": 33026131,
+        "mtime_ns": 1794014616421717401
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/LowerKsRetainedFrame24hRegression_v3.m",
+        "bytes": 2210,
+        "sha256": "7cefa29e4192533fffb810110b3148fe7da5bed2a35a92341cbfb114e89464f8",
+        "device": 16777229,
+        "inode": 33037602,
+        "mtime_ns": 1794019146112335373
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/LowerKsRetainedFrame24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/LowerKsRetainedFrame24hRegression_v3.m",
+        "bytes": 2210,
+        "sha256": "7cefa29e4192533fffb810110b3148fe7da5bed2a35a92341cbfb114e89464f8",
+        "device": 16777229,
+        "inode": 33037602,
+        "mtime_ns": 1794019146112335373
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/NeighborGuardEvidenceRegression_v3.m",
+        "bytes": 4113,
+        "sha256": "6859d6873a58f3c89201d67cb38918f093930313597f4703866e3c646a0aa44a",
+        "device": 16777229,
+        "inode": 32979768,
+        "mtime_ns": 1793986862372950197
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/NeighborGuardEvidenceRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/NeighborGuardEvidenceRegression_v3.m",
+        "bytes": 4113,
+        "sha256": "6859d6873a58f3c89201d67cb38918f093930313597f4703866e3c646a0aa44a",
+        "device": 16777229,
+        "inode": 32979768,
+        "mtime_ns": 1793986862372950197
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/OppositeRetainedRecoveryRegression_v3.m",
+        "bytes": 3583,
+        "sha256": "ed61c05ef53a709cce84ed9bd77f21549debdf55764b5d88242f3a85b369852b",
+        "device": 16777229,
+        "inode": 32965556,
+        "mtime_ns": 1793976474952173638
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/OppositeRetainedRecoveryRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/OppositeRetainedRecoveryRegression_v3.m",
+        "bytes": 3583,
+        "sha256": "ed61c05ef53a709cce84ed9bd77f21549debdf55764b5d88242f3a85b369852b",
+        "device": 16777229,
+        "inode": 32965556,
+        "mtime_ns": 1793976474952173638
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/OppositeRetainedSolverConstructionRegression_v3.m",
+        "bytes": 2796,
+        "sha256": "08f59cd4bf89763bd127027ba0375ddbb300923328451adad46369250d61e0fa",
+        "device": 16777229,
+        "inode": 32969088,
+        "mtime_ns": 1793979227325024184
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/OppositeRetainedSolverConstructionRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/OppositeRetainedSolverConstructionRegression_v3.m",
+        "bytes": 2796,
+        "sha256": "08f59cd4bf89763bd127027ba0375ddbb300923328451adad46369250d61e0fa",
+        "device": 16777229,
+        "inode": 32969088,
+        "mtime_ns": 1793979227325024184
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/PKAnalyticProducerIntake24hRegression_v3.m",
+        "bytes": 1901,
+        "sha256": "8c83d122cf20792ff2ad96f128eabf0b6cb5e332acfedd8156ff1534b1d28a34",
+        "device": 16777229,
+        "inode": 33051159,
+        "mtime_ns": 1794025652130661438
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/PKAnalyticProducerIntake24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/PKAnalyticProducerIntake24hRegression_v3.m",
+        "bytes": 1901,
+        "sha256": "8c83d122cf20792ff2ad96f128eabf0b6cb5e332acfedd8156ff1534b1d28a34",
+        "device": 16777229,
+        "inode": 33051159,
+        "mtime_ns": 1794025652130661438
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/PKParentAdmittedBase24hRegression_v3.m",
+        "bytes": 3289,
+        "sha256": "feb03d9dc7640703daf375e62b46a402dffa51602448ed0ff5fed826a9c517fc",
+        "device": 16777229,
+        "inode": 33079790,
+        "mtime_ns": 1794036264028758899
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/PKParentAdmittedBase24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/PKParentAdmittedBase24hRegression_v3.m",
+        "bytes": 3289,
+        "sha256": "feb03d9dc7640703daf375e62b46a402dffa51602448ed0ff5fed826a9c517fc",
+        "device": 16777229,
+        "inode": 33079790,
+        "mtime_ns": 1794036264028758899
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ProductionPKPredictorUse24hRegression_v3.m",
+        "bytes": 2529,
+        "sha256": "6cd2f936828fc3ce2b4b351b2eb234feb1074e2d7db7cdf92a4d455128e9620e",
+        "device": 16777229,
+        "inode": 33061240,
+        "mtime_ns": 1794029518304807915
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ProductionPKPredictorUse24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ProductionPKPredictorUse24hRegression_v3.m",
+        "bytes": 2529,
+        "sha256": "6cd2f936828fc3ce2b4b351b2eb234feb1074e2d7db7cdf92a4d455128e9620e",
+        "device": 16777229,
+        "inode": 33061240,
+        "mtime_ns": 1794029518304807915
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/PronkCircularSwing24hRegression_v3.m",
+        "bytes": 2667,
+        "sha256": "1f354fbce825bd850d7356e9f347b5815388ed75323f6bef8ac1bb46a919b40e",
+        "device": 16777229,
+        "inode": 33037471,
+        "mtime_ns": 1794019074631674186
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/PronkCircularSwing24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/PronkCircularSwing24hRegression_v3.m",
+        "bytes": 2667,
+        "sha256": "1f354fbce825bd850d7356e9f347b5815388ed75323f6bef8ac1bb46a919b40e",
+        "device": 16777229,
+        "inode": 33037471,
+        "mtime_ns": 1794019074631674186
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/PublicPALLocalityForwardingRegression_v3.m",
+        "bytes": 5639,
+        "sha256": "967d814bd581746860448d2fc514c62f1e8b00b649a9da8fb9e4a22ba7fb111a",
+        "device": 16777229,
+        "inode": 33157732,
+        "mtime_ns": 1794064185161878036
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/PublicPALLocalityForwardingRegression_v3.m",
+      "reason": "Default or unconditional input is an oldN campaign raw payload; default is not runnable from compact retained checkout.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/PublicPALLocalityForwardingRegression_v3.m",
+        "bytes": 5639,
+        "sha256": "967d814bd581746860448d2fc514c62f1e8b00b649a9da8fb9e4a22ba7fb111a",
+        "device": 16777229,
+        "inode": 33157732,
+        "mtime_ns": 1794064185161878036
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ReplayIntegrationControlRegression_v3.m",
+        "bytes": 1443,
+        "sha256": "6abbc624e74289fe72698a1fba8d6414e2b7da295c0c7c7bf32a8619a8da9445",
+        "device": 16777229,
+        "inode": 32985304,
+        "mtime_ns": 1793990630533963725
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ReplayIntegrationControlRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ReplayIntegrationControlRegression_v3.m",
+        "bytes": 1443,
+        "sha256": "6abbc624e74289fe72698a1fba8d6414e2b7da295c0c7c7bf32a8619a8da9445",
+        "device": 16777229,
+        "inode": 32985304,
+        "mtime_ns": 1793990630533963725
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ReportClosedSchemasRegression_v3.m",
+        "bytes": 5425,
+        "sha256": "ae7d798587ee8af9d459cc8e595eb5e27748d689b3a87c2eb87cacf3a2ba2e77",
+        "device": 16777229,
+        "inode": 32981208,
+        "mtime_ns": 1793991551270468491
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ReportClosedSchemasRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ReportClosedSchemasRegression_v3.m",
+        "bytes": 5425,
+        "sha256": "ae7d798587ee8af9d459cc8e595eb5e27748d689b3a87c2eb87cacf3a2ba2e77",
+        "device": 16777229,
+        "inode": 32981208,
+        "mtime_ns": 1793991551270468491
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ReportFinalIntakeRegression_v3.m",
+        "bytes": 5240,
+        "sha256": "8e60387fd0839598f4494e3de022226adfaed68c939d01fa2de8e4eb44538b89",
+        "device": 16777229,
+        "inode": 32987432,
+        "mtime_ns": 1793993072918594274
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ReportFinalIntakeRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ReportFinalIntakeRegression_v3.m",
+        "bytes": 5240,
+        "sha256": "8e60387fd0839598f4494e3de022226adfaed68c939d01fa2de8e4eb44538b89",
+        "device": 16777229,
+        "inode": 32987432,
+        "mtime_ns": 1793993072918594274
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ReportInventoryQueueRegression_v3.m",
+        "bytes": 1993,
+        "sha256": "34de0c9db79e6e64bac91e8b4680a24c4be91cbcd7d4dad59014771e53e70ab1",
+        "device": 16777229,
+        "inode": 32974550,
+        "mtime_ns": 1793982141475343811
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ReportInventoryQueueRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ReportInventoryQueueRegression_v3.m",
+        "bytes": 1993,
+        "sha256": "34de0c9db79e6e64bac91e8b4680a24c4be91cbcd7d4dad59014771e53e70ab1",
+        "device": 16777229,
+        "inode": 32974550,
+        "mtime_ns": 1793982141475343811
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ResolveMarginProbeLifecycle_v3.m",
+        "bytes": 5094,
+        "sha256": "30ee062daecc58f024f95bd79f4b9e76661aac2e998ff2dbf9e2731fd7cde0d6",
+        "device": 16777229,
+        "inode": 32979902,
+        "mtime_ns": 1793986305520614601
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ResolveMarginProbeLifecycle_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ResolveMarginProbeLifecycle_v3.m",
+        "bytes": 5094,
+        "sha256": "30ee062daecc58f024f95bd79f4b9e76661aac2e998ff2dbf9e2731fd7cde0d6",
+        "device": 16777229,
+        "inode": 32979902,
+        "mtime_ns": 1793986305520614601
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ShortPKSector24hConstructorRegression_v3.m",
+        "bytes": 2195,
+        "sha256": "bdccf9419088926f215c128dffeafba4b1c84c4ba1bb9ddc1c0ddcb5ecd25956",
+        "device": 16777229,
+        "inode": 33043871,
+        "mtime_ns": 1794022992889902538
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ShortPKSector24hConstructorRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ShortPKSector24hConstructorRegression_v3.m",
+        "bytes": 2195,
+        "sha256": "bdccf9419088926f215c128dffeafba4b1c84c4ba1bb9ddc1c0ddcb5ecd25956",
+        "device": 16777229,
+        "inode": 33043871,
+        "mtime_ns": 1794022992889902538
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/ShortPKSummaryCustody24hRegression_v3.m",
+        "bytes": 2643,
+        "sha256": "0af1171516e86f475c70283772583c5b5833d780ecc0c739f459eacb0b9605e2",
+        "device": 16777229,
+        "inode": 33049457,
+        "mtime_ns": 1794025130853640519
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ShortPKSummaryCustody24hRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/ShortPKSummaryCustody24hRegression_v3.m",
+        "bytes": 2643,
+        "sha256": "0af1171516e86f475c70283772583c5b5833d780ecc0c739f459eacb0b9605e2",
+        "device": 16777229,
+        "inode": 33049457,
+        "mtime_ns": 1794025130853640519
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/TraceShortPKContactAudit_v3.m",
+        "bytes": 5902,
+        "sha256": "0465a463f8dd7827bc85497de3fd5a4435d0bc43c78b64f45a28ada2552fbc76",
+        "device": 16777229,
+        "inode": 32952412,
+        "mtime_ns": 1793967766571215214
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/TraceShortPKContactAudit_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/TraceShortPKContactAudit_v3.m",
+        "bytes": 5902,
+        "sha256": "0465a463f8dd7827bc85497de3fd5a4435d0bc43c78b64f45a28ada2552fbc76",
+        "device": 16777229,
+        "inode": 32952412,
+        "mtime_ns": 1793967766571215214
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/UnfiredLegSelectorRegression_v3.m",
+        "bytes": 3840,
+        "sha256": "42b374aa89ae2a4f935b8bbafc8dde35b86766334a90c4f5007eb83b1387ab05",
+        "device": 16777229,
+        "inode": 32983479,
+        "mtime_ns": 1793990338947445388
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/UnfiredLegSelectorRegression_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/UnfiredLegSelectorRegression_v3.m",
+        "bytes": 3840,
+        "sha256": "42b374aa89ae2a4f935b8bbafc8dde35b86766334a90c4f5007eb83b1387ab05",
+        "device": 16777229,
+        "inode": 32983479,
+        "mtime_ns": 1793990338947445388
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/VerifyBEOutwardEvidence_v3.m",
+        "bytes": 4465,
+        "sha256": "7ccec838556b6806a38900bec2e74d41a1493ffbcfb974977065b8dd18939bae",
+        "device": 16777229,
+        "inode": 32982797,
+        "mtime_ns": 1793988578380915987
+      },
+      "external_path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/VerifyBEOutwardEvidence_v3.m",
+      "reason": "Closed scenario-specific campaign constructor, saved-outcome intake or diagnostic replay; exact source preserved externally with its experiment, not retained as current general framework conformance.",
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/scenario-test-sources/Tests_v3/VerifyBEOutwardEvidence_v3.m",
+        "bytes": 4465,
+        "sha256": "7ccec838556b6806a38900bec2e74d41a1493ffbcfb974977065b8dd18939bae",
+        "device": 16777229,
+        "inode": 32982797,
+        "mtime_ns": 1793988578380915987
+      }
+    }
+  ]
+}

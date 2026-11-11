@@ -100,8 +100,8 @@ else
     base=initial.type;status="classified";reason="initial leg-state hierarchy validated over the complete saved primitive cycle";
     switch base
         case "B",label="BD";
-        case "H",label="HB_hind";
-        case "F",label="HB_front";
+        case "H",label="HB_front"; % Historical front-spread label; hind synchronized.
+        case "F",label="HB_hind"; % Historical hind-spread label; fore synchronized.
         case "G",label="GP";
         case "PK"
             vertical=max(abs(state(:,[s.State.dx,s.State.phi,s.State.dphi, ...
@@ -144,6 +144,9 @@ result=struct('contract_version',contractVersion, ...
     'canonical_label_qualified',qualified,'suspension_reference_posture',posture, ...
     'all_per_flight_postures',geometry.postures,'primitive_flight_count',flightCount, ...
     'flight_count_certain',countCertain,'historical_labels',localHistorical(source), ...
+    'half_bounding_crosswalk',struct('current_H','hind_pair_only_synchronized', ...
+        'current_F','fore_pair_only_synchronized','historical_H_maps_to','F','historical_F_maps_to','H', ...
+        'scope','Saved labels are provenance; native classification uses synchronized pairs.'), ...
     'ambiguity',struct('initial_comparison',initial.ambiguous, ...
         'event_half_shift',half.status=="UNDETERMINED",'flight_count',~countCertain, ...
         'posture',posture=="U",'inconsistency',~cycle.required_sync_consistent), ...
@@ -204,16 +207,16 @@ function type=localType(r)
 if r.ambiguous,type="UNDETERMINED";
 elseif r.all_four_synchronized,type="PK";
 elseif r.hind_pair_synchronized && r.fore_pair_synchronized,type="B";
-elseif r.fore_pair_synchronized,type="H";
-elseif r.hind_pair_synchronized,type="F";
+elseif r.hind_pair_synchronized,type="H";
+elseif r.fore_pair_synchronized,type="F";
 else,type="G";end
 end
 function tf=localRequiredSync(type,r)
 switch type
     case "PK",tf=r.all_four_synchronized;
     case "B",tf=r.hind_pair_synchronized && r.fore_pair_synchronized;
-    case "H",tf=r.fore_pair_synchronized;
-    case "F",tf=r.hind_pair_synchronized;
+    case "H",tf=r.hind_pair_synchronized;
+    case "F",tf=r.fore_pair_synchronized;
     case "G",tf=true;
     otherwise,tf=false;
 end

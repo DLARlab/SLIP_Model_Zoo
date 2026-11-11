@@ -22,11 +22,13 @@ classdef HybridSimulator_v3
         end
 
         function [trajectory, result, restartContextOut] = simulate(obj, system, x0, q0, p, ...
-                tspan, options, restartContextIn)
+                tspan, options, restartContextIn, resourceCheck)
             % Optional opaque context explicitly continues physical guard
             % ownership across calls; the new StopCondition starts fresh.
             % It is never included in RESULT, trajectory metadata or caches.
             restartContextOut=[];
+            if nargin<9,resourceCheck=[];end
+            assert(isempty(resourceCheck)||isa(resourceCheck,'function_handle'));
             if nargin<8,restartContextIn=[];end
             if nargin < 7 || isempty(options)
                 options = struct();
@@ -67,6 +69,7 @@ classdef HybridSimulator_v3
             armingContext=[];
             processedEventIds={};
             armingRestartDiagnostics=cell(0,1);
+            guardPocketDiagnostics=cell(0,1);
             try
             if ~isempty(restartContextIn)
                 stage='simulation-handoff-binding';
@@ -97,7 +100,14 @@ classdef HybridSimulator_v3
                 event = struct();
                 [segment, event, armingContext] = detector.integrate(system, currentState, ...
                     currentMode, p, [currentTime, finalTime], ...
-                    stopCondition, odeOptions, armingContext);
+                    stopCondition, odeOptions, armingContext, resourceCheck);
+                if isfield(segment,'guard_pocket_probe')
+                    guardPocketDiagnostics{end+1,1}=segment.guard_pocket_probe;
+                end
+                if isfield(event,'guard_pocket_failure')
+                    stage='guard-pocket-probe';probeFailure=event.guard_pocket_failure;
+                    error(probeFailure.identifier,'%s',probeFailure.message);
+                end
                 stage = 'accepted-segment';
                 [segmentMargin, segmentPhysicalMargins] = ...
                     HybridSimulator_v3.validateAcceptedSegment( ...
@@ -424,7 +434,9 @@ classdef HybridSimulator_v3
             result.touchdown_diagnostic_failures = touchdownDiagnosticFailures;
             result.earliest_contact_obstruction = earliestContactObstruction;
             result.arming_restart_diagnostics=armingRestartDiagnostics;
+            result.guard_pocket_diagnostics=guardPocketDiagnostics;
             trajectory.metadata.arming_restart_diagnostics=armingRestartDiagnostics;
+            trajectory.metadata.guard_pocket_diagnostics=guardPocketDiagnostics;
             catch exception
                 restartContextOut=[]; % Failed or physically invalid propagation cannot be resumed.
                 if strcmpi(simulationOptions.FailurePolicy,'throw')
@@ -465,6 +477,7 @@ classdef HybridSimulator_v3
                     'touchdown_diagnostic_failures',{touchdownDiagnosticFailures}, ...
                     'earliest_contact_obstruction',earliestContactObstruction);
                 result.arming_restart_diagnostics=armingRestartDiagnostics;
+            result.guard_pocket_diagnostics=guardPocketDiagnostics;
             end
         end
     end

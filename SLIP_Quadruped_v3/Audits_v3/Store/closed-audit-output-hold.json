@@ -1,0 +1,813 @@
+{
+  "schema": "finite-closed-Audits-output-reversible-hold-v1",
+  "utc": "2026-11-10T14:44:08.729856+00:00",
+  "file_count": 33,
+  "bytes": 8180057,
+  "retained_last_pair_files": [
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/be-last-pair002/coordinates.mat",
+      "bytes": 1498,
+      "sha256": "659728b5081ad869f6a491cbbb32f8c302a01add3c6d255412d88919ab671b02",
+      "device": 16777229,
+      "inode": 33627039,
+      "mtime_ns": 1794307484086628668
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/be-last-pair002/initializer.mat",
+      "bytes": 31432,
+      "sha256": "bad319aa38ea06ee6d772dcb22d24685937bcc721069c6472ce46a07ebfec171",
+      "device": 16777229,
+      "inode": 33627040,
+      "mtime_ns": 1794307484575369792
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/be-last-pair002/receipt.mat",
+      "bytes": 3769,
+      "sha256": "6fc3bed11711e9405c7f70972edcd0b47303f100023329aa2af622a99d3b1794",
+      "device": 16777229,
+      "inode": 33627049,
+      "mtime_ns": 1794307492069536745
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/bg-last-pair002/coordinates.mat",
+      "bytes": 1504,
+      "sha256": "5897960599fdf4bd3abbe36bd494fc8f0763195123e15cca695f3129e433711d",
+      "device": 16777229,
+      "inode": 33627003,
+      "mtime_ns": 1794307462148111053
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/bg-last-pair002/initializer.mat",
+      "bytes": 31475,
+      "sha256": "69ecba43d71cf819c7b0d3acc337e924b965e47c5f9b912a3c0aa443a132d76d",
+      "device": 16777229,
+      "inode": 33627006,
+      "mtime_ns": 1794307462842817123
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/bg-last-pair002/receipt.mat",
+      "bytes": 3767,
+      "sha256": "a3e690b9881c1cf46ed363c9f4a07ae4e1be5913fcf188e7f9cd772dbfec4a09",
+      "device": 16777229,
+      "inode": 33627014,
+      "mtime_ns": 1794307470939904395
+    }
+  ],
+  "all_moved_SHA_bytes_device_inode_mtime_equal": true,
+  "all_actual_writers_closed_and_current_readers_released": true,
+  "exactStoreDuplicates": 7,
+  "experimental_output_count_without_durable_scientific_coverage_claim": 26,
+  "scientific_coverage_or_original_retirement_claimed": false,
+  "external_holding_is_not_clone_content": true,
+  "rows": [
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/be-reuse-n0003/control.mat",
+        "bytes": 19804,
+        "sha256": "9e5cf65a6fe50d9cb9baa9e003380dc48b6ad95eb5da06b30e6fad788eb4cfd6",
+        "device": 16777229,
+        "inode": 33632455,
+        "mtime_ns": 1794310435724440079
+      },
+      "relative_path": "be-reuse-n0003/control.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/be-reuse-n0003/control.mat",
+        "bytes": 19804,
+        "sha256": "9e5cf65a6fe50d9cb9baa9e003380dc48b6ad95eb5da06b30e6fad788eb4cfd6",
+        "device": 16777229,
+        "inode": 33632455,
+        "mtime_ns": 1794310435724440079
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/be-reuse-n0004/control.mat",
+        "bytes": 20010,
+        "sha256": "8d3180494392b88de93ca47b6f936adba2696fbd8d44f90d2032761580eb4322",
+        "device": 16777229,
+        "inode": 33634593,
+        "mtime_ns": 1794312292663030171
+      },
+      "relative_path": "be-reuse-n0004/control.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/be-reuse-n0004/control.mat",
+        "bytes": 20010,
+        "sha256": "8d3180494392b88de93ca47b6f936adba2696fbd8d44f90d2032761580eb4322",
+        "device": 16777229,
+        "inode": 33634593,
+        "mtime_ns": 1794312292663030171
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/bg-reuse-n0003/control.mat",
+        "bytes": 19872,
+        "sha256": "b773a18f75ff9bb3567bf4f704d13200540272a7feaa626b0ffe876138340048",
+        "device": 16777229,
+        "inode": 33632513,
+        "mtime_ns": 1794310467554013439
+      },
+      "relative_path": "bg-reuse-n0003/control.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/bg-reuse-n0003/control.mat",
+        "bytes": 19872,
+        "sha256": "b773a18f75ff9bb3567bf4f704d13200540272a7feaa626b0ffe876138340048",
+        "device": 16777229,
+        "inode": 33632513,
+        "mtime_ns": 1794310467554013439
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/bg-reuse-n0004/control.mat",
+        "bytes": 20068,
+        "sha256": "c73d6078d0915d5d3f47f915b87b06350e23bde16e3e7f359bd9249c2d560789",
+        "device": 16777229,
+        "inode": 33634775,
+        "mtime_ns": 1794312307120490615
+      },
+      "relative_path": "bg-reuse-n0004/control.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/bg-reuse-n0004/control.mat",
+        "bytes": 20068,
+        "sha256": "c73d6078d0915d5d3f47f915b87b06350e23bde16e3e7f359bd9249c2d560789",
+        "device": 16777229,
+        "inode": 33634775,
+        "mtime_ns": 1794312307120490615
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/d02-byte-audit001/actual_audit_closed.mat",
+        "bytes": 27928,
+        "sha256": "3e40e0e4f872b7851738d487d765e5fc589f6dde8241cb4901da9bee5bbf1dae",
+        "device": 16777229,
+        "inode": 33654717,
+        "mtime_ns": 1794320424000000000
+      },
+      "relative_path": "d02-byte-audit001/actual_audit_closed.mat",
+      "classification": "DUPLICATE_RETAINED_STORE_BYTES",
+      "exact_Store_direct_copies": [
+        "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/audit-closed.mat"
+      ],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/d02-byte-audit001/actual_audit_closed.mat",
+        "bytes": 27928,
+        "sha256": "3e40e0e4f872b7851738d487d765e5fc589f6dde8241cb4901da9bee5bbf1dae",
+        "device": 16777229,
+        "inode": 33654717,
+        "mtime_ns": 1794320424000000000
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/d02-byte-audit001/audit.mat",
+        "bytes": 34989,
+        "sha256": "ea2ee35b88bcdabc9a54fb05a87e5f8f6fd51f68c19a229777d3b83d30f33967",
+        "device": 16777229,
+        "inode": 33654715,
+        "mtime_ns": 1794320423422385455
+      },
+      "relative_path": "d02-byte-audit001/audit.mat",
+      "classification": "DUPLICATE_RETAINED_STORE_BYTES",
+      "exact_Store_direct_copies": [
+        "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/byte-audit.mat"
+      ],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/d02-byte-audit001/audit.mat",
+        "bytes": 34989,
+        "sha256": "ea2ee35b88bcdabc9a54fb05a87e5f8f6fd51f68c19a229777d3b83d30f33967",
+        "device": 16777229,
+        "inode": 33654715,
+        "mtime_ns": 1794320423422385455
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-audit001/actual_audit_closed.mat",
+        "bytes": 43624,
+        "sha256": "d9cde48d44888522ba5d6f1210e735c828006bca501cc94ee127e3ec0344bb80",
+        "device": 16777229,
+        "inode": 33618389,
+        "mtime_ns": 1794299675000000000
+      },
+      "relative_path": "meta-bank-audit001/actual_audit_closed.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-audit001/actual_audit_closed.mat",
+        "bytes": 43624,
+        "sha256": "d9cde48d44888522ba5d6f1210e735c828006bca501cc94ee127e3ec0344bb80",
+        "device": 16777229,
+        "inode": 33618389,
+        "mtime_ns": 1794299675000000000
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-audit001/audit.mat",
+        "bytes": 7762,
+        "sha256": "bab6552277c4cd27df286f864937fdb4c7c70fa958d701f7eb0864a9d3c005e5",
+        "device": 16777229,
+        "inode": 33618387,
+        "mtime_ns": 1794299675671190329
+      },
+      "relative_path": "meta-bank-audit001/audit.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-audit001/audit.mat",
+        "bytes": 7762,
+        "sha256": "bab6552277c4cd27df286f864937fdb4c7c70fa958d701f7eb0864a9d3c005e5",
+        "device": 16777229,
+        "inode": 33618387,
+        "mtime_ns": 1794299675671190329
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-audit001/case-index.mat",
+        "bytes": 842,
+        "sha256": "65d6152b0942a16a6985a98ab079d55c3d189ae7aee78a18e8167dd62ca0f19f",
+        "device": 16777229,
+        "inode": 33618384,
+        "mtime_ns": 1794299675250864646
+      },
+      "relative_path": "meta-bank-audit001/case-index.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-audit001/case-index.mat",
+        "bytes": 842,
+        "sha256": "65d6152b0942a16a6985a98ab079d55c3d189ae7aee78a18e8167dd62ca0f19f",
+        "device": 16777229,
+        "inode": 33618384,
+        "mtime_ns": 1794299675250864646
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-audit001/changed-bank.mat",
+        "bytes": 403,
+        "sha256": "de5aae80a7af5aa4dc75d952ff5bf7c84f48d423051d020240a626f3460d4fcb",
+        "device": 16777229,
+        "inode": 33618385,
+        "mtime_ns": 1794299675423202233
+      },
+      "relative_path": "meta-bank-audit001/changed-bank.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-audit001/changed-bank.mat",
+        "bytes": 403,
+        "sha256": "de5aae80a7af5aa4dc75d952ff5bf7c84f48d423051d020240a626f3460d4fcb",
+        "device": 16777229,
+        "inode": 33618385,
+        "mtime_ns": 1794299675423202233
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-audit001/changed-index.mat",
+        "bytes": 803,
+        "sha256": "6634c68c8fae08e7713995cc4e9bc3a786b9d6ba1ef09b999f72c804c89433d8",
+        "device": 16777229,
+        "inode": 33618386,
+        "mtime_ns": 1794299675432425390
+      },
+      "relative_path": "meta-bank-audit001/changed-index.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-audit001/changed-index.mat",
+        "bytes": 803,
+        "sha256": "6634c68c8fae08e7713995cc4e9bc3a786b9d6ba1ef09b999f72c804c89433d8",
+        "device": 16777229,
+        "inode": 33618386,
+        "mtime_ns": 1794299675432425390
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-audit001/control-bank.mat",
+        "bytes": 403,
+        "sha256": "a03f013d765acdd3bbf9acd9fa4c97c9c34140f5d94ade0d4c0b5ea00cd8f32d",
+        "device": 16777229,
+        "inode": 33618381,
+        "mtime_ns": 1794299674891588422
+      },
+      "relative_path": "meta-bank-audit001/control-bank.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-audit001/control-bank.mat",
+        "bytes": 403,
+        "sha256": "a03f013d765acdd3bbf9acd9fa4c97c9c34140f5d94ade0d4c0b5ea00cd8f32d",
+        "device": 16777229,
+        "inode": 33618381,
+        "mtime_ns": 1794299674891588422
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-audit001/control-index.mat",
+        "bytes": 802,
+        "sha256": "abf1d6305b4f1d398fcc0d3b49fd4e88ffa087757791e8c1148bb65c04295ee5",
+        "device": 16777229,
+        "inode": 33618382,
+        "mtime_ns": 1794299674903351212
+      },
+      "relative_path": "meta-bank-audit001/control-index.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-audit001/control-index.mat",
+        "bytes": 802,
+        "sha256": "abf1d6305b4f1d398fcc0d3b49fd4e88ffa087757791e8c1148bb65c04295ee5",
+        "device": 16777229,
+        "inode": 33618382,
+        "mtime_ns": 1794299674903351212
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-audit001/duplicate-index.mat",
+        "bytes": 819,
+        "sha256": "70d1b2e53a36bd6dea59ad55dd928f3a39174f5319c99cf6a3c481e2cbe807c1",
+        "device": 16777229,
+        "inode": 33618383,
+        "mtime_ns": 1794299675075651590
+      },
+      "relative_path": "meta-bank-audit001/duplicate-index.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-audit001/duplicate-index.mat",
+        "bytes": 819,
+        "sha256": "70d1b2e53a36bd6dea59ad55dd928f3a39174f5319c99cf6a3c481e2cbe807c1",
+        "device": 16777229,
+        "inode": 33618383,
+        "mtime_ns": 1794299675075651590
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-pilot001/actual_build_closed.mat",
+        "bytes": 33056,
+        "sha256": "fca02ff54baad05c64cfa2a40fcf523dc72b940dc3d9bcc56e5a76de1f71470a",
+        "device": 16777229,
+        "inode": 33616501,
+        "mtime_ns": 1794298416000000000
+      },
+      "relative_path": "meta-bank-pilot001/actual_build_closed.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-pilot001/actual_build_closed.mat",
+        "bytes": 33056,
+        "sha256": "fca02ff54baad05c64cfa2a40fcf523dc72b940dc3d9bcc56e5a76de1f71470a",
+        "device": 16777229,
+        "inode": 33616501,
+        "mtime_ns": 1794298416000000000
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-pilot001/bank.mat",
+        "bytes": 6379607,
+        "sha256": "1e5943cd3b0e459820610e7f650a94141f3422dbda600dc213b7d8965a0c5b3a",
+        "device": 16777229,
+        "inode": 33616489,
+        "mtime_ns": 1794298415946502269
+      },
+      "relative_path": "meta-bank-pilot001/bank.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-pilot001/bank.mat",
+        "bytes": 6379607,
+        "sha256": "1e5943cd3b0e459820610e7f650a94141f3422dbda600dc213b7d8965a0c5b3a",
+        "device": 16777229,
+        "inode": 33616489,
+        "mtime_ns": 1794298415946502269
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-pilot001/index.mat",
+        "bytes": 20077,
+        "sha256": "a04be31f7fb45653b0de041e8007b5ef14e92de9a961b70a44c8a646331c1186",
+        "device": 16777229,
+        "inode": 33616490,
+        "mtime_ns": 1794298416018290816
+      },
+      "relative_path": "meta-bank-pilot001/index.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-pilot001/index.mat",
+        "bytes": 20077,
+        "sha256": "a04be31f7fb45653b0de041e8007b5ef14e92de9a961b70a44c8a646331c1186",
+        "device": 16777229,
+        "inode": 33616490,
+        "mtime_ns": 1794298416018290816
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/meta-bank-pilot001/receipt.mat",
+        "bytes": 4086,
+        "sha256": "aca08bdf18097069fa0e1e90fa6d0048fd796288578e0107d686cc19aa170887",
+        "device": 16777229,
+        "inode": 33616499,
+        "mtime_ns": 1794298416772285861
+      },
+      "relative_path": "meta-bank-pilot001/receipt.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/meta-bank-pilot001/receipt.mat",
+        "bytes": 4086,
+        "sha256": "aca08bdf18097069fa0e1e90fa6d0048fd796288578e0107d686cc19aa170887",
+        "device": 16777229,
+        "inode": 33616499,
+        "mtime_ns": 1794298416772285861
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/no-source-refs001/actual_index_closed.mat",
+        "bytes": 30528,
+        "sha256": "0a0ba8c5d77a7884169be694eb14d635f5d7d0daff0d89eb3376c18bd6a2c44c",
+        "device": 16777229,
+        "inode": 33619743,
+        "mtime_ns": 1794300456000000000
+      },
+      "relative_path": "no-source-refs001/actual_index_closed.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/no-source-refs001/actual_index_closed.mat",
+        "bytes": 30528,
+        "sha256": "0a0ba8c5d77a7884169be694eb14d635f5d7d0daff0d89eb3376c18bd6a2c44c",
+        "device": 16777229,
+        "inode": 33619743,
+        "mtime_ns": 1794300456000000000
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/no-source-refs001/references.json",
+        "bytes": 447884,
+        "sha256": "9e9ab34941b333de9fa7ff2123fd3f0d5ca9a4d7619b9ffedba3666f8bccf647",
+        "device": 16777229,
+        "inode": 33619043,
+        "mtime_ns": 1794300456298513220
+      },
+      "relative_path": "no-source-refs001/references.json",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/no-source-refs001/references.json",
+        "bytes": 447884,
+        "sha256": "9e9ab34941b333de9fa7ff2123fd3f0d5ca9a4d7619b9ffedba3666f8bccf647",
+        "device": 16777229,
+        "inode": 33619043,
+        "mtime_ns": 1794300456298513220
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/no-source-refs001/references.mat",
+        "bytes": 98025,
+        "sha256": "95cfed526a3f95052e2729ab19c16cbbd7eb640279a9b61d92f5eebbba315849",
+        "device": 16777229,
+        "inode": 33619042,
+        "mtime_ns": 1794300454292294222
+      },
+      "relative_path": "no-source-refs001/references.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/no-source-refs001/references.mat",
+        "bytes": 98025,
+        "sha256": "95cfed526a3f95052e2729ab19c16cbbd7eb640279a9b61d92f5eebbba315849",
+        "device": 16777229,
+        "inode": 33619042,
+        "mtime_ns": 1794300454292294222
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/source-role3-002/actual_extraction_closed.mat",
+        "bytes": 30520,
+        "sha256": "3a4f66f67a5ca8f784198f8c30d46c2ccf65110fedb57a676254629a9bcabe82",
+        "device": 16777229,
+        "inode": 33624694,
+        "mtime_ns": 1794305275000000000
+      },
+      "relative_path": "source-role3-002/actual_extraction_closed.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/source-role3-002/actual_extraction_closed.mat",
+        "bytes": 30520,
+        "sha256": "3a4f66f67a5ca8f784198f8c30d46c2ccf65110fedb57a676254629a9bcabe82",
+        "device": 16777229,
+        "inode": 33624694,
+        "mtime_ns": 1794305275000000000
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/source-role3-002/source_roles.json",
+        "bytes": 450017,
+        "sha256": "7457dc26289d42f92d4b3b4d401d775a9a5a9121002c854b8e9373e57c1e2e3e",
+        "device": 16777229,
+        "inode": 33624661,
+        "mtime_ns": 1794305275556805078
+      },
+      "relative_path": "source-role3-002/source_roles.json",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/source-role3-002/source_roles.json",
+        "bytes": 450017,
+        "sha256": "7457dc26289d42f92d4b3b4d401d775a9a5a9121002c854b8e9373e57c1e2e3e",
+        "device": 16777229,
+        "inode": 33624661,
+        "mtime_ns": 1794305275556805078
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/source-role3-002/source_roles.mat",
+        "bytes": 137889,
+        "sha256": "7f36d8c8d6cd4b5ea8bef32692fea951044155ee64a58a90f70ffcdf1f220f48",
+        "device": 16777229,
+        "inode": 33624660,
+        "mtime_ns": 1794305274230920428
+      },
+      "relative_path": "source-role3-002/source_roles.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/source-role3-002/source_roles.mat",
+        "bytes": 137889,
+        "sha256": "7f36d8c8d6cd4b5ea8bef32692fea951044155ee64a58a90f70ffcdf1f220f48",
+        "device": 16777229,
+        "inode": 33624660,
+        "mtime_ns": 1794305274230920428
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tape-seg-audit001/actual_control_closed.mat",
+        "bytes": 37136,
+        "sha256": "90fb47e010f62510724b95e7790944e1c43989dbdaad357f9d63fa6959974b9b",
+        "device": 16777229,
+        "inode": 33627287,
+        "mtime_ns": 1794307709000000000
+      },
+      "relative_path": "tape-seg-audit001/actual_control_closed.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/tape-seg-audit001/actual_control_closed.mat",
+        "bytes": 37136,
+        "sha256": "90fb47e010f62510724b95e7790944e1c43989dbdaad357f9d63fa6959974b9b",
+        "device": 16777229,
+        "inode": 33627287,
+        "mtime_ns": 1794307709000000000
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tape-seg-audit002/actual_control_closed.mat",
+        "bytes": 27896,
+        "sha256": "af709221bda56ce05667957aaa3ba322d95844658240c704a2a43235c0e318b6",
+        "device": 16777229,
+        "inode": 33629083,
+        "mtime_ns": 1794308427000000000
+      },
+      "relative_path": "tape-seg-audit002/actual_control_closed.mat",
+      "classification": "DUPLICATE_RETAINED_STORE_BYTES",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [
+        {
+          "manifest": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/manifest.json",
+          "original_relative_path": "BG_Failure_001_20261110/checker_control_closed.mat"
+        }
+      ],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/tape-seg-audit002/actual_control_closed.mat",
+        "bytes": 27896,
+        "sha256": "af709221bda56ce05667957aaa3ba322d95844658240c704a2a43235c0e318b6",
+        "device": 16777229,
+        "inode": 33629083,
+        "mtime_ns": 1794308427000000000
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tape-seg-audit002/controls.mat",
+        "bytes": 40351,
+        "sha256": "e2a1aaba38c896d14d70e4c54fc8ba43de7d12bd6d408c236ec5f36ee2e9f6dd",
+        "device": 16777229,
+        "inode": 33629081,
+        "mtime_ns": 1794308427550991823
+      },
+      "relative_path": "tape-seg-audit002/controls.mat",
+      "classification": "DUPLICATE_RETAINED_STORE_BYTES",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [
+        {
+          "manifest": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/manifest.json",
+          "original_relative_path": "BG_Failure_001_20261110/checker_control.mat"
+        }
+      ],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/tape-seg-audit002/controls.mat",
+        "bytes": 40351,
+        "sha256": "e2a1aaba38c896d14d70e4c54fc8ba43de7d12bd6d408c236ec5f36ee2e9f6dd",
+        "device": 16777229,
+        "inode": 33629081,
+        "mtime_ns": 1794308427550991823
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tape-segments003/producer-control.mat",
+        "bytes": 5590,
+        "sha256": "eefb9287ed866a0ddca6f93a998ad592dbfa795351fdd05aa8c09ec4838ebec9",
+        "device": 16777229,
+        "inode": 33628840,
+        "mtime_ns": 1794308227716240272
+      },
+      "relative_path": "tape-segments003/producer-control.mat",
+      "classification": "DUPLICATE_RETAINED_STORE_BYTES",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [
+        {
+          "manifest": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d02/manifest.json",
+          "original_relative_path": "BG_Failure_001_20261110/selector_control.mat"
+        }
+      ],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/tape-segments003/producer-control.mat",
+        "bytes": 5590,
+        "sha256": "eefb9287ed866a0ddca6f93a998ad592dbfa795351fdd05aa8c09ec4838ebec9",
+        "device": 16777229,
+        "inode": 33628840,
+        "mtime_ns": 1794308227716240272
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tree-archive-test003/conformance.mat",
+        "bytes": 2426,
+        "sha256": "88a7a0b64010706bda3255b602b848aca78795d2bab25f01b0966888643a33f8",
+        "device": 16777229,
+        "inode": 33626569,
+        "mtime_ns": 1794307091729486249
+      },
+      "relative_path": "tree-archive-test003/conformance.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/tree-archive-test003/conformance.mat",
+        "bytes": 2426,
+        "sha256": "88a7a0b64010706bda3255b602b848aca78795d2bab25f01b0966888643a33f8",
+        "device": 16777229,
+        "inode": 33626569,
+        "mtime_ns": 1794307091729486249
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tree-c1-pilot002/byte-audit.mat",
+        "bytes": 41906,
+        "sha256": "3354289631bce6565144f6225191daf0c22ed429941e6193c675aec44293161f",
+        "device": 16777229,
+        "inode": 33631348,
+        "mtime_ns": 1794309579911594597
+      },
+      "relative_path": "tree-c1-pilot002/byte-audit.mat",
+      "classification": "DUPLICATE_RETAINED_STORE_BYTES",
+      "exact_Store_direct_copies": [
+        "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/c01/byte-audit.mat"
+      ],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/tree-c1-pilot002/byte-audit.mat",
+        "bytes": 41906,
+        "sha256": "3354289631bce6565144f6225191daf0c22ed429941e6193c675aec44293161f",
+        "device": 16777229,
+        "inode": 33631348,
+        "mtime_ns": 1794309579911594597
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tree-d-pilot002/byte-audit.mat",
+        "bytes": 175346,
+        "sha256": "354ebf692c5f52cae842906bf17de6cc473727b62bee83e96a41d81d78c06f7c",
+        "device": 16777229,
+        "inode": 33631119,
+        "mtime_ns": 1794309516560457962
+      },
+      "relative_path": "tree-d-pilot002/byte-audit.mat",
+      "classification": "DUPLICATE_RETAINED_STORE_BYTES",
+      "exact_Store_direct_copies": [
+        "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/byte-audit.mat"
+      ],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/tree-d-pilot002/byte-audit.mat",
+        "bytes": 175346,
+        "sha256": "354ebf692c5f52cae842906bf17de6cc473727b62bee83e96a41d81d78c06f7c",
+        "device": 16777229,
+        "inode": 33631119,
+        "mtime_ns": 1794309516560457962
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tree-raw22-001/byte-audit.mat",
+        "bytes": 12446,
+        "sha256": "ff2ca26408d24f0bbfb0b909f419d33ca51822ca3a2984de0ed95454f179feb5",
+        "device": 16777229,
+        "inode": 33637714,
+        "mtime_ns": 1794313902575789267
+      },
+      "relative_path": "tree-raw22-001/byte-audit.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/tree-raw22-001/byte-audit.mat",
+        "bytes": 12446,
+        "sha256": "ff2ca26408d24f0bbfb0b909f419d33ca51822ca3a2984de0ed95454f179feb5",
+        "device": 16777229,
+        "inode": 33637714,
+        "mtime_ns": 1794313902575789267
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/xz-bytes-test002/conformance.mat",
+        "bytes": 7142,
+        "sha256": "4428b8eb226b6f2e966312863cd04fce34f5b41b6d6e18453baf41ba44f17334",
+        "device": 16777229,
+        "inode": 33621034,
+        "mtime_ns": 1794301600624104196
+      },
+      "relative_path": "xz-bytes-test002/conformance.mat",
+      "classification": "CLOSED_EXPERIMENTAL_BYTEPILOT_OUTPUT_NO_SCIENTIFIC_COVERAGE_INFERRED",
+      "exact_Store_direct_copies": [],
+      "exact_Store_archived_original_matches": [],
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-final-audit-outputs/xz-bytes-test002/conformance.mat",
+        "bytes": 7142,
+        "sha256": "4428b8eb226b6f2e966312863cd04fce34f5b41b6d6e18453baf41ba44f17334",
+        "device": 16777229,
+        "inode": 33621034,
+        "mtime_ns": 1794301600624104196
+      }
+    }
+  ]
+}

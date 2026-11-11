@@ -1,0 +1,128 @@
+{
+  "schema": "final-actual-repository-cleanup-and-partial-results-v1",
+  "utc": "2026-11-10T15:59:33Z",
+  "allowed_entire_repository_bytes": 2200000000,
+  "measurement_includes_this_receipt": true,
+  "new_file_definition": "Union of Git-visible untracked and index-added paths; modifications/deletions excluded. This is current Git state, not a claim every new path was authored in this session.",
+  "staging_commit_or_push_performed": false,
+  "scientific_goal_completed": false,
+  "original_apex_cells_open": 38,
+  "original_apex_cells_total": 40,
+  "whole_v2_verification": {
+    "schema": "final-current-v2-original-baseline-byte-directory-and-link-verification-v1",
+    "utc": "2026-11-10T15:26:37Z",
+    "passed": true,
+    "protected_root": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped",
+    "native_baseline_readout": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Validation/Final_Protected_V2_Inventory_001.json",
+      "sha256": "c04a83105a45a6c5ae2625f9f0454aef063145e6a27cdba4bde544f330f047c1",
+      "bytes": 221983
+    },
+    "original_baseline_source": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Cleanup/Protected_V2_Baseline_002/inventory.mat",
+      "sha256": "35e9c2a8148211e8a9ad14af64ecbdbe8f25dae090843135cbabc4bf9141b6cb",
+      "bytes": 55854
+    },
+    "actual_file_count": 528,
+    "actual_named_bytes": 115237579,
+    "expected_file_count": 528,
+    "all_file_relative_paths_bytes_SHA_equal": true,
+    "all_directory_names_equal": true,
+    "all_literal_symlink_targets_equal": true,
+    "unsupported_current_entries": [
+
+    ],
+    "hardlink_inode_attributes_used_for_byte_equality": false,
+    "source_writes_performed": 0,
+    "scientific_payload_decodes": 0
+  },
+  "independent_pre_receipt_repository_measurement": {
+    "path": "/private/tmp/slip-final-repository-scope001.json",
+    "bytes": 2901,
+    "sha256": "017c4f405c799853cd8559f8c4489e1148a2648f0d251143142139ee25a981a3"
+  },
+  "independent_post_holding_P1_verification": {
+    "path": "/private/tmp/SLIP_P1_Final_Independent_Custody_FS_20261110.json",
+    "bytes": 4950,
+    "sha256": "893bb4a99633d9e914c85e7949e865a73d4d018944da42f666e950162a3b0e92"
+  },
+  "root_byte_bank_verification": {
+    "d02_durable_pairs": 4,
+    "d02_all_native_restored_members": 111,
+    "d03_durable_pairs": 8,
+    "d03_all_native_restored_members": 72,
+    "d04_durable_pairs": 12,
+    "d04_all_native_restored_members": 132,
+    "fresh_full_SHA_and_byte_comparisons_passed": true,
+    "scientific_runtime_restoration_or_new_admission_claimed": false
+  },
+  "current_P1": {
+    "catalog": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+      "bytes": 18752,
+      "sha256": "1fbb10a6c7cdac2d58df68ce38a1f4ea5521e317597633805eb3ec2b36d35b2f"
+    },
+    "master_points": 222,
+    "master_ordinary_edges": 208,
+    "master_components": 14,
+    "BG1_view_points": 105,
+    "BE1_view_points": 80,
+    "new_standalone_streams": [
+      {
+        "file": "C1_B_from_BG_PAL_10_20_2.mat",
+        "records": 5,
+        "ordinary_edges": 3,
+        "components": 2,
+        "new_corrections": 3,
+        "canonical_BG1_or_BM1_target_credit_added": false
+      },
+      {
+        "file": "C1_BE1_PAL_10_20_2.mat",
+        "records": 12,
+        "ordinary_edges": 10,
+        "components": 2,
+        "new_corrections": 10
+      }
+    ],
+    "fresh_initializers_per_stream": 2,
+    "initializers_are_NONEDGE": true
+  },
+  "external_retention": {
+    "historical_C1_persistent_bank": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01",
+    "closed_intermediates_temporary_holding": "/private/tmp/SLIP_Intermediate_Hold_20261110",
+    "relocation_is_not_raw_deletion_or_scientific_coverage": true
+  },
+  "windows_scope": "Static actual file/directory path and name checks under D:\\SLIP_Model_Zoo. No Windows-native clone or MATLAB execution performed. HEAD and remote are unchanged until a user commit/push.",
+  "actual_final_measurement": {
+    "entire_repository_logical_bytes_including_git": 2039140696,
+    "entire_repository_unique_inode_bytes": 2039140696,
+    "regular_file_count_including_git": 1300,
+    "git_regular_bytes": 1049902090,
+    "working_tree_regular_bytes": 989238606,
+    "git_visible_new_file_count": 295,
+    "git_visible_new_file_bytes": 610211139,
+    "v3_new_file_count": 294,
+    "new_paths_outside_v3": [
+      "Periodic_Orbit_and_Bifurcation_Theory_v3_20261107_Revision6.pdf"
+    ],
+    "all_working_file_and_directory_max_Windows_UTF16_units": 254,
+    "new_file_max_Windows_UTF16_units": 163,
+    "new_component_max_UTF16_units": 63,
+    "new_files_over_100_MiB": [
+
+    ],
+    "new_paths_over_220_UTF16_units": [
+
+    ],
+    "case_or_NFC_collisions": [
+
+    ],
+    "invalid_or_reserved_paths": [
+
+    ],
+    "symlinks": [
+
+    ],
+    "HEAD": "d1fb20250dda84d4a8d2042cecfe24d7e698d12f"
+  }
+}

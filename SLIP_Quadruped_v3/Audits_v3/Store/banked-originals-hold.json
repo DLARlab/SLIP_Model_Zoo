@@ -1,0 +1,41 @@
+{
+  "schema": "banked-original-containers-reversible-holding-receipt-v1",
+  "created_utc": "2026-11-10T12:31:04Z",
+  "original_files_deleted": false,
+  "scientific_values_or_MAT_containers_transformed": false,
+  "all_moved_containers_have_adopted_Byte_identical_archives_and_actual_native_restore_audits": true,
+  "all_moved_regular_file_inodes_sizes_mtimes_and_fresh_SHA256_preserved": true,
+  "plan": {
+    "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/banked-originals-move-plan.json",
+    "bytes": 604639,
+    "sha256": "704e52ab647cf6f46b9cf5a1187f045720981e8b8ed2c807ea282fb75697f19d"
+  },
+  "corpora": [
+    {
+      "archive_id": "d01",
+      "moved_files": 608,
+      "moved_bytes": 635303930,
+      "kept_visible": [
+        "Current_P1_208_Figures_20261109/BM1_travelling_master_203.png",
+        "Current_P1_208_Figures_20261109/BM1_travelling_master_205.png",
+        "Current_P1_208_Figures_20261109/BM1_travelling_master_208.png",
+        "Current_P1_208_Figures_20261109/Travelling_P1_208_GUI_graphs.png",
+        "Current_P1_Figures_20261109/current_native_graph.png",
+        "Current_P1_Figures_20261109/standing_arms.png",
+        "README.md",
+        "Shorter_PK_Critical_Spectrum_20261109/critical_spectrum.png",
+        "Shorter_PK_Critical_Spectrum_20261109/figure_data.mat"
+      ],
+      "holding_root": "/private/tmp/SLIP_Intermediate_Hold_20261110/d-originals"
+    },
+    {
+      "archive_id": "c01",
+      "moved_files": 136,
+      "moved_bytes": 416128130,
+      "kept_visible": [
+        "PK15h_20261104_Final_Report.md"
+      ],
+      "holding_root": "/private/tmp/SLIP_Intermediate_Hold_20261110/c1-audit-originals"
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Shared periodic-solution correction contract
 
+Audit revision: 2026-11-06. This document specifies the service contract and
+separates it from historical execution evidence. Source-epoch tests and
+removed launchers cited below are historical references; only retained live
+tests actually executed in the current campaign provide a current test
+result. The [theorem-assumption ledger](Theorem_Assumption_Ledger_v3.md)
+records additional hypotheses needed for mathematical claims.
+
 `[solution, report] = PeriodicSolutionSolver_v3(seed, options)` uses `RootSolver_v3`, the physical mode chart, and `EnergyFamilyResidual_v3`. An empty solution means acceptance was not established. `report.final_candidate` and the numerical exit remain available after failure. The solver does not prescribe legacy contact times.
 
 ## Model and relative periodicity
@@ -14,7 +21,16 @@ The guard is `g_i=h_i-l_i cos(theta_i)`. A swing leg enables the downward crossi
 
 Mechanical energy on the finite-inertia physical manifold is `H=0.5(vx^2+vy^2+j_pitch*dphi^2)+y+sum_stance 0.5*k_i*(l_i-L_i)^2`. Fixed anchors imply `dH/dt=0`; the infinitesimal swing-leg states do not add finite mechanical energy. At contact roots the entering/leaving spring compression is zero and body velocity is unchanged, so this same H is continuous under the reset. `QuadrupedEnergy_v3` exposes the gradient, flow identity residual, and constraint report. Infinite inertia requires a separately justified restriction; this service refuses a generic energy family there.
 
-A relative periodic solution obeys `Phi_T(z0,q0)=T_Delta(z0,q0)`: every continuous component except x closes, the discrete mode closes, and the translated reconstructed stance anchors close because their formula changes by exactly Delta when x changes by Delta and the other coordinates close. The full physical event history is retained. No leg relabeling is permitted by the acceptance test. No independent physical memory is added; numerical guard arming is part of event detection and must reproduce the same first eligible event from the state and mode.
+A relative periodic solution obeys `Phi_T(z0,q0)=T_Delta(z0,q0)`: every continuous component except x closes, the discrete mode closes, and the translated reconstructed stance anchors close because their formula changes by exactly Delta when x changes by Delta and the other coordinates close. The full physical event history and event-side ownership are retained. No leg relabeling is permitted by the acceptance test. The ideal physical model has no added memory; the implemented finite-tolerance detector does carry explicit per-channel arming/reentry context through resets and sections. State/mode closure suffices for that context only on a verified regular section with every enabled guard farther than ArmingTolerance inside its proper domain, so its future-relevant flags are canonically armed. Near a protected surface, memory closure requires an additional demonstration. Fresh-start determinism does not prove arbitrary restart-memory closure. Live contexts remain ephemeral and are never serialized in evidence or checkpoints.
+
+The swing equation's finite `k_s/l0^2` term is compatible with vanishing leg
+energy only under an explicit scaling: `m_leg=epsilon*m` and physical
+`K_s=epsilon*m*k_s`. Dividing the angular Euler--Lagrange equation by the
+vanishing leg mass before taking its limit yields the implemented equation;
+the unscaled limiting body energy contains no finite swing spring energy.
+The [theory derivation](Periodic_Orbit_and_Bifurcation_Theory_v3.md) gives
+the hip-acceleration and torsional terms. This defines the existing model,
+not a parameter homotopy or permission to alter the principal vector.
 
 ## Section selection before closure
 
@@ -40,9 +56,50 @@ Finite, physically admissible nonperiodic trial states return their nonzero obje
 
 Version 3-2 adds distinct failure statuses and actual evaluated/accepted iterate journals, with separate last accepted, last finite evaluated, and original-seed fallback diagnostics. Touchdown observations identify an outward post-reset radial rate at the contact while preserving the original failure stage and physical laws. See [Root and touchdown diagnostics](Root_and_Touchdown_Diagnostics_v3.md) for fields and runnable controls.
 
-The shared service registers reduced acceptance at most `min(FullClosureTolerance,EnergyTolerance)/100` (default 1e-10), with a still tighter Newton function threshold. This prevents the old default 1e-7 initial-residual shortcut from accepting a candidate that fails the fixed 1e-8 full closure gate. A candidate failing full closure is explicitly unsuccessful; no threshold is loosened to admit it. `MaxWallSeconds` prevents new map evaluations after the correction budget expires and preserves the last candidate; the evaluation cap includes derivative samples. A single running ODE call can exceed the boundary before returning; the wall budget is cooperative between map evaluations. Topology-compatible Broyden updates reuse a finite Jacobian, with a fresh derivative every five accepted steps by default. A measured correction that exhausted 180 seconds after four accepted steps was retried with this reuse and a registered 240-second slice, reaching full acceptance in eleven accepted steps; the saved failed trial remains evidence.
+The shared service registers reduced acceptance at most `min(FullClosureTolerance,EnergyTolerance)/100` (default 1e-10), with a still tighter Newton function threshold. This prevents the old default 1e-7 initial-residual shortcut from accepting a candidate that fails the fixed 1e-8 full closure gate. A candidate failing full closure is explicitly unsuccessful; no threshold is loosened to admit it. `MaxWallSeconds` prevents new map evaluations after the correction budget expires and preserves the last candidate; the evaluation cap includes derivative samples. The correction-local wall limit remains cooperative between objective calls. With a shared NumericalRunContext, its own deadline is additionally checked inside native ODE flow callbacks and the bounded interior-guard probe/reintegration path; this does not turn the local root timer into a separate hard operating-system deadline. Topology-compatible Broyden updates reuse a finite Jacobian, with a fresh derivative every five accepted steps by default. A measured correction that exhausted 180 seconds after four accepted steps was retried with this reuse and a registered 240-second slice, reaching full acceptance in eleven accepted steps; the saved failed trial remains evidence.
 
 The root cache is local to one immutable residual/map, parameter and mode. Context-dependent evaluations bypass it, including overridden derivative integration settings. Acceptance constructs a **new** simulator and map with independently tighter top-level RelTol, AbsTol, event value/time tolerances and maximum step. It performs two fresh returns and records their difference to check deterministic ownership. Neither is a cached objective.
+
+An optional `NumericalRunContext_v3` is resolved from `RunContext`,
+`SolverOptions.RunContext`, and a delegated `Residual.Map.RunContext` before
+any physical map. Nonempty slots must contain the same handle; conflicting
+owners are rejected without replacing the installed map owner. A context
+provided in only one slot is inherited by setup, correction, independent
+replay and failure diagnostics. Its clock is never reset. Reports retain
+plain source-slot metadata and snapshots, with the live handles omitted.
+Resource refusals skip supplemental failure propagation. A legitimate
+`SourceTrialTrace_v3` uses the same owner in its ODE output hook and sample
+audit, reports incomplete diagnostics when interrupted, and records the
+original user output hook rather than the temporary deadline wrapper.
+
+### BG/BE campaign formulation and stored branches
+
+The November BG/BE campaigns use the public fixed-parameter and
+pseudo-arclength services with independent PeriodicSolutionSolver admission.
+Their bilateral flight chart has eight raw physical section coordinates;
+energy remains a coupled ninth unknown when a fixed-energy or arclength
+selector is appended. Autonomous guard detection supplies contact and return
+times as outputs. Those times are not imported from the v2 schedule or added
+as prescribed event-time unknowns. The executed solver algorithm and Broyden/
+finite-difference settings are recorded per invocation; the campaign's
+`Algorithm='newton'` setting is distinct from the explicit `root-newton`
+algorithm described below and from selecting MATLAB `fsolve`.
+
+An exact-source qualification with at most one iteration is a current-service
+replay of that literal initializer. It does not establish a new geometric
+root or requalify an old ordinary edge. Continuation increments solve their
+declared hyperplane/locality problem and earn adjacency separately. Every
+accepted physical result remains recorded even if an additional gait, phase,
+word or saved-feature check prevents credit for the requested BG1/BE1 label.
+Two-flight outcomes use their actual count for independent fine replay; that
+count alone does not end the historical-family search.
+
+The directly stored P1 BG1/BE1 files are partial sampled graphs. Their
+ordered components and earned edges support only the stored local paths;
+disconnected components are not joined by file order. The master graph also
+retains other actual posture labels and separate typed attachment evidence.
+Thin native storage requires fresh trajectory replay for propagation and
+does not certify a continuous mathematical branch or the full legacy range.
 
 ### Direct Newton equation solving
 
@@ -52,7 +109,16 @@ The full finite, physically valid Newton trial is accepted even when its residua
 
 `output.iterationDiagnostics` retains actual trial fractions, validity, residual observations, conditioning, linear backward error, and Jacobian refresh reasons. Existing topology-triggered refreshes and optional root-secant Broyden updates remain active. A finite acquisition Jacobian does not become a derivative certificate. All ordinary PSS physical closure, energy, primitive, independent-replay and other admission gates remain unchanged.
 
-The [native 21-case validation](../Research_v3/C1/Audits/Root_Only_Native_Validation_20261024.json) passed on the source epoch recorded in [the explicit historical-source bridge](../Research_v3/C1/Audits/Root_Only_Source_Epoch_20261024.json). It covers a coupled root, valid residual growth, domain-only halving, nonsquare/complex refusal, singular and stationary nonroots, tiny exact roots, stagnation, topology refresh, invalid options, and callback-error propagation. These algebraic controls do not establish a periodic orbit or gait bifurcation.
+The historical `Root_Only_Native_Validation_20261024.json` reported 21
+passed cases on its separately recorded source epoch. Those two old JSON
+locators are absent after retention cleanup; they are not current test
+artifacts. The reported coverage included a coupled root, valid residual
+growth, domain-only halving, nonsquare/complex refusal, singular and
+stationary nonroots, tiny exact roots, stagnation, topology refresh, invalid
+options and callback-error propagation. Consult the
+[retained-evidence inventory](../Audits_v3/Scientific_Evidence/README.md)
+and current live tests for reproducible checks. Historical algebraic controls
+do not establish a periodic orbit or gait bifurcation.
 
 `SolverOptions.ReuseJacobian=true` with `InitialJacobian` now uses a finite matrix of the correct equation/unknown dimensions on the first Newton iteration. Previously the refresh test at zero accepted iterations always rebuilt it immediately. Caller provenance must establish matching physical parameters, mode, chart, equations, energy/constraint and scaling; dimensional checks alone do not establish that compatibility. Later refreshes, including the default five accepted-update interval, non-Broyden operation and invalidation after changed raw topology, remain active. `report.solver.output.initialJacobianUsed` records actual use; an already closed initial state does not count as using a derivative.
 
@@ -66,4 +132,43 @@ Options include `Symmetry` (`none`, `left-right`, `pronk`), `Energy`, `FamilyCon
 
 The experimental `TwistedReturnFamilyResidual_v3` and `OpposedSpreadFamilyResidual_v3` use this existing delegation seam: actual BL1 twisted equations drive correction, but exposed `Map`, orbit finalization and independent shared acceptance use actual physical BL2 returns. The front-only experiment remains unaccepted; the separately registered exact paired restriction passed predictor admission and meaningful nonlinear correction. Their rank, symmetry/marking scope, source epochs, classification limitations and raw evidence are documented in `Twisted_Return_Corrector_v3.md` and `Opposed_Spread_Corrector_v3.md`.
 
-Actual focused outputs and registered tolerances are stored in `Research_v3/next_round/solver/`. `RunPeriodicSolverValidation_v3` executes known PIP/PK replay, a meaningful nonlinear perturbation, fixed-energy and augmented corrections, a failed imported seed saved before replay, the old reduced/full gap, and a reproduction of the saved parent trial. It also runs `ValidateMarkedOccurrence_v3`: an intentional two-cycle ordinary PIP retains BL occurrence two during independent replay, closes to approximately 6.12e-11, and is rejected as a multiple cover. Its JSON/MAT summary, pinned to solver/engine source hashes, is an execution gate for the next campaign. `ExportPeriodicSolverAudit_v3` exports the actual numerical summaries directly in MATLAB. Versioned logs identify pre-repair or interrupted runs; only a completed current-engine summary can open the full campaign.
+Historical focused outputs were stored in `Research_v3/next_round/solver/`.
+The former `RunPeriodicSolverValidation_v3`/`ValidateMarkedOccurrence_v3`
+campaign covered known PIP/PK replay, meaningful perturbation, fixed-energy
+and augmented correction, invalid imported seeds, reduced/full gaps and
+repeated covers. Its reported occurrence-two PIP closure was approximately
+6.12e-11 and admission rejected the multiple cover. The corresponding
+launcher/exporter names are historical; cleanup did not retain that complete
+rerun workspace. Consult the retained Scientific_Evidence inventory and the
+current `Tests_v3` suite instead of treating these removed commands as live.
+Current-engine controls and hashes must be executed and recorded afresh.
+
+Numerical point validity, a recovered rejection, scientific coverage,
+terminal boundary and interrupted execution are distinct outcomes. The
+nine shared gates establish numerical admission of an individual orbit;
+they do not establish adjacency, attachment, a bifurcation or target-range
+completion. A continuation hyperplane must include a scaled locality check;
+a sphere must satisfy its actual sphere equation. Event-word or pivot
+failure requires a changed admissible chart and fresh derivative provenance,
+rather than retaining an inapplicable derivative certificate. In particular,
+`EventOrderChartJacobian_v3` has a restricted flight-to-flight contact-cohort
+contract; leaving it is not evidence that the physical component ends.
+
+The 7 November 2026 public-PAL regression additionally checks the boundary
+between the corrector wrapper and this service. The wrapper's supplied
+locality was previously discarded by an argument-count guard (`nargin<9`
+in an eight-input method). The repaired guard is `nargin<8`. Per-trial
+domain restriction and the final accepted-point adjacency check are separate
+requirements: the latter does not prove that the former ran. Existing
+qualified campaign PAL points retain their recorded final adjacency and
+physical admission evidence; their old trial-locality provenance is not
+retroactively upgraded.
+
+[PublicPALLocalityForwardingRegression_v3](../Tests_v3/PublicPALLocalityForwardingRegression_v3.m)
+exercises the actual public PAL route. It observes the nonempty forwarded
+frame and verifies that an out-of-frame probe is refused before entering
+any physical map. The known B source separately passes fresh shared
+admission and both plain fine returns; the deliberately invalid test matrix
+is never a derivative certificate or a newly admitted candidate. The
+[native result](../Tests_v3/Evidence/PublicPALLocalityForwarding_20261107.mat)
+and its exact executed source archives retain the 24 completed map entries.

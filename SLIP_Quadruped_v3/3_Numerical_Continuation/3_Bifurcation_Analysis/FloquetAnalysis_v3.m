@@ -781,11 +781,17 @@ classdef FloquetAnalysis_v3
                 'physical_admissible',false,'energy_variation',Inf, ...
                 'primitive',struct(),'correction_settings',struct(),'replay_settings',struct(), ...
                 'effective_correction_ode',struct(),'effective_replay_ode',struct(), ...
-                'fresh_map_info',struct(),'failure',struct());
+                'fresh_map_info',struct(),'failure',struct(), ...
+                'run_context_identity','','run_context_snapshot',struct());
             if ~isa(map,'PoincareMap_v3')||~isa(map.System,'Quadrupedal_Dynamics_v3')
                 audit.failure=struct('identifier','FloquetAnalysis_v3:PhysicalPeriodicAdmission', ...
                     'message','A physical production return is required for orbit stability; derivative diagnostics remain available.');
                 return;
+            end
+            runContext=map.RunContext;
+            if ~isempty(runContext)
+                audit.run_context_identity=runContext.Identity;
+                audit.run_context_snapshot=runContext.snapshot();
             end
             audit.applicable=true;correction=map.Simulator.Options;replay=correction;
             effectiveCorrection=obj.effectiveODE(correction);
@@ -805,12 +811,15 @@ classdef FloquetAnalysis_v3
                 return;
             end
             settings=struct('MaxReturnTime',map.MaxReturnTime,'MaxSectionCrossings',map.MaxSectionCrossings, ...
-                'MaxCycleEvents',map.MaxCycleEvents,'ArmTolerance',map.ArmTolerance,'InitialTime',map.InitialTime);
+                'MaxCycleEvents',map.MaxCycleEvents,'ArmTolerance',map.ArmTolerance,'InitialTime',map.InitialTime, ...
+                'RunContext',runContext);
             try
+                if ~isempty(runContext),runContext.check();end
                 fresh=PoincareMap_v3(map.System,map.Section,HybridSimulator_v3(replay),map.ReturnPolicy,settings);
                 problem=PeriodicOrbitResidual_v3(fresh,x);
                 [~,details]=problem.evaluateWithInfo(problem.packState(x),p,q);
                 info=details.map_info;audit.fresh_map_info=info;
+                if ~isempty(runContext),audit.run_context_snapshot=runContext.snapshot();end
                 delta=details.next_state-x;delta(map.System.Schema.TranslationIndex)=0;
                 audit.closure_residual=norm(delta,inf);
                 audit.section_consistent=abs(map.Section.value(x,p))<=obj.FixedPointClosureTolerance;
@@ -828,6 +837,7 @@ classdef FloquetAnalysis_v3
                 orbit=problem.createOrbit(problem.packState(x),p,q,details);
                 data=HybridCycleData_v3.unpack(orbit);energy=nan(size(data.time));
                 for k=1:numel(data.time)
+                    if ~isempty(runContext)&&mod(k-1,256)==0,runContext.check();end
                     state=data.state(k,:).';mode=data.mode(k,:).';
                     [energy(k),physical]=QuadrupedEnergy_v3.evaluate(state,mode,p);
                     map.System.assertAdmissible(state,mode,p);
@@ -835,7 +845,9 @@ classdef FloquetAnalysis_v3
                         &&physical.physical_mode_report.maximum_constraint_residual<=obj.FixedPointClosureTolerance;
                 end
                 audit.energy_variation=max(abs(energy-energy(1)));
+                if ~isempty(runContext),runContext.check();end
                 audit.primitive=PrimitiveCycleCheck_v3(orbit);
+                if ~isempty(runContext),runContext.check();end
                 primitivePassed=~obj.RequirePrimitive||audit.primitive.status=="primitive_within_checked_bound";
                 audit.passed=audit.section_consistent&&audit.mode_closed&&audit.occurrence_consistent ...
                     &&audit.physical_admissible&&all(isfinite(energy)) ...
@@ -843,6 +855,7 @@ classdef FloquetAnalysis_v3
             catch exception
                 audit.failure=struct('identifier',exception.identifier,'message',exception.message);
             end
+            if ~isempty(runContext),audit.run_context_snapshot=runContext.snapshot();end
         end
 
         function effective=effectiveODE(~,settings)

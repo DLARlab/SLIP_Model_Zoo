@@ -101,8 +101,9 @@ the four explicit classes in `1_Dynamic_Frameworks/Adapters_v3/`.
 [`QuadrupedalExample_v3.m`](../4_Solution_Management/Examples_v3/QuadrupedalExample_v3.m) performs
 the executable workflow.
 
-1. `resolveFixture` loads one saved v2 branch point as an initial guess.
-2. `LegacyStateAdapter_v3.toV3Unknown` applies the exact old-to-new state
+1. `resolveFixture` loads one saved native point or explicit legacy point as
+   an initial guess.
+2. For a legacy point, `LegacyStateAdapter_v3.toV3Unknown` applies the exact old-to-new state
    permutation. `LegacyParameterAdapter_v3.toV3` applies either `v2-exact` or
    `semantic-rsla`; `LegacyModeAdapter_v3.toV3` converts the contact order.
 3. `QuadrupedSchema_v3.shared` provides every index and name.
@@ -110,9 +111,21 @@ the executable workflow.
    `HybridSimulator_v3`, the downward apex `PoincareSection_v3`, an explicit
    `EventCycleReturnPolicy_v3`, `SectionModeResolver_v3`,
    `PoincareMap_v3`, and `PeriodicOrbitResidual_v3`.
-5. `RootSolver_v3.solve` optionally corrects the 13 continuous coordinates.
-6. `PeriodicOrbitResidual_v3.createOrbit` packages the accepted execution in
-   `HybridOrbit_v3`; optional stability calls `FloquetAnalysis_v3.analyze`.
+5. With `Refine=true`, `PeriodicSolutionSolver_v3` corrects the standard
+   fixed-energy physical chart, caps root acceptance at 1e-10, independently
+   replays the candidate and applies all nine admission gates. The original
+   event-cycle return remains the default; an explicitly supplied complete
+   `ReturnPolicy` object preserves another intended marked return.
+6. The shared service returns the admitted `HybridOrbit_v3`. The 13-coordinate
+   seed/residual fields and `framework.residual` remain compatibility
+   diagnostics. `Refine=false` performs replay only: its converged, recovered
+   and independently-admitted flags are false. Optional stability calls
+   `FloquetAnalysis_v3.analyze` without upgrading diagnostic replay to admission.
+
+`QuadrupedalContinuationStudy_v3` keeps its anonymous reduced residuals in
+explicit algebraic diagnostic mode. Its accepted numerical roots and
+historically named output file do not establish independent physical
+admission; use the reusable shared-service workflow for production points.
 
 `InitialUnknownPerturbation` exists for regression and solver studies. It
 allows a converted fixture to be deliberately moved off its root so that a

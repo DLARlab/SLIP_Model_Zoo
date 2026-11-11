@@ -1,0 +1,37 @@
+{
+  "schema": "P1-selected-storage-README-clarification-v1",
+  "created_utc": "2026-11-08T21:57:33.063875+00:00",
+  "authorization": "Root explicitly approved this plain README note after the native seal closed.",
+  "native_seal_owner": "BG1BE1-36h-060fb6f9-287f-4bcd-ba45-0f614db291ec",
+  "native_seal": {
+    "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Bounding_Partial_20261108/selected_storage_audit.mat",
+    "sha256": "ffd14dedfabd22d293f3cc330818afad8a90afe1ece5f9c37e2f546b75cc737d",
+    "bytes": 27989
+  },
+  "storage_contract": {
+    "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Bounding_Partial_20261108/selected_storage_contract.mat",
+    "sha256": "4850145293edf4774ff0793451e53fe703fdca2b222913dd7080bde1145aab6b",
+    "bytes": 2849
+  },
+  "selected_proof": {
+    "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Bounding_Partial_20261108/qualification_selected.mat",
+    "sha256": "5fbb2bb70f19d1b9140ed02246d034f2a2d81a7a6cbfada3ed01d3f03035b62c",
+    "bytes": 9723738
+  },
+  "README_before": {
+    "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/README.md",
+    "sha256": "87c5d50e2d305a599c47c995005d5a6116a7c135a09e6667fccefbc08e5f8ff8",
+    "bytes": 5825
+  },
+  "README_after": {
+    "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/README.md",
+    "sha256": "ece9060ed1637465bc3ebe6d975006c12d4439618ff52f7d6e97ed11012f1d01",
+    "bytes": 6319
+  },
+  "added_paragraph": "The selected proof uses a separately approved 10 MiB storage allocation. Its inner 8 MiB limit and `candidate_only` flag record the earlier candidate stage; the current [storage contract](Bifurcation_Audits/Native_Bounding_Partial_20261108/selected_storage_contract.mat) and [seal](Bifurcation_Audits/Native_Bounding_Partial_20261108/selected_storage_audit.mat) apply to this byte-identical 9,723,738-byte file. This storage update preserves native dataset bytes and all admission thresholds.",
+  "all_preexisting_README_text_preserved": true,
+  "performed_after_native_owner_closed": true,
+  "new_model_points": 0,
+  "new_maps": 0,
+  "new_ODE": 0
+}

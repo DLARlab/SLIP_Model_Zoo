@@ -1,0 +1,51 @@
+{
+  "schema": "retained-byte-tree-adoption-index-v1",
+  "corpora": [
+    {
+      "schema": "adopted-exact-original-container-byte-tree-v1",
+      "created_utc": "2026-11-10T12:09:11Z",
+      "archive_id": "d01",
+      "manifest_sha256": "be96067ee08aef6192d16eb3534df8d8aa37d19df5586ad77a3fa1f2e5aae3f9",
+      "original_count": 617,
+      "original_bytes": 636310092,
+      "archive_bytes": 462349332,
+      "all_durable_part_and_manifest_bytes_verified": true,
+      "actual_MATLAB_byte_audit": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tree-d-pilot002/byte-audit.mat",
+        "bytes": 175346,
+        "sha256": "354ebf692c5f52cae842906bf17de6cc473727b62bee83e96a41d81d78c06f7c"
+      },
+      "actual_MATLAB_audit_closed": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_754c8da1-a51c-4acc-9c50-8f6ffd0ced48.mat",
+        "bytes": 27888,
+        "sha256": "e7265b8565c3aa3cf95bd1fda693b374940f33f94df120ea560a833c51ae7d3b"
+      },
+      "original_files_retired": 0,
+      "scientific_values_rewritten": false,
+      "current_branch_solution_files_changed": false
+    },
+    {
+      "schema": "adopted-exact-original-container-byte-tree-v1",
+      "created_utc": "2026-11-10T12:09:12Z",
+      "archive_id": "c01",
+      "manifest_sha256": "3794bacc7be9b8464696a51c6b5b43c33014e4c18fead44f2966f2a8ea35c967",
+      "original_count": 137,
+      "original_bytes": 416147766,
+      "archive_bytes": 376302424,
+      "all_durable_part_and_manifest_bytes_verified": true,
+      "actual_MATLAB_byte_audit": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/tree-c1-pilot002/byte-audit.mat",
+        "bytes": 41906,
+        "sha256": "3354289631bce6565144f6225191daf0c22ed429941e6193c675aec44293161f"
+      },
+      "actual_MATLAB_audit_closed": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_19f09f49-dd92-4ffe-8191-30aab141f751.mat",
+        "bytes": 27896,
+        "sha256": "c2f96d17e188453b76fcfbe576eff95d3192ac421bad4eec2dc776920eefb2ab"
+      },
+      "original_files_retired": 0,
+      "scientific_values_rewritten": false,
+      "current_branch_solution_files_changed": false
+    }
+  ]
+}

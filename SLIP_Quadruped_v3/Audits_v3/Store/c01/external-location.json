@@ -1,0 +1,326 @@
+{
+  "schema": "persistent-external-C1-location-v2",
+  "utc": "2026-11-10T14:38:01Z",
+  "external_directory": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01",
+  "historical_temporary_directory": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank",
+  "archive_payload_count": 8,
+  "archive_payload_bytes": 376302424,
+  "all16_original_file_bytes_SHA256_inodes_and_mtimes_preserved": true,
+  "no_original_data_unlinked": true,
+  "repository_git_mutated": false,
+  "previous_repository_locator": {
+    "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/previous-repository-location.json",
+    "bytes": 9092,
+    "sha256": "fd51ef19b96daffad1e03cf545dca651d9d0edf148e9eff155ab452722997e54",
+    "device": 16777229,
+    "inode": 33658746,
+    "mtime_ns": 1794321481392546163
+  },
+  "exact_relocation_plan": {
+    "path": "/private/tmp/slip-c01-persistent-external-plan.json",
+    "bytes": 5082,
+    "sha256": "c8c33e62407e4f580fac54c746ea62aee9608013e6dad6148a5febd40f837fe5",
+    "device": 16777229,
+    "inode": 33658703,
+    "mtime_ns": 1794321471000608344
+  },
+  "rows": [
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/README.md",
+        "bytes": 1130,
+        "sha256": "362a2e8c996c5e8617a70046c5e19f2fa8a0c2b8072b4d756b2fd932eb10f0c1",
+        "device": 16777229,
+        "inode": 33646290,
+        "mtime_ns": 1794319102525588963
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/README.md",
+        "bytes": 1130,
+        "sha256": "362a2e8c996c5e8617a70046c5e19f2fa8a0c2b8072b4d756b2fd932eb10f0c1",
+        "device": 16777229,
+        "inode": 33646290,
+        "mtime_ns": 1794319102525588963
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/adoption.json",
+        "bytes": 38677,
+        "sha256": "29621ffaad8c1b4e0a0231e1d61bafb88e5b4d3f2a7e03e8e055e53871a5a340",
+        "device": 16777229,
+        "inode": 33646293,
+        "mtime_ns": 1794319102526568929
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/adoption.json",
+        "bytes": 38677,
+        "sha256": "29621ffaad8c1b4e0a0231e1d61bafb88e5b4d3f2a7e03e8e055e53871a5a340",
+        "device": 16777229,
+        "inode": 33646293,
+        "mtime_ns": 1794319102526568929
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/audit-closed.mat",
+        "bytes": 27896,
+        "sha256": "c2f96d17e188453b76fcfbe576eff95d3192ac421bad4eec2dc776920eefb2ab",
+        "device": 16777229,
+        "inode": 33646289,
+        "mtime_ns": 1794319102525215502
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/audit-closed.mat",
+        "bytes": 27896,
+        "sha256": "c2f96d17e188453b76fcfbe576eff95d3192ac421bad4eec2dc776920eefb2ab",
+        "device": 16777229,
+        "inode": 33646289,
+        "mtime_ns": 1794319102525215502
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/byte-audit.mat",
+        "bytes": 41906,
+        "sha256": "3354289631bce6565144f6225191daf0c22ed429941e6193c675aec44293161f",
+        "device": 16777229,
+        "inode": 33646291,
+        "mtime_ns": 1794319102525993925
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/byte-audit.mat",
+        "bytes": 41906,
+        "sha256": "3354289631bce6565144f6225191daf0c22ed429941e6193c675aec44293161f",
+        "device": 16777229,
+        "inode": 33646291,
+        "mtime_ns": 1794319102525993925
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/git-blob-coverage.json",
+        "bytes": 64218,
+        "sha256": "badf61a95816db55fa986d78defabb0dc947ac77284cfc0da1827b876c72d115",
+        "device": 16777229,
+        "inode": 33646294,
+        "mtime_ns": 1794319102527383144
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/git-blob-coverage.json",
+        "bytes": 64218,
+        "sha256": "badf61a95816db55fa986d78defabb0dc947ac77284cfc0da1827b876c72d115",
+        "device": 16777229,
+        "inode": 33646294,
+        "mtime_ns": 1794319102527383144
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/manifest.json",
+        "bytes": 28205,
+        "sha256": "3794bacc7be9b8464696a51c6b5b43c33014e4c18fead44f2966f2a8ea35c967",
+        "device": 16777229,
+        "inode": 33646292,
+        "mtime_ns": 1794319102526223635
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/manifest.json",
+        "bytes": 28205,
+        "sha256": "3794bacc7be9b8464696a51c6b5b43c33014e4c18fead44f2966f2a8ea35c967",
+        "device": 16777229,
+        "inode": 33646292,
+        "mtime_ns": 1794319102526223635
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/move-intent.json",
+        "bytes": 7468,
+        "sha256": "73065ac0b68e83ee44e16a7df59f94293296013ec77cce763544aa137127e304",
+        "device": 16777229,
+        "inode": 33646295,
+        "mtime_ns": 1794319102527669563
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/move-intent.json",
+        "bytes": 7468,
+        "sha256": "73065ac0b68e83ee44e16a7df59f94293296013ec77cce763544aa137127e304",
+        "device": 16777229,
+        "inode": 33646295,
+        "mtime_ns": 1794319102527669563
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/move-receipt.json",
+        "bytes": 9092,
+        "sha256": "fd51ef19b96daffad1e03cf545dca651d9d0edf148e9eff155ab452722997e54",
+        "device": 16777229,
+        "inode": 33646296,
+        "mtime_ns": 1794319102808016658
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/move-receipt.json",
+        "bytes": 9092,
+        "sha256": "fd51ef19b96daffad1e03cf545dca651d9d0edf148e9eff155ab452722997e54",
+        "device": 16777229,
+        "inode": 33646296,
+        "mtime_ns": 1794319102808016658
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/p01.bin",
+        "bytes": 50331648,
+        "sha256": "2aba88c6b2f765deacac37ec61e6c73ab1637dcaa8d9a01e45ed991784c8325f",
+        "device": 16777229,
+        "inode": 33635327,
+        "mtime_ns": 1794312551845763572
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/p01.bin",
+        "bytes": 50331648,
+        "sha256": "2aba88c6b2f765deacac37ec61e6c73ab1637dcaa8d9a01e45ed991784c8325f",
+        "device": 16777229,
+        "inode": 33635327,
+        "mtime_ns": 1794312551845763572
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/p02.bin",
+        "bytes": 50331648,
+        "sha256": "8440681cbb89baf323fc41858065bffb1ce5960306da8932959b2eda90164489",
+        "device": 16777229,
+        "inode": 33635328,
+        "mtime_ns": 1794312551895901558
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/p02.bin",
+        "bytes": 50331648,
+        "sha256": "8440681cbb89baf323fc41858065bffb1ce5960306da8932959b2eda90164489",
+        "device": 16777229,
+        "inode": 33635328,
+        "mtime_ns": 1794312551895901558
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/p03.bin",
+        "bytes": 50331648,
+        "sha256": "eac04dc3bbf59ede398db1315e0940080b19861e922fb6fa519ba1936f78d261",
+        "device": 16777229,
+        "inode": 33635333,
+        "mtime_ns": 1794312551941848540
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/p03.bin",
+        "bytes": 50331648,
+        "sha256": "eac04dc3bbf59ede398db1315e0940080b19861e922fb6fa519ba1936f78d261",
+        "device": 16777229,
+        "inode": 33635333,
+        "mtime_ns": 1794312551941848540
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/p04.bin",
+        "bytes": 50331648,
+        "sha256": "e50b973aa88fbc999981f52910159bef56d1d84e916e8a8bfa6e990ffa7fd7ee",
+        "device": 16777229,
+        "inode": 33635338,
+        "mtime_ns": 1794312552011305695
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/p04.bin",
+        "bytes": 50331648,
+        "sha256": "e50b973aa88fbc999981f52910159bef56d1d84e916e8a8bfa6e990ffa7fd7ee",
+        "device": 16777229,
+        "inode": 33635338,
+        "mtime_ns": 1794312552011305695
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/p05.bin",
+        "bytes": 50331648,
+        "sha256": "f2a8a86b6932f1df42c1a2a725f7d6391d6b97037123358b83f4abd1481a05b7",
+        "device": 16777229,
+        "inode": 33635341,
+        "mtime_ns": 1794312552066768428
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/p05.bin",
+        "bytes": 50331648,
+        "sha256": "f2a8a86b6932f1df42c1a2a725f7d6391d6b97037123358b83f4abd1481a05b7",
+        "device": 16777229,
+        "inode": 33635341,
+        "mtime_ns": 1794312552066768428
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/p06.bin",
+        "bytes": 50331648,
+        "sha256": "412737ff3d8726e59721a72624fe16f412e373a4a3971faef9c9e1ddf4579a7e",
+        "device": 16777229,
+        "inode": 33635344,
+        "mtime_ns": 1794312552111045673
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/p06.bin",
+        "bytes": 50331648,
+        "sha256": "412737ff3d8726e59721a72624fe16f412e373a4a3971faef9c9e1ddf4579a7e",
+        "device": 16777229,
+        "inode": 33635344,
+        "mtime_ns": 1794312552111045673
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/p07.bin",
+        "bytes": 50331648,
+        "sha256": "450f02d6aa78a3426cd853c1ccef434f15e6528c19b4a667c8950bf7e685b60c",
+        "device": 16777229,
+        "inode": 33635347,
+        "mtime_ns": 1794312552155958122
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/p07.bin",
+        "bytes": 50331648,
+        "sha256": "450f02d6aa78a3426cd853c1ccef434f15e6528c19b4a667c8950bf7e685b60c",
+        "device": 16777229,
+        "inode": 33635347,
+        "mtime_ns": 1794312552155958122
+      }
+    },
+    {
+      "before": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/c01-bank/p08.bin",
+        "bytes": 23980888,
+        "sha256": "f15a6dcbc951f5514274d03fab10fc52d484df09a3af40f700938eec124edf75",
+        "device": 16777229,
+        "inode": 33635350,
+        "mtime_ns": 1794312552191443693
+      },
+      "after": {
+        "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/p08.bin",
+        "bytes": 23980888,
+        "sha256": "f15a6dcbc951f5514274d03fab10fc52d484df09a3af40f700938eec124edf75",
+        "device": 16777229,
+        "inode": 33635350,
+        "mtime_ns": 1794312552191443693
+      }
+    }
+  ],
+  "original_native_manifest": {
+    "path": "/Users/nanyoujiayu/Documents/SLIP_Model_Zoo_External/20261110/c01/manifest.json",
+    "bytes": 28205,
+    "sha256": "3794bacc7be9b8464696a51c6b5b43c33014e4c18fead44f2966f2a8ea35c967",
+    "device": 16777229,
+    "inode": 33646292,
+    "mtime_ns": 1794319102526223635
+  },
+  "automatic_Git_restore_implemented": false
+}

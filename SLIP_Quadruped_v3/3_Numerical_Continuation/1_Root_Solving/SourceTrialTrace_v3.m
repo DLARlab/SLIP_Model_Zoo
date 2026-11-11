@@ -3,6 +3,12 @@ function report=SourceTrialTrace_v3(seed,options)
 % The completed physical trajectory and rejected raw segment are separate.
 % This diagnostic never supplies a substitute periodic residual or orbit.
     if nargin<2,options=struct();end
+    context=member(options,{'RunContext'},[]);
+    if ~isempty(context)
+        assert(isa(context,'NumericalRunContext_v3')&&isscalar(context), ...
+            'SourceTrialTrace_v3:RunContext','Expected one existing shared run-context handle.');
+        context.check();
+    end
     root=V3Root_v3(mfilename('fullpath'));
     oldPath=path;cleanup=onCleanup(@()path(oldPath)); %#ok<NASGU>
     folders={'Schema_v3','Dynamics_v3','Simulation_v3','Orbit_v3'};
@@ -15,12 +21,22 @@ function report=SourceTrialTrace_v3(seed,options)
     horizon=member(options,{'Horizon'},max(1,1.1*member(seed,{'legacy_period','period'},1)));
     integration=member(options,{'Integration'},struct('RelTol',1e-10,'AbsTol',1e-12));
     integration.FailurePolicy='return';
+    priorOutput=[];
+    if ~isempty(context)
+        ode=member(integration,{'ODEOptions'},odeset());priorOutput=odeget(ode,'OutputFcn',[]);
+        integration.ODEOptions=odeset(ode,'OutputFcn', ...
+            @(t,y,flag)NumericalRunContext_v3.outputCheck(context,priorOutput,t,y,flag));
+    end
     system=Quadrupedal_Dynamics_v3();simulator=HybridSimulator_v3(integration);
-    [trajectory,execution]=simulator.simulate(system,x,q,p,[0,horizon]);
-    report=struct('schema_version','source-trial-trace-v3-1', ...
+    if ~isempty(context),context.check();end
+    resourceCheck=[];if ~isempty(context),resourceCheck=@()context.check();end
+    [trajectory,execution]=simulator.simulate(system,x,q,p,[0,horizon],struct(),[],resourceCheck);
+    effectiveSettings=simulator.Options;
+    if ~isempty(context),effectiveSettings.ODEOptions=odeset(effectiveSettings.ODEOptions,'OutputFcn',priorOutput);end
+    report=struct('schema_version','source-trial-trace-v3-2', ...
         'diagnostic_only',true,'accepted_periodic_solution',false, ...
         'initial_state',x,'initial_mode',q,'physical_parameter',p, ...
-        'effective_integration_settings',simulator.Options, ...
+        'effective_integration_settings',effectiveSettings, ...
         'horizon',horizon,'trajectory',trajectory,'execution',execution, ...
         'scheduled_events',member(seed,{'scheduled_events_diagnostic_only','scheduled_events'},struct([])), ...
         'first_physical_failure',struct(),'first_event_discrepancy',struct(), ...
@@ -40,7 +56,17 @@ function report=SourceTrialTrace_v3(seed,options)
         'mode',[],'guard_values',[],'guard_directions',[], ...
         'guard_derivatives',[],'guard_enabled',[],'physical_admissibility',struct(), ...
         'axial_forces',[],'energy',NaN,'diagnostic_error',''),numel(time),1);
+    completed=0;budgetInterrupted=false;
     for k=1:numel(time)
+        if ~isempty(context)
+            try,context.check();catch exception
+                if ~strcmp(exception.identifier,'NumericalRunContext_v3:Deadline'),rethrow(exception);end
+                budgetInterrupted=true;
+                report.diagnostic_interruption=struct('identifier',exception.identifier, ...
+                    'message',exception.message,'scope','Shared deadline observed after propagation or before the next sample audit.');
+                break
+            end
+        end
         state=states(k,:).';mode=modes(k,:).';
         evidence(k).time=time(k);evidence(k).source=sampleSource{k};
         evidence(k).state=state;evidence(k).mode=mode;
@@ -67,8 +93,17 @@ function report=SourceTrialTrace_v3(seed,options)
         catch exception
             evidence(k).diagnostic_error=sprintf('%s: %s',exception.identifier,exception.message);
         end
+        completed=k;
     end
-    report.sample_diagnostics=evidence;
+    report.sample_diagnostics=evidence(1:completed);
+    report.diagnostic_completed=~budgetInterrupted;
+    report.diagnostic_status='completed';if budgetInterrupted,report.diagnostic_status='budget_interrupted';end
+    if ~isempty(context)
+        report.run_context=context.snapshot();
+        report.shared_deadline_instrumentation=struct('installed',true, ...
+            'run_context_identity',context.Identity,'check_scope','Each accepted ODE step and each sample-audit iteration', ...
+            'output_hook_scope','Reported OutputFcn is the original user hook; the live wrapper is omitted.');
+    end
     actual=struct('type',{},'time',{});
     for k=1:numel(trajectory.event_history)
         event=trajectory.event_history(k);

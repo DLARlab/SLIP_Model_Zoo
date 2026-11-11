@@ -14,7 +14,8 @@ physical continuation edge. Their order chooses the initial direction.
 Imported nearby points and numerical meeting relations do not establish that
 edge. Inputs use indexed native schema2 or Essential schema4 branch files;
 the published `Research_v3/C1/Results/Partial_Components` folder supplies
-schema4 files. `WorkingCore29` files use the separate result-viewing reader
+schema4 files. The current P1 `C1_B1graph_10_20_2.mat` is also a direct source.
+`WorkingCore29` files use the separate result-viewing reader
 `LoadC1WorkingSolutionCore29_v3` and are not direct inputs to this function.
 
 ```matlab
@@ -54,10 +55,59 @@ On a new segment, saved historical gates alone are insufficient. Intake
 evaluates both literal seeds under the current model through the shared PSS.
 Its new coupled problem selects `E = energy(raw_state,q,p)` and allows at most
 one Newton iteration; any change to the raw state, modes or parameters
-refuses intake. Fresh period and stride are checked separately against the
+refuses intake. This fixed-state problem uses unit coordinate scaling so
+that even a zero-iteration scale/unscale roundtrip preserves every state
+bit. The ordinary continuation corrector retains its existing scaling.
+Fresh period and stride are checked separately against the
 saved values. This does not recreate historical energy coordinates or
 requalify the old edge. A refused source is not evidence of a physical
 endpoint or absence of a branch.
+
+The source classifier must use the exact current `GaitSemanticTable_v3`
+contract or the explicitly supported historical v3.5 contract. An unknown
+version, uncertain flight count or multiple-flight source refuses. Historical
+classification is input evidence; new intake and new corrected points use
+the current shared service.
+
+## Shared invocation ownership
+
+Pass `options.RunContext` when a caller already owns a
+`NumericalRunContext_v3`. The entrypoint passes the same handle through source
+intake, map and BL lookahead, Root, and independent PSS replay. Its local
+clocks are clipped to the owner's remaining time. It does not reset that
+deadline. Without this option, one context is created for the call.
+
+Named `PointCheck` and `StopCheck` adapters can declare a fourth argument:
+
+```matlab
+function [passed,plainProof] = myCheck(orbit,report,limit,runContext)
+    % Pass runContext to every additional map or native replay service.
+    % Return plain facts, never the live context/map in plainProof.
+end
+```
+
+Four required arguments followed by `varargin` also receive the context.
+Legacy three-argument adapters keep their plain clock interface; adapters
+that start maps must use the context-aware form. Predictor adapters receive
+the same handle in `options.RunContext`. The generic nine-gate path does not
+automatically add two fine profiles: use the public
+`PeriodicOrbitFineReplay_v3` explicitly when that qualification is required.
+
+Checkpoints retain snapshots and the current-call `run_context_delta`, not a
+live owner. A resumed call may use a new context with the same numerical
+configuration. A recovered known return retains its original owner and
+timeliness; work performed during resume belongs to the new owner. An
+unknown prepared call remains held. Numerical method/source changes require
+a new segment, rather than silently migrating an old checkpoint.
+
+The native control at
+[`Core_Audits/Reusable_Continuation_Resume_20261109`](../Research_v3/PKBounding/Core_Audits/Reusable_Continuation_Resume_20261109/README.md)
+exercised the current published bounding pair. It completed 87 maps before a
+deliberate post-return interruption, then six fine-replay maps under a new
+owner with zero repeated PSS calls. Both sources and the new point passed
+fresh nine-gate admission and both fine profiles. Its portable three-point
+native file contains only the new edge `2 -> 3`; the imported source pair
+remains nonedge data. This control is not historical target coverage.
 
 ## Mathematical scope
 

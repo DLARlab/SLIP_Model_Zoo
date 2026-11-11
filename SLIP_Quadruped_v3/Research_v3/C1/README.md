@@ -1,5 +1,15 @@
 # C1 results and reusable continuation
 
+Historical audit containers are held externally in the exact-byte
+[`c01` bank](../../Audits_v3/Store/c01/README.md), indexed by their original
+relative paths and SHA-256 values. Its native restoration audit compared all
+137 original files. Its eight archive parts now live outside the repository
+under the explicit 2.2 GB retention decision; the bank README gives the
+external and pinned Git-blob locators. The final PK report remains directly readable below.
+Use `ResolveRetainedTreeArtifact_v3` with the bank manifest and a short external
+cache to read another historical audit. Current compact component files and
+their public solution readers remain directly available.
+
 The current PK result contains two known numerical components: the long family
 (621 stored occurrences) and short family (524). Their typed graph contains
 1,042 physical continuation edges, 96 exact-record relations and 13 finite
@@ -65,8 +75,12 @@ correction, original all-nine admission, physical capture, persistence and
 resume. Select an appropriate supported chart and admitted directed pair;
 a branch filename or a P1 template does not supply that evidence.
 
-H means hind-leg spread with synchronized fore legs. F means fore-leg spread
-with synchronized hind legs. Root correction uses root-newton only. The
+Historical H means hind-leg spread with synchronized fore legs, and historical
+F means fore-leg spread with synchronized hind legs. The November 6 requested
+native convention names the synchronized pair: H is hind-only synchronized,
+and F is fore-only synchronized. Saved labels retain provenance; the explicit
+crosswalk is historical H to current F and historical F to current H.
+This retained component experiment used root-newton only. The
 marked-apex stop is strictly below half the resting leg length.
 
 ## Retention

@@ -1,0 +1,66 @@
+{
+  "schema": "Ruby-USTAR-XZ-split-exact-byte-snapshot-build-v2",
+  "utc": "2026-11-10T15:28:56Z",
+  "source_count": 131,
+  "snapshot_member_count": 132,
+  "original_named_bytes": 169727070,
+  "compressed_whole_candidate": {
+    "path": "/private/tmp/slip-d04-core-bank001/archive.xz.candidate",
+    "bytes": 5015224,
+    "sha256": "5e2d6c4d0e765f24d2bcbee2c46fc222f8ccd2816a4125e8be1865aa61e5faf7",
+    "device": 16777229,
+    "inode": 33669646,
+    "mtime": 1794324536.2293735
+  },
+  "parts": [
+    {
+      "path": "/private/tmp/slip-d04-core-bank001/p01.bin",
+      "bytes": 5015224,
+      "sha256": "5e2d6c4d0e765f24d2bcbee2c46fc222f8ccd2816a4125e8be1865aa61e5faf7",
+      "device": 16777229,
+      "inode": 33669664,
+      "mtime": 1794324536.9294546
+    }
+  ],
+  "maximum_part_bytes": 50331648,
+  "maximum_compressed_bytes": 131072000,
+  "maximum_total_bank_and_native_metadata_bytes": 136314880,
+  "actual_total_accounting_still_required": true,
+  "manifest": {
+    "path": "/private/tmp/slip-d04-core-bank001/manifest.json",
+    "bytes": 22050,
+    "sha256": "f03d008f2ab391f0ff1b7c93d269679954c356251c73ba35f67bceda7929fd20",
+    "device": 16777229,
+    "inode": 33669665,
+    "mtime": 1794324536.9378133
+  },
+  "source_map": {
+    "path": "/private/tmp/slip-d04-core-bank001/source-map.json",
+    "bytes": 108698,
+    "sha256": "9f9c33362f9c0d0c1fead3e14406fcd9d92790b3144c0a029d8485f8a4832fcc",
+    "device": 16777229,
+    "inode": 33669644,
+    "mtime": 1794324522.683263
+  },
+  "ruby_TarReader_independent_exact_SHA_passed": true,
+  "all_original_source_guards_unchanged": true,
+  "scientific_payloads_decoded": 0,
+  "Native_restore_audit_still_required": true,
+  "xz_executable": {
+    "path": "/opt/anaconda3/bin/xz",
+    "bytes": 130304,
+    "sha256": "09a7be0cbf3f1af31115b70c7db73007eb9d12ae10939181b991b3756ed1eb38",
+    "device": 16777229,
+    "inode": 786323,
+    "mtime": 1714510992.2268324
+  },
+  "git_modified": false,
+  "builder_source": {
+    "path": "/private/tmp/build_d04_exact_byte_bank.rb",
+    "bytes": 10946,
+    "sha256": "0cbb4e133bc9894b122439bb8421fef987b25628fb9c1db2e7d51e89e5ae539f",
+    "device": 16777229,
+    "inode": 33668431,
+    "mtime": 1794324175.338626
+  }
+}

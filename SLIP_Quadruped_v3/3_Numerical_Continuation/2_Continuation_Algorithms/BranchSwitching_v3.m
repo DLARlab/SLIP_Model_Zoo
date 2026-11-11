@@ -31,6 +31,12 @@ classdef BranchSwitching_v3
         RequireTopologyMetadata = true
         RootSolver = []
         ParentBranchDistanceFunction = []
+        UsePeriodicSolutionSolver = true
+        ServiceOptions = struct()
+        RequireParentFamilyDistance = true
+        Scale = []
+        MaximumPredictorCorrectionFactor = 1.5
+        MaximumAdjacentDistanceFactor = 2
     end
 
     methods
@@ -73,6 +79,14 @@ classdef BranchSwitching_v3
             %SWITCHUNITMULTIPLIER Correct both signed local predictors.
             epsilon = obj.optionalAmplitude(varargin{:});
             result = obj.emptySwitchResult('unit_multiplier');
+            result.parentDeflationRequested=obj.EnableDeflation;
+            if obj.UsePeriodicSolutionSolver&&obj.EnableDeflation
+                result.classification='switch_rejected';
+                result.message=['Physical switching does not apply algebraic deflation. ', ...
+                    'Use the signed selector and matched parent-family distance, ', ...
+                    'or explicitly select algebraic diagnostics for deflation.'];
+                return
+            end
             [eligible, reason, multiplier] = ...
                 obj.criticalEligibleForMultiplier(critical, +1, ...
                     'unit-multiplier');
@@ -108,6 +122,13 @@ classdef BranchSwitching_v3
             %SWITCHPERIODDOUBLING Correct P_C^2(u,mu)-u from both sides.
             epsilon = obj.optionalAmplitude(varargin{:});
             result = obj.emptySwitchResult('period_doubling');
+            if obj.UsePeriodicSolutionSolver
+                result.classification='switch_rejected';
+                result.message=['A callback for P^2 has no physical orbit lift for independent admission. ', ...
+                    'Supply a physical doubled-return residual to the shared continuation service; ', ...
+                    'UsePeriodicSolutionSolver=false explicitly selects algebraic diagnostics.'];
+                return
+            end
             [eligible, reason, multiplier] = ...
                 obj.criticalEligibleForMultiplier(critical, -1, ...
                     'period-doubling');
@@ -231,6 +252,9 @@ classdef BranchSwitching_v3
                 continuation = PseudoArclengthContinuation_v3();
             end
             continuation.ActiveParameterIndex = obj.ActiveParameterIndex;
+            continuation.UsePeriodicSolutionSolver=obj.UsePeriodicSolutionSolver;
+            continuation.ServiceOptions=obj.ServiceOptions;
+            continuation.ParentBranchDistanceFunction=obj.ParentBranchDistanceFunction;
             branch = continuation.run(residual, solution.state, ...
                 solution.parameter, solution.mode);
             branch.branchSwitch = obj.branchProvenance(solution);
@@ -245,6 +269,7 @@ classdef BranchSwitching_v3
                 continuation = PseudoArclengthContinuation_v3();
             end
             continuation.ActiveParameterIndex = obj.ActiveParameterIndex;
+            continuation.UsePeriodicSolutionSolver=obj.UsePeriodicSolutionSolver;
             doubled = @(u, p, q, varargin) ...
                 obj.doubledResidual(mapFunction, u, p, q, varargin{:});
             branch = continuation.run(doubled, solution.state, ...
@@ -298,16 +323,41 @@ classdef BranchSwitching_v3
                 value = [factor .* f(:); arc];
             end
 
-            [z, solveInfo] = obj.solveCorrector(@augmented, zPredict);
+            if obj.UsePeriodicSolutionSolver
+                scale=obj.Scale(:);if isempty(scale),scale=1+abs(zStar);end
+                if isscalar(scale),scale=repmat(scale,numel(zStar),1);end
+                if numel(scale)~=numel(zStar)||any(~isfinite(scale)|scale<=0)
+                    error('BranchSwitching_v3:Scale','Register a finite positive scale in [u;mu].');
+                end
+                ds=norm((zPredict-zStar)./scale);
+                locality=struct('predictor',zPredict,'base',zStar,'scale',scale, ...
+                    'predictor_radius',obj.MaximumPredictorCorrectionFactor*ds, ...
+                    'base_radius',obj.MaximumAdjacentDistanceFactor*ds);
+                constraint=struct('reference',zStar,'normal',direction,'target',epsilon);
+                [z,solveInfo]=PhysicalContinuationCorrection_v3(residual,zPredict,pStar,mode, ...
+                    obj.RootSolver,obj.ActiveParameterIndex,constraint,obj.ServiceOptions,locality);
+            else
+                [z, solveInfo] = obj.solveCorrector(@augmented, zPredict);
+                solveInfo.independently_admitted=false;
+            end
             u = z(1:n);
             p = pStar;
             p(obj.ActiveParameterIndex) = z(end);
-            [f, info] = obj.evaluateCallback(residual, u, p, mode);
+            try
+                [f,info]=obj.evaluateCallback(residual,u,p,mode);
+            catch exception
+                f=Inf(n,1);info=struct('success',false,'valid',false, ...
+                    'errorIdentifier',exception.identifier,'message',exception.message);
+            end
             attempt = obj.assessAttempt(critical, predictor, solveInfo, ...
                 u, p, mode, f, info, z, zStar);
             attempt.correctorEquation = 'periodic-residual-plus-local-pseudo-arclength';
             attempt.branchSeparationConstraint = direction' * (z - zStar);
             attempt.targetBranchSeparation = epsilon;
+            if abs(attempt.branchSeparationConstraint-epsilon)>1e-8
+                attempt.accepted=false;attempt.failureReasons{end+1}='signed selector failed';
+                attempt.message=obj.attemptMessage(attempt);
+            end
         end
 
         function attempt = correctPeriodTwoPredictor(obj, mapFunction, ...
@@ -431,6 +481,13 @@ classdef BranchSwitching_v3
                     {'topologyCompatible', 'topology_compatible'});
             attempt.evaluationInfo = info;
             reasons = {};
+            attempt.independentlyAdmitted=obj.member(solveInfo,'independently_admitted',false);
+            if obj.UsePeriodicSolutionSolver&&~attempt.independentlyAdmitted
+                reasons{end+1}='shared independent physical admission was absent or failed';
+            end
+            if obj.UsePeriodicSolutionSolver&&obj.RequireParentFamilyDistance&&isempty(obj.ParentBranchDistanceFunction)
+                reasons{end+1}='matched parent-family distance function is required; distance from one critical point is insufficient';
+            end
             if ~attempt.converged
                 reasons{end + 1} = 'nonlinear corrector did not converge';
             end
@@ -457,7 +514,7 @@ classdef BranchSwitching_v3
                 reasons{end + 1} = ... %#ok<AGROW>
                     'discrete mode closure was absent or failed';
             end
-            if obj.RequireTopologyMetadata && ...
+            if ~obj.UsePeriodicSolutionSolver && obj.RequireTopologyMetadata && ...
                     (~attempt.topologyRecorded || ...
                      ~attempt.topology.complete || ...
                      ~reliabilityEvidence || ...
@@ -483,7 +540,11 @@ classdef BranchSwitching_v3
             result.converged = result.accepted;
             result.acceptedSigns = [attempts(accepted).sign];
             result.derivativeModel = 'critical-null-vector-local-corrector';
-            result.parentDeflationEnabled = obj.EnableDeflation;
+            result.parentDeflationRequested=obj.EnableDeflation;
+            result.parentDeflationEnabled = obj.EnableDeflation&&~obj.UsePeriodicSolutionSolver;
+            result.mode='physical';if ~obj.UsePeriodicSolutionSolver,result.mode='algebraic';end
+            result.independently_admitted=obj.UsePeriodicSolutionSolver&&result.accepted;
+            result.scientific_attachment_established=false;
             if result.accepted
                 result.classification = [result.type, '_branch_switched'];
                 result.message = sprintf( ...
@@ -529,9 +590,13 @@ classdef BranchSwitching_v3
         end
 
         function [value, info] = evaluateCallback(~, callback, u, p, q)
+            if isobject(callback)&&ismethod(callback,'evaluateWithInfo')
+                [value,info]=callback.evaluateWithInfo(u,p,q);
+                return
+            end
             if ~isa(callback, 'function_handle')
                 error('BranchSwitching_v3:Callback', ...
-                    'Residual and map callbacks must be function handles.');
+                    'Provide a physical residual with evaluateWithInfo or a generic algebraic function handle.');
             end
             argumentCount = nargin(callback);
             if argumentCount == 1
@@ -1230,6 +1295,7 @@ classdef BranchSwitching_v3
                 'acceptedSigns', [], ...
                 'derivativeModel', '', ...
                 'parentDeflationEnabled', false, ...
+                'parentDeflationRequested', false, ...
                 'criticalMultiplier', NaN, ...
                 'requiredCriticalMultiplier', NaN, ...
                 'criticalMultiplierTolerance', NaN, ...
@@ -1243,6 +1309,7 @@ classdef BranchSwitching_v3
             attempt = struct( ...
                 'sign', NaN, ...
                 'accepted', false, ...
+                'independentlyAdmitted', false, ...
                 'converged', false, ...
                 'predictor', struct(), ...
                 'state', [], ...

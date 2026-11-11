@@ -6,6 +6,18 @@ LaTeX source carries the same propositions and bibliography; campaign evidence
 is reported separately. The research registration and model audit fix the
 contact law and domain before numerical conclusions are drawn.
 
+**Audit revision: 2026-11-10.** Definitions specify the research object;
+assumptions restrict a proposition's domain; displayed derivations establish
+conditional propositions; floating-point checks supply numerical evidence.
+An unverified hypothesis is explicitly open. Historical tests named below
+are provenance, not assertions that their runners survived cleanup. The
+[assumption ledger](Theorem_Assumption_Ledger_v3.md) records live code and
+the evidence needed to apply each result. A local proposition alone does not
+establish attachment or global velocity coverage. The resumed 7 November
+application below combines conditional derivative results with independently
+admitted physical samples; it keeps numerical attachment evidence separate
+from a branching theorem and from the still-open coverage objectives.
+
 ## Definition 1: the autonomous hybrid system
 
 For fixed p, the system is `(Q,{Dq},{fq},{Ge},{Re},eligibility,batch rule)`.
@@ -17,14 +29,97 @@ is the first ascending zero while it stands. Re changes only the affected
 angular rate, and the mode transition changes that leg's contact bit. Independent
 same-time leg resets are applied as one batch. A complete trajectory records
 continuous states on both event sides, modes, ordered clusters, and any
-auxiliary state essential to future execution. Production v3 has no schedule
-or additional history state. Single-valuedness, finite execution and regular
-geometry are assumptions on the local domain; grazing/Zeno is not covered.
+auxiliary state essential to future execution. Production v3 has no prescribed
+contact schedule. Its finite-tolerance detector does have explicit local
+guard-arming memory; the distinction from the ideal physical model is
+specified below. Single-valuedness, finite execution and regular geometry
+are assumptions on the local domain; grazing/Zeno is not covered.
 
 The default boundary convention is right-continuous: a section/contact
 coincidence processes the contact batch before recording the section. Resets
 need not be invertible. Thus local forward semiflows suffice for the orbit
 arguments; a globally invertible smooth flow is not assumed.
+
+### Domains, forward uniqueness and detector memory
+
+For the downward-leg chart let `h_i>0`, `cos(theta_i)>0`, and, in stance,
+`0<L_i=h_i/cos(theta_i)<=l0_i` and `dalpha_i=r_i`. Swing requires
+`g_i=h_i-l0_i*cos(theta_i)>=0`; stance has `g_i<=0`. Torso endpoints must
+remain above the ground. The exact domain uses these inequalities;
+`QuadrupedAdmissibility_v3` implements declared finite tolerances, positive
+minimum length, orientation and post-reset guard checks. A tolerated
+excursion is numerical policy, not a different force law. Trial ODE stages
+used to locate an event are not accepted path states.
+
+**Conditional proposition.** A unique finite forward execution exists on a
+given finite time interval if the mode ODEs are locally Lipschitz on regular
+geometry, the first eligible transverse root or admissible simultaneous batch
+is single-valued, every reset maps to a viable next domain with specified
+event-side ownership, and the resulting event sequence is finite. These
+conditions allow induction: solve the unique mode ODE to its first eligible
+root, apply the deterministic batch, then restart. A uniform positive lower
+bound on the time between distinct batches is one sufficient finiteness
+condition. Neither the software's restart cap nor its MaxTime proves
+absence of Zeno accumulation. Grazing, nonviable resets and competing
+incompatible batches require separate analysis.
+
+`EventDetector_v3` carries per-channel armed/reentry flags in
+`event-detector-arming-context-v1`. `prepareRestart` carries an unaffected
+channel only with a declared unchanged guard geometry; consumed/new channels
+must enter their required interior before rearming. `prepareContinuousRestart`
+preserves physical ownership through a section. These flags are indispensable
+to the implemented finite-tolerance continuation near a surface: `(z,q)` alone
+does not specify all possible restart results there. Contexts also bind the
+model collaborators, parameters, time/state/mode and detector options. Those
+bindings are identity checks, not extra mechanical coordinates. Contexts
+contain live handles and are ephemeral; serialize plain diagnostic flags and
+identities, never the live context.
+
+**Restricted memory-closure proposition.** On a section neighborhood where
+every enabled guard is farther than ArmingTolerance into its proper interior,
+all enabled flags are canonically armed. If the same regular section is
+reached after a cycle with the unchanged detector configuration, the flags
+that can affect subsequent physical events agree. Under this additional
+condition a state/mode return suffices for the execution-memory part of
+periodicity. This follows from the detector's interior-entry rule, and does
+not cover a section on/near a protected surface. Away from that condition,
+one must demonstrate closure of the relevant plain memory state or retain
+the qualification. Fresh-start replay determinism alone is not a general
+proof of memory closure for arbitrary restart contexts.
+
+### Infinitesimal swing-leg scaling
+
+**Modeling assumption and derivation.** Introduce a point leg mass
+`m_leg=epsilon*m` at `r_F=r_H+l0*(sin(theta),-cos(theta))`, with
+`theta=phi+alpha`, and physical relative-angle torsional stiffness
+`K_s=epsilon*m*k_s`. For bounded velocities and angles, the leg kinetic,
+gravity and torsional energies and their body reaction are all `O(epsilon)`.
+Divide the angular Euler--Lagrange equation by `epsilon*m`, then take
+`epsilon->0`. With nondimensional gravity one, this gives
+
+\[
+l_0^2(\ddot\phi+\ddot\alpha)+
+l_0\{a_{H,x}\cos\theta+(a_{H,y}+1)\sin\theta\}
++k_s(\alpha-\mathrm{rsla})=0.
+\]
+
+Since `a_H=(Fx-s*cos(phi)*dphi^2-s*sin(phi)*ddphi,
+Fy-1-s*sin(phi)*dphi^2+s*cos(phi)*ddphi)`, substitution yields
+
+\[
+\ddot\alpha=-\ddot\phi-
+\frac{F_x\cos\theta+F_y\sin\theta}{l_0}
+-\frac{s}{l_0}\ddot\phi\sin\alpha
++\frac{s}{l_0}\dot\phi^2\cos\alpha
+-\frac{k_s}{l_0^2}(\alpha-\mathrm{rsla}),
+\]
+
+exactly `ContinuousDynamics_v3.swingLegAcceleration`. Thus the stored `k_s`
+is stiffness per vanishing leg mass, not a finite physical spring energy
+added to the limiting body energy. Holding a nonzero physical K_s fixed
+while sending leg mass to zero would instead make the angular frequency
+diverge and would not give this limit. This derivation specifies the
+existing model; it does not authorize changing the principal parameters.
 
 ## Proposition 1: physical mode coordinates and energy
 
@@ -57,7 +152,8 @@ unchanged by a massless rate reset. For j=Inf, reduced energy instead obeys
 oscillator variables have no finite body energy contribution in this model.
 
 **Code.** `QuadrupedPhysicalChart_v3`, `QuadrupedEnergy_v3`, and
-`TestPhysicalChartEnergy_v3` implement and test these contracts. A chart lift
+`TestPhysicalChartEnergy_v3` are implementation/historical-test references;
+consult the live ledger for retained executable coverage. A chart lift
 does not establish force/clearance admissibility or event regularity.
 
 ## Definition 2: relative period, primitive period and marking
@@ -83,6 +179,78 @@ chart requires that this identity persist for nearby nonperiodic states;
 selection never minimizes a periodic residual. Multiple BL contacts require
 explicit occurrence marking. A fixed event-phase shooting gauge is a
 different object from a state-defined section.
+
+### First-apex and BL-marked return domains
+
+The return-selection rule is part of the map domain, even when the native
+flow, enabled guards, resets and physical parameters are identical. A trial
+can complete its first directional-apex return while the BL policy refuses
+the additional execution needed to establish the future touchdown mark.
+Such a refusal before Newton iteration does not, by itself, establish a
+physical endpoint or exclude a periodic solution selected by that mark.
+This observation does not identify the two maps on a neighborhood or remove
+any BL-policy requirement from final admission.
+
+The 8 November first-apex acquisition used an explicitly unadmitted coupled
+`[u4;E]` solve in the original registered D5 metric and predictor/base bounds
+`.08/.12`. The final state was then checked by the unchanged BL-marked
+nine-gate service, primitive-one check, complete BL mark and two independent
+plain fine returns. This establishes numerical pointwise agreement at that
+state; it is neither a neighborhood map-equality nor a C1/C2 claim. In owner
+`b606ac45-a310-47ae-a2cf-bfdc626a1da4`, all 88 actual map entries completed,
+and the admitted native PK point has `E=8.55180163522391`,
+`T=6.92859624986274`, `vx=2.209804486155554`,
+`y=6.110183701707304`, common `alpha=2.6546e-14` and
+`omega=2.079910931170597`. The two fine full-closure norms are
+`4.16556e-13` and `5.00933e-13`; their period differences are
+`7.19425e-14` and `9.76996e-15`. The earlier nominal BL-only attempts
+`987c76ee-6b0b-4d4f-b619-6448896f74be` and
+`653e86cd-a886-4403-839b-b8e544ddd2d0` remain unadmitted. The
+[source result](../Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/First_Apex_Harmonic_PK_Acquisition_001/candidate/result.mat)
+records this acquisition and its independent admission; it gives no B1
+coverage, ordinary source edge, new-basin identity or global continuation
+claim. Its temporary citation must be replaced by the accepted durable core
+authority before retiring that source.
+
+## Square periodic equations and the energy pivot
+
+Let u have d independent physical section coordinates and let P be the
+return selected for nearby nonperiodic trials. Write H for energy restricted
+through the physical lift. Choose a fixed pivot j with `H_{u_j}!=0` on the
+local chart. At prescribed E the square d-equation problem is
+
+\[
+F(u,E)=\big((P(u)-u)_{i\ne j},\ H(u)-E\big)=0.
+\]
+
+If H is preserved, `H(P(u))=H(u)`, and all other closure coordinates vanish,
+the initial and returned states can differ only in coordinate j. Local
+invertibility of H with respect to that coordinate forces this difference
+to vanish near the reference solution. This is an implicit-function argument
+on a neighborhood; a small reduced residual alone does not bound all full
+closure errors. The shared service checks every nongauge continuous
+component and contact mode after correction. The pivot must remain regular
+for a corrector; crossing its boundary requires a declared new chart.
+
+Free E and append one independent selector `c(u,E)=0`, giving d+1 unknowns
+and d+1 equations. A signed amplitude or pseudo-arclength hyperplane belongs
+inside that square solve. In scaled extended coordinates `w=(u,E)`,
+pseudo-arclength imposes a specified hyperplane; it does not imply an exact
+Euclidean distance from the preceding point. A sphere formulation instead
+eliminates E as H(u), keeps d-1 closure equations and adds the declared
+scaled sphere equation, as `SphereFamilyResidual_v3` does. Scaling, orientation
+and local trust/adjacency conditions are registered numerical choices;
+they establish neither physical acceptance nor ancestry by themselves.
+
+### Numerical primitive-cycle scope
+
+`PrimitiveCycleCheck_v3` checks integer covers through the declared MaxCover
+(default eight) and complete state/contact histories without leg permutation.
+The shared service additionally checks proper event-located apex recurrences
+in the selected return. A detected
+shorter closed cycle excludes a repeated cover. A passed finite search is
+numerical primitive identity within this return domain and bound, not a
+global theorem excluding every possible shorter period.
 
 ## Assumption A: regular itinerary neighborhood
 
@@ -161,6 +329,8 @@ are preserved. For unequal parameters this is at most a mapping between
 models, not a fixed-p symmetry. A pure fore/hind permutation is not assumed.
 Time reversal has not been proved: noninvertible rate projection at TD makes
 a global reversal inference invalid.
+The stated reflection reverses signed drift, so it does not automatically
+identify two families selected at positive forward flight-apex velocity.
 
 **Proof of solution transport.** Apply a valid symmetry to each continuous
 segment; equivariant fq satisfies the transformed ODE. Equivariant guards and
@@ -170,10 +340,24 @@ the transformed post-state. Induction gives the whole admissible solution.
 If a symmetry preserves a marked section and policy, uniqueness gives
 `P*A_g=A_g*P`. Otherwise use the phase-transport chart map J_g, defined by
 following the transformed solution to the corresponding marked occurrence.
-On overlap where that identity is unchanged, maps obey the corresponding
-conjugacy `P_g=J_g*P*J_g^{-1}`. Proving a coherent action on one chart requires
-consistent occurrence and phase composition; BL marking alone supplies no
-automatic global equivariance.
+Such a time-following map is not automatically invertible: resets can lose
+information and physical section dimensions can change. The conjugacy
+`P_g=J_g*P*J_g^{-1}` is permitted only after proving a differentiable local
+inverse on matching physical tangent spaces. Alternatively, the actual
+invertible system symmetry transports a section to its image directly;
+conjugacy then uses that symmetry, with the transformed mark and policy.
+Proving a coherent action on one chart additionally requires consistent
+occurrence and phase composition; BL marking supplies no automatic global
+equivariance.
+
+For two sections joined by differentiable forward maps A and B with
+consistent local return selection, `P_a=B o A` and `P_b=A o B`. At matching
+cycle points their derivatives are `DB*DA` and `DA*DB`. Their nonzero spectra
+agree with algebraic multiplicity, even for rectangular DA/DB; Sylvester's
+identity `det(I+t*DB*DA)=det(I+t*DA*DB)` proves this assertion. Zero eigenvalues
+and their multiplicities need not agree. This is spectral transport, not an
+invertible phase-coordinate change, and it proves neither conjugacy nor
+identical nonlinear branching structure across a dimension-changing reset.
 
 Define spatiotemporal isotropy on the translation-reduced complete orbit by
 `H={ (g,theta): g*zbar(t)=zbar(t+theta*T) for every t }`.
@@ -181,6 +365,43 @@ Pointwise spatial isotropy has theta zero; reversing symmetry is separate.
 Equal TD timings do not establish full-state isotropy. Report symmetry loss
 by subgroup inclusion up to conjugacy only after full-state/mode transport is
 verified. Maximal isotropy does not imply a unique root family.
+
+**PK/B application gate.** Kinematic PK synchronization means all four leg
+angles, raw body-relative rates and modes agree over the full cycle; B means
+both bilateral pairs agree. Both are fixed by the established
+`C2(hind) x C2(fore)` action. Therefore PK-to-B does not lose that spatial
+symmetry. Four equal leg signals can have an S4 permutation isotropy as
+signals while the torso/hip dynamics has no S4 equivariance. Any claim of
+dynamical symmetry breaking must identify another lost spatial,
+spatiotemporal or reversing action and verify it on body states, modes,
+guards, resets and the complete primitive trajectory. This remains an open
+application condition; a pitchfork is not supplied by the gait names.
+
+### Sampled trajectory reversal is a separate hypothesis
+
+Let P exchange hind and fore leg pairs. The tested linear action J maps
+`(x,dx,y,dy,phi,dphi)` to `(-x,dx,y,-dy,-phi,dphi)`, leg angles to
+`-P*alpha`, rates to `P*dalpha` and modes to `P*q`. On a relative cycle the
+tested identity is `x(T-t)=J*x(t)+Delta_x*e_x`, with physical one-sided
+event limits exchanged. It preserves the signed contrast
+`A=alpha_BL-alpha_FL`; it supplies no A-to-minus-A action or energy-evenness
+assumption.
+
+The [saved-cycle audit](../Audits_v3/Bounding_Reversing_20261106/reversing_hypothesis_v3.mat)
+checks two BG, two BE and one PK cycle with zero ODE maps. Sampled full-state
+reversal defects are at most 2.71e-10, against empirical interpolation
+coarsening variation up to 4.15e-10; physical atomic-cohort side-state
+defects are at most 1.77e-10 and actual-state flow pullback defects at most
+4.14e-11. All sampled paired modes agree. Actual TD rate jumps are at most
+1.73e-10 and LO jumps at most 5.3e-13 in these samples. Zero-duration
+intermediate scalar-reset modes are not physical one-sided cohort limits.
+
+These observations support an approximate **trajectory-level** reversing
+relation. They do not prove a global hybrid action, an invariant zero-jump
+family or reversibility of the rate projection. A reset can satisfy
+`R(x*)=x*` while its derivative annihilates an independent incoming rate
+direction; no local inverse follows. In particular J cannot supply the lost
+symmetry required to call the signed daughter geometry a pitchfork.
 
 ## Proposition 5: independent local branching
 
@@ -206,6 +427,36 @@ quadratic parameter-amplitude scaling and the two reflected daughters.
 A +1 multiplier alone verifies none of these coefficients or regularity
 hypotheses. At event-order boundaries, a C^2 extension in the daughter
 directions must be proved, or the result remains a nonsmooth candidate.
+
+For an original residual `R(u,mu)` and parent `u_PK(mu)`, centering means
+`F(v,mu)=R(u_PK(mu)+v,mu)`. In a fixed chart, at the critical point,
+
+\[
+\partial_\mu[D_vF(0,\mu)]v_c
+=R_{uu}[u_{PK}'(\mu),v_c]+R_{u\mu}v_c.
+\]
+
+The scalar transversality test is w applied to this total derivative, for
+an independently normalized cokernel vector w. Differentiating at a frozen
+parent omits the first term and can give the wrong crossing test. If the
+critical vector varies with mu, its derivative contributes `L*v_c'`, which
+w annihilates at the critical point. Parent-family tangent removal and energy
+reduction must use their actual physical bases, not deletion of a chosen
+number of eigenvalues near one.
+
+**Residual-fold criterion, distinct from Proposition 5.** For a square
+residual F(u,mu), a simple solution-set fold needs corank one of `F_u`,
+`a=w'*F_mu!=0` and `b=w'*F_uu[v,v]/2!=0`. The state null vector v and
+residual cokernel vector w live in different coordinate spaces; normalize
+them independently. `w'*v` need not be nonzero. For
+`F=(u2,mu+u1^2)`, v=e1, w=e2, a=b=1 and `w'*v=0`: this is a regular
+solution-set fold. For `F=(u1^2-mu,u2^2-mu)` at zero, corank is two;
+selected nonzero a,b do not establish a simple fold. Scaled singular values
+must resolve exactly one null direction against matrix uncertainty and a
+resolved second-smallest singular gap. Multiple step sizes and independent
+integration settings must resolve a and b against their uncertainty. These
+are numerical diagnostics unless validated bounds are supplied; neither
+example by itself makes a dynamical spectral claim.
 
 For a multi-dimensional critical space K, the same range reduction leaves
 an equation `Psi(a,mu)=0` in K with its induced group representation.
@@ -260,6 +511,1257 @@ do not show equality of flow/time-sensitivity products or C^2 smoothness.
 Separate selection spectra alone do not establish stability of a sequence of
 cone transitions; a common contraction norm is a sufficient alternative.
 
+### Paired bounding perturbations at simultaneous PK contact
+
+Within the invariant fixed-point subspace of the bilateral exchanges,
+BL=BR and FL=FR in angles, rates and modes. Equal-pair invariance follows
+from matched leg parameters/hip offsets, identical guard equations and
+pairwise rate resets. Analyze this physical subspace before considering
+ambient leg-splitting perturbations. Its relevant split orders are
+fore-pair-first and hind-pair-first, with each pair retained as an atomic
+cohort. An order cone contains directions for which all intermediate modes
+and reset states remain admissible. A failed inadmissible ambient stencil
+does not refute a derivative within a feasible paired cone.
+
+For each feasible order: (1) establish that split executions converge at
+zeroth order to the declared PK batch execution, (2) differentiate event
+times with their actual pre-event fields and guard slopes, (3) compose the
+corresponding physical flow/lift/reset saltations and terminal section map,
+and (4) compare matrix actions on the same paired tangent directions under
+step and integration refinement. Pair resets commute at the same state
+because they change different rates. Intermediate fields, event-time
+sensitivities and domain dimensions still differ, so this commutation does
+not prove equal products. Coincident one-sided directional derivatives,
+a common Frechet derivative, and a C2 neighborhood sufficient for branching
+are three separate claims. The last requires additional regularity control.
+If an admissible cone lacks a common smooth extension, retain an event-order
+branching hypothesis and test attachment numerically without a smooth
+branching-theorem claim.
+
+### Conditional native zero-force cohort proposition
+
+This is stronger than commuting resets alone. Let `I_i` be the two stored
+coordinates `(alpha_i,dalpha_i)` of leg i and let B denote torso coordinates.
+Assume regular geometry, the infinitesimal-leg model above, and an exact
+simultaneous cohort of distinct legs on their zero-compression guards.
+Every event is transverse in its appropriate pre-event mode. Use the native
+smooth mode/reset extensions and, ultimately, physical chart tangent inputs.
+
+**Proposition (instantaneous products).** Write `A_i=S_i-I` for the saltation
+of leg i. On this exact cohort A_i has rows only in I_i and columns only in
+`B union I_i`; it is unchanged when another cohort leg's rate-only reset has
+already occurred. For distinct i,j, `A_i A_j=0`. Consequently every scalar
+ordering of this cohort has the same instantaneous product
+
+\[
+\prod_{i\text{ in any order}}S_i=I+\sum_i A_i.
+\]
+
+**Proof from the implemented model.** At `L_i=l0_i`, toggling contact i adds
+or removes zero axial force and zero torso torque. Body velocities are
+unchanged by its reset. Thus torso flow values agree before/after that reset.
+Other swing accelerations depend on torso forces/acceleration and their own
+leg geometry; other stance rates/accelerations depend on torso variables and
+their own leg, including the hind formula's own stored-rate square. None
+depends on another leg's angular rate. Therefore `f+ - DR_i f-` has rows only
+in I_i. The reset Jacobian differs from identity only in rate_i's row and has
+torso/own-leg columns; the guard gradient has only y, phi and alpha_i columns.
+The saltation formula gives the stated support for A_i. Another leg's reset
+changes neither these arguments nor the zero-force torso field, so S_i is
+unchanged across it. A_j maps into I_j, which A_i annihilates, proving the
+zero cross products and the product identity. This proof uses forward
+extensions, never an inverse reset. Its ambient matrices must be restricted
+through the initial/final physical tangent charts before spectral use.
+
+**Conditional first-derivative consequence.** Require a finite persistent
+itinerary, transverse ordinary guards/section, viable strict domain entry,
+regular geometry, complete execution memory, and exclusion of competing
+roots and changes of the BL mark. Successive event-time implicit-function
+equations then define finitely many smooth event-selected extensions near
+the cohort. A signed inter-event duration outside a physical order cone is
+used only for this mathematical extension; no such trajectory is accepted
+by the production simulator. Reset commutation supplies the common value,
+and the stronger saltation identity supplies the common first derivative.
+Every nearby admissible execution must belong to this finite selection set;
+infeasible combinatorial orders need not actually execute.
+
+The first-order remainder need not be an additional unexplained assumption.
+If finitely many C1 extensions `F_j` have `F_j(x0)=y0` and `DF_j(x0)=A`, and
+the actual physical map selects one of them, then
+
+\[
+\frac{\|F(x)-y_0-A(x-x_0)\|}{\|x-x_0\|}
+\leq\max_j\frac{\|F_j(x)-F_j(x_0)-DF_j(x_0)(x-x_0)\|}{\|x-x_0\|}
+\longrightarrow0.
+\]
+
+Thus it has the common Frechet derivative at x0. C1 on a neighborhood also
+requires persistent selection coverage and continuous matching at every
+switching surface. The zero-force support argument applies pointwise at
+regular same-kind coincidences, conditionally providing that matching.
+Numerical products at one state alone do not establish these hypotheses.
+No C2 conclusion follows; delayed force activation can produce positive-part
+quadratic terms unless their actual coefficients cancel.
+
+This is a statement about the ideal first-directed-root model using the
+native vector fields, guards and resets. At fixed numerical simultaneous
+batching tolerance, the literal detector algorithm can have a different
+small-perturbation derivative. Numerical directional comparisons must stay
+resolved above that floor, with source/guard/integration checks. The
+variational calculation approximates the ideal physical derivative; no
+exact Frechet differentiability of every finite-tolerance execution branch
+or tolerance weakening is asserted.
+
+**Numerical evidence retained from 6 November, not proof.**
+`PKSaltationOrderAudit_v3` uses exact analytical guard gradients, multistep
+native reset differences and native flow values at the admitted energy-matched
+PK source for the A=.10 B sample. It evaluates all 24 scalar reset orders at
+both TD and LO without ODE maps. The
+[complete receipt](../Audits_v3/Theory_20261106/PKSaltationOrderAudit_A010_Complete_v3.mat)
+retains every matrix, mixed-mode observation, support/cross-product check,
+source hash and audit protocol text. Observed product spreads were at most
+`2.181e-9`, reset-step changes at most `2.014e-9`, and row/column support
+defects at most `6.814e-10`; guard residuals were at most `1.111e-16`.
+These are ordinary floating-point observations on one parent, not validated
+bounds, feasible-cone coverage, common C1 on a neighborhood, or a return
+derivative/Floquet certificate.
+
+### Conditional normal quotient at a flight PK section
+
+At the principal parameters the exact synchronized zero-pitch pronk
+**manifold** inside the bilateral flight section has dimension four; its
+regular fixed-energy intersection has dimension three. This manifold
+tangent is distinct from the one-dimensional family of periodic PK roots
+as energy varies. Define on the seven-dimensional physical energy-leaf
+tangent L
+
+\[
+C\delta x=(\delta\phi,\delta\dot\phi,
+\delta\overline\alpha_H-\delta\overline\alpha_F,
+\delta\overline{\dot\alpha}_H-\delta\overline{\dot\alpha}_F)^T.
+\]
+
+**Linear-algebra proposition.** Assume a common return derivative A on L
+exists, C has rank four there, and the marked return preserves the pronk
+manifold, hence `A ker(C) subset ker(C)`. For any right inverse
+`B:R^4 -> L` with `C B=I`, the normal quotient matrix is `N=C A B` and is
+independent of B. Indeed, two representatives differ by a vector in ker C,
+whose image under A is annihilated by C. In a basis consisting of ker C and
+a right inverse, A is block upper triangular, so its characteristic
+polynomial factors into the three-dimensional parent-manifold block and
+the four-dimensional quotient block, including zero eigenvalues. This is
+not a claim that the chosen odd complement itself is invariant.
+
+At the flight PK state the existing raw directions
+`[e_phi,e_dphi,half hind-minus-fore angles,half hind-minus-fore rates]`
+satisfy `C B=I` and `DH B=0`. The fixed-energy nonlinear lifts used by
+`PKBoundingSectorAudit_v3` have these derivatives. Thus its projected4 has
+the normalization of a **conditional quotient acquisition**, provided the
+common-derivative and parent-return hypotheses are established. The current
+floating-point directional match alone does not establish them. Native
+bilateral8 and actual `ker(DE)` energy7 spectra remain separate required
+outputs; unrestricted physical12 is a different required campaign calculation.
+Grounded sections can have different physical dimensions and require a new
+chart/rank analysis. C2, a transverse unit crossing, kernel/cokernel
+simplicity, nonlinear coefficients and daughter attachment remain additional
+application gates. No S4-equivariance or pitchfork is inferred.
+
+### Resumed principal application, 7 November 2026
+
+The [new common-derivative audit](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-11)
+uses analytical native reset derivatives, physical rectangular tangent
+transport and complete return variational compositions. In common-time LR
+coordinates the mode dimensions are 10,9,8 through TD and 8,9,10 through LO.
+Writing `B_q=D(retract_q) E_q` and `L_q B_q=I`, each physical factor is
+`L_qplus S B_q`; no inverse of a rank-losing reset is used. All four paired
+TD/LO selections agree at numerical resolution, with explicit witnesses for
+the four strict fixed-energy cones. A separate full-physical calculation
+rebuilds all scalar factors and 14-to-10/reverse chart transports, comparing
+all 576 TD/LO order products. It does not assume all those orders feasible.
+Application remains ordinary numerical evidence for the stated guard,
+geometry, memory and finite-selection hypotheses, not validated bounds.
+
+Along the exact pronk parent, the same synchronous selected composition is
+smooth in its regular coordinates. If its fixed-energy root Jacobian is
+nonsingular, the parent `u_PK(E)` and its selected derivative matrix can be
+smooth along E even while ambient C2 remains open. Recorrecting each parent
+before evaluating its derivative therefore measures the total centered-parent
+variation, including `u_PK'(E)`; no frozen-state parameter derivative is used.
+
+Fresh PSS nine-gate and plain fine2 controls now give a numerical restricted
+normal crossing bracket
+`[18.27075327507,18.27075527507]`. The endpoint signals exceed the recorded
+empirical sensitivity allowances by factors above 11.7. At the nominal
+center `E=18.27075427507`, the computed normal multiplier is about
+`1.000000000064`. These are ordinary numerical localization results, not an
+exact unit root or validated critical enclosure. Every LR8/energy7 and
+full physical12/energy11 value is retained. The energy11 has three near-one
+directions, including the two bilateral-pair difference subspaces; neither
+full corank one nor an exact corank-three statement is established.
+
+The subsequent [five-parent full-physical audit](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-09)
+reuses the actual native smooth fundamental matrices while rebuilding all
+scalar-event factors. Both pair-antisymmetric multipliers vary along the
+corrected parent: at center minus/plus `1e-5`, their values are approximately
+`.999999874655` and `1.000000125491`. Both also change sign about one across
+the actual `2e-6` bracket under the measured block sensitivity. Their 2x2
+left/right eigenvalue condition numbers are about `1.0381`; empirical
+first-order allowances are `1.49e-12` to `3.88e-12`. The whole energy11 matrix
+setting variation remains separately about `1.90e-8`. These are different
+quantities, and neither is a validated enclosure. The sampled H/F values
+cannot be treated as constant structural neutral modes. The following
+conditional identity explains H/F agreement; coincidence with the separate
+LR critical condition remains open.
+
+For an exact zero-pitch synchronized principal parent satisfying the stated
+physical-chart, transverse-event, memory and finite-selection hypotheses,
+opposite perturbations within either equal-hip pair cancel its first-order
+torso force and torque. The torso variation stays zero. Flight then has the
+exact oscillator matrix `F(t)` at frequency `sqrt(20)`, and stance has the
+one-dimensional fixed-foot transport `p(t)=cos(alpha(t))^2/y(t)`.
+Individual native TD saltation erases the incoming rate column but retains
+the possibly nonunit jump factor `c_TD`. Native LO transport gives `u_LO`.
+The restricted return is
+`M_pair=F(T-t_LO)*u_LO*(p_LO/p_TD)*c_TD*[1,0]*F(t_TD)`.
+It has rank at most one. Each factor agrees for hind and fore under these
+restricted hypotheses, so their two blocks are equal by natural basis
+identification. This is a conditional local linear identity, not a global
+fore/hind or S4 symmetry. It implies at least two independent unit directions
+if an exact pair-unit root exists, without proving such a root at the sampled
+energies. The [derivation and native conformance](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-06)
+retain nonzero TD jumps and reproduce all five three-profile full blocks
+within `3.49e-12`, with zero new ODE integration. No LR root coincidence or
+validated source/geometry bound is inferred.
+
+The [literal legacy-anchor compatibility audit](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-05)
+also separates two different recorded parents. The protected v2 multi-gait
+critical CSV has `vx=4.43406193516227`, `E=10.8166840313874`,
+`T=1.36459804638066` and `y=.986231408959873`; its all-flight native swing
+clearances are about `-.01376859104`. An exact rational geometry bound
+excludes every all-flight state within componentwise radius `.001` in y,
+pitch and each angle: the uniform guard upper bound is exactly negative,
+with display value about `-.0122665907435494`.
+The shared first BG/BE column is also initially penetrating. No legacy
+state was replayed or corrected for this audit. This algebraic domain
+exclusion is not a periodic-root existence theorem or a global native-family
+absence result. The fresh native attachment center instead has
+`vx=5.80941669486788`, `E=18.2707542750700`, `T=2.67762634028100` and actual
+nine-gate/fine2 admission. The literal saved v2 critical anchor cannot be
+substituted for that native anchor. Historical correspondence and full
+target-range coverage remain separate, unresolved questions.
+
+Eleven fresh admitted/fine-replayed inward B samples reach both signs of
+`A=mean(alpha_H)-mean(alpha_F)` down to `|A|=.000390625`. Each has an actual
+equal-energy PK match, also independently admitted and fine-replayed. Their
+distances decrease in one frozen metric. More strongly,
+`[x_B-x_PK(actual E)]/A` converges from both signs to the full energy7
+critical eigenvector, lifted to the physical 14-state chart. The lift
+includes mean leg-rate and parent-coordinate components; no invariant odd
+complement is assumed. The finest scaled direction errors are about
+`7.70e-5` and decrease approximately by half under amplitude halving.
+The [portable attachment packet](../Research_v3/PKBounding/Core_Audits/Document_Authority_Locators_20261109/README.md#authority-04)
+binds the actual admissions, canonical phases, original frames, matched
+parents, critical bracket and full-vector comparisons. It supports opposite
+signed arcs of a provisional local nonparent B curve meeting PK. Its PK
+limit links are not ordinary regular continuation edges, and it claims
+neither unique A=0 B correction nor global branch uniqueness. The measured
+linear energy variation is retained; no A-to-minus-A dynamical symmetry,
+S4-equivariant theorem or pitchfork is inferred.
+
+Later independently corrected nonzero junction midpoints at
+`A=±.0001953125` pass all nine gates, fine2 and the registered same-center
+full-state chord and mean-speed secant checks. This additional finite
+resolution evidence belongs to the separate coverage graph. It does not
+change the immutable packet's typed limit links, prove a whole intervening
+continuum, or establish a unique nonparent B root at `A=0`.
+
+The [resumed endpoint audit](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-04)
+also supplies numerical local-LR frontier evidence at BG
+`A≈.659171416313,E≈22.6419822525` and BE
+`A≈-.760521084451,E≈21.2561627061`. Four independently solved mathematical
+boundary BVPs, finer full closure, stable rank/minimum transversality,
+algebraic reset signs and systematic native neighboring-word tests support
+the conditional obstruction argument below. The grazing BVP points remain
+unadmitted. Finite sensitivity samples do not prove a uniform neighborhood,
+validated endpoint, unrestricted asymmetric exclusion or historical-range
+coverage. The full historical apex targets and the separate twenty-level
+mean-speed naming contract remain unchanged; posture labels alone cannot
+split a connected curve to force a preferred modal name.
+
+The old-word rank8 argument concerns the primitive-one-return BL1 branch
+and periods near its old period. It does not exclude a negative-unit or
+higher-period branch: `I-DP` can be regular while `I-DP^2` is singular.
+Where its uniform hypotheses hold, the strict negative-margin forward
+obstruction is period-independent for those initial states; it does not
+exclude positive-margin cycles with other return counts. The
+[period-multiplicity supplement](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-03)
+also scopes saved virtual old-word spectral diagnostics at the unadmitted
+boundary points. No terminal all-period component is inferred.
+
+### Additional native positive-unit source and selector
+
+A second numerical positive-unit lead has been localized on the actual
+higher-flight PK continuation route, rather than inferred from a family
+filename or copied from the long-PK source above. Its center is an
+independently admitted/fine2 PK parent at `E=25.81101822746344`. Actual
+recorrected parents at center energy plus/minus `.001` retain the same
+physical parameter, policy, mode and parent-correction metric. Across three
+native variational profiles their selected multipliers are approximately
+`.9958` and `1.0041`; the centered derivative, including motion of
+the corrected parent, is `4.13044824`. The conservative empirical allowance
+is about `.000124`, giving endpoint signal/allowance at least `32.7` under
+the unchanged required factor10. The narrower plus/minus `.0001` packet
+failed that factor and remains a negative control. These floating-point
+allowances are not validated spectral enclosures.
+
+The near-unit mode is matched to the actual energy7 matrix and lifted with
+`B*Z` into the full physical14 coordinates, including parent-coordinate
+components. It is not the old reference-aligned angle-contrast eigenvalue,
+which is about `.42475` at this center. The acquisition selector `q`
+annihilates the whole pronk tangent in the newly declared parent-derived
+metric; the full lifted mode is retained in the predictor. Raw
+`A=alpha_H-alpha_F` remains a separately measured observable. Neither an
+even energy law in q nor a sign-to-G/E rule is imposed. The H/F pair modes
+are about `.33033827`, but no full ambient simplicity or C2 branching
+theorem is inferred. The [source-bound qualification packet](../Research_v3/PKBounding/Core_Audits/Document_Authority_Locators_20261109/README.md#authority-41)
+and its actual parent-lineage receipt retain the precise numerical scope.
+One-return daughter acquisition is a separate experiment.
+
+A subsequent [full physical operator audit](../Research_v3/PKBounding/Core_Audits/Document_Authority_Locators_20261109/README.md#authority-05)
+uses the retained full14 smooth transports and actual energy reduction,
+without new ODE integration or Poincare maps. All 576 scalar-event selection
+products agree within `5.33e-15`. The original-parent-metric energy11 matrix
+variation is `5.72355e-7`; the largest selected smallest singular value of
+`I-A` is `2.62085e-8`, while the next is about `.225563`. The selected
+multiplier's separate full-operator empirical allowance is `1.05254e-4`.
+All eleven energy-leaf values remain visible: approximately
+`[-3.9875,-.0828,.99999518,.7777,.4247,.3303,.3303,0,0,0,0]`.
+Thus this source has numerical full-physical positive-unit isolation,
+unlike the extra near-unit pair modes at the earlier long-PK source. Four
+near-zero directions are retained rather than deleted. The original
+acquisition packet is unchanged; exact multiplicity, a common C1
+neighborhood, C2, stability and a branching-theorem application remain
+unvalidated. The saved audit records 391 native flow point calls and 888
+reset API calls, separately from integrated-map counts.
+
+Actual one-return acquisition has now produced three decreasing signed
+samples per side, each independently passing all nine gates and fine2.
+These six local samples have native posture labels BM1. The positive
+sequence's reference-apex hind/fore angles are approximately
+`(.00905515,.00248439)`, `(.00458060,.00129990)` and
+`(.00230417,.00066503)`: both stay positive as q halves. This measured
+mixed posture reflects the full mode's common leg-angle response; deleting
+that response would change the predictor. Equal-actual-energy
+parent matching is now complete, with six fresh independently qualified PK
+parents. In the frozen full14 comparison metric, the positive sequence's
+matched-parent distances are `[.0136542,.00692451,.00348781]` and absolute
+direction errors are `[.0951751,.0490029,.0248725]`; the negative sequence
+gives `[.0145185,.00713973,.00354156]` and
+`[.107915,.0521812,.0256747]`. Each signed sequence also approaches the
+critical parent and critical energy over these three samples, and passes
+the preregistered smallest-sample relative-direction-error `<=.10` and
+cosine `>=.995` checks.
+
+The [two-sided local packet](../Research_v3/PKBounding/Core_Audits/Document_Authority_Locators_20261109/README.md#authority-06)
+supports opposite signed arcs of a provisional local nonparent B curve
+meeting this PK source. The three paired opposite-sign energies differ by
+about `.04461,.02227,.01113`, far above replay energy tolerances, excluding
+paired phase aliases numerically. They are not counted as two families.
+Typed local-limit observations remain separate from ordinary continuation
+edges, and full14 comparisons retain parent-coordinate components. No even
+energy law, unique local branch, exact limit, global component identity or
+historical BG1/BE1 correspondence follows. These direct acquisitions are
+separate evidence from the localized multiplier and conditional theorem.
+
+### Conditional positive-unit accumulation without C2
+
+Let the actual finite-dimensional energy-leaf return be jointly continuous
+on one common closed physical ball times a parameter interval. Center its
+continuous parent so that `P_E(0)=0`. Assume a Frechet parent derivative
+`A(E)=DP_E(0)` exists and is continuous along that parent, with a simple real
+multiplier crossing +1 and no other +1 value nearby. More directly, require
+opposite signs of the regular endpoint determinants `det(I-A(E))` for
+arbitrarily close brackets of the proposed critical energy.
+
+Then nonparent fixed points accumulate at the critical parent. Otherwise a
+smaller common ball and parameter interval would contain only the parent
+zero of `F_E(v)=v-P_E(v)`, with no boundary zero. Homotopy invariance makes
+its Brouwer degree constant, while the local degree at each regular
+endpoint is `sign det(I-A(E))`, giving opposite signs. Frechet
+differentiability at the regular endpoints suffices for this index formula;
+no second-order expansion is used. The conclusion gives no offcritical
+curve, side, scaling, uniqueness or stability: `P_mu(v)=(1+mu)*v` has
+nonparent fixed points only at the critical parameter.
+
+To identify the accumulating points as nonpronk, add local invariance of
+the pronk submanifold and **uniform local uniqueness of its parent fixed
+point** over the parameter interval. Joint C1 regularity of the restricted
+residual with an invertible restricted derivative is sufficient. An
+explicit weaker sufficient condition is
+`||F_PK(z,E)-B(E)z|| <= eta*||z||` and
+`sigma_min(B(E)) >= c > eta` on one common neighborhood. Nonsingularity and
+continuity of the derivative only along the parent do not supply this
+uniform remainder or uniqueness.
+
+For a counterexample choose a smooth bump psi supported on `[-1,1]` with
+`psi(0)=1`, and put
+`G(z,mu)=z-2*z*psi((z-mu)/mu^2)` for nonzero small mu and `G(z,0)=z`.
+This residual is jointly continuous and `G_z(0,mu)=1` for every mu. Yet its
+center value is `G(mu,mu)=-mu`, while both bump edges have `G=z`, so
+additional nonzero roots approach the parent. The return `P=z-G` therefore
+has a uniformly nonsingular fixed-point residual derivative along its parent
+without uniform parent-only uniqueness. The [degree review](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-14)
+retains the precise conditional argument and gap. A common native physical
+ball, exact critical crossing and uniform restricted uniqueness have not
+been validated by the saved numerical spectra. The independently admitted
+BM1 samples stand as numerical acquisitions, not theorem-certified roots.
+
+### Completed finite mean-speed audit
+
+The final retained B1 graph has 163 qualified points, 160 explicitly
+qualified ordinary numerical edges and two separately typed PK limit links.
+It combines 33 already qualified anchors, 49 fresh anchor representatives
+and 81 newly admitted midpoint samples. Every final row has both fine
+replays. The earlier all-81-job snapshot retains 49 original anchor
+final-fine flags as unverified; the new representative identities do not
+retroactively change those old flags. All final public rows were read back;
+three representative orbits were also selected and animated in the existing
+GUI. Its scientific point projections and earned edges are retained in
+the [P1 master](../P1_Single_Flight_Phase_Continua/C1_B1graph_10_20_2.mat),
+whose later publications preserve that original prefix. The raw graph
+container was retired under the recorded scientific projection contract.
+The retained graph describes finite numerical paths, without certifying a
+continuum or full historical coverage.
+
+The independently registered twenty-level mean-speed audit on that graph
+is complete: 31 new nonlinear corrections and two qualified reuses give
+33 intersections. Voting is by level, including every resolved intersection
+at that level, not by a majority over the 33 roots. The result is one BE1
+level, six BG1 levels and thirteen MULTIVALUED levels, so the component's
+modal name is MULTIVALUED and the canonical-name qualification is false.
+The [retained modal authority](../Research_v3/PKBounding/Core_Audits/Mean_Apex_Qualified_Points_20261108/scientific_core.mat)
+at `capsule.relations.mean_authority` binds the fixed level registration
+and source graph. The [coverage custody](../Research_v3/PKBounding/Core_Audits/PAL_Edges_Mean_Coverage_20261108/README.md)
+states which repeated sample containers and correction tapes were retired.
+This result neither
+substitutes mean speed for the requested apex-speed levels nor resolves
+historical BG/BE correspondence.
+
+### Original apex-speed targets: partial corrected intersections
+
+The final graph's matched reference-flight apex speeds span approximately
+`[5.78059136534014,6.53287184737365]`; its separate signed mean speeds span
+`[5.7539464694911,6.5068661260841]`. The original forty-row target ledger
+retains both complete historical intervals. Only level 3 of each original
+twenty-level grid lies in this graph's sampled apex span. Enumerating all
+160 ordinary edges, excluding the two typed limit links, gives two
+intersections at each of these levels:
+
+| Original target grid | Reference-apex target | Native BE1 intersection energy | Native BG1 intersection energy |
+| --- | ---: | ---: | ---: |
+| BG, level 3 | 5.8925624267525301 | 18.72780645358317 | 18.74615385 |
+| BE, level 3 | 6.1011341355917885 | 19.94749596 | 19.96684764 |
+
+All four representatives pass the nine gates and both fresh fine replays.
+Two are new nonlinear roots; two are freshly replayed representatives of
+known geometrical roots. The [final ledger and audit](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-01)
+retain 153 new completed maps and all original source identities. Both
+native posture intersections are retained for each historical grid; a grid
+name does not filter the physical roots. Thirty-eight target rows remain
+open, and historical family correspondence remains unresolved. Neither the
+finite edge enumeration nor the graph's sampled span proves global absence
+outside this graph.
+
+### Negative-unit sources and period-two acquisition
+
+Separate principal PK routes have numerical negative-unit candidates at
+`E=6.47024764388819` (long PK) and `E=14.0582777111532` (higher-flight PK).
+Actual centers and centered neighboring parents pass the shared nine gates
+and fine2 before native three-profile differentiation. Full physical12 and
+energy11 calculations retain all modes and numerically isolate the selected
+negative-unit value; companion values near `-.9682` and `-.9488` remain
+visible. The [long](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-08)
+and [higher-flight](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-07)
+receipts retain empirical matrix variation, singular gaps, independently
+normalized null vectors, conditioning and centered-parent sensitivities.
+They do not establish exact critical parameters, ambient C2 or a smooth
+flip theorem.
+
+A weaker conditional statement needs no C2 assumption. Suppose an actual
+energy-leaf return and its centered second iterate are jointly continuous
+on a common ball times a parameter interval, the Frechet state derivative
+exists and varies continuously along its fixed parent, a simple real
+multiplier crosses -1 with no other eigenvalue at +/-1, and the parent is
+uniformly the only nearby period-one point. Then nonparent least-period-two
+points accumulate at the critical parent. Otherwise a common ball contains
+only the parent second-iterate zero, and homotopy invariance fixes its
+Brouwer degree. The endpoint local degrees are `sign det(I-DP^2)` and have
+opposite signs, a contradiction. The [complete statement and proof](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-12)
+make the common physical domain and derivative hypotheses explicit.
+Accumulation may occur only at the critical parameter: the linear map
+`P_mu(v)=-(1+mu)*v` is a counterexample to any claimed offcritical curve.
+No side, smooth branch, amplitude law or stability follows. The campaign's
+numerical sources do not validate all application hypotheses.
+
+The native experimental corrector instead solves nine square free-energy
+equations in `[u8;E]`, with the signed selector inside the system and the
+actual full energy7 lift as predictor. It clones the complete parent policy,
+changing only the BL touchdown count from one to two. Equality of this
+selected return with composition of two parent returns requires compatible
+intermediate phase, mode, selection and memory. Shared primitive identity,
+two physical flights and both plain fine replays remain mandatory. The
+long-parent sequence now contains four admitted positive-selector samples
+and three independently admitted negative-selector representatives, each
+with all nine gates and both fine replays. Actual one-return transport and
+complete two-profile event-side trajectory comparisons identify three
+positive/negative pairs as alternate phases of the same cycles. Their
+BG2/BE2 point labels therefore do not define two physical families.
+Energy is free: no even or quadratic amplitude law is imposed. With the
+additional hypotheses of joint C1 neighborhood regularity and alignment
+with the simple critical mode with nonzero selector, the transported
+selector is `-a+o(a)`, not necessarily `-a+O(a^2)`. This refinement does not
+follow from the weaker degree hypotheses alone.
+
+The [full physical attachment packet](../Research_v3/PKBounding/Core_Audits/Document_Authority_Locators_20261109/README.md#authority-07)
+compares all seven representatives with independently admitted PK parents
+at their actual native energies, in the same all-flight `dy=0` chart and
+the frozen full14 metric. The positive sequence decreases from selector
+`.00551807513429` to `.00137951878357`, with scaled parent separation
+`.0134127` to `.00339031` and relative critical-direction error `.0261996`
+to `.00678793`. The negative sequence decreases in magnitude from
+`.00530790123634` to `.00136600918025`, with separation `.0133105` to
+`.00338373` and direction error `.0277948` to `.00689039`. The direction
+comparison includes parent-coordinate components of the full energy7
+critical lift. The half-amplitude negative representative has its own
+actual-energy parent correction; first/quarter phase energy differences
+are retained rather than rounded to equality. These finite observations
+support a local PK-to-period-two attachment numerically. Typed limit links
+are not ordinary continuation edges, and neither exact existence, unique
+local branching, ambient C2, nor historical BG1/BE1 correspondence follows.
+The measured energy-offset/selector-squared ratios remain empirical data;
+they are not an imposed or proved quadratic law.
+
+The [higher-flight local packet](../Research_v3/PKBounding/Core_Audits/Document_Authority_Locators_20261109/README.md#authority-08)
+independently retains three decreasing positive samples, three fresh
+negative phase representatives, their own actual-energy PK matches and
+complete two-profile P1 phase identities. Positive full14 distances decrease
+`.0142012 -> .00704698 -> .00351057`, and negative distances
+`.0142885 -> .00706843 -> .00351588`; relative critical-direction errors
+also decrease on each side. This second localized route supports the same
+finite numerical attachment criteria. Its registered selector and metric
+are its own; comparison with the long-PK route does not establish a common
+global component or distinct global components. The nominal critical
+energy remains `14.0582777111532`, without a validated critical enclosure.
+
+### Native coincidence selectors and corrected period-two seams
+
+An event-order swap alone does not terminate a physical family. On a smooth
+common prefix with two isolated transverse guard roots, let `g_H,g_F` be
+the scalar guard functions, `s_i=Dg_i f` their own nonzero Lie slopes, and
+evaluate
+
+`rho = g_F/s_F - g_H/s_H`
+
+at the earliest of the two roots, before either reset. On an exact
+bilateral pair this selector vanishes exactly at coincidence. At
+coincidence, differentiating the ratios gives
+`D h = Dg_F/s_F-Dg_H/s_H`, hence `D h f=0`. The first-order dependence on
+the Lipschitz earliest-root time cancels, leaving
+`D rho=(Dg_F/s_F-Dg_H/s_H)*Phi` for the smooth-prefix state transport Phi.
+This conditional selector derivative does not establish C1 of the complete
+return, C2, or differentiability of the finite-tolerance detector. A
+second-order comparison with the actual root-time gap requires additional
+time regularity. The [selector lemma](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-10)
+states these assumptions explicitly. A batched recorded time gap of zero
+alone is not its evidence.
+
+Three actual coupled nine-equation corrections now pass all nine shared
+gates and both fine returns with principal parameters and primitive two
+flights: the long-route second-hop LO coincidence at
+`E=6.7061906174834`, its first-hop TD coincidence at
+`E=7.3519274485921`, and the higher-route first-hop LO coincidence at
+`E=14.0737586037231`. Each uses actual admitted bracketing endpoints,
+its original registered scale/frame, every relevant own-guard slope and
+the native pre/post-reset states. Raw guard and own-slope proxy defects,
+not only batched timestamps, resolve coincidence numerically. These are
+qualified physical cycles; their existence does not automatically upgrade
+all event-order overlaps to ordinary continuation edges or prove a common
+neighborhood derivative. Their retained sources are
+[long LO](../Research_v3/PKBounding/Campaign_24h_20261107/PK_Regularity/PeriodTwo_Long_Second_LO_Coincidence_001/coincidence_point.mat),
+[long TD](../Research_v3/PKBounding/Campaign_24h_20261107/PK_Regularity/PeriodTwo_Long_TD_Coincidence_001/coincidence_point.mat), and
+[higher LO](../Research_v3/PKBounding/Campaign_24h_20261107/Acquisition/Higher_P2_LO_Retained_Recovery_001/recovered_point.mat).
+
+At the long TD cycle, the nine-by-nine *correction* Jacobian has now been
+resolved over two finite-difference steps and two fine integration profiles;
+it is not a Floquet matrix. The scalar energy column is independently
+verified analytically. The four scaled minimum singular values are about
+`.10415`, but the observed absolute scaled matrix spread is `.04318`.
+The registered ten-times-spread rank qualification therefore fails.
+Neither certified rank9 nor a fold/corank claim follows; physical cycle
+qualification is unchanged. Targeted finer-column diagnostics are a
+separate investigation, retaining the original matrices and rule.
+
+That subsequent [targeted calculation](../Research_v3/PKBounding/Core_Audits/Document_Authority_Locators_20261109/README.md#authority-19)
+completed 126/126 actual maps, with all six selected-column tasks reliable.
+Only independent-coordinate columns `[2,4,3]` were recomputed at relative
+steps `[1e-5,5e-6]` in both fine profiles; every other retained column is
+byte-identical, including its original four-way variation. The four new
+mixed-grid minimum singular values are `.1041587` to `.1041608`, and the
+new-grid empirical spread is `.00140419`, so that grid passes the unchanged
+ten-times-spread rule. The original grid still fails, as does the combined
+all-eight-matrix spread `.0574126`. These are separately reported numerical
+observations. No old data were discarded, no step-convergence order or
+validated derivative bound was assumed, and no certified whole-return C1,
+rank or Floquet conclusion is inferred from fine-grid agreement alone.
+
+### Post-touchdown viability and physical boundaries
+
+At zero compression with downward orientation, projection gives
+
+\[
+\dot L^+=v_{H,y}\cos\theta-v_{H,x}\sin\theta,
+\qquad \dot g^+=\cos\theta\,\dot L^+.
+\]
+
+Incoming `gdot_minus<0` contains the independent swing rate and does not
+imply `Ldot_plus<=0`. If `Ldot_plus>0` strictly at an exact TD root, then
+`L(t)>l0` for sufficiently small positive time: no positive-duration
+compressive stance follows that reset. Equality requires higher-order
+analysis. A small tolerated root-location error and a true outward reset
+must be separated using localized roots, physical margins and integration
+refinement. Do not repair an outward reset by skipping the first contact,
+adding an instantaneous TD-to-LO rule or admitting tension; each changes the
+declared model.
+
+Expected endpoint guard zeros occur on every valid cycle. A boundary claim
+needs the relevant open-interval clearance/compression extrema, oriented
+slopes, post-reset viability or singular geometry, with an admitted interior
+sequence, a localized bracket and neighboring-chart checks. Energy-pivot
+loss, strict BL/apex coincidence, flight-count change, velocity fold and
+event-word chart failure are local chart/recovery events until a separate
+physical endpoint is demonstrated.
+
+### Source-bound higher-PK activation limit
+
+The actual higher-PK route has independently admitted positive-margin
+parents down to swing-clearance margin `3e-6`. A separate exact-pronk
+old-word mathematical BVP localizes a zero-margin diagnostic at
+`E≈26.3442968346403`, with fine full13 defects below `1.1e-13`.
+It is unadmitted: the BVP neither runs the ordinary first-root map through
+the proposed boundary nor suppresses guards to obtain a physical cycle.
+The selected feature is the proper interior minimum ordinal2/full-circle
+ordinal5; it must not be called the first whole-cycle minimum.
+
+A nearby negative-margin old-word BVP at `m=-3e-6` remains mathematically
+closed. Actual all-guard forward execution instead activates a new early
+TD, then LO, then a later TD with positive outward post-reset radial rate
+about `6.4054`. Two finer MaxStep profiles reproduce the event chronology;
+the later native constraint-rate integration failure is retained as its
+own cause, not renamed a tensile-stance error. A finite reset-rate jump at
+zero margin alone proves neither a discontinuity of the complete return
+nor terminality. The [source-bound activation note](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-02)
+separates the admitted interior sequence, unadmitted boundary and
+negative-margin mathematical diagnostics, actual forward trace, and open
+neighborhood/endpoint questions. No global absence or complete higher-PK
+endpoint certificate is inferred.
+
+### Conditional one-stance pronk speed-period bound
+
+For the exact principal zero-pitch synchronized pronk, assume positive
+torso height, compressive contact, one common all-four stance episode per
+cycle, and forward flight-apex velocity `v_a > sqrt(40)`. All four fixed
+feet then have the same horizontal hip-foot displacement z, with
+`r=sqrt(z^2+y^2)<=1`. The native total spring force obeys
+`|F_x|<=40(1-|z|)` and `F_x` has the sign of z. Before z reaches zero,
+horizontal work loss is at most 20, so `vx^2>=v_a^2-40>0`; afterward the
+horizontal spring work is nonnegative. This also justifies monotone z.
+Maximizing the vertical force at each fixed z gives the supremum
+
+\[
+F_y\le40(1-|z|^{2/3})^{3/2},\qquad
+\int_{-1}^{1}40(1-|z|^{2/3})^{3/2}\,dz=15\pi/2.
+\]
+
+At z=0 the supremum is approached as y tends to zero and is not an attained
+positive-height maximum. Vertical velocity closure gives `integral F_y dt=T`
+in the normalized units. Substitution of `dt=dz/vx` over the single stance
+episode proves
+
+\[
+(v_a^2-40)T^2\le(15\pi/2)^2.
+\]
+
+The [complete native-law derivation](../Research_v3/PKBounding/Core_Audits/Retained_Theory_Texts_20261109/retained_audit_texts.md#audit-13)
+states its hypotheses explicitly. This conditional bound concerns that
+pronk class. It excludes neither bounding gaits nor multiple-episode
+cycles, and does not reduce the registered historical velocity targets.
+
+### Conditional local terminal frontier in a bounding chart
+
+Fix the LR flight chart with eight section coordinates u and free energy E.
+Let `F_old(u,E)` be seven independent old-word return closures plus H−E.
+Let m(u) be an isolated unfired hind-pair stationary minimum before the first
+actual contact. The following implication is restricted to this chart.
+
+**Conditional proposition.** Assume a limiting zero of `F_old` with m=0,
+a C1 extension of its old-word flow/reset composition, rank8 of `D F_old`,
+and nonzero Dm on its one-dimensional tangent. Assume unique all-flight
+initial mode/memory, a transverse section, a stationary minimum with
+gtt>=a0>0 uniformly and
+positive separation from other competing first-activation guards/features
+on the registered initial-flight prefix, and admissibility of the
+old-word side m>=0. For m<0 suppose the actual earliest hind-pair TD states
+converge to one complete reset/execution-state limit, including relevant
+guard memory, that is strictly compressive. Suppose the
+subsequent finite native contact word persists with nonzero gaps, regular
+geometry and transverse guards, and ends at a localized TD with a strict
+outward post-reset radial rate. Then an open one-sided neighborhood m<0 is
+physically inadmissible, and the regular old periodic curve has a local
+terminal frontier at m=0 in this LR chart. It is an included endpoint only
+if the limiting tangent trajectory belongs to the directed-event solution
+convention. No instantaneous TD-to-LO repair is added.
+
+The first grazing TD need not be uniformly transverse: the nondegenerate
+minimum gives continuous root times even when their derivatives diverge.
+Continuous resets and the **subsequent** transverse word preserve the strict
+outward later-TD margin on a neighborhood. The implicit-function theorem
+and transverse m coordinate cut the unique old periodic curve to a
+half-curve. Rephasing cannot repair the same inadmissible physical path.
+Finite reset jump alone proves none of these premises.
+
+The [complete conditional criterion](../Audits_v3/Unfired_BG_Guard_20261106/Conditional_Local_Terminal_Criterion_v3.md)
+distinguishes its hypotheses from the [three actual interior levels](../Audits_v3/Unfired_BG_Guard_20261106/Positive_Margin_Levels_v3.md)
+and [six neighboring forward traces](../Audits_v3/Neighbor_BG_Forward_20261106/neighbor_forward_summary_v2.mat).
+Those computations support an activation-frontier candidate and sampled
+new-word obstruction. An exact zero-margin periodic limit, uniform limiting
+rank/neighborhood claims and other physical symmetry cones are not
+established. No terminal-component or global nonexistence certificate is
+claimed.
+
+This is a first-activation coordinate, not a unique whole-cycle guard
+minimum. The [whole-cycle BG audit](../Audits_v3/BG_Positive_Margin_All_Swing_20261106/BG_positive_margin_all_swing.mat)
+finds equal early hind and later fore minima at all three qualified positive
+levels, paired within 3.55e-15; the [BE audit](../Audits_v3/BE_All_Swing_20261106/BE_all_swing_features.mat)
+also finds paired low pockets. A later equal pocket does not remove a
+uniquely earliest activation in time. It prevents assuming a single globally
+isolated low feature. Application therefore still needs the limiting
+first-reset/execution-memory state and a uniformly persistent subsequent
+contact prefix over a neighborhood. Three transverse y-conditioned rays do
+not cover that neighborhood. Additional ordinary finite samples cannot
+prove universal exclusion; a genuinely admitted neighboring-word cycle
+could demonstrate existence, while continuous attachment would still need
+its own overlap/limit argument.
+
+## Vertical-pronk restricted energy-leaf map
+
+Assume four identical radial stiffnesses, swing stiffnesses `k_s>0` and
+rest lengths `ell>0`, zero rest swing angles, centered balanced hips and
+finite positive pitch inertia. Work in the exact common-pronk restriction:
+zero body pitch/rate, all four leg angles/rates equal, and one all-four
+stance episode between the first eligible TD and LO. Body mass and gravity
+have the model's unit normalization. Put
+
+\[
+K=\sum_{i=1}^4 k_{l,i},\qquad \Omega=\frac{\sqrt{k_s}}{\ell},
+\qquad \tau=\sqrt{2(h-\ell)},\qquad \omega_r=\sqrt K.
+\]
+
+The vertical flight-apex definition has height h, zero body velocity and
+zero leg angle/rate. Its mechanical energy is h: massless swing clocks add
+no mechanical energy. From descending TD, the native stance equation gives
+
+\[
+y(t)=\ell-\frac1K+\frac{\cos(\omega_rt)}K
+       -\frac{\tau}{\omega_r}\sin(\omega_rt),\qquad
+D=\frac{2\bigl(\pi-\arctan(\tau\sqrt K)\bigr)}{\sqrt K}.
+\]
+
+Here D is the **first** ascending `y=ell` root, with exit velocity `+tau`;
+the complete apex-to-apex duration is `2*tau+D`. The minimum stance height
+is `ell-1/K-sqrt(1/K^2+tau^2/K)`, so the strict positive-hip domain is
+
+\[
+\ell<h<\frac{K\ell^2}{2}.
+\]
+
+No extra stance revolution is allowed. This analytic ideal-model definition
+is separate from shared native admission, primitive identity and relevant
+execution-memory checks.
+
+**Conditional proposition (rectangular restricted transport).** Suppose the
+first-root common-pronk return has the regular marked neighborhood just
+described. On its fixed-energy flight-apex leaf use
+`xi=(v,a,b)=(vx,common alpha,common angular rate)`, with the exact initial
+energy retraction `y=h-v^2/2`. Here `H_y=1`, so this removes the energy
+coordinate geometrically rather than deleting a computed eigenvalue.
+Write `theta=Omega*tau`,
+`gamma=cos(theta)`, `sigma=sin(theta)`. Let `z=hip_x-fixed_foot_x` during
+stance and let M solve
+
+\[
+\dot M=\begin{pmatrix}0&1\\ K(\ell-y(t))/y(t)&0\end{pmatrix}M,
+\quad M(0)=I_2,\quad M(D)=\begin{pmatrix}a_M&b_M\\c_M&d_M\end{pmatrix}.
+\]
+
+The restricted energy-leaf derivative is `A3=U_tau*M(D)*D_tau`, where
+
+\[
+\mathcal D_\tau=
+\begin{pmatrix}0&-\ell\gamma&-\ell\sigma/\Omega\\1&0&0\end{pmatrix},
+\qquad
+\mathcal U_\tau=
+\begin{pmatrix}
+0&1\\
+-\gamma/\ell+\tau\sigma/(\Omega\ell^2)&-\sigma/(\Omega\ell)\\
+\Omega\sigma/\ell+\tau\gamma/\ell^2&-\gamma/\ell
+\end{pmatrix}.
+\]
+
+**Proof.** The horizontal and leg directions have zero first-order vertical
+and pitch variations. At the vertical parent, `Dg` has no angle contribution,
+so TD, LO and return-apex times have zero first variations in these
+directions. Fixed durations in these matrices are therefore derived linear
+sensitivities, not contact schedules for nonlinear acceptance. At TD,
+`z=-ell*alpha_TD` and horizontal velocity is v. The native rate projection
+removes the incoming free angular-rate coordinate; physical stance then
+satisfies `z'=v`, `v'=K(ell-y)z/y`. At LO,
+
+\[
+\alpha_{LO}=-z_{LO}/\ell,\qquad
+\dot\alpha_{LO}=\tau z_{LO}/\ell^2-v_{LO}/\ell.
+\]
+
+The sign follows `ResetMap.projectedAngularRate`, which at zero pitch is
+`-(vx+vy*tan(alpha))*cos(alpha)^2/y`. Free swing for the remaining tau
+gives U. This explicitly transports `3 -> 2 -> 3` tangent coordinates;
+it neither inverts a reset nor compares incompatible physical dimensions.
+
+For the nonzero spectrum set `C=cos(2*theta)`, `S=sin(2*theta)`. In TD
+coordinates `(v,alpha_TD)`, the two-dimensional operator is
+
+\[
+N_2=\begin{pmatrix}
+d_M&-\ell c_M\\
+\bigl[-Cb_M+(S/\Omega)((\tau/\ell)b_M-d_M)\bigr]/\ell&
+Ca_M+(S/\Omega)(c_M-(\tau/\ell)a_M)
+\end{pmatrix}.
+\]
+
+Indeed, the actual tangent transports are
+
+\[
+\mathcal C_\tau=\begin{pmatrix}1&0&0\\0&\gamma&\sigma/\Omega\end{pmatrix},
+\qquad \mathcal B=\begin{pmatrix}0&-\ell\\1&0\end{pmatrix}.
+\]
+
+Thus `C_tau xi=(v,alpha_TD)` and
+`B(v,alpha_TD)=(-ell*alpha_TD,v)`. Define `V=U_tau*M(D)*B`. Then
+`A3=V*C_tau`, `N2=C_tau*V`, and
+`det(lambda*I3-A3)=lambda*det(lambda*I2-N2)`. D is onto and U is injective,
+so A3 has rank two. The zero multiplier is not a removable neutral
+direction. Trace zero of the
+stance coefficient gives `det(M)=1` and `det(N2)=C-tau*S/(Omega*ell)`.
+The scalar vertical history satisfies
+`y(D-t)=y(t)`. With `J=diag(1,-1)`, uniqueness gives `J*M*J=M^(-1)`, hence
+`a_M=d_M`. This reciprocity is a property of this
+vertical stance equation, not global hybrid reset reversibility. Therefore
+
+\[
+\begin{aligned}
+\det(I_3-A_3)&=\det(I_2-N_2)\\
+&=1-d_M-(a_M-1)C+
+\frac S\Omega\left[\frac\tau\ell(a_M-1)-c_M\right]\\
+&=2\cos\theta\left[-(a_M-1)\cos\theta+
+\frac{\sin\theta}{\Omega}\left(\frac\tau\ell(a_M-1)-c_M\right)\right].
+\end{aligned}
+\]
+
+At each admissible `theta=(m+1/2)*pi`, `N2` has trace zero and determinant
+minus one; hence the complete restricted spectrum is `0,+1,-1`. Thus
+`nullity(I3-A3)=1`, whereas `nullity(I3-A3^2)=2`. These pointwise statements
+do not supply parameter transversality, nonlinear nondegeneracy or a
+bifurcation theorem. The restriction is **within pronk**, not the earlier
+four-dimensional bounding-normal quotient. Full physical section12/energy11
+multiplicity must be assessed separately. All formulas concern the ideal
+native first-root model, not an exact derivative of every fixed-tolerance
+batching branch of its numerical implementation.
+
+These heights are `h_m=ell+0.5*((m+0.5)*pi/Omega)^2`, `m=0,1,...`, when they lie in the
+strict domain above. The integer m indexes free-swing phase, not additional
+stance revolutions: the first eligible LO is still executed.
+
+The frozen [native linear diagnostic](../4_Solution_Management/VerticalPronkLinearMap_v3.m)
+implements these factors. At principal p, the two heights
+`1.06168502750681` and `1.55516524756128` pass actual shared nine-gate
+admission and both plain fine replays in the
+[180-map conformance receipt](../Research_v3/PKBounding/Core_Audits/Vertical_Pronk_Native_Conformance_20261108/scientific_core.mat).
+All three eigenvalues are retained. The +1 directions, normalized to v=1,
+are respectively `(1,-.199781527616592,1.35663478376504)` and
+`(1,.163884708648211,-1.13354526139725)`. Actual native centered-map actions
+at steps `2e-5,1e-5` and MaxSteps `.0005,.00025` agree with their analytic
+actions within `4.84e-9`; this is empirical agreement, not a validated bound.
+
+The [saved catalog review](../Research_v3/PKBounding/Core_Audits/PIP_Unit_Direction_Catalog_Review_20261108/audit.mat)
+finds that these directions are already represented in the 177-record PK
+catalog: `P1/PIP_n0` at the first height and `P1/restricted_daughter_1` at
+the second. The latter stored group spans vx from `-.01982329` to
+`+.00666909`, with small nonzero apex angles aligned with the second
+direction. A new correction beyond that finite range can test extension or
+current-framework requalification; nonzero apex angle alone is not a new
+basin, an earned ancestry edge or an existence result. Catalog proximity
+does not establish component identity, and historical saved closure is not
+fresh shared admission.
+
+A separate fresh correction with selector `vx=.05`, solving all five coordinates
+`(vx,y,alpha,omega,E)` with free E in the shared coupled service, passes all
+nine gates and both fine replays. It gives a one-flight PK point at
+`E=1.55633497049601`, `T=2.65115097060582`, common apex angle
+`.00819396956206` and full closure about `9.76e-12`; period and contact
+times come from the autonomous map. The
+[saved-algebra/application audit](../Research_v3/PKBounding/Core_Audits/Vertical_Pronk_Derivation_20261108/audit.mat)
+binds its primary/fine sources. This exceeds that stored group's finite
+speed range, but no ordinary edge to the old catalog or new basin is
+established. Its original saved Broyden correction-Jacobian reliable flag is false;
+admission does not imply a tangent/rank certificate or BG1/BE1 coverage.
+
+## A restricted standing bilateral construction
+
+This construction uses the principal parameter vector, centered balanced hips,
+`vx=0`, body pitch `phi=0`, pitch rate `dphi=0` and exact hind/fore opposition.
+Vertical velocity vanishes at the marked apex and evolves during the cycle. It is a
+statement inside this invariant physical restriction. It does not assume an
+ambient smooth return map or invert a reset. Put `Omega=sqrt(20)`,
+`tau=pi/Omega` and `|a|<=.02`. At the flight apex set
+
+\[
+y_A=\cos a+\tau^2/2,\qquad
+(\alpha_H,\dot\alpha_H)=(a,-\tau\sin a),\qquad
+(\alpha_F,\dot\alpha_F)=-(\alpha_H,\dot\alpha_H).
+\]
+
+The paired forces cancel horizontal force and pitch torque. Free clocks have
+no mechanical-energy backreaction, so the complete flight, with its apex at
+`t=0`, is
+
+\[
+y(t)=\cos a+(\tau^2-t^2)/2,\quad
+\alpha_H(t)=a\cos(\Omega t)-\frac{\tau\sin a}{\Omega}\sin(\Omega t),
+\quad -\tau\le t\le\tau.
+\]
+
+All four flight guards are `g=y-cos(alphaH)`. They vanish at both endpoints.
+The harmonic bound gives `|alphaH|<.021` and
+`|alphaH'|^2<=20*a^2+tau^2*sin(a)^2<41/5000`. Consequently
+`g''=-1+cos(alphaH)*alphaH'^2-20*alphaH*sin(alphaH)<-4959/5000`.
+Strict concavity gives `g>0` between the two endpoints: no earlier flight
+contact was scheduled away. At descending TD, the native projection changes
+the hind rate from `+tau*sin(a)` to `-tau*sin(a)`; the radial rate is
+`-tau*cos(a)<0`.
+
+The stance feet have fixed opposite offsets `d=sin(a)`. With
+`r=sqrt(d^2+y^2)`, the body obeys
+
+\[
+\ddot y=40(1-r)y/r-1,\qquad U(y)=y+20(1-r)^2,\qquad
+E(a)=\cos a+\tau^2/2.
+\]
+
+Here `1.2248<E<1.25`, `U(.8)>1.592`, and `U'<0` on `[.8,.9]`.
+On `[.9,cos(a)]`, `U''=40*(y^2/r^2-(1-r)*d^2/r^3)>0` and the endpoint
+values are at most `1.1`; hence `U<=1.1<E` there. These bounds give one
+ordinary first lower turn `y_* in (.8,.9)` and a compressive stance until
+the first ascending zero-compression root at `y=cos(a), vy=+tau`.
+The hind angle/rate there are `(-a,+tau*sin(a))`. One further free half-clock
+returns the specified apex. Its duration is
+
+\[
+T(a)=2\tau+2\int_{y_*}^{\cos a}
+\frac{dy}{\sqrt{2(E(a)-U(y))}}.
+\]
+
+At `a=0` the construction is the sin-root vertical control
+`h=1+pi^2/40`, distinct from the earlier cosine-root controls. This restricted
+construction neither establishes an ambient C1/C2 neighborhood nor a
+travelling symmetry-breaking direction, full-physical multiplier simplicity,
+pitchfork, global BG/BE connection or correspondence with historical targets.
+The numerical classifier, primitive return and execution-memory closure still
+belong to the actual native runs.
+
+At `a=+.02`, a coupled nine-unknown bilateral/free-energy correction passes
+all nine shared gates and both independent plain fine profiles and has native
+label BG1: `E=1.246540116693812`, `T=1.971856244707729`. The independent
+negative-template experiment at `a=-.02` also passes nine/fine2 and has
+qualified BE1 labels in the primary and both fine returns. These are standing
+points, with no travelling-speed target credit. The
+[source and physical-row observation](../Research_v3/PKBounding/Core_Audits/Standing_Bilateral_Core_20261109/Standing_Bilateral_Qualified_Observation.md)
+preserves the positive point's distinct primary/fine owners and historical
+extra-check failures; the [three-point core](../Research_v3/PKBounding/Core_Audits/Standing_Bilateral_Core_20261109/scientific_core.mat)
+also retains the independent negative result. Same-time
+scalar-reset intermediates are retained as raw rows. Physical opposition
+checks use the actual external limits of atomic cohorts, with controls that
+refuse a positive-duration error or an unmatched intermediate row. No
+admission or fine tolerance was changed.
+
+### Saved standing arms and a separate travelling source
+
+Fresh public pseudo-arclength runs independently requalified each standing
+base and corrected two inward points. Each signed arm has three admitted
+nine/fine2 points and two earned ordinary edges. Positive apex angles are
+`[.02,.0171070028591024,.0142139874205527]`; the negative arm has opposite
+angles from its own actual solves. Both sets have energies
+`[1.2465401166938117,1.2465937888251353,1.2466390930201396]` and periods
+`[1.971856244707729,1.971814822869215,1.971779864331037]`.
+The [standing PAL core](../Research_v3/PKBounding/Core_Audits/Standing_Bilateral_PAL_Core_20261109/scientific_core.mat)
+preserves registrations, metrics, nine/fine observations and actual
+within-arm adjacency. No edge connects either arm to PIP or identifies an
+old source occurrence with its fresh requalification. The direct P1
+master at that publication contained 202 points, 194 ordinary edges, eight ordinary
+components and four separate typed PK limit observations. Its BG1/BE1/BM1
+views have 96/75/29 points. These standing points supply no historical
+travelling-speed target credit.
+
+A separate shorter-period travelling PK source has a numerically
+qualified positive-unit direction at the numerical reference
+`E_0=19.5278871091857`. Three independently corrected parents at `E_0`
+and `E_0±.0001` retain the same
+principal parameters and complete BL1 policy. Primary integration uses
+`RelTol=1e-11, AbsTol=1e-13, MaxStep=.001`; service replay uses
+`1e-12,1e-14,.0005`. The final local finite-difference grid is
+`[2.5,2.5,1.25]e-6`, with three integration/profile observations and all
+eleven physical energy-leaf dimensions retained. The centered selected
+multiplier is `1.00000146715921`, empirical allowance `8.6458228e-5`,
+centered-parent numerical slope `23.487895`, and endpoint
+signal/allowance `25.3104209`, above the unchanged required factor ten.
+The earlier `5e-6` packet's ratio `6.0368` remains a failed qualification.
+One energy half-width does not establish derivative convergence,
+validated eigenvalue enclosures, common ambient C1/C2 or a branching theorem.
+
+The full energy-leaf direction, including parent-coordinate components,
+was lifted into fourteen physical coordinates. An internal signed
+selector annihilates the whole pronk tangent in the registered metric;
+it imposes neither a hind/fore angle nor a G/E label. Independent coupled
+nine-unknown acquisitions at the two signed selectors each passed all
+nine gates and both plain fine profiles. Their actual native labels are
+**BM1**:
+
+| Signed acquisition | Actual energy | Primitive period | Native flight-apex horizontal velocity | Full nongauge closure |
+|---|---:|---:|---:|---:|
+| Positive | 19.536336586464657 | 5.3497917116475913 | 5.64242533946187 | 3.42e-13 |
+| Negative | 19.519964183050796 | 5.3557006875233872 | 5.6381840643809067 | 1.45e-12 |
+
+These finite nonpronk observations are separate from the 202-point P1
+publication epoch. Subsequent native PAL pilots retained three decreasing
+samples on each signed side, all with nine gates, full closure at most
+`1e-10`, and both plain fine profiles. The negative sequence has actual
+energies `19.519964183050796,19.52206326149566,19.524144919751432`;
+both of its adjacent edges are earned. Its actual owner completed
+222/222 Poincare entries. A point cap does not establish an endpoint.
+
+All six daughters have independently corrected PK parents at their own
+actual energies, each with nine gates and both plain fine profiles. In
+the frozen full14 comparison metric, positive daughter-parent distances
+decrease `[.01480616110,.01128056641,.00951786306]`, and negative distances
+decrease `[.01345780352,.00993357747,.00640910547]`. Full lifted critical-mode
+cosines increase from `.9999577889` to `.9999824466` on the positive side
+and from `.9999639305` to `.9999918881` on the negative side; relative
+direction errors decrease from `.00918806` to `.00592508` and from
+`.00849339` to `.00402787`, respectively. All fourteen coordinates,
+including parent-coordinate and dependent-leg components, participate;
+the separate LR8 comparison is not substituted for this audit.
+
+These finite sequences support a local numerical relationship to the PK
+family and its selected direction. They do not establish an exact
+attachment, BG1/BE1 family identity, historical target coverage, a
+whole-neighborhood derivative hypothesis or a branching theorem.
+
+A subsequent positive PAL pilot retained three fully qualified points at
+energies `19.536336586464657,19.53434779033449,19.533348229346785`.
+Their transverse selector and whole-pronk distances decrease, but only the
+second-to-third ordinary edge is earned. Between the first two, the actual
+bilateral LO order reverses: signed fore-minus-hind LO times are
+`+4.623293619e-7` and `-3.508972783e-7`. Both independent plain profiles
+retain these signs, with maximum empirical spread about `3.33e-14` across
+the three points. This is a resolved event-order seam requiring localisation
+and a chart-overlap audit; it is not a terminal boundary or a permission to
+draw the held edge. The old pilot's captured anonymous stop callback also
+continued to its registered three-point cap after requesting the hold.
+An actual public-loop algebraic control reproduced three points for the
+captured callback versus one for a shared nested reader. A fresh successor
+uses the latter; old source bytes, counters and outcomes remain literal.
+
+The subsequent immutable localization session completed ten independently
+qualified BM1 nodes and 696/696 maps. Its positive and negative endpoint
+energies are `19.535335604416026` and `19.535333663949018`. Across the
+primary and two fine profiles, the signed LO gaps are
+`[5.99933436,6.00000050,5.99702510]e-11` and
+`[-7.32883088,-7.32892858,-7.32892858]e-10`, respectively. The final
+transverse-selector width `4.0619752145e-7`, original-D9 chord width
+`2.4411233955e-6` and empirical LO width `7.9289286248e-10` meet all three
+preregistered finite-session targets. This is a signed numerical bracket,
+not a validated event enclosure or a derivative-overlap certificate; no
+ordinary edge is added. Zero axial force at LO alone cannot justify an
+identity saltation: the native reset still projects the affected angular
+rate and the stance-to-swing angular vector field changes. The actual
+saved readout is `Positive_Bounding_LO_Seam_Observation_002.mat`, owner
+`92d59f3e`, SHA `a76e3d8e98eff2b8c9c396899a4b3cf77a35dc29c767fb7808d99596d8a7598c`.
+
+The positive primary already passed independent admission when an extra
+flight-apex observer failed: its coarse LO cohort center preceded the
+actual last physical LO by `2.3116468e-7`, selecting a real partial-stance
+side. The repaired public observer uses the actual external all-swing
+limits of the selected cohort: latest post-LO and earliest pre-TD. It
+unwraps event times around that cohort without merging `T-epsilon` into
+`T`, preserving raw event identities, modes and cycle offsets. Grouping
+tolerances, event eligibility and the ballistic apex formula are unchanged.
+Invalid or ambiguous sides are refused; subcohort flight topology is not
+certified. The actual saved failure, fourteen-sample physical reproducer,
+unchanged resolved PK/standing controls and boundary data-contract checks
+preceded promotion. A new owner then performed only the positive point's
+two previously absent fine replays: six maps, zero recorrection or PSS
+calls. The old failure and method epoch remain literal. The negative
+acquisition passed directly under the repaired observer.
+
+The six pilot occurrences were subsequently published directly in P1.
+The [actual publication audit](../P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Bounding_Travelling_Append_20261109/publication_audit.mat)
+records 208 native occurrences, 197 ordinary edges, eleven ordinary graph
+components and four separate typed PK links. BG1/BE1/BM1 views contain
+96/75/35 points. The previous 202 scientific projections and 194 edges
+are unchanged; BG1 and BE1 file bytes are unchanged. Only three internal
+pilot edges were added. Neither the held LO-order connection nor a
+source-to-fresh-base connection was promoted. Both native readbacks, all
+four GUI views, nine actual saved-source frames and all 528 protected v2
+files passed. These finite BM1 data supply no historical BG1/BE1 target
+credit.
+
+## 10 November: hidden-guard reproduction and numerical repair
+
+The actual BE neighboring-chart trial qualified no point. Owner `a462d7dc`
+completed113 of375 attempted maps, with no unfinished map. Its final full13
+closure was1.371485689460883e-7. The final evaluation equals the last accepted
+optimizer iterate; it is not an admitted branch sample. A finite acquisition
+Jacobian whose reliability flags are false is not a Floquet certificate.
+
+Saved guard observations motivated an actual simulator comparison, owner
+`b446f116`. From the same final14-state and all-swing mode, the original
+MaxStep.001 integration reached time.9 without a physical event. Changing
+only MaxStep to1e-5 produced native FL/FR touchdown at0.8104840228357729.
+The coarse interior minimum was about-1.887614076e-8, whereas its sampled
+minimum was-9.936265477e-9, within the sampled swing tolerance1e-8. All
+relevant channels remained armed and no physical reset preceded the pocket.
+Thus this particular defect is resolution-dependent interior detection,
+rather than restart arming loss. Both were ODE integrations; their zero map
+count does not mean zero integration work.
+
+The repaired [detector](../1_Dynamic_Frameworks/Simulation_v3/EventDetector_v3.m)
+examines each candidate constant-mode span before committing it. A scalar
+guard Hermite probe uses native guard values and Lie derivatives, including
+both possible cubic stationary points. A suspect pocket must also be
+negative on the state Hermite curve before native reintegration is requested.
+Only an actual ODE-reported root can own a physical, stop or auxiliary event;
+the interpolant never supplies a fabricated event or reset. Earlier competing
+channels are checked before using the replayed root. Ambiguous brackets,
+unsupported feature agreement, exhausted work limits and interrupted probes
+produce explicit refusal. All physical, arming and batching tolerances remain
+unchanged. The shared resource callback also covers this nested work.
+
+This remains a bounded numerical detection procedure. Finite Hermite probes
+are not validated enclosures of every native guard root, and the repair does
+not prove exhaustive event detection or the hypotheses of the execution and
+branching propositions above. The retained
+[native regression](../Tests_v3/HybridGuardPocketRegression_v3.m) exercises
+missed pockets, competing extrema, resets, auxiliary/handoff ownership,
+positive clearance, resource refusal and explicit ambiguous-bracket cases.
+Actual owner `9d93bd1e` passes all13 new cases and four retained suites. Its
+coarse BE replay records touchdown at0.8104840228243537, within1.142e-11 in
+time and1.882e-10 across all14 pre/post coordinates of the original fine
+reference. Its independent fine companion passes. Whole-cycle owner
+`f1d5c975` passes saved PK7 and BG1 primary plus both canonical fine profiles:
+18/18 maps, primary full residuals3.90087961932295e-12 and
+2.8599345114344032e-13. These controls perform no Root/PSS correction or new
+branch admission. Old failed flags and source-time decisions remain literal.
+
+The BG smaller-FD recovery `5329da6c` separately adds one qualified source-time
+occurrence and its ordinary edge, with full13 closure4.0238797537062165e-12.
+Together with `40b1d605`, the five occurrences have four earned internal
+edges. The last energy is24.942398632182503 and matched flight-apex speed
+6.758260417014926. All15 saved primary/fine four-leg feature observations
+pass; the last empirical hind minimum is about2.41678e-8. The
+[durable independent collection](../Research_v3/PKBounding/Core_Audits/Classified_BG_Five_Scientific_Collection_20261110/README.md)
+checks124 source roles and847,718 comparison nodes. A separately exported
+five-point NONEDGE carrier preserves native values in two complete readbacks;
+the four earned relations remain separately recorded. Storage export creates
+neither fresh current-epoch physical admission nor a source-to-base edge.
+Near-grazing margins motivate the separately registered reverse/interior
+search, not a global endpoint. The original forty-cell apex ledger and the
+separate mean-speed audit remain unchanged by these local samples. Actual
+one/two-flight outcomes retain their own labels and queue chart recovery;
+flight count alone cannot terminate the historical-family search.
+
+## 10 November: reusable continuation and returned partial frontiers
+
+The current reusable `ContinuePeriodicBranch_v3` path uses a scaled
+pseudo-arclength predictor and a coupled nine-variable state/free-energy
+corrector through `PeriodicSolutionSolver_v3`. Its independent all-nine
+physical admission and both plain fine profiles remain mandatory. Earlier
+rounds combined fresh seed correction, parameter or amplitude acquisition,
+and short ordered continuation segments; a collection of isolated corrected
+roots is not a continuous branch. The v2 scheduled-contact `[X;E]` fsolve
+workflow and the autonomous event-detected v3 return are different numerical
+problems. In particular, a known per-call v2 `E(9)=tAPEX` is not automatically
+a free outer solve variable.
+
+The BG-origin reusable run `a9b16972` actually closed with five indexed
+records: two freshly qualified NONEDGE initializers and three new corrected
+steps, carrying three explicit ordinary edges. The new energies are
+25.4728714309, 25.5829322623 and 25.6994288020; their signed mean speeds are
+6.78482424695, 6.80171206333 and 6.81980636256. Their generic bounding
+physical admission does not establish the requested BG1 posture: the saved
+BM1-candidate labels remain uncertain under the finer classifier. They earn
+no new canonical BG1/BM1 target credit. The recorder retains 791 attempted,
+436 completed and zero unfinished maps. The next correction returned
+`failed_full_closure` after an optimizer step-tolerance exit; the subsequent
+literal-return capture missed its original child-clock bound. The raw-byte
+allocation was not exhausted. These are a numerical obstruction followed by
+a resource frontier, not a physical endpoint. No checkpoint flag was cleared
+or smaller-step successor executed to disguise that outcome.
+
+The BE run `63507095` actually closed with twelve indexed records: two fresh
+NONEDGE initializers and ten new independently qualified BE1 correction
+steps, with ten explicit ordinary edges. The new steps run from
+E=20.9048075442, signed mean speed 6.23401895946, to E=18.3486354982,
+signed mean speed 5.79950169387. It records 756 attempted and completed maps,
+zero unfinished maps, and no execution failure. Its literal stop
+`whole_child_does_not_fit` means that another complete child could not fit
+inside the unchanged allocation. This is an incomplete, resumable numerical
+frontier. It establishes neither an endpoint nor complete target coverage.
+
+Direct P1 adoption preserves these actual closed native branch bytes and
+initializer/edge distinctions. The separate generic-B origin filename does
+not relabel uncertain records as BG1. Saving a branch is storage, not a new
+physical admission, alias, attachment, or global connectedness assertion.
+The earlier eight-plus-eight generic stream and the separately audited
+four-BG/five-BE collection are distinct source epochs; their counts must not
+be silently merged with these newest three-plus-ten corrections.
+
+The registered original-apex objectives remain BG
+[4.1919281028023025, 20.34795418032946] and BE
+[4.417640283426133, 20.410831878999865]. Thirty-eight of the forty registered
+apex cells remain OPEN. The twenty-level mean-speed audit is a separate
+observable and sampling contract. One/two-flight transitions and uncertain
+postures remain pointwise facts, not terminal conditions or evidence that
+legacy filenames define separate connected families.
+
+## Saved shorter-period PK spectrum
+
+![Saved full physical energy-leaf spectra and finite centered-parent observations](../Research_v3/PKBounding/Core_Audits/Shorter_PK_Critical_Spectrum_20261109/critical_spectrum.png)
+
+The saved spectral figure retains all eleven multipliers for each profile.
+Overlapping markers do not remove multiplicities. The reference center and
+error bars are numerical; one energy half-width and connecting display
+segments establish neither derivative convergence nor a validated critical
+enclosure. Full matrices, values and source identities are retained in the
+[figure data](../Research_v3/PKBounding/Core_Audits/Shorter_PK_Critical_Spectrum_20261109/figure_data.mat).
+
 ## Exact vertical benchmark and limitations
 
 At baseline p, w=sqrt(40), yeq=.975 and a=.025. For E>1, set
@@ -277,6 +1779,13 @@ components, higher primitive periods, additional symmetry types, secondary
 bifurcations and singular boundaries remain possible. Numerical absence
 within the registered budget is unresolved. A complete H_global claim would
 need substantial additional global certification.
+
+Ordinary converged floating-point shooting, derivative agreement and sampled
+coverage are numerical evidence. The term **computer-assisted proof** is
+reserved for validated residual/derivative/event-location bounds and an
+existence argument covering the claimed theorem. Solver exit, small Newton
+step, point cap, time limit and an unverified revisit supply no nonexistence
+or scientific completion certificate.
 
 ## Verified primary literature
 

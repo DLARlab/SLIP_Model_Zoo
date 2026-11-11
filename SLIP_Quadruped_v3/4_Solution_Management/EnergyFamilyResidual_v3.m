@@ -20,7 +20,7 @@ classdef EnergyFamilyResidual_v3 < handle
             if nargin < 5, options = struct(); end
             if ~isstruct(options) || ~isscalar(options) || ...
                     any(~ismember(fieldnames(options), ...
-                    {'Symmetry','ClosureTolerance','EnergyGradientTolerance'}))
+                    {'Symmetry','ClosureTolerance','EnergyGradientTolerance','EnergyPivotStateIndex'}))
                 error('EnergyFamilyResidual_v3:Options', 'Unknown family option.');
             end
             if isfield(options, 'Symmetry'), obj.Symmetry = char(options.Symmetry); end
@@ -98,6 +98,17 @@ classdef EnergyFamilyResidual_v3 < handle
             end
             grad = obj.restrictedEnergyGradient(report.gradient);
             [largest, obj.EnergyPivot] = max(abs(grad));
+            if isfield(options,'EnergyPivotStateIndex')
+                requested=options.EnergyPivotStateIndex;
+                if ~(isnumeric(requested)&&isscalar(requested)&&isfinite(requested))
+                    error('EnergyFamilyResidual_v3:EnergyPivot','EnergyPivotStateIndex must name one independent full-state coordinate.');
+                end
+                position=find(obj.CoordinateIndices==requested,1);
+                if isempty(position)
+                    error('EnergyFamilyResidual_v3:EnergyPivot','Requested pivot is not an independent coordinate of this symmetry/mode chart.');
+                end
+                obj.EnergyPivot=position;largest=abs(grad(position));
+            end
             if largest < obj.EnergyGradientTolerance
                 error('EnergyFamilyResidual_v3:SingularEnergyChart', ...
                     'No regular energy coordinate in this section chart.');
@@ -108,6 +119,11 @@ classdef EnergyFamilyResidual_v3 < handle
             schema = QuadrupedSchema_v3.shared();
             x = schema.validateState(x);
             u = x(obj.CoordinateIndices);
+        end
+        function [gradient,report]=energyGradient(obj,u)
+            % Exact pullback through the declared physical/symmetry lift.
+            [~,report]=QuadrupedEnergy_v3.evaluate(obj.fullState(u),obj.Chart.mode,obj.PhysicalParameter);
+            gradient=obj.restrictedEnergyGradient(report.gradient);
         end
         function x = fullState(obj,u,varargin)
             if numel(u) ~= numel(obj.CoordinateIndices)

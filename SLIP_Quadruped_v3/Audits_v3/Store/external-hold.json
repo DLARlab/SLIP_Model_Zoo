@@ -1,0 +1,30 @@
+{
+  "schema": "external-intermediate-holding-index-v1",
+  "created_utc": "2026-11-10T12:27:45Z",
+  "scope": "Closed earlier campaign intermediates and experiments; temporary external holding, not clone contents or a durable scientific archive.",
+  "originals_deleted": false,
+  "all_regular_file_device_inode_size_and_mtime_preserved": true,
+  "scientific_values_or_containers_transformed": false,
+  "core_results_or_audits_moved": false,
+  "required_current_branch_or_GUI_inputs_moved": false,
+  "v2_untouched": true,
+  "manifest": {
+    "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/closed-research-move-plan.json",
+    "bytes": 1756385,
+    "sha256": "3db7773624b4f3316dabfce7ea8546e3f34e2cdcaca35c8fa14fd4e042aee2c9"
+  },
+  "trees": [
+    {
+      "original_root": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_20261106",
+      "holding_root": "/private/tmp/SLIP_Intermediate_Hold_20261110/research/Campaign_20261106",
+      "file_count": 607,
+      "bytes": 9992792380
+    },
+    {
+      "original_root": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_24h_20261107",
+      "holding_root": "/private/tmp/SLIP_Intermediate_Hold_20261110/research/Campaign_24h_20261107",
+      "file_count": 6256,
+      "bytes": 18207095924
+    }
+  ]
+}

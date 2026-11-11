@@ -1,10 +1,13 @@
 function study = QuadrupedalContinuationStudy_v3(options)
-%QUADRUPEDALCONTINUATIONSTUDY_V3 Reproducible Round-4 production study.
+%QUADRUPEDALCONTINUATIONSTUDY_V3 Round-4 algebraic continuation diagnostics.
 %   STUDY = QUADRUPEDALCONTINUATIONSTUDY_V3() uses only the event-driven
 %   v3 map.  Event times and gait labels are observations, never unknowns.
-%   The production seed has structural left/right simultaneous clusters;
+%   The diagnostic seed has structural left/right simultaneous clusters;
 %   root and Floquet derivatives are therefore formed on the left/right
 %   invariant section chart and are labelled as symmetry restricted.
+%   Anonymous/struct residual compatibility is explicitly algebraic. These
+%   operations do not independently admit periodic points through the
+%   shared physical nine-gate service or certify production Floquet data.
 %
 %   The saved artifact contains numerical summaries rather than MATLAB
 %   handle objects, so it can be audited without reconstructing a session.
@@ -23,7 +26,7 @@ function study = QuadrupedalContinuationStudy_v3(options)
     if options.ReuseSaved && isfile(V3Path_v3(options.SaveFile))
         saved = load(V3Path_v3(options.SaveFile), 'study');
         if isfield(saved, 'study')
-            study = saved.study;
+            study = scopeStudyDiagnostics(saved.study);
             if options.ResumePhysicalSearch
                 study = resumePhysicalSearch(study, options);
             end
@@ -33,7 +36,8 @@ function study = QuadrupedalContinuationStudy_v3(options)
 
     totalTimer = tic;
     study = struct();
-    study.study_name = 'Round4 actual quadruped production validation';
+    study.study_name = 'Round4 quadruped algebraic continuation diagnostics';
+    study = scopeStudyDiagnostics(study);
     study.executed_at = char(datetime('now', 'TimeZone', 'local', ...
         'Format', 'yyyy-MM-dd HH:mm:ss Z'));
     study.matlab_version = version;
@@ -151,6 +155,7 @@ function study = QuadrupedalContinuationStudy_v3(options)
     study.total_elapsed_seconds = toc(totalTimer);
     study.completed = true;
     study.requirements = requirementSummary(study, options);
+    study = scopeStudyDiagnostics(study);
 
     saveStudyCheckpoint(study, options, 'complete');
 end
@@ -159,7 +164,7 @@ function result = prepareAsymmetricSeed(residual, z0, p0, q0, ...
         activeIndex, options, problem)
     % This secant homotopy prepares a point safely separated from the
     % front/back simultaneous-cluster boundary.  Its points are explicitly
-    % excluded from the validated production continuation count.
+    % excluded from any independently admitted physical continuation count.
     result = struct('attempted', true, 'status', 'failed', ...
         'counted_as_validated_continuation', false, ...
         'derivative_model', 'forward-secant-seed-preparation-only', ...
@@ -180,7 +185,7 @@ function result = prepareAsymmetricSeed(residual, z0, p0, q0, ...
         'MaxFunctionEvaluations', options.RootMaxFunctionEvaluations));
     continuation = NumericalContinuation1D_v3(struct( ...
         'RootSolver', solver, 'ActiveParameterIndex', activeIndex, ...
-        'StopOnFailure', true));
+        'StopOnFailure', true,'UsePeriodicSolutionSolver',false));
     try
         branch = continuation.run(residual, z0, p0, q0, values);
         result.accepted_count = branch.count;
@@ -189,7 +194,7 @@ function result = prepareAsymmetricSeed(residual, z0, p0, q0, ...
             branch.points, problem, true);
         result.failures = summarizeContinuationPoints( ...
             branch.failures, problem, false);
-        if branch.count == numel(values) && branch.success
+        if branch.count == numel(values) && branch.execution_completed && branch.point_validity
             result.status = 'prepared';
         else
             result.reason = sprintf('Prepared %d of %d seed points.', ...
@@ -239,7 +244,7 @@ function result = runSimpleContinuation(residual, z0, p0, q0, ...
         'MaxFunctionEvaluations', options.RootMaxFunctionEvaluations));
     continuation = NumericalContinuation1D_v3(struct( ...
         'RootSolver', solver, 'ActiveParameterIndex', activeIndex, ...
-        'StopOnFailure', true));
+        'StopOnFailure', true,'UsePeriodicSolutionSolver',false));
     try
         branch = continuation.run(residual, z0, p0, q0, values);
         result.accepted_count = branch.count;
@@ -249,7 +254,7 @@ function result = runSimpleContinuation(residual, z0, p0, q0, ...
         result.failures = summarizeContinuationPoints( ...
             branch.failures, problem, false);
         result = attachTopologyAudit(result);
-        if branch.count >= options.SimplePointCount && branch.success && ...
+        if branch.count >= options.SimplePointCount && branch.execution_completed && branch.point_validity && ...
                 result.topology_compatible
             result.status = 'passed';
         else
@@ -293,7 +298,7 @@ function result = runDefaultHybridCorrection(residual, zReference, ...
         [r0, initialInfo] = residual( ...
             initialGuess, pReference, qReference, struct());
         result.initial_residual_norm = norm(r0, inf);
-        % Deliberately omit the Jacobian option.  This is the production
+        % Deliberately omit the Jacobian option. This is a diagnostic
         % regression for RootSolver_v3's default hybrid differentiator.
         solver = RootSolver_v3(struct( ...
             'Algorithm', 'newton', ...
@@ -385,7 +390,7 @@ function result = runPseudoArclength(residual, z0, p0, q0, ...
         'MaxPoints', options.PseudoPointCount, ...
         'ParameterBounds', p0(activeIndex) + options.PseudoParameterBounds, ...
         'InitialDirection', sign(options.PseudoStepSize), ...
-        'ReuseCorrectorJacobian', false));
+        'ReuseCorrectorJacobian', false,'UsePeriodicSolutionSolver',false));
     try
         branch = continuation.run(residual, z0, p0, q0);
         result.accepted_count = branch.count;
@@ -497,6 +502,7 @@ function study = resumePhysicalSearch(study, options)
     study.requirements = requirementSummary(study, options);
     study.total_elapsed_seconds = study.total_elapsed_seconds + ...
         study.physical_search.elapsed_seconds;
+    study = scopeStudyDiagnostics(study);
     saveStudyCheckpoint(study, options, 'physical-search-resumed');
 end
 
@@ -530,7 +536,7 @@ function search = runPhysicalSearch(problem, u0, p0, q0, schema, options)
         continuation = NumericalContinuation1D_v3(struct( ...
             'RootSolver', solver, ...
             'ActiveParameterIndex', definition.parameter_index, ...
-            'StopOnFailure', false));
+            'StopOnFailure', false,'UsePeriodicSolutionSolver',false));
         outcome = search.outcomes(definitionIndex);
         outcome.parameter_name = definition.parameter_name;
         outcome.requested_values = definition.values;
@@ -1207,20 +1213,26 @@ function summary = requirementSummary(study, options)
         study.simple_continuation.accepted_count >= 20;
     summary.pseudo_arclength_20_points = ...
         study.pseudo_arclength.accepted_count >= 20;
-    summary.production_floquet_converged = ...
+    summary.diagnostic_floquet_grid_converged = ...
         isfield(study.floquet, 'converged') && study.floquet.converged;
+    summary.production_floquet_converged = false;
     summary.grounded_apex_found = ...
         study.physical_search.found_grounded_apex;
     summary.multiple_apex_found = ...
         study.physical_search.found_multiple_apex;
     summary.section_mode_transition_found = ...
         study.physical_search.refined_section_coincidence;
-    summary.physical_branch_switch_validated = ...
+    summary.diagnostic_branch_switch_bracket_flag = ...
         study.branch_switch_candidate_search.validated_bracket;
+    summary.physical_branch_switch_validated = false;
+    summary.independently_admitted = false;
+    summary.admission_mode = 'algebraic';
+    summary.scientific_target_completed = false;
 end
 
 function point = emptyContinuationPoint()
     point = struct('index', 0, 'converged', false, ...
+        'independently_admitted',false,'admission_mode','algebraic','scientific_target_completed',false, ...
         'reduced_unknown', [], 'full_unknown', [], 'parameter', [], ...
         'mode', [], 'residual_norm', Inf, 'period', NaN, ...
         'return_multiplicity', NaN, 'candidate_apex_count', NaN, ...
@@ -1236,6 +1248,7 @@ end
 
 function entry = emptyFloquetGrid()
     entry = struct('step_grid', [], 'reliable', false, ...
+        'independently_admitted',false,'admission_mode','algebraic','scientific_target_completed',false, ...
         'derivative_model', '', 'poincare_matrix', [], 'multipliers', [], ...
         'selected_steps', [], 'estimated_column_errors', [], ...
         'per_column_reliability', [], 'cyclic_signature', '', ...
@@ -1331,7 +1344,48 @@ function saveStudyCheckpoint(study, options, stage)
     study.checkpoint_stage = stage;
     study.checkpoint_time = char(datetime('now', 'TimeZone', 'local', ...
         'Format', 'yyyy-MM-dd HH:mm:ss Z'));
+    study = scopeStudyDiagnostics(study);
     save(V3Path_v3(options.SaveFile), 'study', '-v7.3');
+end
+
+function study=scopeStudyDiagnostics(study)
+    name='Round4 quadruped algebraic continuation diagnostics';
+    if isfield(study,'study_name')&&~strcmp(study.study_name,name)&&~isfield(study,'historical_study_name')
+        study.historical_study_name=study.study_name;
+    end
+    study.study_name=name;study=tagDiagnosticResult(study);
+    study.execution_completed=logical(memberOr(study,'completed',false));
+    study.production_floquet_converged=false;study.physical_branch_switch_validated=false;
+    study.scope=['Anonymous/struct residual compatibility diagnostics. ', ...
+        'Converged/accepted counts describe algebraic numerical operations, ', ...
+        'not independent shared-service nine-gate admission, a physical ', ...
+        'branch switch, production Floquet certification or scientific completion.'];
+    fields={'base','reference_orbit','asymmetric_seed_preparation','default_hybrid_root', ...
+        'simple_continuation','pseudo_arclength','floquet','physical_search','branch_switch_candidate_search'};
+    for k=1:numel(fields)
+        if isfield(study,fields{k}),study.(fields{k})=tagDiagnosticResult(study.(fields{k}));end
+    end
+    r=memberOr(study,'requirements',struct());
+    diagnostic=memberOr(r,'diagnostic_floquet_grid_converged',memberOr(r,'production_floquet_converged',false));
+    r.diagnostic_floquet_grid_converged=memberOr(memberOr(study,'floquet',struct()),'converged',diagnostic);
+    diagnostic=memberOr(r,'diagnostic_branch_switch_bracket_flag',memberOr(r,'physical_branch_switch_validated',false));
+    r.diagnostic_branch_switch_bracket_flag=memberOr(memberOr(study,'branch_switch_candidate_search',struct()),'validated_bracket',diagnostic);
+    r.production_floquet_converged=false;r.physical_branch_switch_validated=false;
+    study.requirements=tagDiagnosticResult(r);
+end
+
+function value=tagDiagnosticResult(value)
+    if ~isstruct(value),return;end
+    children={'points','failures','grid_results','outcomes','observations','attempts', ...
+        'grounded_apex','multiple_apex','section_mode_transition', ...
+        'multiple_apex_policy_comparison','non_simultaneous_orbit_search','left_point','right_point'};
+    for k=1:numel(value)
+        value(k).independently_admitted=false;value(k).admission_mode='algebraic';
+        value(k).scientific_target_completed=false;
+        for j=1:numel(children)
+            key=children{j};if isfield(value,key),value(k).(key)=tagDiagnosticResult(value(k).(key));end
+        end
+    end
 end
 
 function result = mergeOptions(defaults, supplied)

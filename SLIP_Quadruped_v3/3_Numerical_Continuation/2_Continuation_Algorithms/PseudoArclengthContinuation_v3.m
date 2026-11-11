@@ -24,6 +24,7 @@ classdef PseudoArclengthContinuation_v3
         InitialDirection = 1
         InitialTangent = []
         InitialTangentData = []
+        PredictorMode = 'jacobian'
         AutoScale = true
         Scale = []
         ParameterBounds = [-Inf, Inf]
@@ -35,11 +36,20 @@ classdef PseudoArclengthContinuation_v3
         CheckpointFunction = []
         StopFunction = []
         TangentRankTolerance = 1e-10
-        UsePeriodicSolutionSolver = false
+        UsePeriodicSolutionSolver = true
+        ServiceOptions = struct()
+        MaximumPredictorCorrectionFactor = 1.5
+        MaximumAdjacentDistanceFactor = 2
+        HyperplaneTolerance = 1e-8
+        ParentBranchDistanceFunction = []
+        ParentDistanceTolerance = 1e-6
     end
 
     properties (Access=private)
         RunTimer=[]
+        RunScale=[]
+        RunIdentity=struct()
+        RunConfiguration=struct()
     end
 
     methods
@@ -63,6 +73,9 @@ classdef PseudoArclengthContinuation_v3
             % POINTS is authoritative; retain run-specific metadata separately.
             summary=obj.assembleBranch(branch.points,branch.failures, ...
                 branch.activeParameterIndex,branch.activeParameter);
+            preserved={'execution_completed','scientific_target_completed','terminal_boundary', ...
+                'interrupted','status','success','original_identity','configuration','metric','run_context'};
+            summary=rmfield(summary,intersect(fieldnames(summary),preserved));
             keys=fieldnames(summary);
             for index=1:numel(keys)
                 branch.(keys{index})=summary.(keys{index});
@@ -115,10 +128,32 @@ classdef PseudoArclengthContinuation_v3
         function branch = run(obj, residual, u0, p0, q0)
             runTimer = tic;
             obj.RunTimer=runTimer;
+            obj.RunScale=[];
             pReference = p0(:);
             [index, parameterName] = obj.resolveParameter( ...
                 residual, numel(pReference));
             obj.ActiveParameterIndex = index;
+            obj.RunIdentity=struct('original_seed_coordinates',u0(:), ...
+                'original_parameter',p0(:),'original_mode',q0, ...
+                'residual_class',class(residual), ...
+                'continuation_source_sha256',obj.sourceDigest(which(class(obj))), ...
+                'service_source_sha256',obj.sourceDigest(which('PeriodicSolutionSolver_v3')));
+            serviceOptions=obj.ServiceOptions;
+            if isfield(serviceOptions,'RunContext')
+                context=serviceOptions.RunContext;serviceOptions.RunContext=[];
+                if ~isempty(context),obj.RunIdentity.shared_context_identity=context.Identity;end
+            end
+            if isfield(serviceOptions,'SolverOptions')&&isfield(serviceOptions.SolverOptions,'RunContext')
+                serviceOptions.SolverOptions.RunContext=[];
+            end
+            if isfield(serviceOptions,'Residual'),serviceOptions.Residual=class(serviceOptions.Residual);end
+            obj.RunConfiguration=struct('StepSize',obj.StepSize,'MinimumStepSize',obj.MinimumStepSize, ...
+                'MaximumStepSize',obj.MaximumStepSize,'StepGrowth',obj.StepGrowth,'StepShrink',obj.StepShrink, ...
+                'MaxPoints',obj.MaxPoints,'InitialDirection',obj.InitialDirection,'InitialTangent',obj.InitialTangent, ...
+                'PredictorMode',obj.PredictorMode, ...
+                'Scale',obj.Scale,'AutoScale',obj.AutoScale,'ParameterBounds',obj.ParameterBounds, ...
+                'UsePeriodicSolutionSolver',obj.UsePeriodicSolutionSolver,'ServiceOptions',serviceOptions, ...
+                'MaxWallSeconds',obj.MaxWallSeconds);
 
             obj.RootSolver.MaxWallSeconds = min(obj.RootSolver.MaxWallSeconds,obj.MaxWallSeconds);
             if obj.UsePeriodicSolutionSolver
@@ -156,24 +191,26 @@ classdef PseudoArclengthContinuation_v3
             initialPoint.index = 1;
             initialPoint.arclength = 0;
             initialPoint.continuationCoordinate = mu;
-            if initialPoint.topologyBoundary
-                error('PseudoArclengthContinuation_v3:InitialTopologyBoundary', ...
-                    ['The initial orbit lies on a section/event or hybrid ', ...
-                     'chart boundary. A unique smooth pseudo-arclength ', ...
-                     'tangent and Floquet matrix are not defined there; ', ...
-                     'start from either adjacent smooth chart.']);
+            % An admitted orbit at a section/event boundary remains valid.
+            % Its derivative may require another chart; retain it below.
+            if initialPoint.topologyBoundary||strcmpi(obj.PredictorMode,'secant')
+                initialPoint.stability=struct('reliable',false, ...
+                    'warning','No inherited Floquet certificate is retained for a chart boundary or secant predictor.');
+            else
+                initialPoint.stability = obj.computePointStability(residual,initialPoint);
             end
-            initialPoint.stability = obj.computePointStability( ...
-                residual, initialPoint);
             points = initialPoint;
             failures = repmat(obj.emptyPoint(), 1, 0);
             obj.checkpoint(obj.assembleBranch(points,failures,index,parameterName));
             if obj.MaxPoints==1
                 branch=obj.assembleBranch(points,failures,index,parameterName);
                 branch.terminationReason='requested initial admission only';
+                branch.execution_completed=true;branch.status='admission_only';
                 obj.checkpoint(branch);
                 return
             end
+
+            obj.RunScale=obj.scaling(z);
 
             try
                 [tScaled, scale, tangentInfo] = obj.computeTangent( ...
@@ -187,7 +224,7 @@ classdef PseudoArclengthContinuation_v3
                 return
             end
             points(1).tangentInfo=tangentInfo;
-            if ~tangentInfo.reliable
+            if ~obj.usableForPredictor(tangentInfo)
                 branch=obj.assembleBranch(points,failures,index,parameterName);
                 branch.terminationReason='initial tangent unresolved; accepted state retained';
                 branch.retryable_checkpoint=true;branch.tangent_failure=tangentInfo.failure;
@@ -206,6 +243,7 @@ classdef PseudoArclengthContinuation_v3
                         (~isempty(obj.StopFunction) && obj.StopFunction())
                     branch = obj.assembleBranch(points,failures,index,parameterName);
                     branch.terminationReason = 'wall budget or requested stop';
+                    branch.interrupted=true;branch.status='interrupted_resumable';
                     obj.checkpoint(branch);
                     return
                 end
@@ -217,6 +255,7 @@ classdef PseudoArclengthContinuation_v3
                             (~isempty(obj.StopFunction)&&obj.StopFunction())
                         branch=obj.assembleBranch(points,failures,index,parameterName);
                         branch.terminationReason='wall budget or requested stop inside recovery';
+                        branch.interrupted=true;branch.status='interrupted_resumable';
                         branch.retryable_checkpoint=true;
                         obj.checkpoint(branch);return
                     end
@@ -229,6 +268,7 @@ classdef PseudoArclengthContinuation_v3
                         branch = obj.assembleBranch( ...
                             points, failures, index, parameterName);
                         branch.terminationReason = 'parameter bound reached';
+                        branch.status='registered_parameter_bound';obj.checkpoint(branch);
                         return
                     end
                     pPredict = obj.parameterAt(pReference, muPredict);
@@ -256,7 +296,7 @@ classdef PseudoArclengthContinuation_v3
                         qNew = correction.mode;
                         point = obj.makeCorrectedPoint( ...
                             residual, uNew, pNew, qNew, correction);
-                        nextLength = accumulatedLength + trialStep;
+                        nextLength = accumulatedLength + norm((zNew-z)./scale);
                         point.index = numel(points) + 1;
                         point.arclength = nextLength;
                         point.continuationCoordinate = muNew;
@@ -278,22 +318,27 @@ classdef PseudoArclengthContinuation_v3
                             % at the chart boundary. Continue internally with
                             % the incoming predictor until a neighboring
                             % smooth chart supplies a new tangent.
-                            nextTScaled = tScaled;
-                            nextScale = scale;
-                            point.tangent = NaN(size(nextTScaled));
-                            point.tangentInfo = struct( ...
-                                'topologyBoundary', true, ...
-                                'reliable', false, ...
-                                'reason', ['hybrid topology changed across ', ...
-                                    'this interval; smooth tangent unresolved']);
+                            if strcmpi(obj.PredictorMode,'secant')
+                                [nextTScaled,nextScale,tangentInfo]=obj.computeTangent(residual,zNew,pReference,qNew,zNew-z);
+                                point.tangent=nextScale.*nextTScaled;point.tangentInfo=tangentInfo;
+                                point.tangentInfo.topologyBoundary=true;
+                            else
+                                nextTScaled = tScaled;nextScale = scale;
+                                point.tangent = NaN(size(nextTScaled));
+                                point.tangentInfo = struct('topologyBoundary',true,'reliable',false, ...
+                                    'use_for_predictor',true,'derivative_certificate_claimed',false, ...
+                                    'reason','Incoming numerical predictor retained across topology change; smooth derivative unresolved.');
+                            end
                             point.stability = struct('reliable', false, ...
                                 'warning', ['Floquet analysis is unresolved ', ...
                                 'at a marked hybrid topology boundary.']);
                         else
                             try
+                                predictorReference=previousPhysicalTangent;
+                                if strcmpi(obj.PredictorMode,'secant'),predictorReference=zNew-z;end
                                 [nextTScaled, nextScale, tangentInfo] = ...
                                     obj.computeTangent(residual, zNew, ...
-                                        pReference, qNew, previousPhysicalTangent);
+                                        pReference, qNew, predictorReference);
                             catch tangentException
                                 % Even a rejected baseline sample belongs to
                                 % the NEXT derivative. The accepted orbit
@@ -308,7 +353,7 @@ classdef PseudoArclengthContinuation_v3
                                 branch.tangent_failure=point.tangentInfo.failure;
                                 obj.checkpoint(branch);return
                             end
-                            if ~tangentInfo.reliable
+                            if ~obj.usableForPredictor(tangentInfo)
                                 point.tangent=NaN(size(zNew));point.tangentInfo=tangentInfo;
                                 points(end+1)=point; %#ok<AGROW>
                                 branch=obj.assembleBranch(points,failures,index,parameterName);
@@ -319,8 +364,11 @@ classdef PseudoArclengthContinuation_v3
                             point.tangent = nextScale .* nextTScaled;
                             point.tangentInfo = tangentInfo;
                             point.tangentInfo.topologyBoundary = false;
-                            point.stability = obj.computePointStability( ...
-                                residual, point);
+                            if strcmpi(obj.PredictorMode,'secant')
+                                point.stability=struct('reliable',false,'warning','Secant supplies a numerical predictor only; no derivative/Floquet certificate.');
+                            else
+                                point.stability = obj.computePointStability(residual,point);
+                            end
                         end
                         catch exception
                             correction.converged=false;
@@ -386,6 +434,9 @@ classdef PseudoArclengthContinuation_v3
             branch = obj.assembleBranch( ...
                 points, failures, index, parameterName);
             branch.terminationReason = 'maximum point count reached';
+            branch.execution_completed=true;
+            branch.status='point_limit';
+            obj.checkpoint(branch);
         end
     end
 
@@ -407,6 +458,9 @@ classdef PseudoArclengthContinuation_v3
                     residual, candidate, zBase, tScaled, scale, ds, ...
                     pReference, qTrial, varargin{:});
                 solver = obj.RootSolver;
+                solver.StateScale=scale;
+                solver.InitialTrustRadius=min(solver.InitialTrustRadius,obj.MaximumPredictorCorrectionFactor*ds);
+                solver.MaximumTrustRadius=min(solver.MaximumTrustRadius,obj.MaximumPredictorCorrectionFactor*ds);
                 if obj.ReuseCorrectorJacobian && ~isempty(previousJacobian)
                     solver.ReuseJacobian = true;
                     solver.InitialJacobian = previousJacobian;
@@ -415,8 +469,11 @@ classdef PseudoArclengthContinuation_v3
                 try
                 if obj.UsePeriodicSolutionSolver
                     constraint=struct('reference',zBase,'normal',tScaled./scale,'target',ds);
+                    locality=struct('predictor',zPredict,'base',zBase,'scale',scale, ...
+                        'predictor_radius',obj.MaximumPredictorCorrectionFactor*ds, ...
+                        'base_radius',obj.MaximumAdjacentDistanceFactor*ds);
                     [zCandidate,rootInfo]=obj.periodicCorrection(residual,zPredict, ...
-                        pReference,qTrial,solver,constraint);
+                        pReference,qTrial,solver,constraint,locality);
                 else
                     [zCandidate, rootInfo] = solver.solve( ...
                         augmented, zPredict, zeros(0, 1), []);
@@ -426,6 +483,14 @@ classdef PseudoArclengthContinuation_v3
                     rootInfo=obj.failedRootInfo(exception,qTrial, ...
                         obj.fullState(residual,zPredict(1:end-1), ...
                         obj.parameterAt(pReference,zPredict(end)),qTrial));
+                end
+                if rootInfo.converged
+                    adjacency=obj.adjacency(zCandidate,zPredict,zBase,tScaled,scale,ds,pReference,qTrial);
+                    rootInfo.adjacency=adjacency;
+                    if ~adjacency.passed
+                        rootInfo.converged=false;
+                        rootInfo.message='Corrected root failed registered hyperplane/locality/parent-family separation checks.';
+                    end
                 end
                 score = rootInfo.residualNorm;
                 if rootInfo.converged
@@ -446,54 +511,30 @@ classdef PseudoArclengthContinuation_v3
             end
         end
 
-        function [coordinates,rootInfo]=periodicCorrection(obj,family,guess,p,q,solver,constraint)
-            if isa(family,'EnergyFamilyResidual_v3') && obj.ActiveParameterIndex==11
-                if isempty(constraint)
-                    residual=family;seedState=family.fullState(guess);
-                else
-                    residual=ConstrainedEnergyResidual_v3(family,[],constraint,[]);
-                    seedState=family.fullState(guess(1:end-1));
-                end
-            elseif isobject(family)&&ismethod(family,'continuationResidual') ...
-                    &&isprop(family,'PhysicalParameter')&&isprop(family,'Map')
-                % Explicit delegated family contract: its residual owns the
-                % chart lift and unscaled family/observable equations.
-                residual=family.continuationResidual(constraint);
-                seedState=residual.fullState(guess,p,q);
-            else
-                error('PseudoArclengthContinuation_v3:PeriodicService', ...
-                    ['Shared correction requires an energy family or an ', ...
-                    'explicit continuationResidual contract.']);
-            end
-            occurrence=1;
-            if isa(family.Map.ReturnPolicy,'BLMarkedApexReturnPolicy_v3')
-                occurrence=family.Map.ReturnPolicy.BLTouchdownsPerReturn;
-            end
-            seed=struct('state',seedState,'mode',q,'parameter',family.PhysicalParameter, ...
-                'return_policy',family.Map.ReturnPolicy,'occurrence',occurrence, ...
-                'provenance',struct('origin','fixed-parameter energy continuation'));
-            solverOptions=struct();names=properties(solver);
-            for k=1:numel(names),solverOptions.(names{k})=solver.(names{k});end
-            options=struct('Residual',residual,'Coordinates',guess, ...
-                'AugmentedParameter',p,'SolverOptions',solverOptions, ...
-                'MaxWallSeconds',solver.MaxWallSeconds, ...
-                'Acceptance',struct('FullClosureTolerance',family.ClosureTolerance));
-            [orbit,report]=PeriodicSolutionSolver_v3(seed,options);
-            coordinates=guess;rootInfo=report.solver;
-            if isempty(fieldnames(rootInfo))
-                failure=report.primary_failure;
-                rootInfo=obj.failedRootInfo(failure,q,report.final_candidate);
-            end
-            if isfield(report,'final_coordinates'),coordinates=report.final_coordinates;end
-            rootInfo.converged=report.accepted;rootInfo.orbit=orbit;
-            rootInfo.fullState=report.final_candidate;
-            rootInfo.periodic_solution_report=report;
-            rootInfo.periodicAcceptance=struct('accepted',report.accepted, ...
-                'full_closure',report.full_closure,'constraint_residual',report.constraint_residual, ...
-                'primary_failure',report.primary_failure,'replay_failure',report.replay_failure, ...
-                'effective_integration',report.integration,'replay_integration',report.replay_integration);
-            if ~report.accepted
-                rootInfo.message=[rootInfo.message,'; shared physical acceptance not established'];
+        function [coordinates,rootInfo]=periodicCorrection(obj,family,guess,p,q,solver,constraint,locality)
+            if nargin<8,locality=struct();end
+            [coordinates,rootInfo]=PhysicalContinuationCorrection_v3(family,guess,p,q,solver, ...
+                obj.ActiveParameterIndex,constraint,obj.ServiceOptions,locality);
+        end
+
+        function record=adjacency(obj,z,predictor,base,tangent,scale,ds,pReference,q)
+            delta=(z(:)-base(:))./scale;
+            record=struct('scaled_distance',norm(delta), ...
+                'predictor_correction',norm((z(:)-predictor(:))./scale), ...
+                'hyperplane_residual',tangent(:).'*delta-ds, ...
+                'parent_family_distance',Inf,'parent_family_checked',false, ...
+                'requested_hyperplane_step',ds,'euclidean_radius_claim',false);
+            record.passed=all(isfinite(z))&& ...
+                abs(record.hyperplane_residual)<=obj.HyperplaneTolerance&& ...
+                record.scaled_distance<=obj.MaximumAdjacentDistanceFactor*ds&& ...
+                record.predictor_correction<=obj.MaximumPredictorCorrectionFactor*ds;
+            if ~isempty(obj.ParentBranchDistanceFunction)
+                p=obj.parameterAt(pReference,z(end));
+                record.parent_family_distance=obj.ParentBranchDistanceFunction(z(1:end-1),p,q);
+                record.parent_family_checked=true;
+                record.passed=record.passed&&isscalar(record.parent_family_distance)&& ...
+                    isfinite(record.parent_family_distance)&& ...
+                    record.parent_family_distance>obj.ParentDistanceTolerance;
             end
         end
 
@@ -521,6 +562,10 @@ classdef PseudoArclengthContinuation_v3
         function [value, metadata] = augmentedResidual(obj, residual, ...
                 candidate, zBase, tangent, scale, ds, pReference, q, varargin)
             candidate = candidate(:);
+            if norm((candidate-zBase)./scale)>obj.MaximumAdjacentDistanceFactor*ds || ...
+                    norm((candidate-zBase)./scale-ds*tangent)>obj.MaximumPredictorCorrectionFactor*ds
+                error('PseudoArclengthContinuation_v3:Locality','Corrector trial leaves registered neighborhood.');
+            end
             u = candidate(1:end-1);
             p = obj.parameterAt(pReference, candidate(end));
             context = obj.extractEvaluationContext(varargin);
@@ -536,6 +581,24 @@ classdef PseudoArclengthContinuation_v3
         function [tScaled, scale, info] = computeTangent(obj, residual, z, ...
                 pReference, q, previousPhysical)
             scale = obj.scaling(z);
+            if strcmpi(obj.PredictorMode,'secant')
+                chord=previousPhysical;source='accepted-point chord';
+                if isempty(chord),chord=obj.InitialTangent;source='caller-supplied initial direction';end
+                info=struct('method','scaled-secant-numerical-predictor','reliable',false, ...
+                    'use_for_predictor',false,'derivative_certificate_claimed',false, ...
+                    'classicalDerivative',false,'extendedJacobian',[], ...
+                    'finiteDifference',struct('allReliable',false,'classicalDerivative',false), ...
+                    'scale',scale,'source',source,'failure',struct());
+                if numel(chord)~=numel(z)||any(~isfinite(chord(:)))||norm(chord(:)./scale)==0
+                    tScaled=[];info.failure=struct('identifier','PseudoArclengthContinuation_v3:SecantSeed', ...
+                        'message','Secant prediction requires a finite nonzero initial direction or accepted-point chord.');
+                    return
+                end
+                tScaled=chord(:)./scale;tScaled=tScaled/norm(tScaled);
+                info.use_for_predictor=true;info.chord=chord(:);info.scaled_direction=tScaled;
+                info.scope='Numerical continuation predictor only; no residual derivative, regularity, stability or branching certificate.';
+                return
+            end
             functionValue = @(candidate, varargin) ...
                 obj.evaluateAtExtendedPoint( ...
                 residual, candidate, pReference, q, varargin{:});
@@ -597,14 +660,14 @@ classdef PseudoArclengthContinuation_v3
                         error('PseudoArclengthContinuation_v3:InitialTangent', ...
                             'InitialTangent has an incompatible dimension.');
                     end
-                    if dot(physical, reference) < 0
+                    if dot(tScaled, reference./scale) < 0
                         tScaled = -tScaled;
                     end
                 elseif sign(tScaled(end)) ~= sign(obj.InitialDirection) && ...
                         abs(tScaled(end)) > sqrt(eps)
                     tScaled = -tScaled;
                 end
-            elseif dot(physical, previousPhysical) < 0
+            elseif dot(tScaled, previousPhysical./scale) < 0
                 tScaled = -tScaled;
             end
 
@@ -625,6 +688,10 @@ classdef PseudoArclengthContinuation_v3
                     'message',sprintf('Extended residual rank %d for %d rows; unique tangent unresolved.',info.rank,size(A,1)));
                 tScaled=[];
             end
+        end
+
+        function usable=usableForPredictor(obj,info)
+            usable=obj.member(info,'use_for_predictor',obj.member(info,'reliable',false));
         end
 
         function context=tangentContext(obj,residual,z,p,q)
@@ -808,12 +875,17 @@ classdef PseudoArclengthContinuation_v3
         end
 
         function scale = scaling(obj, z)
+            if ~isempty(obj.RunScale)
+                scale=obj.RunScale;
+                if numel(scale)~=numel(z),error('PseudoArclengthContinuation_v3:Scale','Registered metric dimension changed.');end
+                return
+            end
             if ~isempty(obj.Scale)
                 scale = obj.Scale(:);
                 if isscalar(scale)
                     scale = repmat(scale, numel(z), 1);
                 end
-                if numel(scale) ~= numel(z) || any(scale <= 0)
+                if numel(scale) ~= numel(z) || any(~isfinite(scale)|scale <= 0)
                     error('PseudoArclengthContinuation_v3:Scale', ...
                         'Scale must be positive and match [u;mu].');
                 end
@@ -1064,7 +1136,7 @@ classdef PseudoArclengthContinuation_v3
             end
         end
 
-        function branch = assembleBranch(~, points, failures, index, ...
+        function branch = assembleBranch(obj, points, failures, index, ...
                 parameterName)
             branch = struct();
             branch.type = 'pseudo-arclength';
@@ -1073,7 +1145,30 @@ classdef PseudoArclengthContinuation_v3
             branch.points = points;
             branch.failures = failures;
             branch.count = numel(points);
-            branch.success = isempty(failures);
+            branch.point_validity=~isempty(points)&&all([points.converged]);
+            branch.independently_admitted=obj.UsePeriodicSolutionSolver&&branch.point_validity;
+            branch.execution_completed=false;
+            branch.scientific_target_completed=false;
+            branch.terminal_boundary=struct('established',false);
+            branch.interrupted=false;
+            branch.status='incomplete_numerical_obstruction';
+            expired=~isempty(obj.RunTimer)&&toc(obj.RunTimer)>=obj.MaxWallSeconds;
+            if isfield(obj.ServiceOptions,'RunContext')&&~isempty(obj.ServiceOptions.RunContext)
+                budget=obj.ServiceOptions.RunContext.snapshot();
+                expired=expired||budget.elapsed_seconds>=budget.max_wall_seconds;
+                branch.run_context=budget;
+            end
+            if expired,branch.interrupted=true;branch.status='interrupted_resumable';end
+            branch.success=branch.scientific_target_completed;
+            branch.admission_mode='physical';if ~obj.UsePeriodicSolutionSolver,branch.admission_mode='algebraic';end
+            branch.original_identity=obj.RunIdentity;
+            branch.configuration=obj.RunConfiguration;
+            branch.metric=struct('definition','norm((z_next-z_previous)./scale,2)', ...
+                'scale',obj.RunScale,'orientation','positive dot product in registered scaled coordinates', ...
+                'maximum_predictor_correction_factor',obj.MaximumPredictorCorrectionFactor, ...
+                'maximum_adjacent_distance_factor',obj.MaximumAdjacentDistanceFactor, ...
+                'hyperplane_tolerance',obj.HyperplaneTolerance,'exact_euclidean_radius',false);
+            branch.metric.arclength_definition='accumulated accepted scaled chord lengths; polygonal approximation';
             branch.x = [points.x];
             branch.p = [points.p];
             branch.full_state = {points.fullState};
@@ -1436,6 +1531,13 @@ classdef PseudoArclengthContinuation_v3
         end
 
         function validateOptions(obj)
+            if ~any(strcmpi(obj.PredictorMode,{'jacobian','secant'}))
+                error('PseudoArclengthContinuation_v3:PredictorMode','PredictorMode must be jacobian or secant.');
+            end
+            validateattributes(obj.MaximumPredictorCorrectionFactor,{'numeric'},{'scalar','real','finite','positive'});
+            validateattributes(obj.MaximumAdjacentDistanceFactor,{'numeric'},{'scalar','real','finite','>=',1});
+            validateattributes(obj.HyperplaneTolerance,{'numeric'},{'scalar','real','finite','positive','<=',1e-8});
+            validateattributes(obj.UsePeriodicSolutionSolver,{'logical'},{'scalar'});
             if obj.StepSize == 0 || obj.MinimumStepSize <= 0 || ...
                     obj.MaximumStepSize < obj.MinimumStepSize || ...
                     obj.StepShrink <= 0 || obj.StepShrink >= 1 || ...

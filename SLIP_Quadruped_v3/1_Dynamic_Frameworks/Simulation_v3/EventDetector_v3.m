@@ -22,7 +22,7 @@ classdef EventDetector_v3
         end
 
         function [segment, event, armingContext] = integrate(obj, system, x0, q, p, ...
-                tspan, stopCondition, odeOptions, restartContext)
+                tspan, stopCondition, odeOptions, restartContext, resourceCheck)
             %INTEGRATE Propagate one continuous-mode segment.
             if nargin < 7 || isempty(stopCondition)
                 stopCondition = [];
@@ -31,6 +31,8 @@ classdef EventDetector_v3
                 odeOptions = odeset();
             end
             if nargin < 9, restartContext = []; end
+            if nargin < 10, resourceCheck = []; end
+            assert(isempty(resourceCheck)||isa(resourceCheck,'function_handle'));
             validateattributes(tspan, {'numeric'}, ...
                 {'vector', 'numel', 2, 'real', 'finite'});
             tspan = tspan(:).';
@@ -65,7 +67,17 @@ classdef EventDetector_v3
             if ischar(solver) || isstring(solver)
                 solver = str2func(char(solver));
             end
-            flow = @(t, x) obj.evaluateFlow(system, t, x, q, p);
+            probeCounts=struct('native_solver_calls',0,'local_replays',0, ...
+                'flow_callback_calls',0,'guard_event_callback_calls',0, ...
+                'stop_event_callback_calls',0,'guard_probe_interface_calls',0, ...
+                'probe_flow_interface_calls',0,'guard_node_pairs',0, ...
+                'scalar_negative_candidates',0,'maximum_recursion_depth',0, ...
+                'last_candidate',struct(),'replay_history',{{}}, ...
+                'unprobed_custom_interior_guard_ids',{{}},'directional_physical_guards_only',true, ...
+                'stop_channels_keep_native_detection_scope',true, ...
+                'scope','Actual integration/probe interface calls; model-internal work and cluster derivative calls are not instrumented.');
+            lastRejectedReplay=struct();
+            flow = @countedFlow;
             currentTime=tspan(1); currentState=x0;
             accumulatedTime=zeros(0,1); accumulatedState=zeros(0,numel(x0));
             armingRestarts=0;
@@ -80,6 +92,7 @@ classdef EventDetector_v3
                 % Event values are consequently functions of (t,x) alone.
                 frozenArmed=[guardArmed;stopArmed];
                 try
+                    probeCounts.native_solver_calls=probeCounts.native_solver_calls+1;
                     if channelCount > 0
                         [time,state,eventTime,eventState,eventIndex]= ...
                             solver(flow,[currentTime,tspan(2)],currentState,odeOptions);
@@ -92,11 +105,31 @@ classdef EventDetector_v3
                         'Continuous integration failed in the active mode.');
                     wrapped=addCause(wrapped,exception);throwAsCaller(wrapped);
                 end
+                % Inspect the returned constant-q span before committing a
+                % root or accepting its future. A suspected hidden pocket
+                % needs an actual native replay root, never an interpolated
+                % minimum masquerading as a physical boundary.
+                try
+                    [time,state,eventTime,eventState,eventIndex]=repairPocket( ...
+                        time,state,eventTime,eventState,eventIndex,0);
+                catch probeError
+                    [rejectedTime,rejectedState]=appendSmooth( ...
+                        accumulatedTime,accumulatedState,time(:),state);
+                    segment=struct('time',rejectedTime,'state',rejectedState, ...
+                        'integration_settings',settings,'arming_restart_count',armingRestarts, ...
+                        'guard_pocket_probe',probeCounts,'accepted_segment',false, ...
+                        'last_rejected_local_replay',lastRejectedReplay);
+                    event=obj.noEvent(time(end),state(end,:).');
+                    event.guard_pocket_failure=struct('identifier',probeError.identifier, ...
+                        'message',probeError.message,'stack',probeError.stack, ...
+                        'probe',probeCounts,'rejected_constant_mode_span',true);
+                    armingContext=[];return
+                end
                 if isempty(eventTime)
                     [accumulatedTime,accumulatedState]=appendSmooth( ...
                         accumulatedTime,accumulatedState,time(:),state);
                     segment=struct('time',accumulatedTime,'state',accumulatedState, ...
-                        'integration_settings',settings,'arming_restart_count',armingRestarts);
+                        'integration_settings',settings,'arming_restart_count',armingRestarts,'guard_pocket_probe',probeCounts);
                     event=obj.noEvent(time(end),state(end,:).');
                     armingContext=obj.returnContext(system,stopCondition,event,q,p, ...
                         guardTemplate,stopTemplate,frozenArmed);return;
@@ -129,7 +162,7 @@ classdef EventDetector_v3
                         system,stopCondition,firstTime,eventStateVector,q,p, ...
                         guardTemplate,stopTemplate,triggeredChannels,frozenArmed);
                     segment=struct('time',accumulatedTime,'state',accumulatedState, ...
-                        'integration_settings',settings,'arming_restart_count',armingRestarts);
+                        'integration_settings',settings,'arming_restart_count',armingRestarts,'guard_pocket_probe',probeCounts);
                     event=struct('occurred',true,'time',firstTime, ...
                         'state',eventStateVector,'guard_batch',guardBatch, ...
                         'stop_batch',stopBatch,'stop_occurred',~isempty(stopBatch), ...
@@ -157,7 +190,7 @@ classdef EventDetector_v3
                 currentTime=firstTime;currentState=eventStateVector;
                 if currentTime>=tspan(2)
                     segment=struct('time',accumulatedTime,'state',accumulatedState, ...
-                        'integration_settings',settings,'arming_restart_count',armingRestarts);
+                        'integration_settings',settings,'arming_restart_count',armingRestarts,'guard_pocket_probe',probeCounts);
                     event=obj.noEvent(currentTime,currentState);
                     armingContext=obj.returnContext(system,stopCondition,event,q,p, ...
                         guardTemplate,stopTemplate,armed);return;
@@ -165,6 +198,8 @@ classdef EventDetector_v3
             end
 
             function [value, isterminal, direction] = eventFunction(t, x)
+                probeCounts.guard_event_callback_calls=probeCounts.guard_event_callback_calls+1;
+                probeCounts.stop_event_callback_calls=probeCounts.stop_event_callback_calls+1;
                 guards = obj.guardDescriptors(system, t, x, q, p);
                 guardValues = obj.valuesInTemplateOrder( ...
                     guardTemplate, guards);
@@ -189,6 +224,189 @@ classdef EventDetector_v3
                 isterminal = ones(size(value));
                 direction = [obj.descriptorDirections(guardTemplate); ...
                     obj.descriptorDirections(stopTemplate);ones(channelCount,1)];
+            end
+
+
+            function dx=countedFlow(probeT,probeX)
+                probeCounts.flow_callback_calls=probeCounts.flow_callback_calls+1;
+                if mod(probeCounts.flow_callback_calls,64)==1,checkProbeResources();end
+                dx=obj.evaluateFlow(system,probeT,probeX,q,p);
+            end
+
+            function checkProbeResources()
+                if ~isempty(resourceCheck),resourceCheck();end
+                assert(probeCounts.guard_node_pairs<=4000000&& ...
+                    probeCounts.scalar_negative_candidates<=4096&&probeCounts.local_replays<=64, ...
+                    'EventDetector_v3:GuardProbeBudget', ...
+                    'Finite guard-probe work exhausted; the rejected span is not accepted.');
+            end
+
+            function probeG=probeGuards(probeT,probeX)
+                checkProbeResources();
+                probeCounts.guard_probe_interface_calls=probeCounts.guard_probe_interface_calls+1;
+                probeG=obj.guardDescriptors(system,probeT,probeX,q,p);
+            end
+
+            function probeF=probeFlow(probeT,probeX)
+                checkProbeResources();
+                probeCounts.probe_flow_interface_calls=probeCounts.probe_flow_interface_calls+1;
+                probeF=obj.evaluateFlow(system,probeT,probeX,q,p);
+            end
+
+            function probeD=probeLie(probeT,probeX,probeCurrent,probeID)
+                probeAt=EventDetector_v3.findDescriptor(probeCurrent,probeID);
+                assert(~isempty(probeAt),'EventDetector_v3:GuardProbeIdentity', ...
+                    'An armed probe channel disappeared within one fixed mode.');
+                probeD=probeCurrent(probeAt).directional_derivative;
+                if ~isfinite(probeD)
+                    probeF=probeFlow(probeT,probeX);
+                    probeH=obj.derivativeStep(probeT,probeX,probeF);
+                    probePlus=probeGuards(probeT+probeH,probeX+probeH*probeF);
+                    probeMinus=probeGuards(probeT-probeH,probeX-probeH*probeF);
+                    probeP=EventDetector_v3.findDescriptor(probePlus,probeID);
+                    probeM=EventDetector_v3.findDescriptor(probeMinus,probeID);
+                    assert(~isempty(probeP)&&~isempty(probeM), ...
+                        'EventDetector_v3:GuardProbeDerivative','A finite native guard derivative is unavailable.');
+                    probeD=(probePlus(probeP).value-probeMinus(probeM).value)/(2*probeH);
+                end
+                assert(isreal(probeD)&&isscalar(probeD)&&isfinite(probeD), ...
+                    'EventDetector_v3:GuardProbeDerivative','Unknown derivative remains a rejected-span frontier.');
+            end
+
+            function probeX=hermiteState(probeT,probeA,probeB,probeXA,probeXB)
+                probeFA=probeFlow(probeA,probeXA);probeFB=probeFlow(probeB,probeXB);
+                probeH=probeB-probeA;probeZ=(probeT-probeA)/probeH;
+                probeX=(2*probeZ^3-3*probeZ^2+1)*probeXA+ ...
+                    (probeZ^3-2*probeZ^2+probeZ)*probeH*probeFA+ ...
+                    (-2*probeZ^3+3*probeZ^2)*probeXB+ ...
+                    (probeZ^3-probeZ^2)*probeH*probeFB;
+            end
+
+            function candidate=firstPocket(probeTime,probeState,probeTE,probeYE)
+                candidate=struct();
+                probeChannels=find(frozenArmed(1:guardCount)& ...
+                    abs(obj.descriptorDirections(guardTemplate))==1);
+                probeCompatible=arrayfun(@(probeChannel) ...
+                    EventDetector_v3.interiorSign(guardTemplate(probeChannel))==-guardTemplate(probeChannel).direction,probeChannels);
+                probeCounts.unprobed_custom_interior_guard_ids=[probeCounts.unprobed_custom_interior_guard_ids(:); ...
+                    EventDetector_v3.descriptorIds(guardTemplate(probeChannels(~probeCompatible)))];
+                probeChannels=probeChannels(probeCompatible);
+                if isempty(probeChannels)||numel(probeTime)<2,return,end
+                if isempty(probeTE)
+                    probeLimit=probeTime(end);probeLast=probeState(end,:).';
+                else
+                    [probeLimit,probeFirst]=min(probeTE);probeLast=probeYE(probeFirst,:).';
+                end
+                probeBefore=probeTime(:)<probeLimit;
+                probeT=[probeTime(probeBefore);probeLimit];
+                probeX=[probeState(probeBefore,:);probeLast.'];
+                [probeT,probeUnique]=unique(probeT,'stable');probeX=probeX(probeUnique,:);
+                assert(all(diff(probeT)>0),'EventDetector_v3:GuardProbeTime','Probe only chronological smooth data.');
+                probePairs=numel(probeT)*numel(probeChannels);
+                probeCounts.guard_node_pairs=probeCounts.guard_node_pairs+probePairs;checkProbeResources();
+                probeValues=zeros(numel(probeT),numel(probeChannels));probeSlopes=probeValues;
+                for probeRow=1:numel(probeT)
+                    if mod(probeRow,32)==1,checkProbeResources();end
+                    probeCurrent=probeGuards(probeT(probeRow),probeX(probeRow,:).');
+                    for probeCol=1:numel(probeChannels)
+                        probeChannel=probeChannels(probeCol);probeID=guardTemplate(probeChannel).id;
+                        probeAt=EventDetector_v3.findDescriptor(probeCurrent,probeID);
+                        assert(~isempty(probeAt),'EventDetector_v3:GuardProbeIdentity','Armed channel disappeared.');
+                        probeSign=-guardTemplate(probeChannel).direction;
+                        probeValues(probeRow,probeCol)=probeSign*probeCurrent(probeAt).value;
+                        probeSlopes(probeRow,probeCol)=probeSign*probeLie( ...
+                            probeT(probeRow),probeX(probeRow,:).',probeCurrent,probeID);
+                    end
+                end
+                probeTolerance=obj.Options.EventValueTolerance;
+                for probeInterval=1:numel(probeT)-1
+                    checkProbeResources();probeH=probeT(probeInterval+1)-probeT(probeInterval);
+                    for probeCol=1:numel(probeChannels)
+                        probeVA=probeValues(probeInterval,probeCol);probeVB=probeValues(probeInterval+1,probeCol);
+                        probeDA=probeSlopes(probeInterval,probeCol);probeDB=probeSlopes(probeInterval+1,probeCol);
+                        % Scalar Hermite Bezier hull is a cheap sufficient
+                        % exclusion for THIS cubic, not a true-guard bound.
+                        probeBezier=[probeVA,probeVA+probeH*probeDA/3,probeVB-probeH*probeDB/3,probeVB];
+                        % A still-armed handoff may have small POSITIVE
+                        % endpoints below tolerance. It must not be excluded
+                        % with an unresolved negative interior pocket.
+                        if all(probeBezier>=-probeTolerance)||all(probeBezier<=0),continue,end
+                        probeCoef=[2*probeVA-2*probeVB+probeH*(probeDA+probeDB), ...
+                            -3*probeVA+3*probeVB-probeH*(2*probeDA+probeDB),probeH*probeDA,probeVA];
+                        probeCritical=roots([3*probeCoef(1),2*probeCoef(2),probeCoef(3)]);
+                        probeZ=sort(real(probeCritical(imag(probeCritical)==0&real(probeCritical)>0&real(probeCritical)<1)));
+                        if probeVB < -probeTolerance,probeZ(end+1)=1;end
+                        for probeK=1:numel(probeZ)
+                            probeFraction=probeZ(probeK);probeScalar=polyval(probeCoef,probeFraction);
+                            if probeScalar>=-probeTolerance,continue,end
+                            probeCounts.scalar_negative_candidates=probeCounts.scalar_negative_candidates+1;checkProbeResources();
+                            probeChannel=probeChannels(probeCol);probeID=guardTemplate(probeChannel).id;
+                            probeTarget=probeT(probeInterval)+probeFraction*probeH;
+                            probeLeft=find(probeT<probeTarget&probeValues(:,probeCol)>probeTolerance,1,'last');
+                            assert(~isempty(probeLeft),'EventDetector_v3:GuardProbeBracket', ...
+                                'A negative candidate has no actual returned positive left state.');
+                            probeTargetState=hermiteState(probeTarget,probeT(probeInterval),probeT(probeInterval+1), ...
+                                probeX(probeInterval,:).',probeX(probeInterval+1,:).');
+                            probeNative=probeGuards(probeTarget,probeTargetState);
+                            probeAt=EventDetector_v3.findDescriptor(probeNative,probeID);
+                            assert(~isempty(probeAt),'EventDetector_v3:GuardProbeIdentity','Candidate channel disappeared.');
+                            probeActual=-guardTemplate(probeChannel).direction*probeNative(probeAt).value;
+                            probeCounts.last_candidate=struct('guard_id',probeID, ...
+                                'interpolation_interval',[probeT(probeInterval),probeT(probeInterval+1)], ...
+                                'scalar_interior_value',probeScalar,'state_curve_interior_value',probeActual, ...
+                                'target_time',probeTarget,'target_state',probeTargetState, ...
+                                'left_time',probeT(probeLeft),'left_state',probeX(probeLeft,:).');
+                            assert(isfinite(probeActual)&&probeActual < -probeTolerance, ...
+                                'EventDetector_v3:GuardProbeUnresolved', ...
+                                'A negative scalar candidate could not be confirmed on the native state curve.');
+                            probeEntering=roots(probeCoef);probeEntering=real(probeEntering(imag(probeEntering)==0& ...
+                                real(probeEntering)>=0&real(probeEntering)<=probeFraction));
+                            probeEstimate=probeTarget;
+                            if ~isempty(probeEntering),probeEstimate=probeT(probeInterval)+min(probeEntering)*probeH;end
+                            probeCandidate=probeCounts.last_candidate;probeCandidate.estimated_entering_time=probeEstimate;
+                            if isempty(fieldnames(candidate))||probeEstimate<candidate.estimated_entering_time
+                                candidate=probeCandidate;
+                            end
+                        end
+                    end
+                    if ~isempty(fieldnames(candidate))
+                        % All channels in the first candidate interval were
+                        % inspected. Native replay also inspects earlier
+                        % competing channels before its root can be used.
+                        return
+                    end
+                end
+            end
+
+            function [probeTime,probeState,probeTE,probeYE,probeIE]=repairPocket( ...
+                    probeTime,probeState,probeTE,probeYE,probeIE,probeDepth)
+                checkProbeResources();
+                assert(probeDepth<=16,'EventDetector_v3:GuardProbeDepth','Finite replay refinement exhausted.');
+                probeCounts.maximum_recursion_depth=max(probeCounts.maximum_recursion_depth,probeDepth);
+                probeCandidate=firstPocket(probeTime,probeState,probeTE,probeYE);
+                if isempty(fieldnames(probeCandidate)),return,end
+                probeCounts.local_replays=probeCounts.local_replays+1;checkProbeResources();
+                probeReplayOptions=odeOptions;probeInitialStep=odeget(probeReplayOptions,'InitialStep',[]);
+                if ~isempty(probeInitialStep)
+                    probeReplayOptions=odeset(probeReplayOptions,'InitialStep', ...
+                        min(probeInitialStep,probeCandidate.target_time-probeCandidate.left_time));
+                end
+                probeCounts.replay_history{end+1}=probeCandidate;
+                probeCounts.native_solver_calls=probeCounts.native_solver_calls+1;
+                lastRejectedReplay=struct('candidate',probeCandidate,'native_call_returned',false);
+                [replayTime,replayState,replayTE,replayYE,replayIE]=solver(flow, ...
+                    [probeCandidate.left_time,probeCandidate.target_time],probeCandidate.left_state,probeReplayOptions);
+                lastRejectedReplay=struct('candidate',probeCandidate,'native_call_returned',true, ...
+                    'time',replayTime,'state',replayState,'event_times',replayTE, ...
+                    'event_states',replayYE,'event_indices',replayIE);
+                checkProbeResources();
+                assert(~isempty(replayTE),'EventDetector_v3:GuardProbeUnconfirmed', ...
+                    'Native replay returned no actual root for the suspected bracket; do not accept its future.');
+                [replayTime,replayState,replayTE,replayYE,replayIE]=repairPocket( ...
+                    replayTime,replayState,replayTE,replayYE,replayIE,probeDepth+1);
+                probeKeep=probeTime(:)<probeCandidate.left_time;
+                probeTime=[probeTime(probeKeep);replayTime(:)];probeState=[probeState(probeKeep,:);replayState];
+                probeTE=replayTE;probeYE=replayYE;probeIE=replayIE;
             end
 
             function [joinedTime,joinedState]=appendSmooth(oldTime,oldState,newTime,newState)

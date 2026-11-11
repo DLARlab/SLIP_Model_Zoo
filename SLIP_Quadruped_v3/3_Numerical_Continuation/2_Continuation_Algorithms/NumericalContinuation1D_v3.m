@@ -11,6 +11,10 @@ classdef NumericalContinuation1D_v3
         ComputeStability = false
         StabilityAnalyzer = []
         Display = 'off'
+        UsePeriodicSolutionSolver = true
+        ServiceOptions = struct()
+        Scale = []
+        MaximumScaledStateStep = 0.5
     end
 
     methods
@@ -36,14 +40,28 @@ classdef NumericalContinuation1D_v3
             [index, parameterName] = obj.resolveParameter( ...
                 residual, numel(p0));
             parameterValues = parameterValues(:).';
+            scale=obj.Scale(:);
+            if isempty(scale),scale=1+abs(uGuess);end
+            if isscalar(scale),scale=repmat(scale,numel(uGuess),1);end
+            if numel(scale)~=numel(uGuess)||any(~isfinite(scale)|scale<=0)
+                error('NumericalContinuation1D_v3:Scale','Register one finite positive scale per state coordinate.');
+            end
             points = repmat(obj.emptyPoint(), 1, 0);
             failures = repmat(obj.emptyPoint(), 1, 0);
 
             for k = 1:numel(parameterValues)
                 p = p0;
                 p(index) = parameterValues(k);
-                [u, solveInfo] = obj.RootSolver.solve( ...
-                    residual, uGuess, p, qGuess);
+                if obj.UsePeriodicSolutionSolver
+                    locality=struct('predictor',uGuess,'base',uGuess,'scale',scale, ...
+                        'predictor_radius',obj.MaximumScaledStateStep, ...
+                        'base_radius',obj.MaximumScaledStateStep);
+                    [u,solveInfo]=PhysicalContinuationCorrection_v3(residual,uGuess,p,qGuess, ...
+                        obj.RootSolver,index,[],obj.ServiceOptions,locality);
+                else
+                    [u, solveInfo] = obj.RootSolver.solve(residual, uGuess, p, qGuess);
+                    solveInfo.independently_admitted=false;
+                end
                 point = obj.makePoint(residual, u, p, solveInfo.mode, solveInfo);
                 point.continuationCoordinate = parameterValues(k);
                 point.index = k;
@@ -87,6 +105,11 @@ classdef NumericalContinuation1D_v3
             end
             branch = obj.assembleBranch(points, failures, index, ...
                 parameterName, parameterValues);
+            branch.metric=struct('definition','norm((u_next-u_previous)./scale,2)', ...
+                'scale',scale,'maximum_scaled_state_step',obj.MaximumScaledStateStep);
+            branch.independently_admitted=obj.UsePeriodicSolutionSolver&& ...
+                ~isempty(points)&&all(arrayfun(@(x)x.solverInfo.independently_admitted,points));
+            branch.admission_mode='physical';if ~obj.UsePeriodicSolutionSolver,branch.admission_mode='algebraic';end
         end
 
         function branch = continueTo(obj, residual, u0, p0, q0, ...
@@ -285,7 +308,16 @@ classdef NumericalContinuation1D_v3
             branch.points = points;
             branch.failures = failures;
             branch.count = numel(points);
-            branch.success = isempty(failures);
+            % Completing this finite parameter request is not completion of
+            % a scientific coverage or ancestry target.
+            branch.execution_completed=numel(points)==numel(requested);
+            branch.point_validity=~isempty(points)&&all([points.converged]);
+            branch.scientific_target_completed=false;
+            branch.terminal_boundary=struct('established',false);
+            branch.interrupted=false;
+            branch.status='incomplete_numerical_obstruction';
+            if branch.execution_completed,branch.status='requested_parameter_values_completed';end
+            branch.success=branch.scientific_target_completed;
             branch.x = [];
             branch.p = [];
             branch.full_state = {};

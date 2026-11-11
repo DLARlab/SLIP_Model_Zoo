@@ -1,0 +1,706 @@
+{
+  "schema": "finite-closed-test-output-reversible-external-hold-v1",
+  "utc": "2026-11-10T14:01:28.960064+00:00",
+  "file_count": 41,
+  "bytes": 141980395,
+  "rows": [
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/BEPALDirectionFixture_20261106.mat",
+        "bytes": 6223456,
+        "sha256": "a46384c1f85544c15564096488c4ac890ce39be29c82c168f92bd637b4d5bd07",
+        "device": 16777229,
+        "inode": 32976822
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/BEPALDirectionFixture_20261106.mat",
+        "bytes": 6223456,
+        "sha256": "a46384c1f85544c15564096488c4ac890ce39be29c82c168f92bd637b4d5bd07",
+        "device": 16777229,
+        "inode": 32976822
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/BEPALDirectionPrepareRegression_20261106.mat",
+        "bytes": 900,
+        "sha256": "89ddc0ae8131d4b6576d03f4edd1de66c15bd231ece07963becd4b7edd3d590f",
+        "device": 16777229,
+        "inode": 32976829
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/BEPALDirectionPrepareRegression_20261106.mat",
+        "bytes": 900,
+        "sha256": "89ddc0ae8131d4b6576d03f4edd1de66c15bd231ece07963becd4b7edd3d590f",
+        "device": 16777229,
+        "inode": 32976829
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/BEPALVelocityTurnObservation_20261106.mat",
+        "bytes": 1257,
+        "sha256": "99f661c345a029ef1d75fb27448bf8f83eb584b707a226f763270dc510575ac4",
+        "device": 16777229,
+        "inode": 32979582
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/BEPALVelocityTurnObservation_20261106.mat",
+        "bytes": 1257,
+        "sha256": "99f661c345a029ef1d75fb27448bf8f83eb584b707a226f763270dc510575ac4",
+        "device": 16777229,
+        "inode": 32979582
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ContextOwnership_FinalFrozen_20261106.mat",
+        "bytes": 23992,
+        "sha256": "ddd6c266e12b4b9cc7d74a046ee68064e85bd66ee50c14c12f4453c7c12f691c",
+        "device": 16777229,
+        "inode": 32948421
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ContextOwnership_FinalFrozen_20261106.mat",
+        "bytes": 23992,
+        "sha256": "ddd6c266e12b4b9cc7d74a046ee68064e85bd66ee50c14c12f4453c7c12f691c",
+        "device": 16777229,
+        "inode": 32948421
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ExampleSharedAdmissionRegression_v3.mat",
+        "bytes": 38419956,
+        "sha256": "7e1078c39e58cc68461c0086dffd0c65fa2d5460da5c1983c03f82258e32a754",
+        "device": 16777229,
+        "inode": 32982126
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ExampleSharedAdmissionRegression_v3.mat",
+        "bytes": 38419956,
+        "sha256": "7e1078c39e58cc68461c0086dffd0c65fa2d5460da5c1983c03f82258e32a754",
+        "device": 16777229,
+        "inode": 32982126
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ExampleSharedAdmission_v3/admitted_B_fixture.mat",
+        "bytes": 2823551,
+        "sha256": "e6eb66240e663b751f2e48e44ac3bcc1e69b0919095219662749c1510a7e5659",
+        "device": 16777229,
+        "inode": 32982069
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ExampleSharedAdmission_v3/admitted_B_fixture.mat",
+        "bytes": 2823551,
+        "sha256": "e6eb66240e663b751f2e48e44ac3bcc1e69b0919095219662749c1510a7e5659",
+        "device": 16777229,
+        "inode": 32982069
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ExampleSharedAdmission_v3/cached_diagnostic_scope.mat",
+        "bytes": 11512,
+        "sha256": "3012e36711f642a4111da8065fddd37eb7006f0c08669c7f737c4a9fda660c55",
+        "device": 16777229,
+        "inode": 32982066
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ExampleSharedAdmission_v3/cached_diagnostic_scope.mat",
+        "bytes": 11512,
+        "sha256": "3012e36711f642a4111da8065fddd37eb7006f0c08669c7f737c4a9fda660c55",
+        "device": 16777229,
+        "inode": 32982066
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/Final_Metadata_And_Admission_20261106.mat",
+        "bytes": 79346,
+        "sha256": "bf5d5305d4f6fe1a26873ce57433385d191629e6128f0e74d98b11933cb84918",
+        "device": 16777229,
+        "inode": 32939577
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/Final_Metadata_And_Admission_20261106.mat",
+        "bytes": 79346,
+        "sha256": "bf5d5305d4f6fe1a26873ce57433385d191629e6128f0e74d98b11933cb84918",
+        "device": 16777229,
+        "inode": 32939577
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/FixedParameterEntryRegression_v3.mat",
+        "bytes": 31573055,
+        "sha256": "6b5b67ab4c20ed7a03d477c4e618fec538e5345f8ffc14528e01ccb0ab9f3575",
+        "device": 16777229,
+        "inode": 32986546
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/FixedParameterEntryRegression_v3.mat",
+        "bytes": 31573055,
+        "sha256": "6b5b67ab4c20ed7a03d477c4e618fec538e5345f8ffc14528e01ccb0ab9f3575",
+        "device": 16777229,
+        "inode": 32986546
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/GrowingPALRecoveryReceipt_20261106.mat",
+        "bytes": 2167,
+        "sha256": "17a2c179c4464378f1cb5523fc4f238e60cd910fc901418a43a133bd5717f160",
+        "device": 16777229,
+        "inode": 32972738
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/GrowingPALRecoveryReceipt_20261106.mat",
+        "bytes": 2167,
+        "sha256": "17a2c179c4464378f1cb5523fc4f238e60cd910fc901418a43a133bd5717f160",
+        "device": 16777229,
+        "inode": 32972738
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/GrowingPALResumeReceipt_20261106.json",
+        "bytes": 11295,
+        "sha256": "d7b058c66f3a8ccffca111319e21ac47bbadb664f8c1a077919308db6cd623be",
+        "device": 16777229,
+        "inode": 32975384
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/GrowingPALResumeReceipt_20261106.json",
+        "bytes": 11295,
+        "sha256": "d7b058c66f3a8ccffca111319e21ac47bbadb664f8c1a077919308db6cd623be",
+        "device": 16777229,
+        "inode": 32975384
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/GrowingPALResumeReceipt_20261106.mat",
+        "bytes": 4077,
+        "sha256": "09efae74a00b82cbafab391f1f3d370b731604c7635f10761fd481ab9aff5181",
+        "device": 16777229,
+        "inode": 32975383
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/GrowingPALResumeReceipt_20261106.mat",
+        "bytes": 4077,
+        "sha256": "09efae74a00b82cbafab391f1f3d370b731604c7635f10761fd481ab9aff5181",
+        "device": 16777229,
+        "inode": 32975383
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/HybridAndContinuation_Final_20261106.mat",
+        "bytes": 11942,
+        "sha256": "fbf2034e6541174ebbe7e441f4584a9c06fc9a253f0535287550fb0126c51731",
+        "device": 16777229,
+        "inode": 32933632
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/HybridAndContinuation_Final_20261106.mat",
+        "bytes": 11942,
+        "sha256": "fbf2034e6541174ebbe7e441f4584a9c06fc9a253f0535287550fb0126c51731",
+        "device": 16777229,
+        "inode": 32933632
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/LegacyBoundingAudit_Final_20261106.mat",
+        "bytes": 17193,
+        "sha256": "19790281914ad98c8eff6719bc7ea0053d6a062f4fa9c7095e7443bd6eae2b1e",
+        "device": 16777229,
+        "inode": 32933958
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/LegacyBoundingAudit_Final_20261106.mat",
+        "bytes": 17193,
+        "sha256": "19790281914ad98c8eff6719bc7ea0053d6a062f4fa9c7095e7443bd6eae2b1e",
+        "device": 16777229,
+        "inode": 32933958
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_20261106.json",
+        "bytes": 3063,
+        "sha256": "918fffa0cc3ea58155606a419efdbcc6bf1463f7dd9b1b5228892ca57fe7cdd1",
+        "device": 16777229,
+        "inode": 32932928
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_20261106.json",
+        "bytes": 3063,
+        "sha256": "918fffa0cc3ea58155606a419efdbcc6bf1463f7dd9b1b5228892ca57fe7cdd1",
+        "device": 16777229,
+        "inode": 32932928
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_20261106.mat",
+        "bytes": 4733960,
+        "sha256": "bcd8a639fd2d6b2b6ed2a7475a0c7493bdfbd4f75014c7100c1941100f54adf7",
+        "device": 16777229,
+        "inode": 32932927
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_20261106.mat",
+        "bytes": 4733960,
+        "sha256": "bcd8a639fd2d6b2b6ed2a7475a0c7493bdfbd4f75014c7100c1941100f54adf7",
+        "device": 16777229,
+        "inode": 32932927
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_20261106_localization.json",
+        "bytes": 3330,
+        "sha256": "a5a54ee5d765c07fb11247c7b3ce60f31644257e33c60a97a7f8d8c454c26456",
+        "device": 16777229,
+        "inode": 32947197
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_20261106_localization.json",
+        "bytes": 3330,
+        "sha256": "a5a54ee5d765c07fb11247c7b3ce60f31644257e33c60a97a7f8d8c454c26456",
+        "device": 16777229,
+        "inode": 32947197
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_20261106_localization.mat",
+        "bytes": 5704320,
+        "sha256": "d5f1c0b8823f819cbb53fdaca8205a179ce105bd4d0e9954c3a77e72e08ded12",
+        "device": 16777229,
+        "inode": 32947196
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_20261106_localization.mat",
+        "bytes": 5704320,
+        "sha256": "d5f1c0b8823f819cbb53fdaca8205a179ce105bd4d0e9954c3a77e72e08ded12",
+        "device": 16777229,
+        "inode": 32947196
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_FinalFrozen_20261106.json",
+        "bytes": 3520,
+        "sha256": "74a915e9dfff7992339848cc3c7741ace91960bde618d6bece18f1d9e1f803b0",
+        "device": 16777229,
+        "inode": 32948420
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_FinalFrozen_20261106.json",
+        "bytes": 3520,
+        "sha256": "74a915e9dfff7992339848cc3c7741ace91960bde618d6bece18f1d9e1f803b0",
+        "device": 16777229,
+        "inode": 32948420
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_FinalFrozen_20261106.mat",
+        "bytes": 6186624,
+        "sha256": "b3ae7cf0b2576b890cfa78cac84531d202d27374afba71aef63087fe162ea2f6",
+        "device": 16777229,
+        "inode": 32948418
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_FinalFrozen_20261106.mat",
+        "bytes": 6186624,
+        "sha256": "b3ae7cf0b2576b890cfa78cac84531d202d27374afba71aef63087fe162ea2f6",
+        "device": 16777229,
+        "inode": 32948418
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_Final_20261106.json",
+        "bytes": 3063,
+        "sha256": "f070ac53c4effbe7654b500ae004c505888cd760e805e2192b8603bbb3a4985d",
+        "device": 16777229,
+        "inode": 32933714
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_Final_20261106.json",
+        "bytes": 3063,
+        "sha256": "f070ac53c4effbe7654b500ae004c505888cd760e805e2192b8603bbb3a4985d",
+        "device": 16777229,
+        "inode": 32933714
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_Final_20261106.mat",
+        "bytes": 4733960,
+        "sha256": "865ee812ca0ff709182e261d456deb9089586dc88beac970894b654337625f70",
+        "device": 16777229,
+        "inode": 32933713
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_Final_20261106.mat",
+        "bytes": 4733960,
+        "sha256": "865ee812ca0ff709182e261d456deb9089586dc88beac970894b654337625f70",
+        "device": 16777229,
+        "inode": 32933713
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_Sealed_20261106.json",
+        "bytes": 3063,
+        "sha256": "36a0f09e0f05796eca0e51e32e700a48e8a8041ac2698d6740112aa511dba3ce",
+        "device": 16777229,
+        "inode": 32939668
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_Sealed_20261106.json",
+        "bytes": 3063,
+        "sha256": "36a0f09e0f05796eca0e51e32e700a48e8a8041ac2698d6740112aa511dba3ce",
+        "device": 16777229,
+        "inode": 32939668
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/NumericalCoreRegression_Sealed_20261106.mat",
+        "bytes": 4733960,
+        "sha256": "d5cbe9d3285427038a00fb59c64b825bb2dc98ec3b42baff302cdf2699aa93c0",
+        "device": 16777229,
+        "inode": 32939667
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/NumericalCoreRegression_Sealed_20261106.mat",
+        "bytes": 4733960,
+        "sha256": "d5cbe9d3285427038a00fb59c64b825bb2dc98ec3b42baff302cdf2699aa93c0",
+        "device": 16777229,
+        "inode": 32939667
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PALResumeMovedLedgerFixture_20261106.mat",
+        "bytes": 4835232,
+        "sha256": "1147231efee30ea19436b4ee378f8f1f4310146ad52320fd428ce4ef61927539",
+        "device": 16777229,
+        "inode": 32973947
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PALResumeMovedLedgerFixture_20261106.mat",
+        "bytes": 4835232,
+        "sha256": "1147231efee30ea19436b4ee378f8f1f4310146ad52320fd428ce4ef61927539",
+        "device": 16777229,
+        "inode": 32973947
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PALResumeMovedLedgerGreen_20261106.mat",
+        "bytes": 1298,
+        "sha256": "879079f621208c4a02013d3b5cc731ceb9a4563cb5a50212215eb5f502fcbed2",
+        "device": 16777229,
+        "inode": 32974198
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PALResumeMovedLedgerGreen_20261106.mat",
+        "bytes": 1298,
+        "sha256": "879079f621208c4a02013d3b5cc731ceb9a4563cb5a50212215eb5f502fcbed2",
+        "device": 16777229,
+        "inode": 32974198
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PALResumeMovedLedgerRed_20261106.mat",
+        "bytes": 510,
+        "sha256": "396f387d27bba99dbb11f7dd5f9b50719a2dfc7b2e6a08f50f3a21e5ec1e2aec",
+        "device": 16777229,
+        "inode": 32973955
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PALResumeMovedLedgerRed_20261106.mat",
+        "bytes": 510,
+        "sha256": "396f387d27bba99dbb11f7dd5f9b50719a2dfc7b2e6a08f50f3a21e5ec1e2aec",
+        "device": 16777229,
+        "inode": 32973955
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PeriodicContextOwnershipRegression_20261106.mat",
+        "bytes": 19184,
+        "sha256": "b183b6b4f85f0be5973d28df74532917a32498d930ed1f4b8870bbef7f556ec2",
+        "device": 16777229,
+        "inode": 32942763
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PeriodicContextOwnershipRegression_20261106.mat",
+        "bytes": 19184,
+        "sha256": "b183b6b4f85f0be5973d28df74532917a32498d930ed1f4b8870bbef7f556ec2",
+        "device": 16777229,
+        "inode": 32942763
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PeriodicContextOwnershipRegression_FastFinal_20261106.mat",
+        "bytes": 23944,
+        "sha256": "f133a33ab9f872401e3cdc9a6473ff20f1e20fea4bf4115dbe245d882912c7d4",
+        "device": 16777229,
+        "inode": 32943029
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PeriodicContextOwnershipRegression_FastFinal_20261106.mat",
+        "bytes": 23944,
+        "sha256": "f133a33ab9f872401e3cdc9a6473ff20f1e20fea4bf4115dbe245d882912c7d4",
+        "device": 16777229,
+        "inode": 32943029
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PublicPALLocalityForwarding_20261107.mat.PAL_source.m.txt",
+        "bytes": 79786,
+        "sha256": "4059efc2f0007092fc9fbec079727544be18487bfcaaf29171e9919ed3d43b16",
+        "device": 16777229,
+        "inode": 33157974
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PublicPALLocalityForwarding_20261107.mat.PAL_source.m.txt",
+        "bytes": 79786,
+        "sha256": "4059efc2f0007092fc9fbec079727544be18487bfcaaf29171e9919ed3d43b16",
+        "device": 16777229,
+        "inode": 33157974
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PublicPALLocalityForwarding_20261107.mat.test_source.m.txt",
+        "bytes": 5639,
+        "sha256": "967d814bd581746860448d2fc514c62f1e8b00b649a9da8fb9e4a22ba7fb111a",
+        "device": 16777229,
+        "inode": 33157973
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PublicPALLocalityForwarding_20261107.mat.test_source.m.txt",
+        "bytes": 5639,
+        "sha256": "967d814bd581746860448d2fc514c62f1e8b00b649a9da8fb9e4a22ba7fb111a",
+        "device": 16777229,
+        "inode": 33157973
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ReplayIntegrationControlRegression_20261106.mat",
+        "bytes": 346,
+        "sha256": "b84bbbf120749971c4d87f0b393fbfcfaa7894a471c5f2b6e68b31c299afdce4",
+        "device": 16777229,
+        "inode": 32985318
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ReplayIntegrationControlRegression_20261106.mat",
+        "bytes": 346,
+        "sha256": "b84bbbf120749971c4d87f0b393fbfcfaa7894a471c5f2b6e68b31c299afdce4",
+        "device": 16777229,
+        "inode": 32985318
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ReportClosedSchemasRegression_20261106.mat",
+        "bytes": 1635,
+        "sha256": "0fc87032ba9a74f9d2182a2edea9a92c3e81748898e962aa08eebf362536caaf",
+        "device": 16777229,
+        "inode": 32981492
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ReportClosedSchemasRegression_20261106.mat",
+        "bytes": 1635,
+        "sha256": "0fc87032ba9a74f9d2182a2edea9a92c3e81748898e962aa08eebf362536caaf",
+        "device": 16777229,
+        "inode": 32981492
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ReportFinalIntakeRegression_20261106.mat",
+        "bytes": 3578,
+        "sha256": "e15497ace3d147b8eb068d71541305c696de687539e31c5df3cfd780ca5204da",
+        "device": 16777229,
+        "inode": 32987743
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ReportFinalIntakeRegression_20261106.mat",
+        "bytes": 3578,
+        "sha256": "e15497ace3d147b8eb068d71541305c696de687539e31c5df3cfd780ca5204da",
+        "device": 16777229,
+        "inode": 32987743
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ReportInventoryQueueRegression_20261106.mat",
+        "bytes": 646,
+        "sha256": "709afac494fa9a2a949777245137ea53c03ed2ff705c9f121c48c5d92bfb5376",
+        "device": 16777229,
+        "inode": 32975078
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ReportInventoryQueueRegression_20261106.mat",
+        "bytes": 646,
+        "sha256": "709afac494fa9a2a949777245137ea53c03ed2ff705c9f121c48c5d92bfb5376",
+        "device": 16777229,
+        "inode": 32975078
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/ReporterHarvestRegression_20261106.mat",
+        "bytes": 2169,
+        "sha256": "944bce8934346a0bac47b1340e4d75d46744c3a4bfc43464ae58302cc0ecc5f3",
+        "device": 16777229,
+        "inode": 32972426
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/ReporterHarvestRegression_20261106.mat",
+        "bytes": 2169,
+        "sha256": "944bce8934346a0bac47b1340e4d75d46744c3a4bfc43464ae58302cc0ecc5f3",
+        "device": 16777229,
+        "inode": 32972426
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/SwingGuardFeatureAuditRegression_20261106.mat",
+        "bytes": 12682,
+        "sha256": "b4613e8490c341031f7cc122f9f0cb14edce985bf79cdeb71f712c7dc191e365",
+        "device": 16777229,
+        "inode": 32983761
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/SwingGuardFeatureAuditRegression_20261106.mat",
+        "bytes": 12682,
+        "sha256": "b4613e8490c341031f7cc122f9f0cb14edce985bf79cdeb71f712c7dc191e365",
+        "device": 16777229,
+        "inode": 32983761
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/UnfiredLegSelectorRegression_20261106.mat",
+        "bytes": 1028,
+        "sha256": "8f401f411bcdce70d7c28f2c293217b6971c2fc89f7a96afcc6550fc58d01d4c",
+        "device": 16777229,
+        "inode": 32984114
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/UnfiredLegSelectorRegression_20261106.mat",
+        "bytes": 1028,
+        "sha256": "8f401f411bcdce70d7c28f2c293217b6971c2fc89f7a96afcc6550fc58d01d4c",
+        "device": 16777229,
+        "inode": 32984114
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PhysicalContinuationEntryRegression_20261106.mat",
+        "bytes": 21891057,
+        "sha256": "56933fd5ce5215f43a444c645774ead392b7003f626430f68956a5f54a4924ca",
+        "device": 16777229,
+        "inode": 32934462,
+        "mtime_ns": 1793956323838816576
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PhysicalContinuationEntryRegression_20261106.mat",
+        "bytes": 21891057,
+        "sha256": "56933fd5ce5215f43a444c645774ead392b7003f626430f68956a5f54a4924ca",
+        "device": 16777229,
+        "inode": 32934462,
+        "mtime_ns": 1793956323838816576
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PhysicalSecantContinuationRegression_20261106.mat",
+        "bytes": 9714243,
+        "sha256": "0f0c42011a332f43fbafb5a5e8072d04539c4e5e92c34a14579389d6869a5ac9",
+        "device": 16777229,
+        "inode": 32935084,
+        "mtime_ns": 1793956900361534984
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/PhysicalSecantContinuationRegression_20261106.mat",
+        "bytes": 9714243,
+        "sha256": "0f0c42011a332f43fbafb5a5e8072d04539c4e5e92c34a14579389d6869a5ac9",
+        "device": 16777229,
+        "inode": 32935084,
+        "mtime_ns": 1793956900361534984
+      }
+    },
+    {
+      "original": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/FloquetContextOwnershipRegression_v3.mat",
+        "bytes": 74856,
+        "sha256": "dea434fa3ff8de076406e111986e76de6f48eb910ff615f6eae775e512bcc4a7",
+        "device": 16777229,
+        "inode": 32952209,
+        "mtime_ns": 1793967237392381832
+      },
+      "external": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/tests-evidence/FloquetContextOwnershipRegression_v3.mat",
+        "bytes": 74856,
+        "sha256": "dea434fa3ff8de076406e111986e76de6f48eb910ff615f6eae775e512bcc4a7",
+        "device": 16777229,
+        "inode": 32952209,
+        "mtime_ns": 1793967237392381832
+      }
+    }
+  ],
+  "all_test_source_bytes_unchanged": true,
+  "guarded_test_source_count": 75,
+  "all_moved_bytes_SHA256_device_inode_equal": true,
+  "temporary_external_holding_is_not_clone_content": true,
+  "scientific_or_test_coverage_upgrade_inferred": false,
+  "repository_git_mutated": false,
+  "source_and_fixture_handling": "Only closed historical outputs moved. Three existing input payloads and all test code remain. ExampleSharedAdmission regenerates its two output fixtures before reads; directories remain for output writers.",
+  "previous_retained_direct_input_files": [
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/FloquetContextOwnershipRegression_v3.mat",
+      "bytes": 74856,
+      "sha256": "dea434fa3ff8de076406e111986e76de6f48eb910ff615f6eae775e512bcc4a7",
+      "device": 16777229,
+      "inode": 32952209
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PhysicalContinuationEntryRegression_20261106.mat",
+      "bytes": 21891057,
+      "sha256": "56933fd5ce5215f43a444c645774ead392b7003f626430f68956a5f54a4924ca",
+      "device": 16777229,
+      "inode": 32934462
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/Evidence/PhysicalSecantContinuationRegression_20261106.mat",
+      "bytes": 9714243,
+      "sha256": "0f0c42011a332f43fbafb5a5e8072d04539c4e5e92c34a14579389d6869a5ac9",
+      "device": 16777229,
+      "inode": 32935084
+    }
+  ],
+  "retained_direct_input_files": [],
+  "utc_updated": "2026-11-10T14:38:07.830775+00:00",
+  "physical_entry_before_perturbed_is_required": true,
+  "prerequisite_explanation": "PhysicalContinuationEntryRegression writes its complete report before invoking PerturbedContinuationRecoveryRegression fallback. The standalone recovery helper requires that fresh output or an explicitly restored historical external input.",
+  "remaining_current_production_reader_for_last_three": false,
+  "new_tests_run_or_passed_claimed": false
+}

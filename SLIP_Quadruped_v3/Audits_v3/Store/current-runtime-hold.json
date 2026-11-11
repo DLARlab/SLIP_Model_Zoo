@@ -1,0 +1,44 @@
+{
+  "schema": "closed-current-campaign-and-reports-reversible-external-hold-v1",
+  "utc": "2026-11-10T15:32:53Z",
+  "plan": {
+    "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/current-runtime-move-plan.json",
+    "bytes": 2702434,
+    "sha256": "430cf5a76f50d5907b65dacbaa9db26beb012ff9d0e73619394a1ca311da2045"
+  },
+  "all_original_file_link_and_directory_inodes_sizes_mtimes_preserved": true,
+  "original_data_unlinks": 0,
+  "git_or_v2_mutated": false,
+  "trees": [
+    {
+      "scope": "closed-current-campaign",
+      "original_root": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108",
+      "holding_root": "/private/tmp/SLIP_Intermediate_Hold_20261110/campaign-current",
+      "regular_files": 8664,
+      "regular_bytes": 30444344854
+    },
+    {
+      "scope": "closed-current-runtime-reports",
+      "original_root": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Reports",
+      "holding_root": "/private/tmp/SLIP_Intermediate_Hold_20261110/runtime-reports",
+      "regular_files": 154,
+      "regular_bytes": 1011966767
+    }
+  ],
+  "only_current_campaign_files_recreated": [
+    {
+      "source": "/private/tmp/SLIP_Intermediate_Hold_20261110/campaign-current/registration.mat",
+      "current": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/registration.mat",
+      "bytes": 104688,
+      "sha256": "02bcfd7350b87eef89087afd838d6f00a59a6077d77a6467bd924314acba272f"
+    },
+    {
+      "source": "/private/tmp/SLIP_Intermediate_Hold_20261110/campaign-current/registration_extension_12h_20261109.mat",
+      "current": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/registration_extension_12h_20261109.mat",
+      "bytes": 129984,
+      "sha256": "1f933ebe8a911384adf6d0efa38bc89f78911b9fd31a3df329dfc7a0177ce0fd"
+    }
+  ],
+  "immutable_grant_restarted_or_extended": false,
+  "temporary_holding_is_not_clone_content": true
+}

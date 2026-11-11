@@ -21,7 +21,16 @@ A native solver example uses the retained PK dataset directly:
 QuadrupedalGraphicsExample_v3(orbit);
 ```
 
-Use `ContinuePeriodicBranch_v3` for the reusable adaptive root-solving branch workflow. It accepts an output file, a source file and an ordered admitted pair, and manages correction, admission, saving and resume. See the [continuation guide](Docs_v3/Reusable_Branch_Continuation_v3.md). `QuadrupedalContinuationStudy_v3` remains a lower-level study example.
+The default `Refine=true` path uses `PeriodicSolutionSolver_v3` with a fixed
+energy and physical section chart. Independent replay and all nine admission
+gates must pass; the complete report is in `report.periodic_solution_report`.
+The existing 13-coordinate fields and `framework.residual` remain diagnostic
+interfaces. `Refine=false` only replays a candidate and reports no convergence,
+recovery or independent admission. The original event-cycle policy remains
+the default; pass a complete `ReturnPolicy` object when a different marked
+return is intended.
+
+Use `ContinuePeriodicBranch_v3` for the reusable adaptive root-solving branch workflow. It accepts an output file, a source file and an ordered admitted pair, and manages correction, admission, saving and resume. See the [continuation guide](Docs_v3/Reusable_Branch_Continuation_v3.md). `QuadrupedalContinuationStudy_v3` is an explicitly algebraic solver diagnostic; its callback points have no independent physical admission.
 
 ## Implementation and results
 

@@ -2,8 +2,9 @@ function [orbit, report, framework] = QuadrupedalExample_v3(options)
 %QUADRUPEDALEXAMPLE_V3 Refine a retained native seed as a v3 full cycle.
 %   [ORBIT,REPORT,FRAMEWORK] = QuadrupedalExample_v3() reads one native
 %   C1 PK branch point, discovers all contact events, closes a full
-%   per-leg touchdown/liftoff cycle, and refines the 13 continuous root
-%   coordinates. Explicit numeric legacy results files remain supported;
+%   per-leg touchdown/liftoff cycle, and admits refinement through the shared
+%   fixed-energy physical-chart service. The legacy 13-coordinate diagnostic
+%   interface remains available. Explicit numeric legacy files are supported;
 %   legacy event times and gait labels are never inputs.
 
     if nargin < 1 || isempty(options)
@@ -22,6 +23,13 @@ function [orbit, report, framework] = QuadrupedalExample_v3(options)
         'ArmTolerance', 1e-7, ...
         'SectionModeTolerance', 1e-7, ...
         'ResidualTolerance', 1e-7, ...
+        'ReturnPolicy', [], ...
+        'RunContext', [], ...
+        'MaxWallSeconds', 240, ...
+        'Energy', [], ...
+        'Symmetry', 'none', ...
+        'Integration', struct(), ...
+        'ReplayIntegration', struct(), ...
         'SolverOptions', struct(), ...
         'StabilityOptions', struct());
     options = mergeOptions(defaults, options);
@@ -85,13 +93,25 @@ function [orbit, report, framework] = QuadrupedalExample_v3(options)
     uSeed = convertedSeed + perturbation;
 
     system = Quadrupedal_Dynamics_v3();
-    simulator = HybridSimulator_v3();
+    simulator = HybridSimulator_v3(options.Integration);
     section = PoincareSection_v3.apex(schema.State.dy, struct( ...
         'ValueTolerance', 1e-9, 'DerivativeTolerance', 1e-10));
     policyOptions = struct( ...
         'LegCount', schema.Leg.Count, ...
         'LegNames', {schema.Leg.Names});
     returnPolicy = EventCycleReturnPolicy_v3(policyOptions);
+    if ~isempty(options.ReturnPolicy)
+        assert(isa(options.ReturnPolicy,'ReturnPolicyBase_v3')&&isscalar(options.ReturnPolicy), ...
+            'QuadrupedalExample_v3:ReturnPolicy','Supply a complete declared return-policy object.');
+        returnPolicy=options.ReturnPolicy;
+    end
+    owner=options.RunContext;
+    declaredOwner=memberOr(options.SolverOptions,'RunContext',[]);
+    if isempty(owner),owner=declaredOwner;
+    elseif ~isempty(declaredOwner)
+        assert(owner==declaredOwner,'QuadrupedalExample_v3:RunContextConflict','Supplied owners differ.');
+    end
+    if ~isempty(owner),assert(isa(owner,'NumericalRunContext_v3')&&isscalar(owner));owner.check();before=owner.snapshot();end
     modeResolver = SectionModeResolver_v3(struct( ...
         'SectionModeTolerance', options.SectionModeTolerance));
     map = PoincareMap_v3(system, section, simulator, returnPolicy, struct( ...
@@ -99,43 +119,49 @@ function [orbit, report, framework] = QuadrupedalExample_v3(options)
         'MaxReturnTime', options.MaxReturnTime, ...
         'MaxSectionCrossings', options.MaxSectionCrossings, ...
         'MaxCycleEvents', options.MaxCycleEvents, ...
-        'ArmTolerance', options.ArmTolerance));
+        'ArmTolerance', options.ArmTolerance,'RunContext',owner));
     problem = PeriodicOrbitResidual_v3( ...
         map, zeros(schema.State.Dimension, 1));
 
-    [seedResidual, seedDetails] = problem.evaluateWithInfo( ...
-        uSeed, parameter, initialMode);
     solveInfo = struct('used', false, 'converged', false, ...
         'mapEvaluationCount', 0, 'functionEvaluationCount', 0, ...
         'cacheHitCount', 0, 'candidateModes', {{initialMode}});
+    shared=struct();
     if options.Refine
-        solverOptions = options.SolverOptions;
-        if isempty(fieldnames(solverOptions))
-            solverOptions = struct( ...
-                'ResidualAcceptanceTolerance', options.ResidualTolerance, ...
-                'FunctionTolerance', min(1e-10, options.ResidualTolerance), ...
-                'MaxIterations', 75, ...
-                'MaxFunctionEvaluations', 2000);
-        end
-        solver = RootSolver_v3(solverOptions);
-        [rootCoordinates, solveInfo] = solver.solve( ...
-            problem, uSeed, parameter, initialMode);
-        solveInfo.used = true;
-        if ~solveInfo.converged
+        rawSeed=problem.fullState(uSeed);seedState=section.project(rawSeed,parameter);
+        occurrence=1;if isa(returnPolicy,'BLMarkedApexReturnPolicy_v3'),occurrence=returnPolicy.BLTouchdownsPerReturn;end
+        seed=struct('state',seedState,'mode',initialMode,'parameter',parameter, ...
+            'return_policy',returnPolicy,'occurrence',occurrence, ...
+            'provenance',struct('origin','QuadrupedalExample_v3','fixture',fixturePath, ...
+            'fixture_column',options.FixtureColumn,'legacy_unknown_guess',uSeed));
+        solverOptions=options.SolverOptions;
+        solverOptions.ResidualAcceptanceTolerance=min(memberOr(solverOptions,'ResidualAcceptanceTolerance',1e-10),1e-10);
+        solverOptions.FunctionTolerance=min(memberOr(solverOptions,'FunctionTolerance',1e-11),1e-11);
+        solverOptions.StepTolerance=memberOr(solverOptions,'StepTolerance',1e-13);
+        service=struct('Energy',options.Energy,'Symmetry',options.Symmetry, ...
+            'Integration',options.Integration,'ReplayIntegration',options.ReplayIntegration, ...
+            'RunContext',owner,'MaxWallSeconds',options.MaxWallSeconds,'SolverOptions',solverOptions, ...
+            'MaxReturnTime',options.MaxReturnTime,'MaxSectionCrossings',options.MaxSectionCrossings, ...
+            'MaxCycleEvents',options.MaxCycleEvents, ...
+            'Acceptance',struct('FullClosureTolerance',min(1e-8,options.ResidualTolerance)));
+        [orbit,shared]=PeriodicSolutionSolver_v3(seed,service);
+        solveInfo=shared.solver;solveInfo.used=true;
+        if ~shared.accepted
             error('QuadrupedalExample_v3:RootDidNotConverge', ...
-                'Actual v3 root refinement failed: %s', solveInfo.message);
+                'Shared periodic admission failed (%s); no independently admitted orbit is returned.',shared.status);
         end
-        acceptedMode = solveInfo.mode;
+        assert(numel(fieldnames(shared.acceptance_gates))==9&&all(structfun(@logical,shared.acceptance_gates)));
+        rootCoordinates=orbit.initial_state(schema.DefaultUnknownIndices);
+        acceptedMode=orbit.initial_mode;details=solveInfo.evaluationInfo;
+        seedDetails=shared.initial_evaluation;
+        seedDetails.raw_state=rawSeed;seedDetails.phase_residual=section.value(rawSeed,parameter);
+        seedResidual=[seedDetails.periodic_residual(:);seedDetails.phase_residual];
+        residual=[details.periodic_residual(:);details.phase_residual(:)];
     else
         rootCoordinates = uSeed;
         acceptedMode = initialMode;
-    end
-
-    [residual, details] = problem.evaluateWithInfo( ...
-        rootCoordinates, parameter, acceptedMode);
-    if options.Refine && ~isempty(solveInfo.orbit)
-        orbit = solveInfo.orbit;
-    else
+        [residual,details]=problem.evaluateWithInfo(rootCoordinates,parameter,acceptedMode);
+        seedResidual=residual;seedDetails=details;
         orbit = problem.createOrbit( ...
             rootCoordinates, parameter, acceptedMode, details);
     end
@@ -152,10 +178,19 @@ function [orbit, report, framework] = QuadrupedalExample_v3(options)
     report.seed_residual_norm = norm(seedResidual, inf);
     report.residual = residual;
     report.residual_norm = norm(residual, inf);
-    report.converged = ~options.Refine || solveInfo.converged;
-    report.recovered = report.converged && ...
-        report.residual_norm <= options.ResidualTolerance && ...
-        details.discrete_closed && details.map_info.cycle_complete;
+    report.converged=logical(options.Refine&&shared.accepted);
+    report.recovered=report.converged;
+    report.accepted=report.converged;report.independently_admitted=report.converged;
+    report.diagnostic_only=~options.Refine;
+    report.diagnostic_closure_passed=report.residual_norm<=options.ResidualTolerance&&details.discrete_closed&&details.map_info.cycle_complete;
+    report.periodic_solution_report=shared;
+    report.acceptance_gates=memberOr(shared,'acceptance_gates',struct());
+    report.status='diagnostic-replay-no-independent-admission';
+    report.admission_scope='13-coordinate replay diagnostics only; no root solve or nine-gate admission performed.';
+    if options.Refine
+        report.status=shared.status;
+        report.admission_scope='Shared PeriodicSolutionSolver fixed-energy physical-chart admission; 13-coordinate fields are compatibility diagnostics.';
+    end
     report.period = orbit.period;
     report.return_multiplicity = details.map_info.return_multiplicity;
     report.event_sequence = details.map_info.event_sequence;
@@ -194,6 +229,10 @@ function [orbit, report, framework] = QuadrupedalExample_v3(options)
         report.stability = stability;
     else
         report.stability = struct();
+    end
+    if ~isempty(owner)
+        report.run_context=owner.snapshot();
+        report.invocation_actual_map_entries=report.run_context.map_attempts-before.map_attempts;
     end
 
     framework = struct('schema', schema, 'system', system, ...

@@ -1,0 +1,481 @@
+{
+  "schema": "independent-root-final-p1-222-file-guard-v1",
+  "passed": true,
+  "inspection": "fresh filesystem bytes and hashes; scientific readbacks and v2/P2 guards belong to the actual closed MATLAB publisher",
+  "actual_publication_closed": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_94e23cba-beef-4daf-a012-902b539ed533.mat",
+    "bytes": 52464,
+    "sha256": "ddd70adcfc43fd6ad825468de15789b6a6131dd78598f649aaf181768c87ba6c"
+  },
+  "catalog": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+    "bytes": 15131,
+    "sha256": "1004433dfcd1c3d9a2f37ae03a1d5156c665d809b44cb1bf08ff1641ff13838d"
+  },
+  "readme": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/README.md",
+    "bytes": 10859,
+    "sha256": "d3ed92f597dd7dd0fb452845676fbea3acfe63de39d7c10d6705c5c5fee626c7"
+  },
+  "rows": [
+    {
+      "catalog_row": {
+        "file": "C1_B1graph_10_20_2.mat",
+        "id": "C1",
+        "continuum_id": "C1",
+        "continuum_number": 1,
+        "dataset_key": "P1-partial-native-B1graph-BG-PAL-20261110",
+        "abbreviation": "B1graph",
+        "branch_designation": [
+
+        ],
+        "display_name": "Partial native B1graph source components",
+        "solution_count": 222,
+        "dataset_type": "partial_native_graph_induced_view",
+        "component_count": 14,
+        "source_group_count": [
+
+        ],
+        "source_group_keys": [
+
+        ],
+        "dataset_sha256": "e02b1929c177dae7ca5203e2500751cc4aafeaa3e6443ef81d101a8042598452",
+        "dataset_role": "partial_native_admitted_gait_view",
+        "content_continuum_id": [
+
+        ],
+        "content_dataset_key": [
+
+        ],
+        "copy_source_path": [
+
+        ],
+        "copy_source_sha256": [
+
+        ],
+        "physical_parameter": [
+          10,
+          10,
+          20,
+          20,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0.5
+        ],
+        "note": "Partial222-record graph: exact213-record prefix plus repaired-detector BG4 and BE5 in two separate components, seven earned internal edges, and four unchanged typed PK observations. No old-source-to-base connection, new admission, complete range or endpoint is inferred.",
+        "audit_directory": [
+
+        ],
+        "stable_dataset_id": "P1PartialNativeB1graph",
+        "partial": true,
+        "canonical_branch_name_established": false,
+        "all_points_final_fine2_qualification_verified": true,
+        "ordinary_edge_count": 208,
+        "master_graph_file": "C1_B1graph_10_20_2.mat",
+        "proof_sidecar": {
+          "file": "Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+          "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a",
+          "path_anchor": "catalog_directory"
+        },
+        "requires_fresh_replay_for_trajectory_operations": true
+      },
+      "dataset": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_B1graph_10_20_2.mat",
+        "bytes": 484982,
+        "sha256": "e02b1929c177dae7ca5203e2500751cc4aafeaa3e6443ef81d101a8042598452"
+      },
+      "proof": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+        "bytes": 164951,
+        "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a"
+      }
+    },
+    {
+      "catalog_row": {
+        "file": "C1_BG1_10_20_2.mat",
+        "id": "C1",
+        "continuum_id": "C1",
+        "continuum_number": 1,
+        "dataset_key": "P1-partial-native-BG1-BG-PAL-20261110",
+        "abbreviation": "BG1",
+        "branch_designation": [
+
+        ],
+        "display_name": "Partial native BG1 source components",
+        "solution_count": 105,
+        "dataset_type": "partial_native_graph_induced_view",
+        "component_count": 5,
+        "source_group_count": [
+
+        ],
+        "source_group_keys": [
+
+        ],
+        "dataset_sha256": "2b28be464d44b34ee77f282d22363d605e8b1aeae0392150b005b2a89bfdbcf6",
+        "dataset_role": "partial_native_admitted_gait_view",
+        "content_continuum_id": [
+
+        ],
+        "content_dataset_key": [
+
+        ],
+        "copy_source_path": [
+
+        ],
+        "copy_source_sha256": [
+
+        ],
+        "physical_parameter": [
+          10,
+          10,
+          20,
+          20,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0.5
+        ],
+        "note": "Partial222-record graph: exact213-record prefix plus repaired-detector BG4 and BE5 in two separate components, seven earned internal edges, and four unchanged typed PK observations. No old-source-to-base connection, new admission, complete range or endpoint is inferred.",
+        "audit_directory": [
+
+        ],
+        "stable_dataset_id": "P1PartialNativeBG1",
+        "partial": true,
+        "canonical_branch_name_established": false,
+        "all_points_final_fine2_qualification_verified": true,
+        "ordinary_edge_count": 100,
+        "master_graph_file": "C1_B1graph_10_20_2.mat",
+        "proof_sidecar": {
+          "file": "Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+          "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a",
+          "path_anchor": "catalog_directory"
+        },
+        "requires_fresh_replay_for_trajectory_operations": true
+      },
+      "dataset": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_10_20_2.mat",
+        "bytes": 254944,
+        "sha256": "2b28be464d44b34ee77f282d22363d605e8b1aeae0392150b005b2a89bfdbcf6"
+      },
+      "proof": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+        "bytes": 164951,
+        "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a"
+      }
+    },
+    {
+      "catalog_row": {
+        "file": "C1_BE1_10_20_2.mat",
+        "id": "C1",
+        "continuum_id": "C1",
+        "continuum_number": 1,
+        "dataset_key": "P1-partial-native-BE1-BG-PAL-20261110",
+        "abbreviation": "BE1",
+        "branch_designation": [
+
+        ],
+        "display_name": "Partial native BE1 source components",
+        "solution_count": 80,
+        "dataset_type": "partial_native_graph_induced_view",
+        "component_count": 3,
+        "source_group_count": [
+
+        ],
+        "source_group_keys": [
+
+        ],
+        "dataset_sha256": "16f7b4888989a1f2a704ccf4e87ed2a0670c12a8953bab7ba4150fe62c49634b",
+        "dataset_role": "partial_native_admitted_gait_view",
+        "content_continuum_id": [
+
+        ],
+        "content_dataset_key": [
+
+        ],
+        "copy_source_path": [
+
+        ],
+        "copy_source_sha256": [
+
+        ],
+        "physical_parameter": [
+          10,
+          10,
+          20,
+          20,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0.5
+        ],
+        "note": "Partial222-record graph: exact213-record prefix plus repaired-detector BG4 and BE5 in two separate components, seven earned internal edges, and four unchanged typed PK observations. No old-source-to-base connection, new admission, complete range or endpoint is inferred.",
+        "audit_directory": [
+
+        ],
+        "stable_dataset_id": "P1PartialNativeBE1",
+        "partial": true,
+        "canonical_branch_name_established": false,
+        "all_points_final_fine2_qualification_verified": true,
+        "ordinary_edge_count": 77,
+        "master_graph_file": "C1_B1graph_10_20_2.mat",
+        "proof_sidecar": {
+          "file": "Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+          "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a",
+          "path_anchor": "catalog_directory"
+        },
+        "requires_fresh_replay_for_trajectory_operations": true
+      },
+      "dataset": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BE1_10_20_2.mat",
+        "bytes": 206843,
+        "sha256": "16f7b4888989a1f2a704ccf4e87ed2a0670c12a8953bab7ba4150fe62c49634b"
+      },
+      "proof": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+        "bytes": 164951,
+        "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a"
+      }
+    },
+    {
+      "catalog_row": {
+        "file": "C1_BM1_10_20_2.mat",
+        "id": "C1",
+        "continuum_id": "C1",
+        "continuum_number": 1,
+        "dataset_key": "P1-partial-native-BM1-BG-PAL-20261110",
+        "abbreviation": "BM1",
+        "branch_designation": [
+
+        ],
+        "display_name": "Partial native BM1 source components",
+        "solution_count": 35,
+        "dataset_type": "partial_native_graph_induced_view",
+        "component_count": 5,
+        "source_group_count": [
+
+        ],
+        "source_group_keys": [
+
+        ],
+        "dataset_sha256": "561b7f8d7feaf0c7e3d94df544cfb347b2e27ca53df461b8a11a4159fe3fe80a",
+        "dataset_role": "partial_native_admitted_gait_view",
+        "content_continuum_id": [
+
+        ],
+        "content_dataset_key": [
+
+        ],
+        "copy_source_path": [
+
+        ],
+        "copy_source_sha256": [
+
+        ],
+        "physical_parameter": [
+          10,
+          10,
+          20,
+          20,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0.5
+        ],
+        "note": "Partial222-record graph: exact213-record prefix plus repaired-detector BG4 and BE5 in two separate components, seven earned internal edges, and four unchanged typed PK observations. No old-source-to-base connection, new admission, complete range or endpoint is inferred.",
+        "audit_directory": [
+
+        ],
+        "stable_dataset_id": "P1PartialNativeBM1",
+        "partial": true,
+        "canonical_branch_name_established": false,
+        "all_points_final_fine2_qualification_verified": true,
+        "ordinary_edge_count": 30,
+        "master_graph_file": "C1_B1graph_10_20_2.mat",
+        "proof_sidecar": {
+          "file": "Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+          "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a",
+          "path_anchor": "catalog_directory"
+        },
+        "requires_fresh_replay_for_trajectory_operations": true
+      },
+      "dataset": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BM1_10_20_2.mat",
+        "bytes": 107369,
+        "sha256": "561b7f8d7feaf0c7e3d94df544cfb347b2e27ca53df461b8a11a4159fe3fe80a"
+      },
+      "proof": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+        "bytes": 164951,
+        "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a"
+      }
+    }
+  ],
+  "direct_native_additive_publication": {
+    "schema": "independent-root-direct-native-P1-file-guard-v1",
+    "utc": "2026-11-10T14:59:59Z",
+    "all9_dataset_and_all6_proof_hashes_freshly_verified": true,
+    "old222_master_unchanged": true,
+    "native_readback_and_full_v2_P2_guard_scope": "actual closed MATLAB publisher b767755f",
+    "actual_closed": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_b767755f-87eb-4c2a-894e-cd7f255816de.mat",
+      "bytes": 47144,
+      "sha256": "87ef62735b1ee7001d0608abde5c1393aaefc8219f5971cddc5c228ea43d18a1"
+    },
+    "current_catalog": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+      "bytes": 18752,
+      "sha256": "1fbb10a6c7cdac2d58df68ce38a1f4ea5521e317597633805eb3ec2b36d35b2f"
+    },
+    "current_readme": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/README.md",
+      "bytes": 11582,
+      "sha256": "877fdd146efa033e4f288507db2b3bda5e8ed582c00736ee8b057e98a739641f"
+    },
+    "rows": [
+      {
+        "file": "C1_PK_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_PK_10_20_2.mat",
+          "bytes": 4675227,
+          "sha256": "99be2e6543757cd93c21a0e5121459999e1cd61f0f7e492341792a511f9f6641"
+        },
+        "point_count": 177,
+        "ordinary_edge_count": [
+
+        ],
+        "component_count": 39
+      },
+      {
+        "file": "C1_USBL1_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_USBL1_10_20_2.mat",
+          "bytes": 623118,
+          "sha256": "606196a9ffa3145f40a3aa2c9569eda1592cecd8c2d5f109080cfac13cd5dafd"
+        },
+        "point_count": 1,
+        "ordinary_edge_count": [
+
+        ],
+        "component_count": 1
+      },
+      {
+        "file": "C1_PIP_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_PIP_10_20_2.mat",
+          "bytes": 1764063,
+          "sha256": "50711111a30719fa1318e247ffd7d604558575c3b4433ae89a0e6beae32fd79b"
+        },
+        "point_count": 18,
+        "ordinary_edge_count": [
+
+        ],
+        "component_count": 6
+      },
+      {
+        "file": "C1_B1graph_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_B1graph_10_20_2.mat",
+          "bytes": 484982,
+          "sha256": "e02b1929c177dae7ca5203e2500751cc4aafeaa3e6443ef81d101a8042598452"
+        },
+        "point_count": 222,
+        "ordinary_edge_count": 208,
+        "component_count": 14,
+        "proof": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+          "bytes": 164951,
+          "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a"
+        }
+      },
+      {
+        "file": "C1_BG1_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_10_20_2.mat",
+          "bytes": 254944,
+          "sha256": "2b28be464d44b34ee77f282d22363d605e8b1aeae0392150b005b2a89bfdbcf6"
+        },
+        "point_count": 105,
+        "ordinary_edge_count": 100,
+        "component_count": 5,
+        "proof": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+          "bytes": 164951,
+          "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a"
+        }
+      },
+      {
+        "file": "C1_BE1_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BE1_10_20_2.mat",
+          "bytes": 206843,
+          "sha256": "16f7b4888989a1f2a704ccf4e87ed2a0670c12a8953bab7ba4150fe62c49634b"
+        },
+        "point_count": 80,
+        "ordinary_edge_count": 77,
+        "component_count": 3,
+        "proof": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+          "bytes": 164951,
+          "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a"
+        }
+      },
+      {
+        "file": "C1_BM1_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BM1_10_20_2.mat",
+          "bytes": 107369,
+          "sha256": "561b7f8d7feaf0c7e3d94df544cfb347b2e27ca53df461b8a11a4159fe3fe80a"
+        },
+        "point_count": 35,
+        "ordinary_edge_count": 30,
+        "component_count": 5,
+        "proof": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_Repaired_BG4_BE5_Append_20261110/qualification_selected.mat",
+          "bytes": 164951,
+          "sha256": "03b64502d409141ec36cdb12afc6d6c896353542ea9724d5091263c6e7f9c87a"
+        }
+      },
+      {
+        "file": "C1_B_from_BG_PAL_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_B_from_BG_PAL_10_20_2.mat",
+          "bytes": 104601,
+          "sha256": "8e57f265451fce7ebe45c4c4bb18ed52f2bf973723b09cb7116e8217a0c6a947"
+        },
+        "point_count": 5,
+        "ordinary_edge_count": 3,
+        "component_count": 2,
+        "proof": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Closed_Public_BG_BE_20261110/qualification_selected.mat",
+          "bytes": 1061774,
+          "sha256": "a98411b3db80bec8be3e9e24b9791d4ce61d6695a8511084a2b38b29e2053f90"
+        }
+      },
+      {
+        "file": "C1_BE1_PAL_10_20_2.mat",
+        "dataset": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BE1_PAL_10_20_2.mat",
+          "bytes": 235571,
+          "sha256": "895704de9cbc1096929055823914f0e231c1f8c8cdcf38dfa75f5ad963099e64"
+        },
+        "point_count": 12,
+        "ordinary_edge_count": 10,
+        "component_count": 2,
+        "proof": {
+          "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Closed_Public_BG_BE_20261110/qualification_selected.mat",
+          "bytes": 1061774,
+          "sha256": "a98411b3db80bec8be3e9e24b9791d4ce61d6695a8511084a2b38b29e2053f90"
+        }
+      }
+    ]
+  }
+}

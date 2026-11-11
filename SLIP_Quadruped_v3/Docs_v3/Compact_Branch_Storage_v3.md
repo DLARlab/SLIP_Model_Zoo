@@ -23,6 +23,36 @@ Do not make a new exhaustive archive or full-journal return copy for every run.
 Keep the core method sources and enough configuration to repeat the method;
 retired private execution wrappers need not remain byte-for-byte rerunnable.
 
+The current repository cleanup targets a couple hundred **new files per
+commit**. Modified and deleted files are counted separately. Consolidate
+retained audit metadata, logs and source epochs into indexed bundles rather
+than preserving a separate execution wrapper or report for every intermediate
+attempt. Scientific results and their core qualification evidence still need
+explicit custody before their working copies are removed.
+
+Use `ArtifactOutputPath_v3(kind,id,role,extension)` for new audit, spectrum,
+log and report output names. The four kinds are `audits`, `spectra`, `logs`
+and `reports`. For example:
+
+```matlab
+[file, layout] = ArtifactOutputPath_v3('reports','be-001','summary','md');
+% Audits_v3/Reports/be-001/summary.md
+```
+
+Store the full task label, owner identity, timestamps and scientific scope in
+the artifact metadata. The allocator uses short lowercase ASCII identifiers,
+rejects Windows device names, traversal, case collisions, symbolic-link
+ancestors and existing output files, and creates only the parent directory.
+Its reference checkout is `D:\SLIP_Model_Zoo`: a complete output path must
+fit within 220 UTF-16 units, with each component at most 100. The caller must
+still own the output and use the relevant artifact writer and byte checks.
+This naming helper does not change historical paths or resolve old inputs.
+
+The [functional audit](../Audits_v3/Reports/path-layout/qa.json) records four
+output/readback cases and refusals for overwrites, invalid names, device names,
+case collisions and symbolic-link ancestors. These checks ran in MATLAB on
+macOS; they do not claim a native Windows execution.
+
 `BranchSolutionFile_v3` stores one or more ordered components in one compressed v7 MAT
 file. Each append adds `solution_000001`, `report_000001`, and so on. A small
 `branch_index` contains cell arrays of point and edge rows. Reports and metadata

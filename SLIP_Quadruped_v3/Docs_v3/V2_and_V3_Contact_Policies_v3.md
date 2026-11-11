@@ -1,5 +1,10 @@
 # Contact execution in v2 and strict v3
 
+Audit revision: 2026-11-06. Historical experiment outcomes below retain
+their original scope. Their old G/E spread descriptors and one-flight
+publication rules do not supersede the present phase-specific classification
+and connected-family coverage contract.
+
 > Cleanup note (2026-10-11): this report preserves its historical scientific scope. Selected final evidence is indexed in [Scientific_Evidence](../Audits_v3/Scientific_Evidence/README.md). Per-probe intermediates and campaign scripts were removed; historical claims do not imply a retained complete rerun workspace. The unchanged original report is also in the evidence bundles.
 
 
@@ -46,3 +51,63 @@ The incoming swing `gdot` also depends on its independent angular velocity. It c
 The scheduled and autonomous systems therefore solve different periodic-orbit problems. A lossless format conversion cannot make a path satisfying one contact contract satisfy the other. The current recovery work seeks **different, corrected strict-v3 cycles**, using legacy branches as predictors and symmetry information. An accepted daughter, its continuation, and its attachment to a parent remain separate numerical claims.
 
 Evidence: native contact derivation (historical intermediate removed), [complete source preservation and direct strict failures](Legacy_P1_Seed_Recovery_and_Model_Compatibility_v3.md), and native equation/reset differential replay (historical intermediate removed). The differential replay is an explicitly separate diagnostic, not admission into the strict network.
+
+## Viability, event localization and chart recovery
+
+The radial-rate formula above is a strict local viability test at an exact
+zero-compression touchdown. For `cos(theta)>0`, strictly positive
+`rdot_after` implies positive stance guard derivative and tensile length for
+all sufficiently small positive time; the declared positive-duration stance
+cannot follow. A zero radial rate requires higher-order analysis. A small
+negative compression in a sampled numerical trace is not by itself proof
+of that mechanism: first check the located root, reset side, event batch,
+oriented crossing slope and step/tolerance refinement. The model neither
+inserts an instantaneous TD-to-LO event nor suppresses an earlier TD to
+preserve a legacy schedule.
+
+Guard arming is explicit numerical execution memory in the live detector,
+carried locally across reset and section boundaries. On a section strictly
+inside every enabled guard's admissible domain by more than ArmingTolerance,
+the enabled flags are canonically armed. Near protected surfaces a state-only
+return needs additional memory-closure evidence. Live restart contexts contain
+handles and must not be serialized as checkpoint state; retain plain
+diagnostic flags and immutable configuration identities instead. See the
+[theory audit](Periodic_Orbit_and_Bifurcation_Theory_v3.md) and live
+[event regression contract](../Tests_v3/README.md).
+
+A one/two-flight change, apex/contact coincidence, velocity fold or a failed
+restricted event-order derivative can be a chart boundary. None alone is
+a physical endpoint. A connected physical family remains connected through
+such changes if neighboring corrected/admitted solutions and chart
+transitions establish the path. Retain pointwise flight counts and use
+qualified C1/C2 segments under the current naming convention, without
+claiming attachment to PIP from the flight count.
+
+## Current labels and historical identity
+
+Report these fields separately: legacy source-family identity, full-cycle
+native synchronization label, primitive flight count, phase-specific
+posture, physical component ID and attachment evidence. Current native
+labels are PK (all four synchronized), B (both bilateral pairs), H (hind
+pair only), F (fore pair only) and G (neither); comparisons use modes, raw
+body-relative angles and rates over the primitive cycle. Historical H/F
+labels from the opposite convention need an explicit crosswalk rather than
+silent overwrite. A complete physical-event half-period exclusion is
+separate from instantaneous synchronization.
+
+Gathered/extended posture uses the individual body-relative angle signs at
+the declared reference flight's maximum height: gathered hind positive and
+fore negative; extended the opposite. Retain mixed/uncertain diagnostics and
+posture for every flight. Use an interior apex when present, otherwise an
+explicitly identified flight-side boundary maximum. The old aggregate of
+three flight samples can be mixed for an otherwise valid B cycle and must
+not reject physical admission.
+
+Count circular positive-duration all-swing intervals from event modes.
+Legacy P1 placement and the old suffix2 timing heuristic do not establish
+one-flight membership. Compare legacy row-one velocity with native velocity
+at the physically corresponding flight apex, documenting the match; a
+grounded BL-marked apex is not an interchangeable observable. Signed mean
+speed is the scalar schema displacement divided by period and is reported
+separately. The [assumption ledger](Theorem_Assumption_Ledger_v3.md)
+records the limits of these numerical claims.

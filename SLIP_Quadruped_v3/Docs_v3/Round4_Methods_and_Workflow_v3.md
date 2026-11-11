@@ -1102,6 +1102,14 @@ The concrete seed-conversion factory is
 reproducible workflow; only executed results in the Round 4 production report
 establish which physical cases were actually found.
 
+Current entrypoint scope (6 November 2026): `QuadrupedalExample_v3` now uses
+the shared fixed-energy periodic service for `Refine=true`; all nine gates
+and fresh replay are required. `Refine=false` is diagnostic replay without
+an admission claim. `QuadrupedalContinuationStudy_v3` retains its historical
+anonymous residual experiments in explicitly selected algebraic mode. Its
+current outputs, including reused cached results, are solver diagnostics;
+historical production wording is not a new shared-service admission.
+
 ## 15. Reproducible entry points and evidence boundary
 
 `run_all_tests_v3.m` establishes paths deterministically, runs `Tests_v3`, and

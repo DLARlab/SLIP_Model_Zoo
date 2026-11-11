@@ -1,0 +1,57 @@
+function audit=AuditPKCriticalMultiplicity_v3(options)
+%AUDITPKCRITICALMULTIPLICITY_V3 Read actual stored FD stencils, no new maps.
+% Full energy11 and bounding quotient4 remain separate conditional objects.
+if nargin<1,options=struct();end
+root=fileparts(mfilename('fullpath'));addpath(root);V3AddPaths_v3(root);
+o=struct('CheckpointFile',fullfile(root,'Research_v3','PKBounding','Campaign_20261106','Physical12_PK_E1827086_20261106','checkpoint.mat'), ...
+ 'UnitWindow',.01,'OutputFile',fullfile(root,'Audits_v3','Theory_20261106','PKCriticalMultiplicity_v3.mat'));
+for key=fieldnames(options).',assert(isfield(o,key{1}));o.(key{1})=options.(key{1});end
+source=identity(o.CheckpointFile);z=load(source.path,'state');state=z.state;assert(isempty(state.queue)&&numel(state.records)==2);
+assert(strcmp(state.configuration.source_gait,'PK'));U=state.configuration.physical_basis;
+C=zeros(4,14);C(1,5)=1;C(2,6)=1;C(3,[7 9 11 13])=[.5 .5 -.5 -.5];C(4,[8 10 12 14])=[.5 .5 -.5 -.5];
+V=zeros(14,4);V(5,1)=1;V(6,2)=1;V([7 9 11 13],3)=[.5;.5;-.5;-.5];V([8 10 12 14],4)=[.5;.5;-.5;-.5];assert(norm(C*V-eye(4),inf)<1e-14);
+samples={};profiles=cell(1,2);
+for profile=1:2
+ record=state.records{profile};verify(record.result_identity);z=load(record.result_file,'result');result=z.result;
+ assert(record.native_reliable&&record.native_energy_leaf_reliable&&record.all_sample_physical_audits_passed);
+ Z=result.energyLeaf.basis;columns=result.finiteDifference.columns;nh=numel(columns(1).candidates);
+ profiles{profile}=struct('source',record.result_identity,'native_reliable',result.reliable, ...
+  'native_energy_leaf_reliable',result.energyLeaf.reliable,'native_selected_steps',[columns.selectedStep], ...
+  'native_selected_relative_errors',[columns.estimatedError],'native_full_energy11_values',result.energyLeaf.multipliers, ...
+  'base_full_closure',result.energyLeaf.fixed_point_closure_residual,'energy_invariance_residual',result.energyLeaf.invariance_residual);
+ for h=1:nh
+  J=nan(12);reliable=true;errors=zeros(1,12);
+  for j=1:12,c=columns(j).candidates(h);J(:,j)=c.derivative;reliable=reliable&&c.reliable&&~c.oneSided;errors(j)=c.estimatedError;end
+  M=Z'*J*Z;N=C*U*J*(U'*V);[W,D]=eig(M);values=diag(D);physical=U*Z*W;
+  near=find(abs(values-1)<o.UnitWindow);sectorWeights=zeros(numel(near),3);
+  for j=1:numel(near)
+   v=physical(:,near(j));v=v/norm(v);hind=norm([v(7)-v(9);v(8)-v(10)])/sqrt(2);fore=norm([v(11)-v(13);v(12)-v(14)])/sqrt(2);
+   sectorWeights(j,:)=[sqrt(max(0,1-hind^2-fore^2)),hind,fore];
+  end
+  samples{end+1}=struct('profile',profile,'candidate_step_index',h,'step',columns(1).candidates(h).step, ...
+   'all_native_candidate_columns_reliable_central',reliable,'native_column_relative_errors',errors, ...
+   'full12_matrix',J,'energy11_matrix',M,'energy11_values',values,'energy11_small_singulars',svd(M-eye(11)), ...
+   'near_unit_indices',near,'near_unit_values',values(near),'near_unit_sector_weights_bilateral_hind_fore',sectorWeights, ...
+   'bounding_quotient4_matrix',N,'bounding_quotient4_values',eig(N),'bounding_quotient4_singulars',svd(N-eye(4))); %#ok<AGROW>
+ end
+ clear result z
+end
+reference=samples{end};operatorDifference=0;matrix4Difference=0;hausdorff=0;counts=zeros(1,numel(samples));range3=[];sigma3=[];
+for k=1:numel(samples)
+ q=samples{k};counts(k)=numel(q.near_unit_indices);range3=[range3;real(q.near_unit_values(:))];sigma3=[sigma3;q.energy11_small_singulars(end-2:end).']; %#ok<AGROW>
+ operatorDifference=max(operatorDifference,norm(q.energy11_matrix-reference.energy11_matrix,2));
+ matrix4Difference=max(matrix4Difference,norm(q.bounding_quotient4_matrix-reference.bounding_quotient4_matrix,2));
+ distances=abs(q.energy11_values-reference.energy11_values.');hausdorff=max(hausdorff,max([min(distances,[],1),min(distances,[],2).']));
+end
+audit=struct('schema','stored-native-PK-critical-multiplicity-diagnostic-v1','source',source,'options',o, ...
+ 'profiles',{profiles},'samples',{samples},'near_unit_counts',counts,'near_unit_real_range',[min(range3),max(range3)], ...
+ 'three_small_singular_value_ranges',[min(sigma3,[],1);max(sigma3,[],1)], ...
+ 'empirical_full_energy11_operator_2norm_variation',operatorDifference,'empirical_bounding4_operator_2norm_variation',matrix4Difference, ...
+ 'empirical_spectral_set_Hausdorff',hausdorff,'full_corank_one_established',false,'exact_corank_three_established',false, ...
+ 'actual_ODE_maps',0,'scope','Six stored profile/candidate-step matrices retain native FD errors/flags. Three near-unit full-energy11 candidates do not prove exact critical multiplicity. Bounding quotient4 is conditional on common DP/invariant-parent hypotheses. Empirical variation is not a validated derivative or root-localization bound; actual critical energy is not known.');
+assert(strcmp(source.sha256,RoundSHA256_v3(source.path)));
+assert(startsWith(canonical(o.OutputFile),[canonical(root),filesep])&&~isfile(o.OutputFile));stage=[tempname(fileparts(o.OutputFile)),'.mat'];save(stage,'audit','-v7.3');[ok,msg]=movefile(stage,o.OutputFile);assert(ok,'%s',msg);
+end
+function id=identity(file),id=struct('path',canonical(file),'sha256',RoundSHA256_v3(file));end
+function verify(id),assert(strcmp(RoundSHA256_v3(id.path),id.sha256));end
+function path=canonical(path),path=char(java.io.File(char(path)).getCanonicalPath());end

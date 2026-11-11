@@ -16,6 +16,7 @@ classdef PoincareMap_v3 < handle
         MaxCycleEvents = 1000
         ArmTolerance = 1e-7
         InitialTime = 0
+        RunContext = [] % Optional ephemeral shared deadline/physical-map recorder.
     end
 
     properties (SetAccess = private)
@@ -73,8 +74,34 @@ classdef PoincareMap_v3 < handle
             if nargin < 5 || isempty(evaluationOptions)
                 evaluationOptions = struct();
             end
+            runContext=obj.RunContext;
+            if isfield(evaluationOptions,'RunContext')
+                if ~isempty(runContext)
+                    assert(isa(evaluationOptions.RunContext,'NumericalRunContext_v3')&& ...
+                        isscalar(evaluationOptions.RunContext)&&evaluationOptions.RunContext==runContext, ...
+                        'PoincareMap_v3:RunContextReplacement', ...
+                        'An installed shared deadline cannot be replaced or disabled by a nested evaluation.');
+                else
+                    runContext=evaluationOptions.RunContext;
+                end
+            end
+            if ~isempty(runContext)
+                assert(isa(runContext,'NumericalRunContext_v3'),'PoincareMap_v3:RunContext','Expected shared native context.');
+                evaluationOptions.RunContext=runContext;
+                ticket=runContext.beginMap();
+                mapJournal=onCleanup(@()runContext.endMap(ticket,false)); %#ok<NASGU>
+            end
+            resourceCheck=[];
+            if ~isempty(runContext),resourceCheck=@()runContext.check();end
             simulationOverrides = obj.evaluationSimulationOptions( ...
                 evaluationOptions);
+            if ~isempty(runContext)
+                effectiveODE=obj.Simulator.Options.ODEOptions;
+                if isfield(simulationOverrides,'ODEOptions'),effectiveODE=odeset(effectiveODE,simulationOverrides.ODEOptions);end
+                priorOutput=odeget(effectiveODE,'OutputFcn',[]);
+                simulationOverrides.ODEOptions=odeset(effectiveODE,'OutputFcn', ...
+                    @(t,y,flag)NumericalRunContext_v3.outputCheck(runContext,priorOutput,t,y,flag));
+            end
             x0 = obj.System.validateState(x0(:));
             p = obj.System.validateParameter(p(:));
             q0 = obj.System.validateMode(q0);
@@ -124,7 +151,7 @@ classdef PoincareMap_v3 < handle
 
                 [part, crossing, armingContext] = obj.nextSectionCrossing( ...
                     currentState, currentMode, currentTime, p, deadline, ...
-                    remainingEvents, crossingIndex, simulationOverrides, armingContext);
+                    remainingEvents, crossingIndex, simulationOverrides, armingContext, resourceCheck);
                 if isempty(combinedTrajectory)
                     combinedTrajectory = part;
                 else
@@ -321,6 +348,14 @@ classdef PoincareMap_v3 < handle
                 info.section_chart = acceptedDiagnostics.section_chart;
             end
             info.policy_state = policyState;
+            % The lookahead needs the live context during this evaluation,
+            % but reports/checkpoints must never retain its handle.
+            if isfield(info.policy_state,'context') && ...
+                    isfield(info.policy_state.context,'evaluation_options') && ...
+                    isfield(info.policy_state.context.evaluation_options,'RunContext')
+                info.policy_state.context.evaluation_options=rmfield( ...
+                    info.policy_state.context.evaluation_options,'RunContext');
+            end
             info.event_counts_per_leg = struct([]);
             if isfield(acceptedDiagnostics, 'event_counts_per_leg')
                 info.event_counts_per_leg = ...
@@ -341,7 +376,22 @@ classdef PoincareMap_v3 < handle
             info.cycle_complete = logical(PoincareMap_v3.memberOr( ...
                 acceptedDiagnostics, 'complete', true));
             info.evaluation_options = evaluationOptions;
+            if isfield(info.evaluation_options,'RunContext')
+                info.evaluation_options=rmfield(info.evaluation_options,'RunContext');
+                info.run_context_identity=runContext.Identity;
+            end
             info.integration_overrides = simulationOverrides;
+            if ~isempty(runContext)
+                % The deadline OutputFcn captures the ephemeral handle.
+                % Preserve the user's original output hook in evidence and
+                % identify our instrumentation with plain metadata.
+                info.integration_overrides.ODEOptions=odeset( ...
+                    info.integration_overrides.ODEOptions,'OutputFcn',priorOutput);
+                info.shared_deadline_instrumentation=struct( ...
+                    'installed',true,'check_scope','each accepted ODE step', ...
+                    'run_context_identity',runContext.Identity, ...
+                    'output_hook_scope','reported OutputFcn is the prior user hook');
+            end
             % Compatibility aliases now carry cluster-center margins.  Raw
             % zero separation inside a structural simultaneous cluster is
             % deliberately not an event-collision margin.
@@ -386,6 +436,7 @@ classdef PoincareMap_v3 < handle
                     numel(info.section_coincident_cluster_indices));
             info.event_counts = info.event_counts_per_leg;
             info.schema_metadata = obj.systemSchemaMetadata();
+            if ~isempty(runContext),runContext.endMap(ticket,true);end
         end
 
         function [xNext, info] = evaluateWithOptions( ...
@@ -449,7 +500,7 @@ classdef PoincareMap_v3 < handle
 
         function [trajectory, crossing, armingContext] = nextSectionCrossing( ...
                 obj, startState, startMode, startTime, p, deadline, ...
-                remainingEvents, crossingIndex, simulationOverrides, armingContext)
+                remainingEvents, crossingIndex, simulationOverrides, armingContext, resourceCheck)
             %NEXTSECTIONCROSSING Leave, rearm, and return to the section.
             if startTime >= deadline
                 error('PoincareMap_v3:MaxReturnTime', ...
@@ -484,7 +535,7 @@ classdef PoincareMap_v3 < handle
                 try
                     [part, result, armingContext] = obj.Simulator.simulate( ...
                         obj.System, currentState, currentMode, p, ...
-                        [currentTime, deadline], simulationOptions, armingContext);
+                        [currentTime, deadline], simulationOptions, armingContext, resourceCheck);
                 catch exception
                     context=MException('PoincareMap_v3:SimulationPhase', ...
                         ['Original autonomous map failure: crossing=%d phase=%d ', ...

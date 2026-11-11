@@ -1,5 +1,12 @@
 # Final v3 implementation audit
 
+**Current status (10 November 2026):** the inventory below is historical.
+Current partial results, live reusable conformance scope and retained audit
+banks are indexed in [Core_Audits](../Research_v3/PKBounding/Core_Audits/README.md)
+and the [P1 catalog](../P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json).
+The updated model/theory audit separates conditional propositions from
+numerical evidence and unresolved full-range coverage.
+
 Historical artifact note: test sources, runners and generated test payloads
 in this inventory were removed during the 2026-10-07 cleanup. The inventory
 records what was audited at the stated date. Core functionality, numerical
@@ -79,7 +86,7 @@ the prescribed-event asymmetric legacy fixtures.
 | `2_Graphic_ToolBox/Graphics_v3/SLIP_PeriodicOrbit_Quad_v3.m` | Periodic body/orbit visualization. |
 | `2_Graphic_ToolBox/Graphics_v3/SLIP_Trajectories_Quad_v3.m` | Canonical torso/back/front state plots. |
 | `2_Graphic_ToolBox/Graphics_v3/OutputCLASS_v3.m` | V3 graphics output container retaining attribution. |
-| `4_Solution_Management/Examples_v3/QuadrupedalExample_v3.m` | Fixture conversion, event-cycle map, optional seed perturbation, root correction, counters, and optional Floquet call. |
+| `4_Solution_Management/Examples_v3/QuadrupedalExample_v3.m` | Fixture conversion, declared return policy, optional seed perturbation, shared fixed-energy PSS nine-gate refinement, compatibility counters/13-coordinate diagnostics, and optional Floquet call. Refine=false is replay only. |
 | `4_Solution_Management/Examples_v3/QuadrupedalGraphicsExample_v3.m` | Noninteractive animation, trajectory, GRF, orbit, and phase-diagram example. |
 
 ### Tests and documentation

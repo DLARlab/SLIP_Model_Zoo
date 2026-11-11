@@ -1,0 +1,686 @@
+{
+  "schema": "retained-file-tree-byte-archive-v1",
+  "id": "d04-generic16-exact-stored-results-20261110",
+  "original_source_root": "/private/tmp/slip-d04-core-snapshots001",
+  "original_relative_root": "SLIP_Quadruped_v3/Audits_v3/Store/d04/snapshots",
+  "archive": {
+    "codec": "xz",
+    "parts": [
+      {
+        "file": "p01.bin",
+        "bytes": 5015224,
+        "sha256": "5e2d6c4d0e765f24d2bcbee2c46fc222f8ccd2816a4125e8be1865aa61e5faf7"
+      }
+    ],
+    "compressed_bytes": 5015224,
+    "compressed_sha256": "5e2d6c4d0e765f24d2bcbee2c46fc222f8ccd2816a4125e8be1865aa61e5faf7",
+    "tar_bytes": 169939968,
+    "tar_sha256": "026bacceeb884eaab1a32a5df393b4c018c6b74d9643534fc5f1895f4049967f",
+    "decoder_memory_MiB": 96
+  },
+  "files": [
+    {
+      "relative_path": "collection-unclosed-caller.txt",
+      "bytes": 10596,
+      "sha256": "f197eca30f7fb2415cc4d3e923157c422da64d001463f067a042fdc09c9d1f2f"
+    },
+    {
+      "relative_path": "collection-unclosed-failure.json",
+      "bytes": 2316,
+      "sha256": "0e246fac5435aa683345e9a2a59a0361b4ce908466af3383ba61289a1789496d"
+    },
+    {
+      "relative_path": "collection-unclosed-progress.mat",
+      "bytes": 1861,
+      "sha256": "f42a9611bf39f27ceec36184692aabd3bd3d382310b5783e5eea0f464a60eb45"
+    },
+    {
+      "relative_path": "collection-unclosed-publication.mat",
+      "bytes": 3826,
+      "sha256": "284c14a95c4b5ba3571621856b342c639917a7d336e146bcf07ffa92d5c845a0"
+    },
+    {
+      "relative_path": "collection-unclosed-start.mat",
+      "bytes": 679793,
+      "sha256": "d3f8d444afe0ec782bafe309b64c7a9b75ee1d343223685159ed8bbbcfc20480"
+    },
+    {
+      "relative_path": "core-001.mat",
+      "bytes": 1525552,
+      "sha256": "7fe5bae213c46c786c2cb0adf5922dd2301c728ef4069dc89d671a06c003da4c"
+    },
+    {
+      "relative_path": "core-002.mat",
+      "bytes": 492896,
+      "sha256": "c109a7d34b22df6c17550c99d15081b6f31146286a219ddd30bf4f21e25ef02e"
+    },
+    {
+      "relative_path": "core-003.txt",
+      "bytes": 11643,
+      "sha256": "de881e6d0d6f427a66882c1fe4980aca15709e2bbbf44b490794dbc2e84d80ec"
+    },
+    {
+      "relative_path": "core-004.txt",
+      "bytes": 13077,
+      "sha256": "576cd1802730fd98a2aa2754fc193c2ff0870fa5616c351c356eff5a4af9ca5a"
+    },
+    {
+      "relative_path": "core-005.txt",
+      "bytes": 2153,
+      "sha256": "18ee1c6f41de07af8a8b82327f1a2b93bfe865ce3afab9ed4d0e28d220e97e2d"
+    },
+    {
+      "relative_path": "core-006.txt",
+      "bytes": 2841,
+      "sha256": "de2e949339758ae06f7649c1b4dc9c582352151f288e655a52eec0bba4e2cf69"
+    },
+    {
+      "relative_path": "core-007.txt",
+      "bytes": 37943,
+      "sha256": "ec66d23d687a0b0a464143cd4f94efb006495b7ccc573a77d4a6eb5ff4c7fe86"
+    },
+    {
+      "relative_path": "core-008.txt",
+      "bytes": 93137,
+      "sha256": "0c3134de50621471e5f0a65fe22dae47042e71550bec4e793ab935b53f96d7ab"
+    },
+    {
+      "relative_path": "core-009.txt",
+      "bytes": 46438,
+      "sha256": "06d245260fa58e44797a2a4135349fc3b1411cde315bf177413d9816594d9688"
+    },
+    {
+      "relative_path": "core-010.txt",
+      "bytes": 42079,
+      "sha256": "41873e3a7b907b5d7a93c1bacce89bb5ab4c3d829caa80f04974832048cf37ab"
+    },
+    {
+      "relative_path": "core-011.txt",
+      "bytes": 69635,
+      "sha256": "05c1e2a923789d26a55c0e7bc61fac155f6b65b646de6ed553b7203031d2b1c4"
+    },
+    {
+      "relative_path": "core-012.txt",
+      "bytes": 19522,
+      "sha256": "f84f97312328d8d582ed57548a6b27535b776e6c4e332499fe65e0a160144195"
+    },
+    {
+      "relative_path": "core-013.txt",
+      "bytes": 6831,
+      "sha256": "23dfdd445e3fc0a535bbe84d4e001654776e5c8678bc46b803caa55019c0112b"
+    },
+    {
+      "relative_path": "core-014.txt",
+      "bytes": 6934,
+      "sha256": "92a281dc5b2ccb92d740e89eb9b639f34c621d5d42dc810561af8d8bc59dd715"
+    },
+    {
+      "relative_path": "core-015.txt",
+      "bytes": 9036,
+      "sha256": "4cae5dc8027bb2d8fa9063273bfa3b19067612c4b622df844971ae2bcc9de701"
+    },
+    {
+      "relative_path": "core-016.txt",
+      "bytes": 3161,
+      "sha256": "e7984e14fcb1e10f4704e9f912495eb86cd18c798fe8151a0c06161f9822e169"
+    },
+    {
+      "relative_path": "core-017.txt",
+      "bytes": 13032,
+      "sha256": "5c1d91461db5aaa2e365b935f54ec689950e1b2fa7c0200450141899a1d19dfc"
+    },
+    {
+      "relative_path": "core-018.txt",
+      "bytes": 3708,
+      "sha256": "407e8fec2a7aca366496b69bedbd674e25a0ab92222795d3ec22bf18a4953df3"
+    },
+    {
+      "relative_path": "core-019.txt",
+      "bytes": 4104,
+      "sha256": "941dc135721e305f12a9deb876f671b50f8d2aed9c39f7e6bbcb34a49d20b064"
+    },
+    {
+      "relative_path": "core-020.txt",
+      "bytes": 5132,
+      "sha256": "839cf5afd1eb75a3430a4bc57b122778c962596b50079de578d36d901aca330b"
+    },
+    {
+      "relative_path": "core-021.txt",
+      "bytes": 5211,
+      "sha256": "1bd4527a8fbe2fab6e875fd96aa36323734d5d7e27fe568323f83d32a918ae8b"
+    },
+    {
+      "relative_path": "core-022.txt",
+      "bytes": 1143,
+      "sha256": "5fda9820b20ab8b1c07828080977950f07826361d18f5564dcb20e18b8c61987"
+    },
+    {
+      "relative_path": "core-023.txt",
+      "bytes": 28073,
+      "sha256": "7d6e2082bbe1182f5387fbc32c78813c4c09194f8fb1e36b974b0ac2977e4112"
+    },
+    {
+      "relative_path": "core-024.txt",
+      "bytes": 69824,
+      "sha256": "276425424da1b64bca582f55912a75862c519db61b59657686c17c83fd67ecb4"
+    },
+    {
+      "relative_path": "core-025.mat",
+      "bytes": 1493920,
+      "sha256": "3bfeac32ee458b07c07365577085acd41a8636191e227b62f3ff190e5cdc9474"
+    },
+    {
+      "relative_path": "core-026.mat",
+      "bytes": 652032,
+      "sha256": "e57e5da25aba10d33ebeb310a5027d40ca7a5bf611cb1563e9f799757de68241"
+    },
+    {
+      "relative_path": "core-027.mat",
+      "bytes": 30712,
+      "sha256": "e46819c561c98a8b89bfafee822a58817a6afb807f0e20a29f34e6fa3c12cf48"
+    },
+    {
+      "relative_path": "core-028.mat",
+      "bytes": 490560,
+      "sha256": "026b37fd6536daa86718117b245fcf4811a53ae25c742972384ab47f77806dea"
+    },
+    {
+      "relative_path": "core-029.mat",
+      "bytes": 33961,
+      "sha256": "93e0f96ef90c9590cb15f2fcd27e692db7f4459cafe5498309418f840cbb6c00"
+    },
+    {
+      "relative_path": "core-030.txt",
+      "bytes": 5977,
+      "sha256": "4737b0adb599555e69eed62a496c769a7434f6b97cdda3bf0c4355bd0ed3449e"
+    },
+    {
+      "relative_path": "core-031.txt",
+      "bytes": 3569,
+      "sha256": "d77e3cac2f18d53a495708e8ca3f3363d3d94d28f63a5c0b8c1e65905a8cf2e6"
+    },
+    {
+      "relative_path": "core-032.txt",
+      "bytes": 98854,
+      "sha256": "60a9ff5336ac094be2254d863511139c3488f32fc39b17837b18935d851fd792"
+    },
+    {
+      "relative_path": "core-033.txt",
+      "bytes": 796,
+      "sha256": "b73c6490aedd99c335edb96e3385f2374f1328fcda6ea548b4d6f62611e9b0c2"
+    },
+    {
+      "relative_path": "core-034.txt",
+      "bytes": 1413,
+      "sha256": "a503a2117f844ee4fad662826aad61634cf3ed6323e5e3ee98e031ef0a5b454c"
+    },
+    {
+      "relative_path": "core-035.txt",
+      "bytes": 3264,
+      "sha256": "0027b47e8537641c799882575f497b80547fa55890abe6931da0296a58ec80b3"
+    },
+    {
+      "relative_path": "core-036.txt",
+      "bytes": 11077,
+      "sha256": "966bfc51791dc0096a1c04c5ec698426df8cfbc18bb6be0fae78c776f94e98b5"
+    },
+    {
+      "relative_path": "core-037.txt",
+      "bytes": 3922,
+      "sha256": "fe268e02bbe2747ce341800bda1b4ec5d46a7233892d6b4ec2a79766b697508e"
+    },
+    {
+      "relative_path": "core-038.txt",
+      "bytes": 4797,
+      "sha256": "be6409a1a822106a389a803f4f24d23e9dc13c78a2ef105cbbe53457b93c6a15"
+    },
+    {
+      "relative_path": "core-039.txt",
+      "bytes": 79786,
+      "sha256": "4059efc2f0007092fc9fbec079727544be18487bfcaaf29171e9919ed3d43b16"
+    },
+    {
+      "relative_path": "core-040.txt",
+      "bytes": 13584,
+      "sha256": "5510ccd2866fe857bbcafe562088a9318dae0fe8d7f371d96c6997b507787e3b"
+    },
+    {
+      "relative_path": "core-041.txt",
+      "bytes": 10819,
+      "sha256": "8d6e1554a7306a6d5e7e6afc2cc0457bf5988f17d2f3f733ef9b3fa232e02a0f"
+    },
+    {
+      "relative_path": "core-042.txt",
+      "bytes": 3111,
+      "sha256": "f0d0aa4d1462b94ed288ce6a3b7d2cf470c9e70285b945a63734fcfb8400b00b"
+    },
+    {
+      "relative_path": "core-043.txt",
+      "bytes": 16228,
+      "sha256": "b0419cc58e03ba24fc409f56e37d5de607d3d3b32d90797601418e9ce636ec89"
+    },
+    {
+      "relative_path": "core-044.txt",
+      "bytes": 10007,
+      "sha256": "1ef113445cf25c6e15e6cb594b1a36037084986a4f219fc04691267d4fbb9249"
+    },
+    {
+      "relative_path": "core-045.txt",
+      "bytes": 7697,
+      "sha256": "2b5cc3d70bc09bda87d3933c63f927e69b6cad759169ad0881c1518e27690b34"
+    },
+    {
+      "relative_path": "core-046.txt",
+      "bytes": 1550,
+      "sha256": "2a65e7ccb1ed75c715b76200e05c661baed305960d3a85c8e979472e614146d0"
+    },
+    {
+      "relative_path": "core-047.txt",
+      "bytes": 16388,
+      "sha256": "dfd39a1c7ab2fa393f84adb43963c7d1448f4d5740a83828f4dfe9aaed01ee5d"
+    },
+    {
+      "relative_path": "core-048.txt",
+      "bytes": 8702,
+      "sha256": "6be1ea1fe1d5679c18fcfaf66244c658cc5e5ddfc4833e983bebcbe99665d7b9"
+    },
+    {
+      "relative_path": "core-049.txt",
+      "bytes": 14610,
+      "sha256": "0da58152164156b56654bd9e2acc1a1bd650b8192e93fde6b291ea621cc8bd3d"
+    },
+    {
+      "relative_path": "core-050.txt",
+      "bytes": 26600,
+      "sha256": "36890b0c3a8bd994560146b8a676375f5cf9b214c818503f47e66cd8c4072ca7"
+    },
+    {
+      "relative_path": "core-051.txt",
+      "bytes": 5474,
+      "sha256": "07856a5220e842bdf6524adfd2d9a621e95fe995e310394680094b042c228832"
+    },
+    {
+      "relative_path": "core-052.txt",
+      "bytes": 27287,
+      "sha256": "0f99f6e7f06e375a13df411170bc075690c42abc12d5ae5ded69b39ca2ded46f"
+    },
+    {
+      "relative_path": "core-053.txt",
+      "bytes": 4943,
+      "sha256": "7f8f778719362e4ddad95829aa64178e9105f447525eb40701c72a4ac8ab85b8"
+    },
+    {
+      "relative_path": "core-054.txt",
+      "bytes": 6952,
+      "sha256": "d765d164b882b73367c6b711cb0c539b21d8033b70ccb0839cf69fd0859adb2a"
+    },
+    {
+      "relative_path": "core-055.txt",
+      "bytes": 9763,
+      "sha256": "4ea3628241a459f2237c115fb789fc300c2b1f77f8e24814003d8328e1e130a2"
+    },
+    {
+      "relative_path": "core-056.txt",
+      "bytes": 23561,
+      "sha256": "e3be57e25cddd85bb02c751462653c66748a60734e5f88940d9861d4f09f4cfc"
+    },
+    {
+      "relative_path": "core-057.txt",
+      "bytes": 933,
+      "sha256": "1d3bd1dcf673eda86d98d2e744c4d6b53cba0ab3e3a4b3837e43ee05d3d64063"
+    },
+    {
+      "relative_path": "core-058.txt",
+      "bytes": 4270,
+      "sha256": "bd73f9411bea2443a6af17d78bba41f4134772333ad3cb073f32d1d02250bf87"
+    },
+    {
+      "relative_path": "core-059.txt",
+      "bytes": 15735,
+      "sha256": "e963be3af5e49d856bd90d0b1c9d56ce9509ce5c72b4f3ebe991cd3ca7707f9c"
+    },
+    {
+      "relative_path": "core-060.txt",
+      "bytes": 8017,
+      "sha256": "849be28b575f8b857aa98410d2e4fccca439dd120f391ad870948242e3b21e59"
+    },
+    {
+      "relative_path": "core-061.txt",
+      "bytes": 9117,
+      "sha256": "b6b021ec0dce33313da360074fe15686c14796919dff1ab8ed49c9f5e60c8a57"
+    },
+    {
+      "relative_path": "core-062.txt",
+      "bytes": 751,
+      "sha256": "511e0f2b5e80281bd807dae6c277627797525ca9369ca0e94c323144a7065ae9"
+    },
+    {
+      "relative_path": "core-063.txt",
+      "bytes": 1610,
+      "sha256": "ec370077157f869fb96aeaa853a61dd1024d0261d005e4cfec95e09ba3e53951"
+    },
+    {
+      "relative_path": "core-064.txt",
+      "bytes": 618,
+      "sha256": "82331888b04124ffd5dd1ee7737236963c41d4543e5d8c5be02dceeece94cccf"
+    },
+    {
+      "relative_path": "core-065.txt",
+      "bytes": 717,
+      "sha256": "2bd3d8ed99cc8187df2e5881f6acd9b068aa68b5437fa27c28ca7a6b28db0a26"
+    },
+    {
+      "relative_path": "core-066.txt",
+      "bytes": 533,
+      "sha256": "a894f1cd1e3ddbc9a8b880ea8ac5db8a1566b2b0bd7829294305e2ba6aef3956"
+    },
+    {
+      "relative_path": "core-067.txt",
+      "bytes": 32269,
+      "sha256": "36696e69cf93682259a2c400a7531b0df754750d642b4613a85528248db943b6"
+    },
+    {
+      "relative_path": "core-068.txt",
+      "bytes": 10575,
+      "sha256": "2c987154f4bcd4bc83a67f7f6d90e178ffe18845caf2f0f832b9cefbf7d20121"
+    },
+    {
+      "relative_path": "core-069.txt",
+      "bytes": 2928,
+      "sha256": "df83b52e9dbbc7dbdbf4d9e57fe2468b115c9c72ba9474b9f4e6e3ef4d808349"
+    },
+    {
+      "relative_path": "core-070.txt",
+      "bytes": 7247,
+      "sha256": "adc08f07c95c9116eb2811875fc4c1e3e16e01f474624e3517f6739d034501d9"
+    },
+    {
+      "relative_path": "core-071.mat",
+      "bytes": 30712,
+      "sha256": "80862c68b691d70cd407768077b304762ee3e7734ab1f96200db75761e515280"
+    },
+    {
+      "relative_path": "core-072.mat",
+      "bytes": 649704,
+      "sha256": "11ec09b1326cf1c53c9c1ae6adf7bcc0d6f27ab0386d5d0f85c86fb251dd88e4"
+    },
+    {
+      "relative_path": "core-073.mat",
+      "bytes": 44084,
+      "sha256": "de7bb063441d41f7cd219c12e79e97d7c53d48d40ae39e7f36c548176d70042e"
+    },
+    {
+      "relative_path": "core-074.txt",
+      "bytes": 7083,
+      "sha256": "2598b3897ae4a0759a9dd90b76f6dec21ecb9c0d6efaf0275f7e21fb93360de3"
+    },
+    {
+      "relative_path": "core-075.mat",
+      "bytes": 2107624,
+      "sha256": "0911d37f0fc29dd73388829b16e940960a63f00fa73344c9a939ee01063f9f15"
+    },
+    {
+      "relative_path": "core-076.mat",
+      "bytes": 2217128,
+      "sha256": "ecb35238d3e03661c10d7e40a6cac78d8985fdbf6d03eb1d42213d348444e835"
+    },
+    {
+      "relative_path": "core-077.mat",
+      "bytes": 2239608,
+      "sha256": "5201e088652c5958c8ba4539c5f8844affc63eb400b785234b3d003a6200b51d"
+    },
+    {
+      "relative_path": "core-078.mat",
+      "bytes": 2340184,
+      "sha256": "b825b52e67139aa5e43e989f0356000fdcae40e1dccd1686ea9bf2556cbbb0f5"
+    },
+    {
+      "relative_path": "core-079.mat",
+      "bytes": 2724544,
+      "sha256": "00b69612d9537d98e647dd08dbed5a34b6bf7f93fc8ec5658e20a75a399a5281"
+    },
+    {
+      "relative_path": "core-080.mat",
+      "bytes": 2750576,
+      "sha256": "90d39adc589a7e8c82fb0ce63b6d6c39b0e6b25ccfd0fd806f34e084b57071b0"
+    },
+    {
+      "relative_path": "core-081.mat",
+      "bytes": 2498624,
+      "sha256": "909ca721ce58e798ea4ec6b4800b5700b81b64b23e50619d3d561a2968566140"
+    },
+    {
+      "relative_path": "core-082.mat",
+      "bytes": 3198632,
+      "sha256": "84233df6c4f933cb27cc188eb2254021485eb206260e8b110209daa8c61bf332"
+    },
+    {
+      "relative_path": "core-083.mat",
+      "bytes": 3223104,
+      "sha256": "d7074cf50b4921a0b32a5c3f10d75a6b4ed48e23d41e89b364c1540375815873"
+    },
+    {
+      "relative_path": "core-084.mat",
+      "bytes": 2663208,
+      "sha256": "4f59ff812a86ea9d5c9c45b9be42a5eafd284f3933acb9ecbd5fbe0b67adaa2b"
+    },
+    {
+      "relative_path": "core-085.mat",
+      "bytes": 3721872,
+      "sha256": "9fbdf3f1db2ef9ddc6ad89dea733a6cfaf5606913622bc85b5fcca1f9232125f"
+    },
+    {
+      "relative_path": "core-086.mat",
+      "bytes": 3745120,
+      "sha256": "fa583696942c9a478cc124d810c373916816628a97c36a38d9de861f13794d0c"
+    },
+    {
+      "relative_path": "core-087.mat",
+      "bytes": 2835072,
+      "sha256": "aba8130f7bf92eb7fac8f3bd624f1811e6bd177cf9045de7f37e401fbd00cf50"
+    },
+    {
+      "relative_path": "core-088.mat",
+      "bytes": 4231056,
+      "sha256": "d35318d02089ff8b24489ee0aca2957f4a08dd157cd3bc42296bf3b758ea093a"
+    },
+    {
+      "relative_path": "core-089.mat",
+      "bytes": 4253464,
+      "sha256": "2735e669c94c8317e8f11280fdca4d5a492d0c550824fab313872d37024088ea"
+    },
+    {
+      "relative_path": "core-090.mat",
+      "bytes": 3013584,
+      "sha256": "f73a38742f0e06bec5231ca56d10cc276fe369a43cbceb73de37a12ce3e98b2a"
+    },
+    {
+      "relative_path": "core-091.mat",
+      "bytes": 4749568,
+      "sha256": "0aff9c4cced7a8d9e32338cb684b2e00389445b3e9275fd1da066dfcda7c91a5"
+    },
+    {
+      "relative_path": "core-092.mat",
+      "bytes": 4771888,
+      "sha256": "439742765334338e37b845fa7ec4b7c39edad26a12f9c583b8e0846600ac64cc"
+    },
+    {
+      "relative_path": "core-093.mat",
+      "bytes": 3179112,
+      "sha256": "855067a10f9dd1090de8540fcb88845a3519beabc964edcd21df74f19035aa5c"
+    },
+    {
+      "relative_path": "core-094.mat",
+      "bytes": 5257176,
+      "sha256": "d83a6ae8a1455ca555d8e4846045610873a636f42702f84e6a1ca913a711bd30"
+    },
+    {
+      "relative_path": "core-095.mat",
+      "bytes": 5280304,
+      "sha256": "826184fcbe5c951b757ed050299df17f8d14471cf79370a3af038e479c8ea81c"
+    },
+    {
+      "relative_path": "core-096.mat",
+      "bytes": 3351768,
+      "sha256": "3bf3cc96234ea64befed78f14ea29edba9f742a198706aeb6d81bcd4210336f1"
+    },
+    {
+      "relative_path": "core-097.mat",
+      "bytes": 5781776,
+      "sha256": "a1f45696458ead97352ac2cde2d4e861cf388cfccfd4b50054fba666c1c25875"
+    },
+    {
+      "relative_path": "core-098.mat",
+      "bytes": 5806920,
+      "sha256": "05506928e940fda0e889b284cea4fcfc6df7e9e211fe4542190a8e901dffa9b1"
+    },
+    {
+      "relative_path": "core-099.mat",
+      "bytes": 1729752,
+      "sha256": "967ac59d64af6f7f042b010710e19376c077f9afdbb9c37486ea21946e12c3ff"
+    },
+    {
+      "relative_path": "core-100.mat",
+      "bytes": 1844824,
+      "sha256": "ec50b2a0b2581d3faa0a1c2efeec2a8e7ba5b2902fbfe541b6e0d120e985c5a0"
+    },
+    {
+      "relative_path": "core-101.mat",
+      "bytes": 1867352,
+      "sha256": "ed2567b43ce986209e593e058e246fb0612a056de59eef8de8cc2d888fb6644b"
+    },
+    {
+      "relative_path": "core-102.mat",
+      "bytes": 1958688,
+      "sha256": "88882842292517c44de8a82d516a6825ecfe3e3e9aa2536d5eb4b4d1b69a587b"
+    },
+    {
+      "relative_path": "core-103.mat",
+      "bytes": 2319512,
+      "sha256": "ccfb55011af04e70de93a9446026216a5baaf05b5d89d0cd49768586ae5ba01a"
+    },
+    {
+      "relative_path": "core-104.mat",
+      "bytes": 2344528,
+      "sha256": "206c2c3c09a2a94618f29d305cad0bbdd17c6cc565f4aa4003d398b058ee4c15"
+    },
+    {
+      "relative_path": "core-105.mat",
+      "bytes": 2116264,
+      "sha256": "48a8239a2e472201476ef3c862163d5390aab81df48bada5ed88d595bf31805a"
+    },
+    {
+      "relative_path": "core-106.mat",
+      "bytes": 2800616,
+      "sha256": "2722ea30a9f690b625972674a2ece5379c3272cf622417226312650b0f03754f"
+    },
+    {
+      "relative_path": "core-107.mat",
+      "bytes": 2822816,
+      "sha256": "f38752a825ea35b7388bece31cb67ed5e9e7e2a3b88c9cbe1109dc54e6b1e612"
+    },
+    {
+      "relative_path": "core-108.mat",
+      "bytes": 2281464,
+      "sha256": "eb33f4a03de62ff2074c85e7a5a55ea55aa7bf5e361870732030b778428f9ce0"
+    },
+    {
+      "relative_path": "core-109.mat",
+      "bytes": 3314232,
+      "sha256": "b0a56c4e73d3e8e2a4fd18fca231cd310d9d5d9d03cbf721f33cae191299cc79"
+    },
+    {
+      "relative_path": "core-110.mat",
+      "bytes": 3336488,
+      "sha256": "f67c3faa453e91fe4e75efdef5142fa5e540d546d24fb194bd7ad17087787c99"
+    },
+    {
+      "relative_path": "core-111.mat",
+      "bytes": 2439328,
+      "sha256": "db33b8f6c8b9101d0b369f680c14c626fd77daee82015ce297b944f2076a57bb"
+    },
+    {
+      "relative_path": "core-112.mat",
+      "bytes": 3809200,
+      "sha256": "b6dd6f8c46789675ce551a47007b7bdb9fe57767dc55ba78941cf46eb791136e"
+    },
+    {
+      "relative_path": "core-113.mat",
+      "bytes": 3832184,
+      "sha256": "2e827bef18c7371ea1f5e081845a29376339b0691f7a0256cc202b330cd53eff"
+    },
+    {
+      "relative_path": "core-114.mat",
+      "bytes": 2616232,
+      "sha256": "e97e101188de90e648265e56d41de63a7d8ad82cd13746bd8ff82a12879fa6aa"
+    },
+    {
+      "relative_path": "core-115.mat",
+      "bytes": 4307808,
+      "sha256": "db34b8a8c1d34a0b6519e994679628d64f1a5db01992321a99f175573a8d8d6a"
+    },
+    {
+      "relative_path": "core-116.mat",
+      "bytes": 4330264,
+      "sha256": "1584263d8632a71597eb2b3c85e3d67118f3b5d2e956b6faae559d667fa1ef93"
+    },
+    {
+      "relative_path": "core-117.mat",
+      "bytes": 2785944,
+      "sha256": "62f5fe070324d25f69f1302a82131b105d595b0b1144cda6b88d1aa865a20ceb"
+    },
+    {
+      "relative_path": "core-118.mat",
+      "bytes": 4814352,
+      "sha256": "a8440c566b2224b0e25393b6989ece9abaa1f7383cc5e64a689552a43bbc42ec"
+    },
+    {
+      "relative_path": "core-119.mat",
+      "bytes": 4836640,
+      "sha256": "cad2a595f710d4d3c66b17d1710d7f42779463d45df514ce24d337f1df7bfed6"
+    },
+    {
+      "relative_path": "core-120.mat",
+      "bytes": 2951184,
+      "sha256": "dd66e8e5c6c80282cb14f071c65f6da972c9572e3c4da3d6dd909138978876f3"
+    },
+    {
+      "relative_path": "core-121.mat",
+      "bytes": 5309888,
+      "sha256": "5453bd1b86062e56edcc07d3afd3c9f2eaf872a314292a1a6a22908521418f11"
+    },
+    {
+      "relative_path": "core-122.mat",
+      "bytes": 5331928,
+      "sha256": "1ae6036b1b1ed6fcdf2b303acf7b24b63b7bdcac4d26b51660373b9d2765ceb9"
+    },
+    {
+      "relative_path": "descriptor-full.mat",
+      "bytes": 401320,
+      "sha256": "191c7bcb8b3af2a4fa8d2b6c4d06f635d40270eea22ad0f28d64badaafd9f3ca"
+    },
+    {
+      "relative_path": "descriptor-owner.mat",
+      "bytes": 33272,
+      "sha256": "977b05454d47a47ce8a9ebe3b5326be124bf7145cdbe9c72b27a578a41f9e012"
+    },
+    {
+      "relative_path": "generic16-contract.md",
+      "bytes": 2797,
+      "sha256": "d9fcdd2dfafc6d8bf148e8349a811cad61a2bb4d5aa411bdf87b46a9eb40c150"
+    },
+    {
+      "relative_path": "generic16-declaration.json",
+      "bytes": 85965,
+      "sha256": "2a8115d0389f51cfdb6792b3bf1613777fe621ebb8800269157979dad6a8f3b3"
+    },
+    {
+      "relative_path": "source-map.json",
+      "bytes": 108698,
+      "sha256": "9f9c33362f9c0d0c1fead3e14406fcd9d92790b3144c0a029d8485f8a4832fcc"
+    }
+  ],
+  "source_map_file": "source-map.json",
+  "source_map_sha256": "9f9c33362f9c0d0c1fead3e14406fcd9d92790b3144c0a029d8485f8a4832fcc",
+  "scope": "Exact byte snapshots only. Source map preserves original physical/logical locators. Native audit compares these source snapshots; original copies also have full fresh SHA guards. No scientific payload decode or qualification."
+}

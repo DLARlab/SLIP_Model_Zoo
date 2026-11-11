@@ -5,18 +5,6 @@
   "migration_epoch": "20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531",
   "entries": [
     {
-      "logical_path": "P1_Single_Flight_Phase_Continua/Historical_PK_Continuation_m1.mat",
-      "read_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Historical_PK_Continuation_m1.mat",
-      "sha256": "d4bac9d56c08d2388f96f3d783d42ee39f2da0009710f35356f0b7c030be0e72",
-      "is_current": true
-    },
-    {
-      "logical_path": "P1_Single_Flight_Phase_Continua/Historical_PK_Continuation_p1.mat",
-      "read_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Historical_PK_Continuation_p1.mat",
-      "sha256": "b641e2db635813c9c2d1c08628445fc085e4975d7942e3f70e9d8b61c7254d1a",
-      "is_current": true
-    },
-    {
       "logical_path": "P1_Single_Flight_Phase_Continua/Imported_PK_Low_Energy_Local_Bridge.mat",
       "read_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Imported_PK_Low_Energy_Local_Bridge.mat",
       "sha256": "7f0d73a2f0d24fa22345a5d9771d296b9e84020e2d8221eef1b2839d8b1ffb2f",
@@ -147,24 +135,173 @@
       "read_path": "P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Round3_Measured_Constraint_Known_Standing_BL2_Samples.mat",
       "sha256": "5d6f16b1cfec1ef0b5dfb85ee0f5387323602161b4f37b320933fe9f5b2885a5",
       "is_current": true
-    },
+    }
+  ],
+  "retired_entries": [
     {
-      "logical_path": "P2_Double_Flight_Phase_Continua/Round3_Measured_Known_Standing_BL2_Continuation_m1.mat",
-      "read_path": "P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Round3_Measured_Known_Standing_BL2_Continuation_m1.mat",
-      "sha256": "22ecd8458f051df8fe0d83e1649d3e9c3170ba92826d27173dd261258115cb4f",
-      "is_current": true
-    },
-    {
-      "logical_path": "P2_Double_Flight_Phase_Continua/Round3_Measured_Known_Standing_BL2_Continuation_p1.mat",
-      "read_path": "P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Round3_Measured_Known_Standing_BL2_Continuation_p1.mat",
-      "sha256": "c2082bbd54e67fe58bdd79c7b07f6a4333c2d3f1d992f5b5077fc1b070adbc4c",
-      "is_current": true
+      "logical_path": "P1_Single_Flight_Phase_Continua/Historical_PK_Continuation_m1.mat",
+      "original_entry_index": 1,
+      "literal_original_raw_read_entry": {
+        "logical_path": "P1_Single_Flight_Phase_Continua/Historical_PK_Continuation_m1.mat",
+        "read_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Historical_PK_Continuation_m1.mat",
+        "sha256": "d4bac9d56c08d2388f96f3d783d42ee39f2da0009710f35356f0b7c030be0e72",
+        "is_current": true
+      },
+      "scientific_core": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_01_scientific_core.mat",
+        "sha256": "c1596dc31e82f33a26f5828e9caa972a225385a9e402cbcda58f17f07e640814",
+        "bytes": 3.643456E+6
+      },
+      "custody": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_01_custody.mat",
+        "sha256": "a0823987975fc0d3d3c2dac58855116a86e483d28a5497920d8348ac2f70aca2",
+        "bytes": 170574
+      },
+      "placement": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/placement.mat",
+        "sha256": "6ccf4cadf7f3d0949d9047985cc89a9732404d993378ee0501c3dbfb4378e1a5",
+        "bytes": 45656
+      },
+      "actual_placement_closed": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/actual_placement_closed.mat",
+        "sha256": "5b5f308725133ee27a60f1ec8d8309855876b9de4362d38c1a3771d6b4060acf",
+        "bytes": 61344
+      },
+      "raw_native_file_available": false,
+      "selected_scientific_facts_available": true,
+      "raw_runtime_restoration_claimed": false
     },
     {
       "logical_path": "P2_Double_Flight_Phase_Continua/Round3_Opposed_Spread_BL2_Common_Continuation.mat",
-      "read_path": "P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Round3_Opposed_Spread_BL2_Common_Continuation.mat",
-      "sha256": "37766989fb11dbf70092b370787a58d511b0f88337ebb0cf6b52df789109f957",
-      "is_current": true
+      "original_entry_index": 27,
+      "literal_original_raw_read_entry": {
+        "logical_path": "P2_Double_Flight_Phase_Continua/Round3_Opposed_Spread_BL2_Common_Continuation.mat",
+        "read_path": "P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Round3_Opposed_Spread_BL2_Common_Continuation.mat",
+        "sha256": "37766989fb11dbf70092b370787a58d511b0f88337ebb0cf6b52df789109f957",
+        "is_current": true
+      },
+      "scientific_core": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_27_scientific_core.mat",
+        "sha256": "a692a76eb36d02c31b1720accb8fd9fb0dd732466654ab5241be0aca4f48e947",
+        "bytes": 7.849391E+6
+      },
+      "custody": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_27_custody.mat",
+        "sha256": "b227aa3a073799e83c85b944cf3928e18ca35f6c7968cb2dd80d7b31067c01ae",
+        "bytes": 124250
+      },
+      "placement": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/placement.mat",
+        "sha256": "6ccf4cadf7f3d0949d9047985cc89a9732404d993378ee0501c3dbfb4378e1a5",
+        "bytes": 45656
+      },
+      "actual_placement_closed": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/actual_placement_closed.mat",
+        "sha256": "5b5f308725133ee27a60f1ec8d8309855876b9de4362d38c1a3771d6b4060acf",
+        "bytes": 61344
+      },
+      "raw_native_file_available": false,
+      "selected_scientific_facts_available": true,
+      "raw_runtime_restoration_claimed": false
+    },
+    {
+      "logical_path": "P2_Double_Flight_Phase_Continua/Round3_Measured_Known_Standing_BL2_Continuation_p1.mat",
+      "original_entry_index": 26,
+      "literal_original_raw_read_entry": {
+        "logical_path": "P2_Double_Flight_Phase_Continua/Round3_Measured_Known_Standing_BL2_Continuation_p1.mat",
+        "read_path": "P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Round3_Measured_Known_Standing_BL2_Continuation_p1.mat",
+        "sha256": "c2082bbd54e67fe58bdd79c7b07f6a4333c2d3f1d992f5b5077fc1b070adbc4c",
+        "is_current": true
+      },
+      "scientific_core": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_26_scientific_core.mat",
+        "sha256": "c83e56c34193a58e33d7fbddeffe83559d27fddae39688afae4b847d9a994c5d",
+        "bytes": 7.064519E+6
+      },
+      "custody": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_26_custody.mat",
+        "sha256": "49e09b07218119b535e1ddb6aa5e3e22c4816a6779f1c77e8d065a4ebb6b54ae",
+        "bytes": 123936
+      },
+      "placement": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/placement.mat",
+        "sha256": "6ccf4cadf7f3d0949d9047985cc89a9732404d993378ee0501c3dbfb4378e1a5",
+        "bytes": 45656
+      },
+      "actual_placement_closed": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/actual_placement_closed.mat",
+        "sha256": "5b5f308725133ee27a60f1ec8d8309855876b9de4362d38c1a3771d6b4060acf",
+        "bytes": 61344
+      },
+      "raw_native_file_available": false,
+      "selected_scientific_facts_available": true,
+      "raw_runtime_restoration_claimed": false
+    },
+    {
+      "logical_path": "P2_Double_Flight_Phase_Continua/Round3_Measured_Known_Standing_BL2_Continuation_m1.mat",
+      "original_entry_index": 25,
+      "literal_original_raw_read_entry": {
+        "logical_path": "P2_Double_Flight_Phase_Continua/Round3_Measured_Known_Standing_BL2_Continuation_m1.mat",
+        "read_path": "P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Round3_Measured_Known_Standing_BL2_Continuation_m1.mat",
+        "sha256": "22ecd8458f051df8fe0d83e1649d3e9c3170ba92826d27173dd261258115cb4f",
+        "is_current": true
+      },
+      "scientific_core": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_25_scientific_core.mat",
+        "sha256": "320380907ec9688b97da4b3a34bd2de771308a01eb5821e232054853bcb572b0",
+        "bytes": 3.11781E+6
+      },
+      "custody": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_25_custody.mat",
+        "sha256": "76474e3ae219bd28f82831fbfc33a4cbc05c31d0a3122821d78b3dbd18cd504d",
+        "bytes": 123925
+      },
+      "placement": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/placement.mat",
+        "sha256": "6ccf4cadf7f3d0949d9047985cc89a9732404d993378ee0501c3dbfb4378e1a5",
+        "bytes": 45656
+      },
+      "actual_placement_closed": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/actual_placement_closed.mat",
+        "sha256": "5b5f308725133ee27a60f1ec8d8309855876b9de4362d38c1a3771d6b4060acf",
+        "bytes": 61344
+      },
+      "raw_native_file_available": false,
+      "selected_scientific_facts_available": true,
+      "raw_runtime_restoration_claimed": false
+    },
+    {
+      "logical_path": "P1_Single_Flight_Phase_Continua/Historical_PK_Continuation_p1.mat",
+      "original_entry_index": 2,
+      "literal_original_raw_read_entry": {
+        "logical_path": "P1_Single_Flight_Phase_Continua/Historical_PK_Continuation_p1.mat",
+        "read_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Raw_Dataset_Archive/20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531/Historical_PK_Continuation_p1.mat",
+        "sha256": "b641e2db635813c9c2d1c08628445fc085e4975d7942e3f70e9d8b61c7254d1a",
+        "is_current": true
+      },
+      "scientific_core": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_02_scientific_core.mat",
+        "sha256": "a75ef699ca5da7579c6d5e110327660f1a7630adf9f89c8ed11b7610bef65e08",
+        "bytes": 3.773344E+6
+      },
+      "custody": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/source_02_custody.mat",
+        "sha256": "1feb879152a85dcd0c020267a487cff30edd749c8b87ac38897d4e0be1ea2529",
+        "bytes": 96145
+      },
+      "placement": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/placement.mat",
+        "sha256": "6ccf4cadf7f3d0949d9047985cc89a9732404d993378ee0501c3dbfb4378e1a5",
+        "bytes": 45656
+      },
+      "actual_placement_closed": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Archived_Selected_Branch_Cores_20261109/actual_placement_closed.mat",
+        "sha256": "5b5f308725133ee27a60f1ec8d8309855876b9de4362d38c1a3771d6b4060acf",
+        "bytes": 61344
+      },
+      "raw_native_file_available": false,
+      "selected_scientific_facts_available": true,
+      "raw_runtime_restoration_claimed": false
     }
   ]
 }

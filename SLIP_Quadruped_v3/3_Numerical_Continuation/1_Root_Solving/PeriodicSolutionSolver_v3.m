@@ -15,7 +15,7 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
         'Acceptance',struct(),'MaxReturnTime',30,'MaxCycleEvents',1000, ...
         'MaxSectionCrossings',64,'MaxWallSeconds',240, ...
         'Residual',[],'Coordinates',[],'AugmentedParameter',[], ...
-        'TraceFailure',true);
+        'TraceFailure',true,'RunContext',[]);
     options=merge(defaults,options,'option');solution=[];clock=tic;
     assert(islogical(options.TraceFailure)&&isscalar(options.TraceFailure), ...
         'PeriodicSolutionSolver_v3:Options','TraceFailure must be a scalar logical.');
@@ -49,10 +49,22 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
         'family_conditions',struct(),'acceptance_gates',struct(), ...
         'provenance',struct(),'elapsed_seconds',0,'failure_stage','initial-return', ...
         'retryable',true,'phase_timing',struct());
+    report.options.RunContext=[]; % Live context handles never enter saved evidence.
+    if ~isempty(options.Residual)
+        report.options.Residual=[];
+        report.delegated_residual_description=struct('class',class(options.Residual),'scope','Delegated live residual omitted; numerical coordinates, actual policy and method settings recorded separately.');
+    end
+    if isfield(report.options.SolverOptions,'RunContext'),report.options.SolverOptions.RunContext=[];end
     % Observation only: each phase keeps its own elapsed wall time. These
     % clocks do not alter a numerical deadline or reuse an admission result.
-    phase='setup';phaseClock=tic;
+    phase='setup';phaseClock=tic;runContext=[];
     try
+        [runContext,contextSources]=resolveRunContext(options);
+        options.RunContext=runContext;
+        identity='';if ~isempty(runContext),identity=runContext.Identity;end
+        report.run_context_resolution=struct('sources',{contextSources},'identity',identity, ...
+            'scope','One optional existing owner inherited across setup, correction, replay and diagnostics; no clock reset.');
+        if ~isempty(runContext),runContext.check();end
         seed=normalize(seed);report.seed=seed;report.provenance=seed.provenance;
         report.final_candidate=seed.state;
         report.partial_evidence.initial_physical_chart=QuadrupedPhysicalChart_v3.report(seed.state,seed.mode,seed.parameter);
@@ -86,6 +98,11 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
                 error('PeriodicSolutionSolver_v3:DelegatedResidual','Coordinates and AugmentedParameter are required with Residual.');
             end
             map=residual.Map;
+            if ~isempty(runContext)
+                if isempty(map.RunContext),map.RunContext=runContext;
+                else,assert(map.RunContext==runContext,'PeriodicSolutionSolver_v3:RunContextConflict', ...
+                        'A delegated map owner cannot be replaced.');end
+            end
             integration=map.Simulator.Options;
             report.integration=integration;
             replayIntegration=integration;
@@ -116,6 +133,7 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
         report.initial_physical_norm=norm(member(initialInfo,'physical_residual',initial),inf);
         report.initial_evaluation=initialInfo;
         solverOptions=options.SolverOptions;
+        if ~isempty(options.RunContext),solverOptions.RunContext=options.RunContext;end
         % A reduced threshold looser than closure can stop without attempting
         % a correction. Use a stricter registered default; preserve requested
         % tighter settings. Full omitted closure remains an independent gate.
@@ -154,12 +172,19 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
         end
         if ~root.converged
             report.status=member(root,'status','nonconverged_finite_residual');
-            if options.TraceFailure
+            budgetFailure=isBudgetOutcome(root,runContext);
+            if budgetFailure,report.status='budget_refusal';end
+            if options.TraceFailure&&~budgetFailure
                 phase='failure_trace';phaseClock=tic;
                 report.partial_evidence=traceFailure(report.seed,integration,options,report.partial_evidence);
                 report.phase_timing.failure_trace_seconds=toc(phaseClock);
+                if contextExpired(runContext),report.status='budget_refusal';end
+            elseif options.TraceFailure
+                report.partial_evidence.failure_trace_skipped=struct('reason','resource_budget_or_shared_deadline', ...
+                    'scope','No supplemental propagation starts after a resource refusal.');
             end
             report.elapsed_seconds=toc(clock);
+            if ~isempty(runContext),report.run_context=runContext.snapshot();end
             return
         end
         candidateOrbit=root.orbit;
@@ -218,6 +243,13 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
         report.event_signature=replay.section_relative_event_signature;
         report.family_conditions=familyConditions(residual,candidate,p,finalInfo,root.residual, ...
             acceptedOrbit,options,acceptance);
+        report.contact_viability=ContactViabilityAudit_v3(acceptedOrbit,struct( ...
+            'SurfaceTolerance',acceptance.StanceTolerance,'RadialRateTolerance',acceptance.StanceTolerance, ...
+            'StanceRateTolerance',acceptance.StanceTolerance));
+        report.execution_memory_closure=struct( ...
+            'initial',GuardInteriorArmingAudit_v3(acceptedOrbit.initial_state,acceptedOrbit.initial_mode,acceptedOrbit.parameter,replayIntegration.ArmingTolerance), ...
+            'returned',GuardInteriorArmingAudit_v3(next,replay.final_mode,acceptedOrbit.parameter,replayIntegration.ArmingTolerance), ...
+            'scope','Canonical enabled-guard flags close if both section interiors are resolved; arbitrary restart-memory equivalence is not inferred.');
         report.acceptance_gates=struct( ...
             'full_closure',finiteWithin(report.full_closure,acceptance.FullClosureTolerance), ...
             'mode_closure',logical(replay.discrete_closed), ...
@@ -225,9 +257,10 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
             'trajectory_energy_variation',finiteWithin(report.physical_inequalities.maximum_energy_error,acceptance.EnergyTolerance), ...
             'unscaled_family_equations',report.family_conditions.unscaled_equations_passed, ...
             'family_constraint',report.family_conditions.constraint_passed, ...
-            'physical_inequalities',logical(replay.admissible)&&finiteWithin(report.physical_inequalities.maximum_stance_constraint,acceptance.StanceTolerance), ...
+            'physical_inequalities',logical(replay.admissible)&&finiteWithin(report.physical_inequalities.maximum_stance_constraint,acceptance.StanceTolerance)&&report.contact_viability.necessary_viability_passed, ...
             'primitive_identity',~acceptance.RequirePrimitive||report.primitive.status=="primitive_within_checked_bound", ...
             'replay_determinism',finiteWithin(report.independent_replay.repeated_replay_difference,acceptance.FullClosureTolerance));
+        if ~isempty(options.RunContext),options.RunContext.check();end
         valid=all(structfun(@(value)logical(value),report.acceptance_gates));
         if valid
             solution=acceptedOrbit;report.accepted=true;report.status='accepted';
@@ -248,7 +281,8 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
         failure=failureDetails(exception);
         if isempty(fieldnames(report.solver)),report.primary_failure=failure;
         else,report.replay_failure=failure;end
-        if contains(exception.identifier,'Budget')
+        resourceFailure=isResourceFailure(exception)||contextExpired(runContext);
+        if resourceFailure
             report.status='budget_refusal';
         elseif strcmp(report.failure_stage,'initial-return')
             report.status='invalid_initial_return';
@@ -259,13 +293,62 @@ function [solution,report]=PeriodicSolutionSolver_v3(seed,options)
         else
             report.status='invalid_trial_during_correction';
         end
-        if options.TraceFailure&&exist('SourceTrialTrace_v3','file')==2 && ~isempty(report.seed)
+        if ~resourceFailure&&options.TraceFailure&&exist('SourceTrialTrace_v3','file')==2 && ~isempty(report.seed)
             phaseClock=tic;
             report.partial_evidence=traceFailure(report.seed,integration,options,report.partial_evidence);
             report.phase_timing.failure_trace_seconds=toc(phaseClock);
+            if contextExpired(runContext),report.status='budget_refusal';end
+        elseif resourceFailure&&options.TraceFailure
+            report.partial_evidence.failure_trace_skipped=struct('reason','resource_budget_or_shared_deadline', ...
+                'scope','No supplemental propagation starts after a resource refusal.');
         end
     end
     report.elapsed_seconds=toc(clock);
+    if ~isempty(runContext),report.run_context=runContext.snapshot();end
+end
+
+function [context,sources]=resolveRunContext(options)
+    slots={options.RunContext,contextMember(options.SolverOptions,'RunContext'), ...
+        contextMember(contextMember(options.Residual,'Map'),'RunContext')};
+    names={'options.RunContext','SolverOptions.RunContext','Residual.Map.RunContext'};
+    context=[];sources={};
+    for k=1:numel(slots)
+        candidate=slots{k};if isempty(candidate),continue;end
+        assert(isa(candidate,'NumericalRunContext_v3')&&isscalar(candidate), ...
+            'PeriodicSolutionSolver_v3:RunContext','Each supplied run context must be one NumericalRunContext_v3 handle.');
+        if isempty(context),context=candidate;
+        else,assert(candidate==context,'PeriodicSolutionSolver_v3:RunContextConflict', ...
+                'Different run-context handles were supplied; no installed deadline owner may be replaced.');end
+        sources{end+1}=names{k}; %#ok<AGROW>
+    end
+end
+
+function value=contextMember(source,name)
+    value=[];
+    if isstruct(source)&&isscalar(source)&&isfield(source,name),value=source.(name);
+    elseif isobject(source)&&isscalar(source)&&isprop(source,name),value=source.(name);end
+end
+
+function yes=contextExpired(context)
+    yes=false;if isempty(context),return;end
+    try,context.check();catch exception
+        if strcmp(exception.identifier,'NumericalRunContext_v3:Deadline'),yes=true;else,rethrow(exception);end
+    end
+end
+
+function yes=isBudgetOutcome(root,context)
+    yes=contains(member(root,'status',''),'budget')|| ...
+        contains(member(root,'primaryErrorIdentifier',''),'Budget')||contains(member(root,'primaryErrorIdentifier',''),'Deadline')|| ...
+        contains(member(root,'finalizationErrorIdentifier',''),'Budget')||contains(member(root,'finalizationErrorIdentifier',''),'Deadline')||contextExpired(context);
+    diagnostics=member(root,'invalidEvaluationDiagnostics',{});
+    for k=1:numel(diagnostics)
+        item=diagnostics{k};id=member(item,'identifier','');yes=yes||contains(id,'Budget')||contains(id,'Deadline');
+    end
+end
+
+function yes=isResourceFailure(exception)
+    yes=contains(exception.identifier,'Budget')||contains(exception.identifier,'Deadline');
+    for k=1:numel(exception.cause),yes=yes||isResourceFailure(exception.cause{k});end
 end
 
 function out=failureDetails(exception)
@@ -370,7 +453,7 @@ function evidence=traceFailure(seed,integration,options,evidence)
     end
     try
         evidence.failure_trace=SourceTrialTrace_v3(candidate,struct('Horizon',min(options.MaxReturnTime,3), ...
-            'Integration',integration));
+            'Integration',integration,'RunContext',options.RunContext));
     catch exception
         evidence.trace_failure=struct('identifier',exception.identifier,'message',exception.message);
     end
@@ -427,7 +510,8 @@ function map=makeMap(seed,integration,options)
     end
     map=PoincareMap_v3(Quadrupedal_Dynamics_v3(),PoincareSection_v3.apex(4), ...
         HybridSimulator_v3(integration),policy,struct('MaxReturnTime',options.MaxReturnTime, ...
-        'MaxCycleEvents',options.MaxCycleEvents,'MaxSectionCrossings',options.MaxSectionCrossings));
+        'MaxCycleEvents',options.MaxCycleEvents,'MaxSectionCrossings',options.MaxSectionCrossings, ...
+        'RunContext',options.RunContext));
 end
 function primitive=properApexAudit(primitive,mapInfo,orbit,integration,options,acceptance)
     % Every shorter recurrence must also cross this transverse apex section.

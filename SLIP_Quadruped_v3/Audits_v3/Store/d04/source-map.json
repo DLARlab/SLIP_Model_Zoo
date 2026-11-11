@@ -1,0 +1,1722 @@
+{
+  "schema": "finite-original-locator-to-exact-byte-snapshot-v1",
+  "id": "d04-generic16-exact-stored-results-20261110",
+  "declaration_source": {
+    "path": "/private/tmp/slip-D04-core-results-selection001.json",
+    "bytes": 94386,
+    "sha256": "26c053a927a04394e78d4769731e85bfda1bf196c63c360679e8e223685d0607",
+    "device": 16777229,
+    "inode": 33668536,
+    "mtime": 1794324070.7818048
+  },
+  "entries": [
+    {
+      "member": "core-001.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_1456d096-c5fb-45b9-8d1c-cb1001b4b9c6.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_1456d096-c5fb-45b9-8d1c-cb1001b4b9c6.mat",
+        "bytes": 1525552,
+        "sha256": "7fe5bae213c46c786c2cb0adf5922dd2301c728ef4069dc89d671a06c003da4c",
+        "device": 16777229,
+        "inode": 33623214,
+        "mtime": 1794303728.1872387
+      },
+      "role": "closed-owner; original declaration key owner-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-002.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_1456d096-c5fb-45b9-8d1c-cb1001b4b9c6.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_1456d096-c5fb-45b9-8d1c-cb1001b4b9c6.mat",
+        "bytes": 492896,
+        "sha256": "c109a7d34b22df6c17550c99d15081b6f31146286a219ddd30bf4f21e25ef02e",
+        "device": 16777229,
+        "inode": 33617743,
+        "mtime": 1794299242.194152
+      },
+      "role": "producer-start; original declaration key start-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-003.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RunBG1BE1SearchExtended_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RunBG1BE1SearchExtended_v3.m",
+        "bytes": 11643,
+        "sha256": "de881e6d0d6f427a66882c1fe4980aca15709e2bbbf44b490794dbc2e84d80ec",
+        "device": 16777229,
+        "inode": 33429416,
+        "mtime": 1794216281.6449616
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-001; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-004.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RunBG1BE1Search36h_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/RunBG1BE1Search36h_v3.m",
+        "bytes": 13077,
+        "sha256": "576cd1802730fd98a2aa2754fc193c2ff0870fa5616c351c356eff5a4af9ca5a",
+        "device": 16777229,
+        "inode": 33272394,
+        "mtime": 1794155895.7647862
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-002; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-005.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/AbsoluteRunBudget_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/AbsoluteRunBudget_v3.m",
+        "bytes": 2153,
+        "sha256": "18ee1c6f41de07af8a8b82327f1a2b93bfe865ce3afab9ed4d0e28d220e97e2d",
+        "device": 16777229,
+        "inode": 32523882,
+        "mtime": 1793555277.5147586
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-003; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-006.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/NumericalRunContext_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/NumericalRunContext_v3.m",
+        "bytes": 2841,
+        "sha256": "de2e949339758ae06f7649c1b4dc9c582352151f288e655a52eec0bba4e2cf69",
+        "device": 16777229,
+        "inode": 32930521,
+        "mtime": 1793954450.1907961
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-004; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-007.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/PeriodicSolutionSolver_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/PeriodicSolutionSolver_v3.m",
+        "bytes": 37943,
+        "sha256": "ec66d23d687a0b0a464143cd4f94efb006495b7ccc573a77d4a6eb5ff4c7fe86",
+        "device": 16777229,
+        "inode": 28582906,
+        "mtime": 1793962222.2498112
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-005; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-008.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/RootSolver_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/RootSolver_v3.m",
+        "bytes": 93137,
+        "sha256": "0c3134de50621471e5f0a65fe22dae47042e71550bec4e793ab935b53f96d7ab",
+        "device": 16777229,
+        "inode": 31656134,
+        "mtime": 1793955468.6403472
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-006; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-009.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PoincareMap_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PoincareMap_v3.m",
+        "bytes": 46438,
+        "sha256": "06d245260fa58e44797a2a4135349fc3b1411cde315bf177413d9816594d9688",
+        "device": 16777229,
+        "inode": 33576169,
+        "mtime": 1794277235.3345451
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-007; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-010.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/HybridSimulator_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/HybridSimulator_v3.m",
+        "bytes": 42079,
+        "sha256": "41873e3a7b907b5d7a93c1bacce89bb5ab4c3d829caa80f04974832048cf37ab",
+        "device": 16777229,
+        "inode": 33576168,
+        "mtime": 1794277235.33434
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-008; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-011.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/EventDetector_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/EventDetector_v3.m",
+        "bytes": 69635,
+        "sha256": "05c1e2a923789d26a55c0e7bc61fac155f6b65b646de6ed553b7203031d2b1c4",
+        "device": 16777229,
+        "inode": 33576167,
+        "mtime": 1794277235.3340151
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-009; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-012.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ContinuousDynamics_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ContinuousDynamics_v3.m",
+        "bytes": 19522,
+        "sha256": "f84f97312328d8d582ed57548a6b27535b776e6c4e332499fe65e0a160144195",
+        "device": 16777229,
+        "inode": 23647791,
+        "mtime": 1791548051.1902359
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-010; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-013.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/GuardFunctions_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/GuardFunctions_v3.m",
+        "bytes": 6831,
+        "sha256": "23dfdd445e3fc0a535bbe84d4e001654776e5c8678bc46b803caa55019c0112b",
+        "device": 16777229,
+        "inode": 32645101,
+        "mtime": 1793617267.4734368
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-011; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-014.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ResetMap_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ResetMap_v3.m",
+        "bytes": 6934,
+        "sha256": "92a281dc5b2ccb92d740e89eb9b639f34c621d5d42dc810561af8d8bc59dd715",
+        "device": 16777229,
+        "inode": 23648015,
+        "mtime": 1785945800.374701
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-012; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-015.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedPhysicalChart_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedPhysicalChart_v3.m",
+        "bytes": 9036,
+        "sha256": "4cae5dc8027bb2d8fa9063273bfa3b19067612c4b622df844971ae2bcc9de701",
+        "device": 16777229,
+        "inode": 28549815,
+        "mtime": 1791364407.9730272
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-013; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-016.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedEnergy_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedEnergy_v3.m",
+        "bytes": 3161,
+        "sha256": "e7984e14fcb1e10f4704e9f912495eb86cd18c798fe8151a0c06161f9822e169",
+        "device": 16777229,
+        "inode": 28549816,
+        "mtime": 1791364407.9902
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-014; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-017.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/EnergyFamilyResidual_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/EnergyFamilyResidual_v3.m",
+        "bytes": 13032,
+        "sha256": "5c1d91461db5aaa2e365b935f54ec689950e1b2fa7c0200450141899a1d19dfc",
+        "device": 16777229,
+        "inode": 28550257,
+        "mtime": 1793954729.7975185
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-015; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-018.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/PhysicalContinuationCorrection_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/PhysicalContinuationCorrection_v3.m",
+        "bytes": 3708,
+        "sha256": "407e8fec2a7aca366496b69bedbd674e25a0ab92222795d3ec22bf18a4953df3",
+        "device": 16777229,
+        "inode": 32930450,
+        "mtime": 1793954965.6608858
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-016; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-019.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/ContinuationAdmissionResidual_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/ContinuationAdmissionResidual_v3.m",
+        "bytes": 4104,
+        "sha256": "941dc135721e305f12a9deb876f671b50f8d2aed9c39f7e6bbcb34a49d20b064",
+        "device": 16777229,
+        "inode": 32930449,
+        "mtime": 1793955027.9220679
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-017; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-020.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/RecordedReturnPolicy_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/RecordedReturnPolicy_v3.m",
+        "bytes": 5132,
+        "sha256": "839cf5afd1eb75a3430a4bc57b122778c962596b50079de578d36d901aca330b",
+        "device": 16777229,
+        "inode": 29841516,
+        "mtime": 1791819686.5856588
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-018; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-021.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ContactViabilityAudit_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ContactViabilityAudit_v3.m",
+        "bytes": 5211,
+        "sha256": "1bd4527a8fbe2fab6e875fd96aa36323734d5d7e27fe568323f83d32a918ae8b",
+        "device": 16777229,
+        "inode": 32932902,
+        "mtime": 1793955340.5009308
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-019; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-022.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GuardInteriorArmingAudit_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GuardInteriorArmingAudit_v3.m",
+        "bytes": 1143,
+        "sha256": "5fda9820b20ab8b1c07828080977950f07826361d18f5564dcb20e18b8c61987",
+        "device": 16777229,
+        "inode": 32932903,
+        "mtime": 1793955340.519902
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-020; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-023.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GaitIdentification_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GaitIdentification_v3.m",
+        "bytes": 28073,
+        "sha256": "7d6e2082bbe1182f5387fbc32c78813c4c09194f8fb1e36b974b0ac2977e4112",
+        "device": 16777229,
+        "inode": 28550049,
+        "mtime": 1793954270.3457887
+      },
+      "role": "scientific-method-source; original declaration key shared-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-021; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-024.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/ContinueQualifiedBoundingPublicPAL36h_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/ContinueQualifiedBoundingPublicPAL36h_v3.m",
+        "bytes": 69824,
+        "sha256": "276425424da1b64bca582f55912a75862c519db61b59657686c17c83fd67ecb4",
+        "device": 16777229,
+        "inode": 33662619,
+        "mtime": 1794298374.3119402
+      },
+      "role": "scientific-method-source; original declaration key helper-1456d096-c5fb-45b9-8d1c-cb1001b4b9c6-001; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-025.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_399392cf-8fd2-449a-b60b-8ced571717bd.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_399392cf-8fd2-449a-b60b-8ced571717bd.mat",
+        "bytes": 1493920,
+        "sha256": "3bfeac32ee458b07c07365577085acd41a8636191e227b62f3ff190e5cdc9474",
+        "device": 16777229,
+        "inode": 33621181,
+        "mtime": 1794301694.9339817
+      },
+      "role": "closed-owner; original declaration key owner-399392cf-8fd2-449a-b60b-8ced571717bd; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-026.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_399392cf-8fd2-449a-b60b-8ced571717bd.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_399392cf-8fd2-449a-b60b-8ced571717bd.mat",
+        "bytes": 652032,
+        "sha256": "e57e5da25aba10d33ebeb310a5027d40ca7a5bf611cb1563e9f799757de68241",
+        "device": 16777229,
+        "inode": 33616747,
+        "mtime": 1794298656.1767998
+      },
+      "role": "producer-start; original declaration key start-399392cf-8fd2-449a-b60b-8ced571717bd; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-027.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_1ac418dc-7b52-4853-887b-1d988a94a3af.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_1ac418dc-7b52-4853-887b-1d988a94a3af.mat",
+        "bytes": 30712,
+        "sha256": "e46819c561c98a8b89bfafee822a58817a6afb807f0e20a29f34e6fa3c12cf48",
+        "device": 16777229,
+        "inode": 33617543,
+        "mtime": 1794299132.767202
+      },
+      "role": "closed-owner; original declaration key constructor-owner-1ac418dc-7b52-4853-887b-1d988a94a3af; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-028.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_1ac418dc-7b52-4853-887b-1d988a94a3af.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_1ac418dc-7b52-4853-887b-1d988a94a3af.mat",
+        "bytes": 490560,
+        "sha256": "026b37fd6536daa86718117b245fcf4811a53ae25c742972384ab47f77806dea",
+        "device": 16777229,
+        "inode": 33617332,
+        "mtime": 1794298931.9157999
+      },
+      "role": "producer-start; original declaration key constructor-start-1ac418dc-7b52-4853-887b-1d988a94a3af; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-029.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/BG_Generic_Interior_Public_PAL_003/control.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/BG_Generic_Interior_Public_PAL_003/control.mat",
+        "bytes": 33961,
+        "sha256": "93e0f96ef90c9590cb15f2fcd27e692db7f4459cafe5498309418f840cbb6c00",
+        "device": 16777229,
+        "inode": 33617538,
+        "mtime": 1794299130.5938478
+      },
+      "role": "constructor-control; original declaration key constructor-control-1ac418dc-7b52-4853-887b-1d988a94a3af; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-030.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PronkCircularSwingAudit_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PronkCircularSwingAudit_v3.m",
+        "bytes": 5977,
+        "sha256": "4737b0adb599555e69eed62a496c769a7434f6b97cdda3bf0c4355bd0ed3449e",
+        "device": 16777229,
+        "inode": 33293392,
+        "mtime": 1794166627.5646846
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-002; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-031.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PronkForwardFirstGuard_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PronkForwardFirstGuard_v3.m",
+        "bytes": 3569,
+        "sha256": "d77e3cac2f18d53a495708e8ca3f3363d3d94d28f63a5c0b8c1e65905a8cf2e6",
+        "device": 16777229,
+        "inode": 33293393,
+        "mtime": 1794166627.5648336
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-003; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-032.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/EssentialBranchSolutionFile_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/EssentialBranchSolutionFile_v3.m",
+        "bytes": 98854,
+        "sha256": "60a9ff5336ac094be2254d863511139c3488f32fc39b17837b18935d851fd792",
+        "device": 16777229,
+        "inode": 32308947,
+        "mtime": 1793399491.6827068
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-004; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-033.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/OrbitContentIdentity_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/OrbitContentIdentity_v3.m",
+        "bytes": 796,
+        "sha256": "b73c6490aedd99c335edb96e3385f2374f1328fcda6ea548b4d6f62611e9b0c2",
+        "device": 16777229,
+        "inode": 29839688,
+        "mtime": 1791817160.2872362
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-005; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-034.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/OrbitSpeed_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/OrbitSpeed_v3.m",
+        "bytes": 1413,
+        "sha256": "a503a2117f844ee4fad662826aad61634cf3ed6323e5e3ee98e031ef0a5b454c",
+        "device": 16777229,
+        "inode": 29837971,
+        "mtime": 1791815947.9141865
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-006; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-035.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/C1ScientificDigest_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/C1ScientificDigest_v3.m",
+        "bytes": 3264,
+        "sha256": "0027b47e8537641c799882575f497b80547fa55890abe6931da0296a58ec80b3",
+        "device": 16777229,
+        "inode": 32308948,
+        "mtime": 1793399491.6830478
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-007; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-036.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Schema_v3/QuadrupedSchema_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Schema_v3/QuadrupedSchema_v3.m",
+        "bytes": 11077,
+        "sha256": "966bfc51791dc0096a1c04c5ec698426df8cfbc18bb6be0fae78c776f94e98b5",
+        "device": 16777229,
+        "inode": 23647165,
+        "mtime": 1785945074.297395
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-008; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-037.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ConstrainedEnergyResidual_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ConstrainedEnergyResidual_v3.m",
+        "bytes": 3922,
+        "sha256": "fe268e02bbe2747ce341800bda1b4ec5d46a7233892d6b4ec2a79766b697508e",
+        "device": 16777229,
+        "inode": 28582701,
+        "mtime": 1791373121.11599
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-011; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-038.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/FixedParameterContinuation_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/FixedParameterContinuation_v3.m",
+        "bytes": 4797,
+        "sha256": "be6409a1a822106a389a803f4f24d23e9dc13c78a2ef105cbbe53457b93c6a15",
+        "device": 16777229,
+        "inode": 28550258,
+        "mtime": 1791376247.7942116
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-012; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-039.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/PseudoArclengthContinuation_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/PseudoArclengthContinuation_v3.m",
+        "bytes": 79786,
+        "sha256": "4059efc2f0007092fc9fbec079727544be18487bfcaaf29171e9919ed3d43b16",
+        "device": 16777229,
+        "inode": 23518192,
+        "mtime": 1794063790.1029565
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-013; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-040.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/ValidSidedFiniteDifferenceJacobian_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/ValidSidedFiniteDifferenceJacobian_v3.m",
+        "bytes": 13584,
+        "sha256": "5510ccd2866fe857bbcafe562088a9318dae0fe8d7f371d96c6997b507787e3b",
+        "device": 16777229,
+        "inode": 31176680,
+        "mtime": 1792569611.1473749
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-018; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-041.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PeriodicOrbitFineReplay_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PeriodicOrbitFineReplay_v3.m",
+        "bytes": 10819,
+        "sha256": "8d6e1554a7306a6d5e7e6afc2cc0457bf5988f17d2f3f733ef9b3fa232e02a0f",
+        "device": 16777229,
+        "inode": 33293394,
+        "mtime": 1794167132.8329668
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-019; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-042.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/MatchingReturnSection_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/MatchingReturnSection_v3.m",
+        "bytes": 3111,
+        "sha256": "f0d0aa4d1462b94ed288ce6a3b7d2cf470c9e70285b945a63734fcfb8400b00b",
+        "device": 16777229,
+        "inode": 29840048,
+        "mtime": 1791819533.0559008
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-020; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-043.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/HybridCycleData_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/HybridCycleData_v3.m",
+        "bytes": 16228,
+        "sha256": "b0419cc58e03ba24fc409f56e37d5de607d3d3b32d90797601418e9ce636ec89",
+        "device": 16777229,
+        "inode": 32527369,
+        "mtime": 1793559391.649135
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-021; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-044.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/CompactResearchBranch_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/CompactResearchBranch_v3.m",
+        "bytes": 10007,
+        "sha256": "1ef113445cf25c6e15e6cb594b1a36037084986a4f219fc04691267d4fbb9249",
+        "device": 16777229,
+        "inode": 28555727,
+        "mtime": 1793879432.3416097
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-023; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-045.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/FlightApexObservable_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/FlightApexObservable_v3.m",
+        "bytes": 7697,
+        "sha256": "2b5cc3d70bc09bda87d3933c63f927e69b6cad759169ad0881c1518e27690b34",
+        "device": 16777229,
+        "inode": 33453714,
+        "mtime": 1794220111.0
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-024; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-046.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GaitSemanticTable_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GaitSemanticTable_v3.m",
+        "bytes": 1550,
+        "sha256": "2a65e7ccb1ed75c715b76200e05c661baed305960d3a85c8e979472e614146d0",
+        "device": 16777229,
+        "inode": 28550047,
+        "mtime": 1793957672.252568
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-026; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-047.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/Quadrupedal_Dynamics_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/Quadrupedal_Dynamics_v3.m",
+        "bytes": 16388,
+        "sha256": "dfd39a1c7ab2fa393f84adb43963c7d1448f4d5740a83828f4dfe9aaed01ee5d",
+        "device": 16777229,
+        "inode": 23647423,
+        "mtime": 1786431861.4236178
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-033; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-048.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PoincareSection_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PoincareSection_v3.m",
+        "bytes": 8702,
+        "sha256": "6be1ea1fe1d5679c18fcfaf66244c658cc5e5ddfc4833e983bebcbe99665d7b9",
+        "device": 16777229,
+        "inode": 32645105,
+        "mtime": 1793617267.4739933
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-034; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-049.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PeriodicOrbitResidual_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PeriodicOrbitResidual_v3.m",
+        "bytes": 14610,
+        "sha256": "0da58152164156b56654bd9e2acc1a1bd650b8192e93fde6b291ea621cc8bd3d",
+        "device": 16777229,
+        "inode": 23517473,
+        "mtime": 1791364595.0843487
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-035; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-050.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedAdmissibility_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedAdmissibility_v3.m",
+        "bytes": 26600,
+        "sha256": "36890b0c3a8bd994560146b8a676375f5cf9b214c818503f47e66cd8c4072ca7",
+        "device": 16777229,
+        "inode": 24205215,
+        "mtime": 1786432249.4287882
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-036; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-051.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ModeTransition_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ModeTransition_v3.m",
+        "bytes": 5474,
+        "sha256": "07856a5220e842bdf6524adfd2d9a621e95fe995e310394680094b042c228832",
+        "device": 16777229,
+        "inode": 23647287,
+        "mtime": 1785945306.3815348
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-037; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-052.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/HybridSystemBase_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/HybridSystemBase_v3.m",
+        "bytes": 27287,
+        "sha256": "0f99f6e7f06e375a13df411170bc075690c42abc12d5ae5ded69b39ca2ded46f",
+        "device": 16777229,
+        "inode": 23517459,
+        "mtime": 1786431653.4028933
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-038; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-053.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ReturnPolicyBase_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ReturnPolicyBase_v3.m",
+        "bytes": 4943,
+        "sha256": "7f8f778719362e4ddad95829aa64178e9105f447525eb40701c72a4ac8ab85b8",
+        "device": 16777229,
+        "inode": 23647545,
+        "mtime": 1785945800.2738166
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-039; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-054.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/BLMarkedApexReturnPolicy_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/BLMarkedApexReturnPolicy_v3.m",
+        "bytes": 6952,
+        "sha256": "d765d164b882b73367c6b711cb0c539b21d8033b70ccb0839cf69fd0859adb2a",
+        "device": 16777229,
+        "inode": 28550205,
+        "mtime": 1791364537.544137
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-040; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-055.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PrimitiveCycleCheck_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PrimitiveCycleCheck_v3.m",
+        "bytes": 9763,
+        "sha256": "4ea3628241a459f2237c115fb789fc300c2b1f77f8e24814003d8328e1e130a2",
+        "device": 16777229,
+        "inode": 28549832,
+        "mtime": 1791365515.829
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-042; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-056.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/EventCluster_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/EventCluster_v3.m",
+        "bytes": 23561,
+        "sha256": "e3be57e25cddd85bb02c751462653c66748a60734e5f88940d9861d4f09f4cfc",
+        "device": 16777229,
+        "inode": 24205091,
+        "mtime": 1786435170.3911312
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-043; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-057.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/CircularPhase_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/CircularPhase_v3.m",
+        "bytes": 933,
+        "sha256": "1d3bd1dcf673eda86d98d2e744c4d6b53cba0ab3e3a4b3837e43ee05d3d64063",
+        "device": 16777229,
+        "inode": 28549830,
+        "mtime": 1791364346.3172174
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-044; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-058.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/HybridOrbit_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/HybridOrbit_v3.m",
+        "bytes": 4270,
+        "sha256": "bd73f9411bea2443a6af17d78bba41f4134772333ad3cb073f32d1d02250bf87",
+        "device": 16777229,
+        "inode": 23517299,
+        "mtime": 1791364537.559654
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-045; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-059.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/Trajectory_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/Trajectory_v3.m",
+        "bytes": 15735,
+        "sha256": "e963be3af5e49d856bd90d0b1c9d56ce9509ce5c72b4f3ebe991cd3ca7707f9c",
+        "device": 16777229,
+        "inode": 23517673,
+        "mtime": 1786431676.5594525
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-046; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-060.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/FiniteDifferenceJacobian_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/FiniteDifferenceJacobian_v3.m",
+        "bytes": 8017,
+        "sha256": "849be28b575f8b857aa98410d2e4fccca439dd120f391ad870948242e3b21e59",
+        "device": 16777229,
+        "inode": 23517317,
+        "mtime": 1785858668.4891856
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-048; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-061.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/SourceTrialTrace_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/SourceTrialTrace_v3.m",
+        "bytes": 9117,
+        "sha256": "b6b021ec0dce33313da360074fe15686c14796919dff1ab8ed49c9f5e60c8a57",
+        "device": 16777229,
+        "inode": 33576170,
+        "mtime": 1794277235.3347504
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-049; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-062.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/FirstReturnPolicy_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/FirstReturnPolicy_v3.m",
+        "bytes": 751,
+        "sha256": "511e0f2b5e80281bd807dae6c277627797525ca9369ca0e94c323144a7065ae9",
+        "device": 16777229,
+        "inode": 23647546,
+        "mtime": 1785945172.5427103
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-050; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-063.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/IteratedReturnPolicy_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/IteratedReturnPolicy_v3.m",
+        "bytes": 1610,
+        "sha256": "ec370077157f869fb96aeaa853a61dd1024d0261d005e4cfec95e09ba3e53951",
+        "device": 16777229,
+        "inode": 23647547,
+        "mtime": 1785945172.6411371
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-051; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-064.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/V3Root_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/V3Root_v3.m",
+        "bytes": 618,
+        "sha256": "82331888b04124ffd5dd1ee7737236963c41d4543e5d8c5be02dceeece94cccf",
+        "device": 16777229,
+        "inode": 28637357,
+        "mtime": 1791739562.172731
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-052; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-065.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/V3AddPaths_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/V3AddPaths_v3.m",
+        "bytes": 717,
+        "sha256": "2bd3d8ed99cc8187df2e5881f6acd9b068aa68b5437fa27c28ca7a6b28db0a26",
+        "device": 16777229,
+        "inode": 28637359,
+        "mtime": 1791739562.1392791
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-053; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-066.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/V3LegacyAddPath_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/V3LegacyAddPath_v3.m",
+        "bytes": 533,
+        "sha256": "a894f1cd1e3ddbc9a8b880ea8ac5db8a1566b2b0bd7829294305e2ba6aef3956",
+        "device": 16777229,
+        "inode": 28638066,
+        "mtime": 1791739562.1571462
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-054; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-067.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/QualifyBoundingSourcePair36h_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/QualifyBoundingSourcePair36h_v3.m",
+        "bytes": 32269,
+        "sha256": "36696e69cf93682259a2c400a7531b0df754750d642b4613a85528248db943b6",
+        "device": 16777229,
+        "inode": 33577301,
+        "mtime": 1794279615.5719485
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-056; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-068.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/SwingGuardFeatureAudit_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/SwingGuardFeatureAudit_v3.m",
+        "bytes": 10575,
+        "sha256": "2c987154f4bcd4bc83a67f7f6d90e178ffe18845caf2f0f832b9cefbf7d20121",
+        "device": 16777229,
+        "inode": 32983746,
+        "mtime": 1793989659.5602026
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-057; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-069.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/TouchdownDiagnostics_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/TouchdownDiagnostics_v3.m",
+        "bytes": 2928,
+        "sha256": "df83b52e9dbbc7dbdbf4d9e57fe2468b115c9c72ba9474b9f4e6e3ef4d808349",
+        "device": 16777229,
+        "inode": 29837986,
+        "mtime": 1791816011.6856725
+      },
+      "role": "scientific-method-source; original declaration key constructor-method-1ac418dc-7b52-4853-887b-1d988a94a3af-058; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-070.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/TestGenericBoundingPublicPAL36h_v3.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/TestGenericBoundingPublicPAL36h_v3.m",
+        "bytes": 7247,
+        "sha256": "adc08f07c95c9116eb2811875fc4c1e3e16e01f474624e3517f6739d034501d9",
+        "device": 16777229,
+        "inode": 33662620,
+        "mtime": 1794298907.919837
+      },
+      "role": "scientific-method-source; original declaration key constructor-audit-1ac418dc-7b52-4853-887b-1d988a94a3af-001; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-071.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_9a8f1743-7bac-411d-bc52-97e9bb83ab73.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_9a8f1743-7bac-411d-bc52-97e9bb83ab73.mat",
+        "bytes": 30712,
+        "sha256": "80862c68b691d70cd407768077b304762ee3e7734ab1f96200db75761e515280",
+        "device": 16777229,
+        "inode": 33616657,
+        "mtime": 1794298571.8518467
+      },
+      "role": "closed-owner; original declaration key constructor-owner-9a8f1743-7bac-411d-bc52-97e9bb83ab73; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-072.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_9a8f1743-7bac-411d-bc52-97e9bb83ab73.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_9a8f1743-7bac-411d-bc52-97e9bb83ab73.mat",
+        "bytes": 649704,
+        "sha256": "11ec09b1326cf1c53c9c1ae6adf7bcc0d6f27ab0386d5d0f85c86fb251dd88e4",
+        "device": 16777229,
+        "inode": 33616444,
+        "mtime": 1794298396.417907
+      },
+      "role": "producer-start; original declaration key constructor-start-9a8f1743-7bac-411d-bc52-97e9bb83ab73; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-073.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/BE_Generic_Interior_Public_PAL_002/control.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/BE_Generic_Interior_Public_PAL_002/control.mat",
+        "bytes": 44084,
+        "sha256": "de7bb063441d41f7cd219c12e79e97d7c53d48d40ae39e7f36c548176d70042e",
+        "device": 16777229,
+        "inode": 33616651,
+        "mtime": 1794298569.885522
+      },
+      "role": "constructor-control; original declaration key constructor-control-9a8f1743-7bac-411d-bc52-97e9bb83ab73; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-074.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Scientific_Storage_Method_Epochs_20261110/TestGenericBoundingPublicPAL36h_v3_2598b389.m.txt",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Core_Audits/Scientific_Storage_Method_Epochs_20261110/TestGenericBoundingPublicPAL36h_v3_2598b389.m.txt",
+        "bytes": 7083,
+        "sha256": "2598b3897ae4a0759a9dd90b76f6dec21ecb9c0d6efaf0275f7e21fb93360de3",
+        "device": 16777229,
+        "inode": 33635842,
+        "mtime": 1794312893.0065882
+      },
+      "role": "scientific-method-source; original declaration key constructor-audit-9a8f1743-7bac-411d-bc52-97e9bb83ab73-001; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-075.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0001/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0001/result.mat",
+        "bytes": 2107624,
+        "sha256": "0911d37f0fc29dd73388829b16e940960a63f00fa73344c9a939ee01063f9f15",
+        "device": 16777229,
+        "inode": 33618203,
+        "mtime": 1794299529.1682022
+      },
+      "role": "qualification-result; original declaration key G16BG001:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-076.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0001/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0001/fine_00500.mat",
+        "bytes": 2217128,
+        "sha256": "ecb35238d3e03661c10d7e40a6cac78d8985fdbf6d03eb1d42213d348444e835",
+        "device": 16777229,
+        "inode": 33618084,
+        "mtime": 1794299425.9343505
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG001:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-077.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0001/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0001/fine_00250.mat",
+        "bytes": 2239608,
+        "sha256": "5201e088652c5958c8ba4539c5f8844affc63eb400b785234b3d003a6200b51d",
+        "device": 16777229,
+        "inode": 33618196,
+        "mtime": 1794299527.73432
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG001:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-078.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0002/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0002/result.mat",
+        "bytes": 2340184,
+        "sha256": "b825b52e67139aa5e43e989f0356000fdcae40e1dccd1686ea9bf2556cbbb0f5",
+        "device": 16777229,
+        "inode": 33619075,
+        "mtime": 1794300145.1829274
+      },
+      "role": "qualification-result; original declaration key G16BG002:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-079.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0002/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0002/fine_00500.mat",
+        "bytes": 2724544,
+        "sha256": "00b69612d9537d98e647dd08dbed5a34b6bf7f93fc8ec5658e20a75a399a5281",
+        "device": 16777229,
+        "inode": 33618832,
+        "mtime": 1794300040.43441
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG002:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-080.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0002/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0002/fine_00250.mat",
+        "bytes": 2750576,
+        "sha256": "90d39adc589a7e8c82fb0ce63b6d6c39b0e6b25ccfd0fd806f34e084b57071b0",
+        "device": 16777229,
+        "inode": 33619070,
+        "mtime": 1794300143.6799517
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG002:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-081.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0003/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0003/result.mat",
+        "bytes": 2498624,
+        "sha256": "909ca721ce58e798ea4ec6b4800b5700b81b64b23e50619d3d561a2968566140",
+        "device": 16777229,
+        "inode": 33620028,
+        "mtime": 1794300739.7539964
+      },
+      "role": "qualification-result; original declaration key G16BG003:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-082.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0003/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0003/fine_00500.mat",
+        "bytes": 3198632,
+        "sha256": "84233df6c4f933cb27cc188eb2254021485eb206260e8b110209daa8c61bf332",
+        "device": 16777229,
+        "inode": 33619922,
+        "mtime": 1794300636.9796078
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG003:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-083.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0003/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0003/fine_00250.mat",
+        "bytes": 3223104,
+        "sha256": "d7074cf50b4921a0b32a5c3f10d75a6b4ed48e23d41e89b364c1540375815873",
+        "device": 16777229,
+        "inode": 33620025,
+        "mtime": 1794300738.360677
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG003:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-084.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0004/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0004/result.mat",
+        "bytes": 2663208,
+        "sha256": "4f59ff812a86ea9d5c9c45b9be42a5eafd284f3933acb9ecbd5fbe0b67adaa2b",
+        "device": 16777229,
+        "inode": 33620712,
+        "mtime": 1794301344.2520602
+      },
+      "role": "qualification-result; original declaration key G16BG004:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-085.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0004/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0004/fine_00500.mat",
+        "bytes": 3721872,
+        "sha256": "9fbdf3f1db2ef9ddc6ad89dea733a6cfaf5606913622bc85b5fcca1f9232125f",
+        "device": 16777229,
+        "inode": 33620598,
+        "mtime": 1794301241.4853225
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG004:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-086.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0004/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0004/fine_00250.mat",
+        "bytes": 3745120,
+        "sha256": "fa583696942c9a478cc124d810c373916816628a97c36a38d9de861f13794d0c",
+        "device": 16777229,
+        "inode": 33620708,
+        "mtime": 1794301342.8062232
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG004:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-087.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0005/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0005/result.mat",
+        "bytes": 2835072,
+        "sha256": "aba8130f7bf92eb7fac8f3bd624f1811e6bd177cf9045de7f37e401fbd00cf50",
+        "device": 16777229,
+        "inode": 33621415,
+        "mtime": 1794301940.3557143
+      },
+      "role": "qualification-result; original declaration key G16BG005:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-088.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0005/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0005/fine_00500.mat",
+        "bytes": 4231056,
+        "sha256": "d35318d02089ff8b24489ee0aca2957f4a08dd157cd3bc42296bf3b758ea093a",
+        "device": 16777229,
+        "inode": 33621318,
+        "mtime": 1794301841.6099248
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG005:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-089.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0005/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0005/fine_00250.mat",
+        "bytes": 4253464,
+        "sha256": "2735e669c94c8317e8f11280fdca4d5a492d0c550824fab313872d37024088ea",
+        "device": 16777229,
+        "inode": 33621411,
+        "mtime": 1794301938.8719654
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG005:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-090.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0006/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0006/result.mat",
+        "bytes": 3013584,
+        "sha256": "f73a38742f0e06bec5231ca56d10cc276fe369a43cbceb73de37a12ce3e98b2a",
+        "device": 16777229,
+        "inode": 33621946,
+        "mtime": 1794302540.560388
+      },
+      "role": "qualification-result; original declaration key G16BG006:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-091.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0006/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0006/fine_00500.mat",
+        "bytes": 4749568,
+        "sha256": "0aff9c4cced7a8d9e32338cb684b2e00389445b3e9275fd1da066dfcda7c91a5",
+        "device": 16777229,
+        "inode": 33621842,
+        "mtime": 1794302440.4820864
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG006:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-092.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0006/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0006/fine_00250.mat",
+        "bytes": 4771888,
+        "sha256": "439742765334338e37b845fa7ec4b7c39edad26a12f9c583b8e0846600ac64cc",
+        "device": 16777229,
+        "inode": 33621943,
+        "mtime": 1794302539.1540499
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG006:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-093.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0007/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0007/result.mat",
+        "bytes": 3179112,
+        "sha256": "855067a10f9dd1090de8540fcb88845a3519beabc964edcd21df74f19035aa5c",
+        "device": 16777229,
+        "inode": 33622512,
+        "mtime": 1794303120.784019
+      },
+      "role": "qualification-result; original declaration key G16BG007:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-094.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0007/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0007/fine_00500.mat",
+        "bytes": 5257176,
+        "sha256": "d83a6ae8a1455ca555d8e4846045610873a636f42702f84e6a1ca913a711bd30",
+        "device": 16777229,
+        "inode": 33622405,
+        "mtime": 1794303023.0985742
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG007:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-095.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0007/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0007/fine_00250.mat",
+        "bytes": 5280304,
+        "sha256": "826184fcbe5c951b757ed050299df17f8d14471cf79370a3af038e479c8ea81c",
+        "device": 16777229,
+        "inode": 33622497,
+        "mtime": 1794303119.3582718
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG007:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-096.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0008/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0008/result.mat",
+        "bytes": 3351768,
+        "sha256": "3bf3cc96234ea64befed78f14ea29edba9f742a198706aeb6d81bcd4210336f1",
+        "device": 16777229,
+        "inode": 33623169,
+        "mtime": 1794303719.365023
+      },
+      "role": "qualification-result; original declaration key G16BG008:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-097.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0008/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0008/fine_00500.mat",
+        "bytes": 5781776,
+        "sha256": "a1f45696458ead97352ac2cde2d4e861cf388cfccfd4b50054fba666c1c25875",
+        "device": 16777229,
+        "inode": 33623014,
+        "mtime": 1794303619.5123944
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG008:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-098.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0008/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BG_Generic_Interior_Public_PAL_003/point_0008/fine_00250.mat",
+        "bytes": 5806920,
+        "sha256": "05506928e940fda0e889b284cea4fcfc6df7e9e211fe4542190a8e901dffa9b1",
+        "device": 16777229,
+        "inode": 33623164,
+        "mtime": 1794303717.8972917
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BG008:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-099.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0001/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0001/result.mat",
+        "bytes": 1729752,
+        "sha256": "967ac59d64af6f7f042b010710e19376c077f9afdbb9c37486ea21946e12c3ff",
+        "device": 16777229,
+        "inode": 33617193,
+        "mtime": 1794298846.138745
+      },
+      "role": "qualification-result; original declaration key G16BE001:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-100.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0001/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0001/fine_00500.mat",
+        "bytes": 1844824,
+        "sha256": "ec50b2a0b2581d3faa0a1c2efeec2a8e7ba5b2902fbfe541b6e0d120e985c5a0",
+        "device": 16777229,
+        "inode": 33616884,
+        "mtime": 1794298777.5635507
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE001:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-101.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0001/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0001/fine_00250.mat",
+        "bytes": 1867352,
+        "sha256": "ed2567b43ce986209e593e058e246fb0612a056de59eef8de8cc2d888fb6644b",
+        "device": 16777229,
+        "inode": 33617192,
+        "mtime": 1794298845.20191
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE001:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-102.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0002/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0002/result.mat",
+        "bytes": 1958688,
+        "sha256": "88882842292517c44de8a82d516a6825ecfe3e3e9aa2536d5eb4b4d1b69a587b",
+        "device": 16777229,
+        "inode": 33617723,
+        "mtime": 1794299238.5079505
+      },
+      "role": "qualification-result; original declaration key G16BE002:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-103.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0002/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0002/fine_00500.mat",
+        "bytes": 2319512,
+        "sha256": "ccfb55011af04e70de93a9446026216a5baaf05b5d89d0cd49768586ae5ba01a",
+        "device": 16777229,
+        "inode": 33617620,
+        "mtime": 1794299170.9837313
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE002:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-104.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0002/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0002/fine_00250.mat",
+        "bytes": 2344528,
+        "sha256": "206c2c3c09a2a94618f29d305cad0bbdd17c6cc565f4aa4003d398b058ee4c15",
+        "device": 16777229,
+        "inode": 33617718,
+        "mtime": 1794299237.4732933
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE002:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-105.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0003/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0003/result.mat",
+        "bytes": 2116264,
+        "sha256": "48a8239a2e472201476ef3c862163d5390aab81df48bada5ed88d595bf31805a",
+        "device": 16777229,
+        "inode": 33618327,
+        "mtime": 1794299635.150166
+      },
+      "role": "qualification-result; original declaration key G16BE003:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-106.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0003/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0003/fine_00500.mat",
+        "bytes": 2800616,
+        "sha256": "2722ea30a9f690b625972674a2ece5379c3272cf622417226312650b0f03754f",
+        "device": 16777229,
+        "inode": 33618257,
+        "mtime": 1794299565.8171945
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE003:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-107.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0003/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0003/fine_00250.mat",
+        "bytes": 2822816,
+        "sha256": "f38752a825ea35b7388bece31cb67ed5e9e7e2a3b88c9cbe1109dc54e6b1e612",
+        "device": 16777229,
+        "inode": 33618326,
+        "mtime": 1794299634.2115726
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE003:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-108.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0004/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0004/result.mat",
+        "bytes": 2281464,
+        "sha256": "eb33f4a03de62ff2074c85e7a5a55ea55aa7bf5e361870732030b778428f9ce0",
+        "device": 16777229,
+        "inode": 33618882,
+        "mtime": 1794300052.8598754
+      },
+      "role": "qualification-result; original declaration key G16BE004:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-109.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0004/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0004/fine_00500.mat",
+        "bytes": 3314232,
+        "sha256": "b0a56c4e73d3e8e2a4fd18fca231cd310d9d5d9d03cbf721f33cae191299cc79",
+        "device": 16777229,
+        "inode": 33618740,
+        "mtime": 1794299980.4845667
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE004:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-110.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0004/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0004/fine_00250.mat",
+        "bytes": 3336488,
+        "sha256": "f67c3faa453e91fe4e75efdef5142fa5e540d546d24fb194bd7ad17087787c99",
+        "device": 16777229,
+        "inode": 33618881,
+        "mtime": 1794300051.8694904
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE004:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-111.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0005/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0005/result.mat",
+        "bytes": 2439328,
+        "sha256": "db33b8f6c8b9101d0b369f680c14c626fd77daee82015ce297b944f2076a57bb",
+        "device": 16777229,
+        "inode": 33619760,
+        "mtime": 1794300460.788724
+      },
+      "role": "qualification-result; original declaration key G16BE005:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-112.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0005/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0005/fine_00500.mat",
+        "bytes": 3809200,
+        "sha256": "b6dd6f8c46789675ce551a47007b7bdb9fe57767dc55ba78941cf46eb791136e",
+        "device": 16777229,
+        "inode": 33619490,
+        "mtime": 1794300389.4478056
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE005:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-113.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0005/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0005/fine_00250.mat",
+        "bytes": 3832184,
+        "sha256": "2e827bef18c7371ea1f5e081845a29376339b0691f7a0256cc202b330cd53eff",
+        "device": 16777229,
+        "inode": 33619757,
+        "mtime": 1794300459.7187667
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE005:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-114.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0006/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0006/result.mat",
+        "bytes": 2616232,
+        "sha256": "e97e101188de90e648265e56d41de63a7d8ad82cd13746bd8ff82a12879fa6aa",
+        "device": 16777229,
+        "inode": 33620165,
+        "mtime": 1794300869.09361
+      },
+      "role": "qualification-result; original declaration key G16BE006:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-115.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0006/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0006/fine_00500.mat",
+        "bytes": 4307808,
+        "sha256": "db34b8a8c1d34a0b6519e994679628d64f1a5db01992321a99f175573a8d8d6a",
+        "device": 16777229,
+        "inode": 33620112,
+        "mtime": 1794300799.2571726
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE006:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-116.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0006/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0006/fine_00250.mat",
+        "bytes": 4330264,
+        "sha256": "1584263d8632a71597eb2b3c85e3d67118f3b5d2e956b6faae559d667fa1ef93",
+        "device": 16777229,
+        "inode": 33620162,
+        "mtime": 1794300868.05675
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE006:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-117.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0007/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0007/result.mat",
+        "bytes": 2785944,
+        "sha256": "62f5fe070324d25f69f1302a82131b105d595b0b1144cda6b88d1aa865a20ceb",
+        "device": 16777229,
+        "inode": 33620639,
+        "mtime": 1794301277.4354658
+      },
+      "role": "qualification-result; original declaration key G16BE007:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-118.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0007/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0007/fine_00500.mat",
+        "bytes": 4814352,
+        "sha256": "a8440c566b2224b0e25393b6989ece9abaa1f7383cc5e64a689552a43bbc42ec",
+        "device": 16777229,
+        "inode": 33620561,
+        "mtime": 1794301207.2664526
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE007:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-119.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0007/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0007/fine_00250.mat",
+        "bytes": 4836640,
+        "sha256": "cad2a595f710d4d3c66b17d1710d7f42779463d45df514ce24d337f1df7bfed6",
+        "device": 16777229,
+        "inode": 33620636,
+        "mtime": 1794301276.4307268
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE007:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-120.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0008/result.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0008/result.mat",
+        "bytes": 2951184,
+        "sha256": "dd66e8e5c6c80282cb14f071c65f6da972c9572e3c4da3d6dd909138978876f3",
+        "device": 16777229,
+        "inode": 33621145,
+        "mtime": 1794301686.3612413
+      },
+      "role": "qualification-result; original declaration key G16BE008:result; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-121.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0008/fine_00500.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0008/fine_00500.mat",
+        "bytes": 5309888,
+        "sha256": "5453bd1b86062e56edcc07d3afd3c9f2eaf872a314292a1a6a22908521418f11",
+        "device": 16777229,
+        "inode": 33621057,
+        "mtime": 1794301617.0541596
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE008:fine1:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "core-122.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0008/fine_00250.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Acquisition/BE_Generic_Interior_Public_PAL_002/point_0008/fine_00250.mat",
+        "bytes": 5331928,
+        "sha256": "1ae6036b1b1ed6fcdf2b303acf7b24b63b7bdcac4d26b51660373b9d2765ceb9",
+        "device": 16777229,
+        "inode": 33621142,
+        "mtime": 1794301685.3528526
+      },
+      "role": "plain-fine-wrapper; original declaration key G16BE008:fine2:wrapper; exact complete retained container, no new admission or whole raw-journal coverage"
+    },
+    {
+      "member": "descriptor-full.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Validation/G16_Full001.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Validation/G16_Full001.mat",
+        "bytes": 401320,
+        "sha256": "191c7bcb8b3af2a4fa8d2b6c4d06f635d40270eea22ad0f28d64badaafd9f3ca",
+        "device": 16777229,
+        "inode": 33642676,
+        "mtime": 1794316560.1201391
+      },
+      "role": "Actual compiled16 metadata descriptor; not a completed scientific collection"
+    },
+    {
+      "member": "descriptor-owner.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_6132fcf6-afb6-4ade-9952-b91796bf3596.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/closed_6132fcf6-afb6-4ade-9952-b91796bf3596.mat",
+        "bytes": 33272,
+        "sha256": "977b05454d47a47ce8a9ebe3b5326be124bf7145cdbe9c72b27a578a41f9e012",
+        "device": 16777229,
+        "inode": 33642693,
+        "mtime": 1794316579.0821059
+      },
+      "role": "Actual completed descriptor compiler"
+    },
+    {
+      "member": "collection-unclosed-failure.json",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/G16/Canary_Actual_Unclosed_PostReturn_Failure003.json",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/G16/Canary_Actual_Unclosed_PostReturn_Failure003.json",
+        "bytes": 2316,
+        "sha256": "0e246fac5435aa683345e9a2a59a0361b4ce908466af3383ba61289a1789496d",
+        "device": 16777229,
+        "inode": 33668535,
+        "mtime": 1794324070.6145568
+      },
+      "role": "Literal helper-pass/outer-failure with missing actual close; no independent SCI coverage claim"
+    },
+    {
+      "member": "collection-unclosed-start.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_f5dc8dd6-5e3e-4b35-a744-b62da1f39d77.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Invocations/start_f5dc8dd6-5e3e-4b35-a744-b62da1f39d77.mat",
+        "bytes": 679793,
+        "sha256": "d3f8d444afe0ec782bafe309b64c7a9b75ee1d343223685159ed8bbbcfc20480",
+        "device": 16777229,
+        "inode": 33662843,
+        "mtime": 1794322815.755729
+      },
+      "role": "Literal started invocation only; not an actual close"
+    },
+    {
+      "member": "collection-unclosed-publication.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Core_Stages/Scientific_Generic_Sixteen_Canary_003/publication.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Core_Stages/Scientific_Generic_Sixteen_Canary_003/publication.mat",
+        "bytes": 3826,
+        "sha256": "284c14a95c4b5ba3571621856b342c639917a7d336e146bcf07ffa92d5c845a0",
+        "device": 16777229,
+        "inode": 33663682,
+        "mtime": 1794323327.0849175
+      },
+      "role": "Literal helper return metadata only; outer actual invocation unclosed"
+    },
+    {
+      "member": "collection-unclosed-progress.mat",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Core_Stages/Scientific_Generic_Sixteen_Canary_003/progress.mat",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Core_Stages/Scientific_Generic_Sixteen_Canary_003/progress.mat",
+        "bytes": 1861,
+        "sha256": "f42a9611bf39f27ceec36184692aabd3bd3d382310b5783e5eea0f464a60eb45",
+        "device": 16777229,
+        "inode": 33662857,
+        "mtime": 1794323002.0959606
+      },
+      "role": "Literal124/124 helper progress; not independent coverage"
+    },
+    {
+      "member": "collection-unclosed-caller.txt",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Cleanup/collect_generic_sixteen_scientific_canary003.m",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Cleanup/collect_generic_sixteen_scientific_canary003.m",
+        "bytes": 10596,
+        "sha256": "f197eca30f7fb2415cc4d3e923157c422da64d001463f067a042fdc09c9d1f2f",
+        "device": 16777229,
+        "inode": 33662754,
+        "mtime": 1794322758.3298233
+      },
+      "role": "Exact failed outer caller source; row/column file-list concatenation error retained"
+    },
+    {
+      "member": "generic16-contract.md",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/G16/Contract001.md",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/G16/Contract001.md",
+        "bytes": 2797,
+        "sha256": "d9fcdd2dfafc6d8bf148e8349a811cad61a2bb4d5aa411bdf87b46a9eb40c150",
+        "device": 16777229,
+        "inode": 33637654,
+        "mtime": 1794313888.8230128
+      },
+      "role": "Original 48/8/8 scientific storage contract remains literal and unmet by final owner closure"
+    },
+    {
+      "member": "generic16-declaration.json",
+      "original_literal_path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/G16/Declaration001.json",
+      "copied_from_source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Controls/G16/Declaration001.json",
+        "bytes": 85965,
+        "sha256": "2a8115d0389f51cfdb6792b3bf1613777fe621ebb8800269157979dad6a8f3b3",
+        "device": 16777229,
+        "inode": 33635915,
+        "mtime": 1794313456.9504478
+      },
+      "role": "Exact original 160 point-role declaration; raw-primary and preparer sources are external HOLD"
+    }
+  ],
+  "original_sources_modified": false,
+  "scientific_payloads_decoded": false,
+  "historical_embedded_paths_rewritten": false,
+  "snapshot_aliases_are_not_original_runtime_paths": true,
+  "automatic_original_path_rerun_or_saved_runtime_restoration_claimed": false
+}

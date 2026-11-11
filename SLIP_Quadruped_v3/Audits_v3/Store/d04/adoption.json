@@ -1,0 +1,181 @@
+{
+  "schema": "native-verified-D04-exact-stored-results-byte-bank-adoption-v1",
+  "utc": "2026-11-10T15:48:30Z",
+  "actual_native_owner": "0cc3f67e-4821-42f1-8f9a-0e5c2848a1a3",
+  "actual_native_exit_code": 0,
+  "selected_containers": 131,
+  "snapshot_members_including_source_map": 132,
+  "selected_original_named_bytes": 169727070,
+  "compressed_bytes": 5015224,
+  "actual_native_accounted_bank_witnesses_and_both_closures_bytes": 8438971,
+  "copies": [
+    {
+      "source": {
+        "path": "/private/tmp/slip-d04-core-bank001/manifest.json",
+        "bytes": 22050,
+        "sha256": "f03d008f2ab391f0ff1b7c93d269679954c356251c73ba35f67bceda7929fd20"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/manifest.json",
+        "bytes": 22050,
+        "sha256": "f03d008f2ab391f0ff1b7c93d269679954c356251c73ba35f67bceda7929fd20"
+      }
+    },
+    {
+      "source": {
+        "path": "/private/tmp/slip-d04-core-bank001/source-map.json",
+        "bytes": 108698,
+        "sha256": "9f9c33362f9c0d0c1fead3e14406fcd9d92790b3144c0a029d8485f8a4832fcc"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/source-map.json",
+        "bytes": 108698,
+        "sha256": "9f9c33362f9c0d0c1fead3e14406fcd9d92790b3144c0a029d8485f8a4832fcc"
+      }
+    },
+    {
+      "source": {
+        "path": "/private/tmp/slip-d04-core-bank001/build-receipt.json",
+        "bytes": 2208,
+        "sha256": "ebc7b66a98acfd54e5b0ff3111477995155744735d1eb99cf2a7ea5454f55694"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/build-receipt.json",
+        "bytes": 2208,
+        "sha256": "ebc7b66a98acfd54e5b0ff3111477995155744735d1eb99cf2a7ea5454f55694"
+      }
+    },
+    {
+      "source": {
+        "path": "/private/tmp/slip-D04-core-results-selection001.json",
+        "bytes": 94386,
+        "sha256": "26c053a927a04394e78d4769731e85bfda1bf196c63c360679e8e223685d0607"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/selection.json",
+        "bytes": 94386,
+        "sha256": "26c053a927a04394e78d4769731e85bfda1bf196c63c360679e8e223685d0607"
+      }
+    },
+    {
+      "source": {
+        "path": "/private/tmp/slip-D04-current-source-binding001.json",
+        "bytes": 228463,
+        "sha256": "f48a90c32c7bc88c50c0b19ae23a1f64931f61632999f61bef940b370359c5cb"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/current-source-bindings.json",
+        "bytes": 228463,
+        "sha256": "f48a90c32c7bc88c50c0b19ae23a1f64931f61632999f61bef940b370359c5cb"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/current-runtime-hold.json",
+        "bytes": 2081,
+        "sha256": "1d3aac73d23dc0aa28143a2ce34c54248403e2585ec93ce34b1664d6f9192508"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/Root-runtime-relocation.json",
+        "bytes": 2081,
+        "sha256": "1d3aac73d23dc0aa28143a2ce34c54248403e2585ec93ce34b1664d6f9192508"
+      }
+    },
+    {
+      "source": {
+        "path": "/private/tmp/SLIP_Intermediate_Hold_20261110/current-runtime-move-plan.json",
+        "bytes": 2702434,
+        "sha256": "430cf5a76f50d5907b65dacbaa9db26beb012ff9d0e73619394a1ca311da2045"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/Root-runtime-inode-plan.json",
+        "bytes": 2702434,
+        "sha256": "430cf5a76f50d5907b65dacbaa9db26beb012ff9d0e73619394a1ca311da2045"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/final-small-authority-hold.json",
+        "bytes": 127020,
+        "sha256": "885f4eabfd300b3a64fdacdb19138fabac36cb1dce980ad3b609069cdb838611"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/Root-small-authority-relocation.json",
+        "bytes": 127020,
+        "sha256": "885f4eabfd300b3a64fdacdb19138fabac36cb1dce980ad3b609069cdb838611"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/d04-byte-audit001/audit.mat",
+        "bytes": 29654,
+        "sha256": "c048c8adb604312445df686cdb1a40ddc6ede9f1c00fc6805369292a34026619"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/byte-audit.mat",
+        "bytes": 29654,
+        "sha256": "c048c8adb604312445df686cdb1a40ddc6ede9f1c00fc6805369292a34026619"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/d04-byte-audit001/held-source-to-snapshot.mat",
+        "bytes": 45553,
+        "sha256": "58c80f61ce2058ea59c6d8f845b0c69d797452fbc03f9c92c5ed314317fc36e3"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/held-source-to-snapshot.mat",
+        "bytes": 45553,
+        "sha256": "58c80f61ce2058ea59c6d8f845b0c69d797452fbc03f9c92c5ed314317fc36e3"
+      }
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Audits/d04-byte-audit001/actual_audit_closed.mat",
+        "bytes": 30600,
+        "sha256": "872ba1e5700bbcdc5654df64058fe64341d6eee434f031e7f3e9c5af355ea04a"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/audit-closed.mat",
+        "bytes": 30600,
+        "sha256": "872ba1e5700bbcdc5654df64058fe64341d6eee434f031e7f3e9c5af355ea04a"
+      }
+    },
+    {
+      "source": {
+        "path": "/private/tmp/slip-d04-core-bank001/p01.bin",
+        "bytes": 5015224,
+        "sha256": "5e2d6c4d0e765f24d2bcbee2c46fc222f8ccd2816a4125e8be1865aa61e5faf7"
+      },
+      "durable": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d04/p01.bin",
+        "bytes": 5015224,
+        "sha256": "5e2d6c4d0e765f24d2bcbee2c46fc222f8ccd2816a4125e8be1865aa61e5faf7"
+      }
+    }
+  ],
+  "Native_current_held_original_to_snapshot_file_SHA_verified": true,
+  "Native_snapshot_to_restored_SHA_and264_snapshot_aliases_verified": true,
+  "two_refusal_controls_and_two_audit_readbacks_passed": true,
+  "same_inode_scope": "Pinned Root atomic-move receipts plus independently refreshed Ruby file stats; Native independently rechecked current file bytes/SHA, not filesystem inode APIs.",
+  "scientific_payloads_decoded": 0,
+  "new_scientific_coverage_qualification_or_runtime_restoration_claimed": false,
+  "raw_primary_preparer_Root_journal_coverage_or_retirement_claimed": false,
+  "G16_SCI_003_helper_returned_but_outer_caller_failed_before_owner_close": true,
+  "G16_SCI_003_actual_closed_or_independent_SCI_audit_invented": false,
+  "executed_caller": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Research_v3/PKBounding/Campaign_36h_20261108/Cleanup/audit_final_core_D04_byte_bank001.m",
+    "bytes": 9610,
+    "sha256": "32e16589d68fa531fddbcf6086ab8a06e375d9e4cc0e47a057d7ee63e92df0e2"
+  },
+  "executed_caller_UTF8": "% Exact byte-only proof over held physical inputs, snapshots and restored files.\nauditD04();\nfunction auditD04()\nr=fileparts(mfilename('fullpath'));while ~isfile(fullfile(r,'V3Root_v3.m')),r=fileparts(r);end\naddpath(r);V3AddPaths_v3(r);C=fileparts(fileparts(mfilename('fullpath')));\nassert(strcmp(RoundSHA256_v3(which('AuditRetainedTreeArchive_v3')),'07443f35c24ac5b99c2da856b78e5dedd81cb7fc7c4867a7b3dc850100179595')&& ...\n strcmp(RoundSHA256_v3(which('RetainedTreeArchive_v3')),'79a9fd96ad24234dd59e46badef1475509c58e031bc4f51274507257ac0e528a')&& ...\n strcmp(RoundSHA256_v3(which('ResolveRetainedTreeArtifact_v3')),'4c3d61966dfcdff62b0701ab151a684fa94a709194b57560f7326b9591c45a51'));\nselection=id('/private/tmp/slip-D04-core-results-selection001.json');manifest=id('/private/tmp/slip-d04-core-bank001/manifest.json');\nmapRef=id('/private/tmp/slip-d04-core-bank001/source-map.json');bindingRef=id('/private/tmp/slip-D04-current-source-binding001.json');\nbuildRef=id('/private/tmp/slip-d04-core-bank001/build-receipt.json');packer=id('/private/tmp/build_d04_exact_byte_bank.rb');self=id([mfilename('fullpath') '.m']);\nassert(strcmp(selection.sha256,'26c053a927a04394e78d4769731e85bfda1bf196c63c360679e8e223685d0607')&& ...\n strcmp(manifest.sha256,'f03d008f2ab391f0ff1b7c93d269679954c356251c73ba35f67bceda7929fd20')&& ...\n strcmp(mapRef.sha256,'9f9c33362f9c0d0c1fead3e14406fcd9d92790b3144c0a029d8485f8a4832fcc')&& ...\n strcmp(bindingRef.sha256,'f48a90c32c7bc88c50c0b19ae23a1f64931f61632999f61bef940b370359c5cb')&& ...\n strcmp(packer.sha256,'0cbb4e133bc9894b122439bb8421fef987b25628fb9c1db2e7d51e89e5ae539f'));\nfor ref={selection,manifest,mapRef,bindingRef,buildRef},assert(ref{1}.bytes<=8*1024^2);end\ns=jsondecode(fileread(selection.path));m=jsondecode(fileread(manifest.path));map=jsondecode(fileread(mapRef.path));binding=jsondecode(fileread(bindingRef.path));b=jsondecode(fileread(buildRef.path));\nassert(numel(s.entries)==131&&numel(m.files)==132&&numel(map.entries)==131&&numel(binding.entries)==131&& ...\n s.maximum_compressed_bytes==125*1024^2&&s.maximum_part_bytes==48*1024^2&&s.maximum_bank_and_native_metadata_bytes==130*1024^2&& ...\n strcmp(m.original_source_root,s.snapshot_root)&&strcmp(m.original_relative_root,s.original_relative_root)&& ...\n strcmp(binding.schema,'D04-explicit-original-to-current-source-relocation-bindings-v1')&&same(binding.selection,selection)&&same(binding.source_map,mapRef)&& ...\n binding.all_current_file_SHA_bytes_and_Ruby_inode_guards_passed&&~binding.original_logical_paths_rewritten&& ...\n b.ruby_TarReader_independent_exact_SHA_passed&&b.all_original_source_guards_unchanged&&b.original_named_bytes==169727070);\nwitnesses={binding.runtime_relocation_receipt,binding.runtime_relocation_full_plan,binding.small_authority_relocation_receipt};\nfor k=1:3,assert(same(id(witnesses{k}.path),witnesses{k})&&witnesses{k}.bytes<=8*1024^2);end\nruntime=jsondecode(fileread(witnesses{1}.path));small=jsondecode(fileread(witnesses{3}.path));\nassert(runtime.all_original_file_link_and_directory_inodes_sizes_mtimes_preserved&&runtime.original_data_unlinks==0&&~runtime.git_or_v2_mutated&& ...\n small.all_files_same_inode_device_SHA_bytes_mtime&&small.all_reader_source_leases_released);\ncurrent=cell(1,131);snapshots=cell(1,132);comparisons=cell(1,131);\nfor k=1:131\n row=s.entries(k);bound=binding.entries(k);assert(bound.selection_index==k&&strcmp(bound.member,row.member)&&same(bound.original_reference,row.source)&& ...\n strcmp(bound.original_literal_path,row.original_path)&&bound.source_map_original_device_inode_match);\n current{k}=id(bound.current_reference.path);assert(same(current{k},bound.current_reference)&&contentSame(current{k},row.source));\n at=find(strcmp({map.entries.member},row.member));assert(isscalar(at)&&same(map.entries(at).copied_from_source,row.source)&& ...\n strcmp(map.entries(at).original_literal_path,row.original_path)&& ...\n bound.fresh_current_device==map.entries(at).copied_from_source.device&&bound.fresh_current_inode==map.entries(at).copied_from_source.inode);\n snapshot=id(fullfile(s.snapshot_root,row.member));assert(contentSame(snapshot,current{k}));\n if ~strcmp(bound.relocation_kind,'unchanged-physical-source')\n  assert(~isempty(bound.Root_relocation_witness)&&any(cellfun(@(v)same(v,bound.Root_relocation_witness),witnesses)));\n end\n comparisons{k}=struct('original_reference',row.source,'current_held_reference',current{k},'snapshot',snapshot, ...\n  'relocation_kind',bound.relocation_kind,'original_literal_path',row.original_path,'native_byte_SHA_equal',true);\nend\nassert(sum(cellfun(@(v)v.bytes,current))==169727070);\nfor k=1:132,f=m.files(k);snapshots{k}=id(fullfile(s.snapshot_root,f.relative_path));assert(snapshots{k}.bytes==f.bytes&&strcmp(snapshots{k}.sha256,f.sha256));end\nparts=cell(1,numel(m.archive.parts));for k=1:numel(parts),f=m.archive.parts(k);parts{k}=id(fullfile(fileparts(manifest.path),f.file));assert(parts{k}.bytes==f.bytes&&parts{k}.bytes<=48*1024^2&&strcmp(parts{k}.sha256,f.sha256));end\nassert(sum(cellfun(@(v)v.bytes,parts))==5015224&&m.archive.compressed_bytes<=125*1024^2&&strcmp(m.archive.compressed_sha256,'5e2d6c4d0e765f24d2bcbee2c46fc222f8ccd2816a4125e8be1865aa61e5faf7'));\nmeta=AuditRetainedTreeArchive_v3(struct('Action','methods'));refs=uniqueRefs([{manifest,self},parts,snapshots,meta.sources]);\nprerequisiteRefs=uniqueRefs([{selection,mapRef,bindingRef,buildRef,packer,self},witnesses,current]);\nprerequisite=struct('schema','D04-native-held-source-to-snapshot-byte-preflight-v1','selection',selection,'source_map',mapRef,'relocation_bindings',bindingRef, ...\n 'Root_relocation_witnesses',{witnesses},'comparisons',{comparisons},'caller_metadata_sources',{prerequisiteRefs}, ...\n 'current_held_file_to_snapshot_SHA_verified_by_Native',true,'same_inode_proof_uses_pinned_Root_receipts_and_Ruby_fresh_stat',true, ...\n 'Native_independent_inode_read_claimed',false,'scientific_payloads_decoded',0,'new_scientific_coverage_or_runtime_restoration_claimed',false,'executed_caller_UTF8',fileread(self.path));\nfolder=fullfile(r,'Audits_v3','Audits','d04-byte-audit001');assert(~isfolder(folder));mkdir(folder);out=fullfile(folder,'audit.mat');proofFile=fullfile(folder,'held-source-to-snapshot.mat');\no=struct('Action','audit','ManifestSource',manifest,'OriginalRoot',s.snapshot_root,'RestoreRoot','/private/tmp/slip-d04-verified132', ...\n 'OutputFile',out,'SourceFiles',{refs},'CallerSource',self);\nstartOptions=o;startOptions.CallerOriginalSourcePrerequisites=prerequisite;\n[~,ctx,inv]=RunBG1BE1SearchExtended_v3('context',struct('Phase','final131-core-stored-results-authorities-to132-byte-snapshots-held-original-witness-no-scientific-decode', ...\n 'Function','AuditRetainedTreeArchive_v3','FunctionOptions',startOptions,'MaxWallSeconds',900));\naudit=struct();failure=struct();try,prerequisite.run_context=ctx.snapshot();save(proofFile,'prerequisite','-v7');o.RunContext=ctx;audit=AuditRetainedTreeArchive_v3(o);\ncatch err,failure=struct('identifier',err.identifier,'message',err.message,'stack',err.stack);disp(getReport(err,'extended','hyperlinks','off'));end\nfiles={};for file={proofFile,out},if isfile(file{1}),files{end+1}=file{1};end,end\nclosed=RunBG1BE1SearchExtended_v3('close',struct('Invocation',inv,'RunContext',ctx,'Failure',failure,'ResultFiles',{files}, ...\n 'ExecutionStatus','D04-exact-byte-audit-or-literal-preserved-refusal-no-science-upgrade'));\nactual=id(fullfile(C,'Invocations',['closed_' inv.id '.mat']));copy=fullfile(folder,'actual_audit_closed.mat');assert(~isfile(copy)&&copyfile(actual.path,copy)&&contentSame(id(copy),actual));\nfprintf('D04_BYTE_BANK_OWNER %s failure%d files%d maps%d\\n',inv.id,~isempty(fieldnames(failure)),numel(files),closed.run_context.map_attempts);\nassert(isempty(fieldnames(failure))&&closed.result_manifest_complete&&closed.helper_source_unchanged&&closed.shared_core_epoch_unchanged&& ...\n isempty(fieldnames(closed.failure))&&closed.run_context.map_attempts==0&&closed.run_context.map_unfinished==0&& ...\n audit.original_file_count==132&&strcmp(audit.run_context.identity,closed.run_context.identity)&& ...\n audit.all_original_container_bytes_and_fresh_SHA256_equal&&audit.every_original_absolute_and_repository_relative_consumer_alias_verified&& ...\n audit.wrong_SHA_and_unknown_alias_controls_passed&&audit.original_files_retired==0&&audit.scientific_payloads_loaded==0);\nfor k=1:numel(files),assert(any(cellfun(@(v)same(v,id(files{k})),closed.result_sources)));end\nfor ref=[refs,prerequisiteRefs],assert(same(id(ref{1}.path),ref{1}));end\nmetadata=uniqueRefs([{manifest,mapRef,bindingRef,buildRef,selection,id(out),id(proofFile),actual,id(copy)},parts,witnesses]);\nactualBytes=sum(cellfun(@(v)v.bytes,metadata));assert(actualBytes<=130*1024^2,'D04Bank:Capacity','Retain every candidate and source; no automatic allocation change.');\nfprintf('D04_BYTE_BANK_GREEN selectedContainers131 snapshotMembers132 originalNamedBytes169727070 actualBankAndBothClosureBytes%d noNewScience1\\n',actualBytes);\nend\nfunction ref=id(p),d=dir(p);assert(isscalar(d)&&~d.isdir);ref=struct('path',char(java.io.File(p).getCanonicalPath()),'bytes',d.bytes,'sha256',RoundSHA256_v3(p));end\nfunction yes=contentSame(a,b),yes=strcmp(a.sha256,b.sha256)&&a.bytes==b.bytes;end\nfunction yes=same(a,b),yes=strcmp(a.path,b.path)&&contentSame(a,b);end\nfunction out=uniqueRefs(refs),refs=reshape(refs,1,[]);[~,order]=sort(cellfun(@(v)v.path,refs,'UniformOutput',false));out={};for k=reshape(order,1,[]),v=refs{k};v=struct('path',v.path,'bytes',v.bytes,'sha256',v.sha256);if ~isempty(out)&&strcmp(out{end}.path,v.path),assert(isequal(out{end},v));else,out{end+1}=v;end,end,end\n",
+  "Ruby_byte_packer": {
+    "path": "/private/tmp/build_d04_exact_byte_bank.rb",
+    "bytes": 10946,
+    "sha256": "0cbb4e133bc9894b122439bb8421fef987b25628fb9c1db2e7d51e89e5ae539f"
+  },
+  "Ruby_byte_packer_UTF8": "# Byte-only finite snapshot/USTAR/XZ packer. Does not load scientific payloads.\nrequire 'json'\nrequire 'digest'\nrequire 'rubygems/package'\nrequire 'fileutils'\nrequire 'open3'\nrequire 'time'\n\ndef sha_file(path)\n  Digest::SHA256.file(path).hexdigest\nend\n\ndef identity(path)\n  raise 'source must be an ordinary nonsymlink file' unless File.file?(path) && !File.symlink?(path) && File.realpath(path) == path\n  s = File.stat(path)\n  { 'path' => path, 'bytes' => s.size, 'sha256' => sha_file(path), 'device' => s.dev, 'inode' => s.ino, 'mtime' => s.mtime.to_f }\nend\n\ndef exact_ref(ref)\n  actual = identity(ref.fetch('path'))\n  raise 'source size/SHA changed' unless actual['bytes'] == ref.fetch('bytes') && actual['sha256'] == ref.fetch('sha256')\n  actual\nend\n\ndef valid_member(name)\n  raise 'use one flat portable member name' unless name.is_a?(String) && name.match?(/\\A[A-Za-z0-9_. -]{1,100}\\z/) && !['.', '..'].include?(name) && !name.end_with?('.', ' ')\n  raise 'reserved Windows member name' if name.match?(/\\A(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\\.|\\z)/i)\nend\n\ndef write_new(path, bytes)\n  File.open(path, File::WRONLY | File::CREAT | File::EXCL, 0o644) { |f| f.write(bytes) }\nend\n\nif ARGV.length != 2\n  warn 'Usage: ruby build_d04_exact_byte_bank.rb DECLARATION.json OUTPUT_DIRECTORY'\n  warn 'Declaration: id, snapshot_root, original_relative_root, entries[{member, source:{path,bytes,sha256}, original_path, role}].'\n  warn 'Fresh external output/snapshot directories; no source movement. One part <=48MiB; caller performs unchanged Native audit afterward.'\n  exit(ARGV.empty? ? 0 : 2)\nend\n\ndeclaration_path = File.realpath(ARGV[0])\ndeclaration_ref = identity(declaration_path)\ndeclaration = JSON.parse(File.binread(declaration_path))\nentries = declaration.fetch('entries')\nraise 'finite source count required' unless entries.is_a?(Array) && entries.length.between?(1, 4095)\noutput = File.expand_path(ARGV[1]); snapshot = File.expand_path(declaration.fetch('snapshot_root'))\n[output, snapshot].each do |path|\n  raise 'fresh canonical external directory required' unless path.start_with?('/private/tmp/') && !File.exist?(path) && !File.symlink?(path) && File.directory?(File.dirname(path)) && File.realpath(File.dirname(path)) == File.dirname(path)\nend\nraise 'output and snapshot roots must differ' if output == snapshot\nlogical_root = declaration.fetch('original_relative_root')\nraise 'explicit v3 logical namespace required' unless logical_root == 'SLIP_Quadruped_v3' || logical_root.start_with?('SLIP_Quadruped_v3/')\nraise 'bad logical namespace' if logical_root.end_with?('/') || logical_root.include?('\\\\') || logical_root.split('/').any? { |s| s.empty? || ['.', '..'].include?(s) }\nseen = {}; guards = []; source_map_rows = []\nentries.each do |row|\n  member = row.fetch('member'); valid_member(member)\n  raise 'duplicate/case-colliding member' if seen[member.downcase]\n  seen[member.downcase] = true\n  raise 'source-map.json reserved for the complete original-locator map' if member.downcase == 'source-map.json'\n  ref = exact_ref(row.fetch('source')); guards << ref\n  original = row.fetch('original_path', ref['path'])\n  raise 'original locator must be explicit absolute text' unless original.is_a?(String) && original.start_with?('/')\n  source_map_rows << { 'member' => member, 'original_literal_path' => original, 'copied_from_source' => ref, 'role' => row.fetch('role') }\nend\nDir.mkdir(output); Dir.mkdir(snapshot)\nentries.zip(guards).each do |row, ref|\n  dest = File.join(snapshot, row.fetch('member'))\n  File.open(ref['path'], 'rb') do |input|\n    File.open(dest, File::WRONLY | File::CREAT | File::EXCL, 0o644) { |out| IO.copy_stream(input, out) }\n  end\n  copy = identity(dest)\n  raise 'snapshot byte copy mismatch' unless copy['bytes'] == ref['bytes'] && copy['sha256'] == ref['sha256']\n  exact_ref(ref)\nend\nsource_map = {\n  'schema' => 'finite-original-locator-to-exact-byte-snapshot-v1', 'id' => declaration.fetch('id'),\n  'declaration_source' => declaration_ref, 'entries' => source_map_rows,\n  'original_sources_modified' => false, 'scientific_payloads_decoded' => false,\n  'historical_embedded_paths_rewritten' => false, 'snapshot_aliases_are_not_original_runtime_paths' => true,\n  'automatic_original_path_rerun_or_saved_runtime_restoration_claimed' => false\n}\nmap_bytes = JSON.pretty_generate(source_map) + \"\\n\"\nwrite_new(File.join(snapshot, 'source-map.json'), map_bytes)\nwrite_new(File.join(output, 'source-map.json'), map_bytes)\nfiles = (entries.map { |row| row.fetch('member') } + ['source-map.json']).sort.map do |member|\n  p = File.join(snapshot, member); ref = identity(p)\n  { 'relative_path' => member, 'bytes' => ref['bytes'], 'sha256' => ref['sha256'] }\nend\nraw_tar = File.join(output, 'archive.tar')\nFile.open(raw_tar, File::WRONLY | File::CREAT | File::EXCL, 0o644) do |stream|\n  Gem::Package::TarWriter.new(stream) do |tar|\n    files.each do |row|\n      tar.add_file_simple(row['relative_path'], 0o644, row['bytes']) do |entry|\n        File.open(File.join(snapshot, row['relative_path']), 'rb') { |input| IO.copy_stream(input, entry) }\n      end\n    end\n  end\nend\npart = File.join(output, 'archive.xz.candidate'); stderr_file = File.join(output, 'xz.stderr')\nxz_candidate = ENV.fetch('PATH').split(File::PATH_SEPARATOR).map { |d| File.join(d, 'xz') }.find { |p| File.file?(p) && File.executable?(p) }; raise 'XZ executable missing' unless xz_candidate\nxz = File.realpath(xz_candidate); xz_ref = identity(xz)\nFile.open(part, File::WRONLY | File::CREAT | File::EXCL, 0o644) do |out|\n  File.open(stderr_file, File::WRONLY | File::CREAT | File::EXCL, 0o644) do |err|\n    pid = Process.spawn(xz, '-6', '--check=crc64', '--stdout', '--', raw_tar, out: out, err: err)\n    _, status = Process.wait2(pid); raise \"xz failed #{status.exitstatus}\" unless status.success?\n  end\nend\nraise 'nonempty xz diagnostic preserved' unless File.zero?(stderr_file)\nmaximum_part = declaration.fetch('maximum_part_bytes', 48 * 1024**2)\nmaximum_compressed = declaration.fetch('maximum_compressed_bytes', 125 * 1024**2)\nmaximum_total = declaration.fetch('declared_total_bank_and_native_metadata_cap_bytes', 130 * 1024**2)\nraise 'invalid finite part/total allocation' unless maximum_part.is_a?(Integer) && maximum_part.between?(1, 48 * 1024**2) && maximum_compressed.is_a?(Integer) && maximum_compressed.between?(1, 125 * 1024**2) && maximum_total.is_a?(Integer) && maximum_total.between?(1, 130 * 1024**2)\nraise 'whole compressed candidate exceeds declared total cap; preserve it' unless File.size(part) <= maximum_compressed\n# Independent byte validation through XZ decompression and Ruby TarReader.\nrecovered = File.join(output, 'independent-readback.tar')\nFile.open(recovered, File::WRONLY | File::CREAT | File::EXCL, 0o644) do |out|\n  pid = Process.spawn(xz, '--decompress', '--stdout', '--', part, out: out)\n  _, status = Process.wait2(pid); raise 'XZ independent decode failed' unless status.success?\nend\nraise 'decoded whole TAR differs' unless File.size(recovered) == File.size(raw_tar) && sha_file(recovered) == sha_file(raw_tar)\nexpected = files.to_h { |row| [row['relative_path'], row] }; observed = []\nFile.open(recovered, 'rb') do |input|\n  Gem::Package::TarReader.new(input) do |tar|\n    tar.each do |entry|\n      name = entry.full_name\n      raise 'unexpected nonregular or unknown TAR entry' unless entry.file? && entry.header.typeflag == '0' && expected.key?(name)\n      row = expected.fetch(name); bytes = entry.header.size.zero? ? ''.b : entry.read\n      raise 'entry size/SHA differs' unless bytes.is_a?(String) && entry.header.size == row['bytes'] && bytes.bytesize == row['bytes'] && Digest::SHA256.hexdigest(bytes) == row['sha256']\n      observed << name\n    end\n  end\nend\nraise 'TAR membership/order differs' unless observed == files.map { |row| row['relative_path'] }\nguards.each { |ref| raise 'original source changed while packing' unless identity(ref['path']) == ref }\nraise 'declaration changed' unless identity(declaration_path) == declaration_ref\ncompressed = identity(part); tar_ref = identity(raw_tar)\npart_refs = []\nFile.open(part, 'rb') do |input|\n  index = 1\n  until input.eof?\n    path = File.join(output, format('p%02d.bin', index))\n    File.open(path, File::WRONLY | File::CREAT | File::EXCL, 0o644) do |out|\n      remaining = maximum_part\n      while remaining > 0 && (chunk = input.read([1024**2, remaining].min))\n        out.write(chunk); remaining -= chunk.bytesize\n      end\n    end\n    part_refs << identity(path); index += 1\n  end\nend\nraise 'part sum/count mismatch' unless part_refs.length.between?(1,128) && part_refs.sum { |r| r['bytes'] } == compressed['bytes']\njoined_digest = Digest::SHA256.new\npart_refs.each do |ref|\n  File.open(ref['path'], 'rb') do |input|\n    while (chunk = input.read(1024**2))\n      joined_digest.update(chunk)\n    end\n  end\nend\nraise 'split concatenation SHA differs' unless joined_digest.hexdigest == compressed['sha256']\nmanifest = {\n  'schema' => 'retained-file-tree-byte-archive-v1', 'id' => declaration.fetch('id'),\n  'original_source_root' => snapshot, 'original_relative_root' => logical_root,\n  'archive' => { 'codec' => 'xz', 'parts' => part_refs.map { |ref| { 'file' => File.basename(ref['path']), 'bytes' => ref['bytes'], 'sha256' => ref['sha256'] } },\n    'compressed_bytes' => compressed['bytes'], 'compressed_sha256' => compressed['sha256'],\n    'tar_bytes' => tar_ref['bytes'], 'tar_sha256' => tar_ref['sha256'], 'decoder_memory_MiB' => 96 },\n  'files' => files, 'source_map_file' => 'source-map.json', 'source_map_sha256' => Digest::SHA256.hexdigest(map_bytes),\n  'scope' => 'Exact byte snapshots only. Source map preserves original physical/logical locators. Native audit compares these source snapshots; original copies also have full fresh SHA guards. No scientific payload decode or qualification.'\n}\nwrite_new(File.join(output, 'manifest.json'), JSON.pretty_generate(manifest) + \"\\n\")\nreceipt = { 'schema' => 'Ruby-USTAR-XZ-split-exact-byte-snapshot-build-v2', 'utc' => Time.now.utc.iso8601,\n  'source_count' => guards.length, 'snapshot_member_count' => files.length, 'original_named_bytes' => guards.sum { |r| r['bytes'] },\n  'compressed_whole_candidate' => compressed, 'parts' => part_refs, 'maximum_part_bytes' => maximum_part, 'maximum_compressed_bytes' => maximum_compressed, 'maximum_total_bank_and_native_metadata_bytes' => maximum_total, 'actual_total_accounting_still_required' => true, 'manifest' => identity(File.join(output, 'manifest.json')),\n  'source_map' => identity(File.join(output, 'source-map.json')), 'ruby_TarReader_independent_exact_SHA_passed' => true,\n  'all_original_source_guards_unchanged' => true, 'scientific_payloads_decoded' => 0, 'Native_restore_audit_still_required' => true,\n  'xz_executable' => xz_ref, 'git_modified' => false, 'builder_source' => identity(File.realpath(__FILE__)) }\nwrite_new(File.join(output, 'build-receipt.json'), JSON.pretty_generate(receipt) + \"\\n\")\nputs JSON.generate(receipt)\n",
+  "maximum_compressed_bytes": 131072000,
+  "maximum_part_bytes": 50331648,
+  "maximum_total_bank_and_native_metadata_bytes": 136314880
+}

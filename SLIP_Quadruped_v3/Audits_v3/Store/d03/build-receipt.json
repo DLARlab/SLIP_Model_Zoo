@@ -1,0 +1,52 @@
+{
+  "schema": "Ruby-USTAR-XZ-exact-byte-snapshot-build-v1",
+  "utc": "2026-11-10T15:10:28Z",
+  "source_count": 71,
+  "snapshot_member_count": 72,
+  "original_named_bytes": 11729494,
+  "compressed_part": {
+    "path": "/private/tmp/slip-d03-core-bank001/p01.bin",
+    "bytes": 3538532,
+    "sha256": "d7c73d9800879acc92adb906f7e9de36f33a93a6e32d85a3c89a4b9cd9537e8a",
+    "device": 16777229,
+    "inode": 33663867,
+    "mtime": 1794323428.2800336
+  },
+  "manifest": {
+    "path": "/private/tmp/slip-d03-core-bank001/manifest.json",
+    "bytes": 13657,
+    "sha256": "bde494cd2255346900b59587c357f7236b4a817380763b8a21f9fec4c1bac1f6",
+    "device": 16777229,
+    "inode": 33663871,
+    "mtime": 1794323428.439673
+  },
+  "source_map": {
+    "path": "/private/tmp/slip-d03-core-bank001/source-map.json",
+    "bytes": 56040,
+    "sha256": "189bf6171770d34a4465f34179bff4eedcff3732d9f7ee5eb216c37cb05103d9",
+    "device": 16777229,
+    "inode": 33663865,
+    "mtime": 1794323427.3134456
+  },
+  "ruby_TarReader_independent_exact_SHA_passed": true,
+  "all_original_source_guards_unchanged": true,
+  "scientific_payloads_decoded": 0,
+  "Native_restore_audit_still_required": true,
+  "xz_executable": {
+    "path": "/opt/anaconda3/bin/xz",
+    "bytes": 130304,
+    "sha256": "09a7be0cbf3f1af31115b70c7db73007eb9d12ae10939181b991b3756ed1eb38",
+    "device": 16777229,
+    "inode": 786323,
+    "mtime": 1714510992.2268324
+  },
+  "git_modified": false,
+  "builder_source": {
+    "path": "/private/tmp/build_d03_exact_byte_bank.rb",
+    "bytes": 9315,
+    "sha256": "5e128b4d3f97d15e46c309f4de719d936345e1575d3edb33bdb076e990341367",
+    "device": 16777229,
+    "inode": 33663130,
+    "mtime": 1794323083.135309
+  }
+}
