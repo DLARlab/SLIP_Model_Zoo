@@ -1,0 +1,51 @@
+{
+  "schema": "v2-baseline-to-v3-correspondence-30h-round-v1",
+  "authorized_request": "Compare and migrate saved v2 BG/BE states and event timings to correct v3 solutions; retain prior storage/file-creation limits; 30 hours for this round.",
+  "start_utc": "2026-11-11T05:03:50Z",
+  "deadline_utc": "2026-11-12T11:03:50Z",
+  "maximum_wall_seconds": 108000,
+  "timezone": "America/New_York",
+  "maximum_heavy_MATLAB_workers": 4,
+  "protected_v2_read_only": true,
+  "scope_write_root": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3",
+  "runtime_root": "/private/tmp/slip-v2match-20261111",
+  "repository_bytes_limit_including_git": 2200000000,
+  "new_Git_visible_file_target_maximum": 300,
+  "initial_new_Git_visible_count": 0,
+  "initial_HEAD": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+  "principal_native_parameter": [
+    10,
+    10,
+    20,
+    20,
+    1,
+    1,
+    0,
+    0,
+    2,
+    0.5
+  ],
+  "legacy_sources": [
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped/P1_Breaking_Symmetries_Leads_to_Diverse_Qudrupedal_Gaits/1_Roadmap/BD1_20_2_BG.mat",
+      "bytes": 62440,
+      "sha256": "ccff690f6a6b468ee623259f68dfe71dc077dcf552e35869324bc39c132b2be0"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped/P1_Breaking_Symmetries_Leads_to_Diverse_Qudrupedal_Gaits/1_Roadmap/BD1_20_2_BE.mat",
+      "bytes": 58002,
+      "sha256": "3ab8e1f47ea788a95faa541bed9bf02ad53b5e4107f5601a19f96f5464b87d0c"
+    }
+  ],
+  "comparison_contract": [
+    "Exact state/parameter/event/mode index mappings and round trips",
+    "Prescribed v2 baseline versus native-v3 prescribed diagnostic using identical initial state and schedule",
+    "Native autonomous first-event chronology versus v2 baseline; preserve first divergence and domain/reset evidence",
+    "Resolve phase and primitive-flight count before identity/range comparison",
+    "Correct and independently admit migrated predictors through the existing v3 PSS nine gates and both canonical fine profiles",
+    "Preserve source-time failures, no silent event suppression/domain relaxation or step/time/seed reset",
+    "Keep saved v2 family identity, native pointwise gait label, phase, component ancestry and coverage separately"
+  ],
+  "scientific_target_completed": false,
+  "new_round_restarts_old_expired_grant": false
+}

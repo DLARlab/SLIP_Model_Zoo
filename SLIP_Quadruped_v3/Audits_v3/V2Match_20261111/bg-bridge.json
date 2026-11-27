@@ -1,0 +1,47 @@
+{
+  "schema": "BG1-BE62-initial-BL-bridge-direct-P1-publication-v1",
+  "passed": true,
+  "native_file": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_Bridge_10_20_2.mat",
+    "bytes": 45428,
+    "sha256": "ead34fa910069c810ab6e8059ec3dd9030171e942690dde2fad059281ecfeeb7"
+  },
+  "core_file": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg-bridge.mat",
+    "bytes": 1.154367E+6,
+    "sha256": "578e5b804edc462f8e77a60ef067982fb36f5b9f86e509bdeb74195a8eedc42c"
+  },
+  "adjacency_file": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg-bridge-adj.mat",
+    "bytes": 7751,
+    "sha256": "2e8df05ca9477a3d381ac9e41d0d248983f14f1760f3277904f6b5d7c68683fc"
+  },
+  "publication_receipt": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg-bridge-pub.mat",
+    "bytes": 5182,
+    "sha256": "54da3d2cedbc4273ab5bdb8a635b06298a892094c0ed246fb49bd72f4516afcb"
+  },
+  "points": 5,
+  "caller_corrector_links": 4,
+  "scientific_streams": 1,
+  "execution_owners": 2,
+  "finite_correspondence_receipts": 3,
+  "exact_source_content_correspondences": 1,
+  "last_1e10_sample_distinct": true,
+  "all_nine_M6_four_fines": true,
+  "catalog": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+    "bytes": 41244,
+    "sha256": "b0762c9fe5d0dbea731e4911230e58ea1692c56ec55e034790dd0649ed25853d"
+  },
+  "README": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/README.md",
+    "bytes": 22073,
+    "sha256": "b0c949b0acbdc0a140168ef3c49fafb1da665ad54e2f73d99a616a641e088e2c"
+  },
+  "new_maps": 0,
+  "new_ODE": 0,
+  "new_Root": 0,
+  "new_classification": 0,
+  "new_admission": false
+}

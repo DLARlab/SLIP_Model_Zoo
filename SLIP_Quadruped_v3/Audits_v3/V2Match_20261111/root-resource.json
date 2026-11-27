@@ -1,0 +1,92 @@
+{
+  "schema": "direct-root-resource-cause-live-epoch-closure-v1",
+  "utc": "2026-11-11T06:07:24.080402+00:00",
+  "scope": "Algebraic callbacks through actual live RootSolver. No PoincareMap, physical ODE, orbit or new admission.",
+  "root_before": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/RootSolver_v3.m",
+    "sha256": "0c3134de50621471e5f0a65fe22dae47042e71550bec4e793ab935b53f96d7ab"
+  },
+  "root_after": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/RootSolver_v3.m",
+    "bytes": 93673,
+    "sha256": "ca7d3595d72f762c314881cc1a3dfc3b1bddf68870c1139ebc9c0a7d20870731"
+  },
+  "reviewed_candidate": {
+    "path": "/private/tmp/slip-root-resource-fix-20261111/RootSolver_v3.m",
+    "bytes": 93673,
+    "sha256": "ca7d3595d72f762c314881cc1a3dfc3b1bddf68870c1139ebc9c0a7d20870731"
+  },
+  "live_byte_equal_to_independently_reviewed_candidate": true,
+  "existing_regression_before": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/RootProgressRegression_v3.m",
+    "sha256": "42e0a9ee7101b16d56f7be9a81e05f205b9fcde9dad255e89dce714905e10844"
+  },
+  "existing_regression_after": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/RootProgressRegression_v3.m",
+    "bytes": 4594,
+    "sha256": "805c9f55a607a852117b44498cb676197fac1b699541d626bed5ac7b0de237a3"
+  },
+  "source_epoch_window": "Root parent reported every active Root physical call ended before this live change; next PSS held until this closure.",
+  "observed_live_process_session_id": 99311,
+  "observed_live_exit_code": 0,
+  "observer": "child agent direct tools.write_stdin final result",
+  "public_original_reproducer": {
+    "source_driver": {
+      "path": "/private/tmp/slip_root_resource_cause_probe.m",
+      "bytes": 1505,
+      "sha256": "77c8de15366b6b4b0c6c1527b5b978d7c65a41e2b15da413ba4f7942b7ee7fca"
+    },
+    "executed_copy": {
+      "path": "/private/tmp/sg34/slip_root_resource_cause_probe_live.m",
+      "bytes": 1489,
+      "sha256": "274b80ff3d777786611ce00618145dccf750c8259dc85add828dca6a8d5e283b"
+    },
+    "copy_changes": "Only function name and output artifact path, preserving historical red MAT bytes. Residual and solve invocation are unchanged.",
+    "result": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/root-cause.mat",
+      "bytes": 16665,
+      "sha256": "5e29e63faaf4a49bf12ce7e11f9e8c1b93568dbca1801ff915bd44be98f9abb3"
+    },
+    "expected_and_actual_identifier": "RootSolver_v3:WallBudget",
+    "actual_callback_count": 2,
+    "historical_red_callback_count": 13,
+    "historical_red_primary_identifier": "RootSolver_v3:RootNewtonDomainSafeguard"
+  },
+  "focused": {
+    "result": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/root-resource.mat",
+      "bytes": 224106,
+      "sha256": "b4857fde814bb2149faf3b924f871738ccf540ad9d4a9e2aa94c51d434149395"
+    },
+    "original_driver": {
+      "path": "/private/tmp/slip_root_resource_regression.m",
+      "bytes": 2601,
+      "sha256": "4458e481df6730ab14fb11b6439f53fa62dba8a50bc729fecb449d12374f5acb"
+    },
+    "executed_copy": {
+      "path": "/private/tmp/sg34/slip_root_resource_regression_live.m",
+      "bytes": 2572,
+      "sha256": "f8e31863378c519b8a5f790307976a12c57ab606cbcf1f019ff027e4b296df62"
+    },
+    "copy_changes": "Only function name and output artifact path; called with empty candidate path so live Root is used.",
+    "resource_identifiers": [
+      "RootSolver_v3:WallBudget",
+      "RootSolver_v3:MapEvaluationBudget",
+      "NumericalRunContext_v3:Deadline"
+    ],
+    "original_identifier_and_budget_status_preserved": true,
+    "last_accepted_coordinates": 2,
+    "original_seed_coordinates": 1,
+    "accepted_steps_before_resource_refusal": 1,
+    "terminal_resource_trial_count": 1,
+    "secondary_FullClosure_preserved": true,
+    "physical_domain_trial_fractions_unchanged": 12,
+    "existing_RootProgressRegression_invocations": 1,
+    "integrated_existing_regression_resource_cases": 3
+  },
+  "mathematical_scope": "Newton equations, first-valid trial acceptance, physical-domain safeguard fractions and acceptance thresholds unchanged. Resource refusal cannot be repaired by a smaller Newton fraction; primary/final resource status precedes secondary full-closure failure. Historical reports remain literal.",
+  "successful_console_utf8": "\n\tStudent License -- for use by students to meet course requirements\n\tand perform academic research at degree granting institutions only.\n\nRESOURCE_CAUSE expected=RootSolver_v3:WallBudget actual=RootSolver_v3:WallBudget calls=2\nRootProgressRegression_v3: PASS (seed 1, accepted 1.5, finite base 1.41666667)\nROOT_RESOURCE_REFUSAL_GREEN resources=3 physicalFractions=12 progressPassed=1 source=/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/RootSolver_v3.m\nLIVE_ROOT_RESOURCE_ALL_GREEN originalCausePreserved1 resources3 acceptedProgress1 physicalFractions12 existingRootProgressOnce1 newPhysics0\n",
+  "executed_driver_UTF8": "addpath('/private/tmp/sg34');original=slip_root_resource_cause_probe_live();focused=slip_root_resource_regression_live('');assert(contains(focused.source,'SLIP_Model_Zoo/SLIP_Quadruped_v3/'));assert(focused.progress.resourceRefusalControls.passed);fprintf('LIVE_ROOT_RESOURCE_ALL_GREEN originalCausePreserved1 resources3 acceptedProgress1 physicalFractions12 existingRootProgressOnce1 newPhysics0\\n');",
+  "probe_driver_UTF8": "function result=slip_root_resource_cause_probe_live()\nv='/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3';addpath(v);V3AddPaths_v3(v);\nglobal SLIP_RESOURCE_CAUSE_CALLS;SLIP_RESOURCE_CAUSE_CALLS=0;\nsolver=RootSolver_v3('Algorithm','root-newton','ReuseJacobian',true,'InitialJacobian',1, ...\n 'MaxIterations',2,'MaxWallSeconds',10,'FunctionTolerance',1e-12,'ResidualAcceptanceTolerance',1e-12);\n[u,result]=solver.solve(@resource,0,[],[]);\nresult.probe_calls=SLIP_RESOURCE_CAUSE_CALLS;result.probe_returned_coordinates=u;\nresult.probe_expected_identifier='RootSolver_v3:WallBudget';\nresult.probe_scope='Algebraic reproducer of the actual BE trial resource-refusal pattern. No physical map or admission.';\nresult.source=struct('path',which('RootSolver_v3'),'sha256',RoundSHA256_v3(which('RootSolver_v3')));\nsave('/private/tmp/sg34/live-original-probe.mat','result','-v7');\nfprintf('RESOURCE_CAUSE expected=%s actual=%s calls=%d\\n',result.probe_expected_identifier,result.primaryErrorIdentifier,result.probe_calls);\nassert(strcmp(result.primaryErrorIdentifier,result.probe_expected_identifier),'ResourceCause:Masked','A resource refusal was relabeled as a physical/domain safeguard failure.');\nend\nfunction [f,info]=resource(u,varargin)\nglobal SLIP_RESOURCE_CAUSE_CALLS;SLIP_RESOURCE_CAUSE_CALLS=SLIP_RESOURCE_CAUSE_CALLS+1;\nif u~=0,error('RootSolver_v3:WallBudget','Correction wall budget exhausted before another map evaluation.');end\nf=-1;info=struct('valid',true);\nend\n",
+  "focused_driver_UTF8": "function result=slip_root_resource_regression_live(candidate)\nv='/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3';addpath(v);V3AddPaths_v3(v);addpath(fullfile(v,'Tests_v3'));\nif nargin>0&&~isempty(candidate),addpath(candidate,'-begin');end\nresult=struct('schema','direct-root-resource-refusal-regression-v1','source',which('RootSolver_v3'),'cases',{{}});\nresult.source_sha256=RoundSHA256_v3(result.source);\nfor id={'RootSolver_v3:WallBudget','RootSolver_v3:MapEvaluationBudget','NumericalRunContext_v3:Deadline'}\n solver=RootSolver_v3('Algorithm','root-newton','ReuseJacobian',true,'InitialJacobian',1, ...\n  'UseBroyden',true,'MaxIterations',3,'MaxWallSeconds',10,'FunctionTolerance',1e-12,'ResidualAcceptanceTolerance',1e-12);\n [x,r]=solver.solve(@(u)resource(u,id{1}),1,[],[]);\n assert(~r.converged&&strcmp(r.primaryErrorIdentifier,id{1})&&strcmp(r.status,'budget_refusal'));\n assert(x==2&&r.originalSeedFallback==1&&r.lastAcceptedIterate.coordinates==2&&r.acceptedNewtonIterations==1);\n assert(numel(r.output.iterationDiagnostics)==2&&numel(r.output.iterationDiagnostics{end}.trials)==1);\n assert(strcmp(r.finalizationErrorIdentifier,'RootSolver_v3:FullClosure'));\n result.cases{end+1}=struct('refusal_identifier',id{1},'returned_coordinates',x,'primary_identifier',r.primaryErrorIdentifier, ...\n  'status',r.status,'last_accepted_coordinates',r.lastAcceptedIterate.coordinates,'accepted_steps',r.acceptedNewtonIterations, ...\n  'last_trial_count',numel(r.output.iterationDiagnostics{end}.trials),'full_result',r);\nend\nsolver=RootSolver_v3('Algorithm','root-newton','ReuseJacobian',true,'InitialJacobian',1,'MaxIterations',2);\n[~,physical]=solver.solve(@domain,0,[],[]);\nassert(strcmp(physical.primaryErrorIdentifier,'RootSolver_v3:RootNewtonDomainSafeguard')&&numel(physical.output.iterationDiagnostics{end}.trials)==12);\nresult.physical_domain_control=physical;result.progress=RootProgressRegression_v3();\nresult.passed=true;save('/private/tmp/sg34/live-focused.mat','result','-v7');\nfprintf('ROOT_RESOURCE_REFUSAL_GREEN resources=%d physicalFractions=%d progressPassed=1 source=%s\\n',numel(result.cases),numel(physical.output.iterationDiagnostics{end}.trials),result.source);\nend\nfunction [f,info]=resource(u,id)\nif u==1,f=-1;elseif u==2,f=2;else,error(id,'Injected resource refusal before another physical map.');end\ninfo=struct('valid',true,'full_physical_closure_norm',abs(f));\nend\nfunction [f,info]=domain(u)\nif u~=0,error('ContinuousDynamics_v3:TensileStance','Injected physical domain rejection.');end\nf=-1;info=struct('valid',true);\nend\n"
+}

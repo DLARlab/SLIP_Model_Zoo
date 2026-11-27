@@ -244,11 +244,11 @@ end
 function fixturePath = resolveFixture(v3Root, fixtureFile)
     fixtureFile = char(fixtureFile);
     if isfile(V3Path_v3(fixtureFile))
-        fixturePath = fixtureFile;
+        fixturePath = V3Path_v3(fixtureFile);
         return
     end
-    fixturePath = fullfile(v3Root, 'P1_Single_Flight_Phase_Continua', fixtureFile);
-    if ~isfile(V3Path_v3(fixturePath))
+    fixturePath = V3Path_v3(fullfile(v3Root, 'P1_Single_Flight_Phase_Continua', fixtureFile));
+    if ~isfile(fixturePath)
         error('QuadrupedalExample_v3:FixtureMissing', ...
             'Cannot find solution dataset "%s". Supply its full path for a legacy file.', fixtureFile);
     end

@@ -1,0 +1,71 @@
+{
+  "schema": "PK73-negative-A3-plus-independent-public-PAL-graph-index-v2",
+  "passed": true,
+  "native_file": {
+    "file": "../../P1_Single_Flight_Phase_Continua/C1_BE1_PK73_10_20_2.mat",
+    "bytes": 115563,
+    "sha256": "2eae15be935659358771ce91bcd811966bf65c1876eb4110aeb5bd482cb6d695"
+  },
+  "core_file": {
+    "file": "pk73.mat",
+    "bytes": 9.930403E+6,
+    "sha256": "1ee902e46724626e745b6fccb91a9ab6e76f66d5264524735e04b52e06a05a58"
+  },
+  "adjacency_receipt": {
+    "file": "pk73-adj.mat",
+    "bytes": 515833,
+    "sha256": "a8469fcdcc0bb5b0398ff04ef9dc557ef56a82f958edcb4b29956deade54d66e"
+  },
+  "publication_receipt": {
+    "file": "pk73-pub.mat",
+    "bytes": 1957,
+    "sha256": "2e781a7d3c77b75e11360d85f270a6cec4aab6836d1d80c03f85ca6592b6b5ec"
+  },
+  "records": 22,
+  "owners": 6,
+  "raw_graph_pieces": 7,
+  "ordinary_edges": 15,
+  "qualified_aliases": 2,
+  "new_nonedge_indices": [
+    11,
+    12,
+    13
+  ],
+  "all_actual_pointwise_primary_nine_M6_fine2": true,
+  "new_point_canonical_labels": [
+    "BE1",
+    "BE1",
+    "BG1"
+  ],
+  "catalog": {
+    "file": "../../P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+    "bytes": 43578,
+    "sha256": "48fba4a53ba9cf8a6d0497a4f2d4b22c06c7ce5858d1e38fa016831bf83b1171"
+  },
+  "README": {
+    "file": "../../P1_Single_Flight_Phase_Continua/README.md",
+    "bytes": 22487,
+    "sha256": "106d8e2355dd122452f5b8ac95f344b795985154f97091a273b05ffba8ed6c70"
+  },
+  "current_hashes_clone_relative": true,
+  "raw_absolute_locators_available_in_clone": false,
+  "source_controls_and_same_E_PK_matches_in_core_only": true,
+  "historical_observations_preserved_exactly": true,
+  "saved_contacts13_current_native_binding": true,
+  "new_maps": 0,
+  "new_ODE": 0,
+  "new_Root_solve": 0,
+  "new_admission": false,
+  "scope": "Exact staged storage images only, no observed registry write. Old thirteen fields/gates/proof retained historically and nine new source-qualified PAL occurrences/eight earned edges retained once. Actual publication remains a separately observed operation.",
+  "new_PAL_adjacency": {
+    "file": "pk73-pal-adj.mat",
+    "bytes": 25980,
+    "sha256": "2bb42a2afc2a943078054d1f25bf61d6876d0ceb5ce694e47e757d6ea07fd089"
+  },
+  "new_PAL_initializer_nonedge": 14,
+  "new_PAL_points": 9,
+  "new_PAL_edges": 8,
+  "old_A3_new_nonedge_indices_and_labels_are_historical": true,
+  "partial": true,
+  "occurrences_not_unique_physical_cycles": true
+}

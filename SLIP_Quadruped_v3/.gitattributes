@@ -1,3 +1,7 @@
+# Scientific source and audit SHA-256 values bind literal bytes on every OS.
+* -text
+*.mat -text -diff -merge
+
 # Immutable historical archive parts must retain their exact bytes on every OS.
 Research_v3/C1/Audits/V3_Historical_Essential_Audit_Facts_20261105.mat.parts/*.bin -text -diff -merge
 Research_v3/C1/Audits/V3_Historical_Essential_Audit_Facts_20261105.mat.parts/manifest.json text eol=lf

@@ -91,6 +91,7 @@ classdef OpposedSpreadFamilyResidual_v3 < handle
             r=[next(schema.Leg.AngleIndices(1))+w(1);next(schema.Leg.RateIndices(1))+w(2);constraint];
             info=oneInfo;info.one_return_info=oneInfo;info.physical_residual=r;info.scaled_residual=r;
             info.constraint_residual=constraint;info.augmented_energy=w(3);
+            info.energy_is_free=true;info.energy_parameter_index=[];
             info.restricted_coordinates=w(:);info.invariant_leak=leak;info.contact_cohort_spans=spans;
             info.full_twisted_closure_residual=delta(2:end);info.full_twisted_closure_norm=norm(delta(2:end),inf);
             info.physical_two_return_evaluated=false;info.two_return_info=struct();info.two_return_failure=struct();

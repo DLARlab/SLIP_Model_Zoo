@@ -1,7 +1,7 @@
 function output = V3Path_v3(input)
 %V3PATH_V3 Resolve recorded v3 locations without rewriting scientific records.
 % Paths outside this checkout and unrecognized MATLAB path names are unchanged.
-% The immutable location map also routes new output at a historical location
+% The location map also routes new output at a historical location
 % into its current directory. Numeric file/graphics handles pass through.
     output = input;
     if iscell(input)
@@ -14,15 +14,17 @@ function output = V3Path_v3(input)
         return;
     end
     root = fileparts(mfilename('fullpath'));
-    persistent storedRoot locations
-    if isempty(locations) || ~strcmp(storedRoot, root)
-        mapFile = fullfile(root, 'Audits_v3', 'Folder_Organization', 'locations.json');
-        if ~isfile(mapFile), return; end
-        locations = jsondecode(fileread(mapFile)); storedRoot = root;
+    persistent storedRoot locations storedStamp
+    mapFile = fullfile(root, 'Audits_v3', 'Folder_Organization', 'locations.json');
+    info = dir(mapFile);
+    if isempty(info) || info.isdir, return; end
+    stamp = [info.datenum, info.bytes];
+    if isempty(locations) || ~strcmp(storedRoot, root) || ~isequal(storedStamp, stamp)
+        locations = jsondecode(fileread(mapFile)); storedRoot = root; storedStamp = stamp;
     end
-    supplied = strrep(char(input), '\', '/');
-    prefix = [strrep(root, '\', '/'), '/'];
-    absolute = startsWith(supplied, '/');
+    supplied = strrep(char(input), char(92), '/');
+    prefix = [strrep(root, char(92), '/'), '/'];
+    absolute = java.io.File(char(input)).isAbsolute();
     if absolute
         if ~startsWith(supplied, prefix), return; end
         relative = supplied(numel(prefix)+1:end);
@@ -38,7 +40,14 @@ function output = V3Path_v3(input)
         else, record = locations.files(k); end
         if strcmp(relative, record.old_path) || ...
                 (isfield(record, 'aliases') && any(strcmp(relative, record.aliases)))
-            target = record.new_path; found = true; break;
+            literal = fullfile(root, record.old_path);
+            if isfield(record, 'only_if_missing') && isequal(record.only_if_missing, true) && ...
+                    (isfile(literal) || isfolder(literal))
+                target = record.old_path;
+            else
+                target = record.new_path;
+            end
+            found = true; break;
         end
     end
     if ~found

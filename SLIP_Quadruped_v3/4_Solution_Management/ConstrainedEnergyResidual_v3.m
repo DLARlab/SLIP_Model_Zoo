@@ -64,6 +64,9 @@ classdef ConstrainedEnergyResidual_v3 < handle
             else,constraintValue=0;end
             info.physical_residual=r(:);info.constraint_residual=constraintValue;
             info.augmented_energy=E;info.residual_scale=obj.ResidualScale;
+            info.energy_is_free=obj.Augmented;
+            info.energy_parameter_index=[];
+            if ~obj.Augmented,info.energy_parameter_index=11;end
             r=r(:)./obj.ResidualScale;info.scaled_residual=r;
         end
         function orbit=createOrbit(obj,w,p,q,info)

@@ -1,0 +1,46 @@
+{
+  "schema": "apex-continuity-selected-partial-closeout-v1",
+  "observed_utc": "2026-11-15T10:01:05.082517+00:00",
+  "BE": {
+    "dataset": "C1_BE1_Literal9Continue_Partial_10_20_2.mat",
+    "Native_publication_complete": true,
+    "qualified_records": 14,
+    "ordinary_edges": 12,
+    "weak_components": 2
+  },
+  "BG": {
+    "dataset": "C1_BG1_Literal9Continue_Partial_10_20_2.mat",
+    "qualified_records": 14,
+    "ordinary_edges": 12,
+    "weak_components": 2,
+    "Native_closed_science_maps_completed": 267,
+    "Native_Image02_complete": true,
+    "Native_core_value_readbacks": 2,
+    "Native_EBS_readbacks": 2,
+    "installed_sources": [
+      {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_Literal9Continue_Partial_10_20_2.mat",
+        "bytes": 87317,
+        "sha256": "25e7f2ec08a5cb7cd206ac285c4a5bf344d9ac61f8a50a2b5f498f6a878f7a55",
+        "exact_byte_readbacks": 2
+      },
+      {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Native_20261114/bg_literal9_continue_core.mat",
+        "bytes": 779846,
+        "sha256": "576ef78386aaac93f32df0cabb54c8cf29bac38d08d1939b81520edbee6dce51",
+        "exact_byte_readbacks": 2
+      }
+    ],
+    "catalog_registration_performed": false,
+    "late_saved_visual_QA": "OPEN_NOT_EXECUTED",
+    "late_metadata_preflight": "OPEN_NOT_EXECUTED",
+    "Native_publication_candidate_C1_claimed": false
+  },
+  "graph_scope": "In each selected file record1 is isolated and records2..14 form the13point/12edge connected partial. No cross-wave ordinary edge or alias is inferred.",
+  "mathematics": "The published Apex_Section_Continuity_Audit_v3.md gives conditional local apex-chart continuity. Uniform neighborhood/earlier-hit exclusion, full branches, PK attachment and bifurcation classification remain OPEN.",
+  "storage_scope": "v3 only under2.2e9bytes; original new-file baseline limit300. Actual final Native census is observed separately after this closeout; no self-inclusive size claim is embedded.",
+  "final_archive_build_and_alias": "NOT_EXECUTED; reviewed finite roster remains private. Existing retained public audits are preserved.",
+  "new_science_after_cutoff": false,
+  "v2_modified": false,
+  "scope": "Exact Native-qualified partial data preservation. New BG files have two byte-identical readbacks, reusing actual Native source-value proofs; this is not a claim of completed late GUI/P1-publication audits."
+}

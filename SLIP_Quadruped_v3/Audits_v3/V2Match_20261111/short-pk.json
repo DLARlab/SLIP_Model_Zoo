@@ -1,0 +1,101 @@
+{
+  "schema": "retained-short-period-PK-control-and-full-operator-index-v1",
+  "retained_core": {
+    "path": "short-pk.mat",
+    "bytes": 4.427953E+6,
+    "sha256": "8a428e0d0eece7e22314d22063010410258a4cb323d735c42e688fb8396f50fd"
+  },
+  "source_runtime_core": {
+    "path": "/private/tmp/slip-v2match-20261111/fundamental-PK-selected01/core.mat",
+    "sha256": "08c015dc75c93f59345f116baf1d4b310eb0fae1d249b2c5c08499883ffce9eb"
+  },
+  "closed_energy_scan_source": {
+    "path": "/private/tmp/slip-v2match-20261111/fundamental-PK-energy01/checkpoint.mat",
+    "sha256": "70d42471a10aeb1e312b3beddad46c9a6a83563f335c5c3be8f0cd84748f3b67"
+  },
+  "closed_energy_scan_owner": {
+    "schema": "shared-native-deadline-map-journal-v1",
+    "identity": "v2match-fundamental-PK-energy-parent-scan01",
+    "start_utc": "11-Nov-2026 10:15:19",
+    "deadline_utc": "11-Nov-2026 11:15:19",
+    "max_wall_seconds": 3600,
+    "elapsed_seconds": 3029.846960625,
+    "map_attempts": 579,
+    "map_completed": 579,
+    "map_unfinished": 0,
+    "count_scope": "Actual PoincareMap.evaluate entries including independent replay, derivatives and BL lookahead; not outer residual calls. Failed pre-integration entries are retained as attempts."
+  },
+  "point_count": 3,
+  "apex_velocity": [
+    3.9367616736413598,
+    3.9495383992467179,
+    3.9622735795314856
+  ],
+  "mechanical_energy": [
+    8.75,
+    8.80000000000003,
+    8.8500000000000281
+  ],
+  "period": [
+    1.3732045417133869,
+    1.3729635451109734,
+    1.372724489484066
+  ],
+  "all_primary_nine_and_two_plain_fines": true,
+  "all_full_physical12_energy11_numerical_gates": true,
+  "empirical_energy11_matrix_variation": [
+    2.7744023226672049E-9,
+    2.8031995381901896E-9,
+    2.7864424070828929E-9
+  ],
+  "selected_real_LR_normal_values": [
+    0.97093638709875374,
+    0.97179408253714961,
+    0.97264242688709757
+  ],
+  "new_P1_B_points_or_B_edges": 0,
+  "unit_crossing_attachment_or_endpoint_claimed": false,
+  "scientific_target_completed": false,
+  "new_maps_in_this_publication": 0,
+  "new_ODE_in_this_publication": 0,
+  "publication_method": {
+    "path": "/private/tmp/slip_publish_short_PK_core.m",
+    "sha256": "ca000ea78cb889b68389339c99663f1a9c15a83b8c76abed1dbaf3923bef8e26"
+  },
+  "single_known_E9_test": {
+    "schema": "retained-one-fixed-known-E9-native-PK-pilot-v1",
+    "control_known_energy": 8.85,
+    "source_control_literal14_all9_M6_fine2": true,
+    "source_map_attempts": 18,
+    "target_known_requested_E_parameter11": 9,
+    "target_unknown_dimension": 4,
+    "target_energy_is_free": false,
+    "target_accepted": false,
+    "target_map_attempts": 114,
+    "target_map_completed": 55,
+    "target_map_unfinished": 0,
+    "last_finite_actual_H": 8.8755239125268144,
+    "last_finite_scaled_residual": 0.12447608747318561,
+    "last_finite_full13_closure": 1.0509632697441873E-6,
+    "last_12_fraction_failure_identifier_counts": [
+      {
+        "identifier": "ContinuousDynamics_v3:PhysicallyInadmissible",
+        "count": 10
+      },
+      {
+        "identifier": "ContinuousDynamics_v3:TensileStance",
+        "count": 2
+      }
+    ],
+    "selected_source": {
+      "path": "/private/tmp/slip-v2match-20261112/short-PK-E9-pilot04/selected.mat",
+      "bytes": 194036,
+      "sha256": "c2e1abafffa938348c567a7c2b1774d5d5e971678b2790796814ae1d2ff479b4"
+    },
+    "separate_prospective_allocation04": true,
+    "prior01_02_03_physical_calls": 0,
+    "new_P1_points_or_edges": 0,
+    "new_unit_crossing_endpoint_or_nonexistence_claim": false,
+    "all_old_parent_spectrum_facts_value_exact": true
+  }
+}

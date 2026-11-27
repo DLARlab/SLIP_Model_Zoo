@@ -1,0 +1,157 @@
+{
+  "schema": "isolated-BG1-v2-predictor-publication-audit-v1",
+  "passed": true,
+  "authorized_root_review": true,
+  "publication_plan_source": {
+    "path": "/private/tmp/slip-v2match-20261111/correct-BG-eventcycle-PAL03/publication_plan.json",
+    "sha256": "61596f4a321e2808deae60f95b2717dd0633ca10043b3bee823941bb1f7b815d"
+  },
+  "copies": [
+    {
+      "source": "/private/tmp/slip-v2match-20261111/correct-BG-eventcycle-PAL03/selected_core.mat",
+      "target": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg1.mat",
+      "sha256": "40e0b32a9edc5c94e1cf6c90d2915b169bb2266327538989b5d8be002dd9a9ab",
+      "byte_verified": true
+    },
+    {
+      "source": "/private/tmp/slip-v2match-20261111/correct-BG-eventcycle-PAL03/selected_core.json",
+      "target": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg1.json",
+      "sha256": "ba097202a41302c96f40a07a5c27725b2e78c2b7cf7a7fc9cb26a6fd218268f3",
+      "byte_verified": true
+    },
+    {
+      "source": "/private/tmp/slip-v2match-20261111/correct-BG-eventcycle-PAL03/novelty.mat",
+      "target": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg1-novelty.mat",
+      "sha256": "a67beadeb52f0460f2e73ab1278011eb438d1f118d91c35be8e5d8185bd25b56",
+      "byte_verified": true
+    },
+    {
+      "source": "/private/tmp/slip-v2match-20261111/correct-BG-eventcycle-PAL03/C1_BG1_V2Seed_10_20_2.mat",
+      "target": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_V2Seed_10_20_2.mat",
+      "sha256": "1008567d1ce42fa85ac752356290c818b2364c8a9298bb3959ef8ea592ff9be5",
+      "byte_verified": true
+    }
+  ],
+  "published_native_file": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_V2Seed_10_20_2.mat",
+    "sha256": "1008567d1ce42fa85ac752356290c818b2364c8a9298bb3959ef8ea592ff9be5"
+  },
+  "native_id": "native-orbit-record:sha256:8b0f8fc74573bcf06d682e078433e8f41ec6c585914b45a6cd0925d116408b98",
+  "point_count": 1,
+  "component_count": 1,
+  "edge_count": 0,
+  "all_nine_gates": {
+    "full_closure": true,
+    "mode_closure": true,
+    "target_energy": true,
+    "trajectory_energy_variation": true,
+    "unscaled_family_equations": true,
+    "family_constraint": true,
+    "physical_inequalities": true,
+    "primitive_identity": true,
+    "replay_determinism": true
+  },
+  "EventCycle_and_BL_fine2_passed": true,
+  "exact_EventCycle_to_BL": {
+    "state14": true,
+    "mode4": true,
+    "parameter10": true,
+    "period": true,
+    "section_relative_word": true,
+    "scope": "Literal same-phase values of independently admitted EventCycle and fresh originalBL records; no invertible rephasing or originalv2identity inferred."
+  },
+  "old_catalog_entry_count": 10,
+  "new_catalog_entry_count": 11,
+  "old_catalog_entries_values_unchanged": true,
+  "catalog_uniform_dataset_fieldset": true,
+  "old_native_files_unchanged": [
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_PK_10_20_2.mat",
+      "sha256": "99be2e6543757cd93c21a0e5121459999e1cd61f0f7e492341792a511f9f6641"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_USBL1_10_20_2.mat",
+      "sha256": "606196a9ffa3145f40a3aa2c9569eda1592cecd8c2d5f109080cfac13cd5dafd"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_PIP_10_20_2.mat",
+      "sha256": "50711111a30719fa1318e247ffd7d604558575c3b4433ae89a0e6beae32fd79b"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_B1graph_10_20_2.mat",
+      "sha256": "e02b1929c177dae7ca5203e2500751cc4aafeaa3e6443ef81d101a8042598452"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_10_20_2.mat",
+      "sha256": "2b28be464d44b34ee77f282d22363d605e8b1aeae0392150b005b2a89bfdbcf6"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BE1_10_20_2.mat",
+      "sha256": "16f7b4888989a1f2a704ccf4e87ed2a0670c12a8953bab7ba4150fe62c49634b"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BM1_10_20_2.mat",
+      "sha256": "561b7f8d7feaf0c7e3d94df544cfb347b2e27ca53df461b8a11a4159fe3fe80a"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_B_from_BG_PAL_10_20_2.mat",
+      "sha256": "8e57f265451fce7ebe45c4c4bb18ed52f2bf973723b09cb7116e8217a0c6a947"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BE1_PAL_10_20_2.mat",
+      "sha256": "895704de9cbc1096929055823914f0e231c1f8c8cdcf38dfa75f5ad963099e64"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BE1_V2Seed_10_20_2.mat",
+      "sha256": "e15b87abf9a4ee22005738a02e9d6121b2e071d0c4e3101ac6995e1c410a523e"
+    }
+  ],
+  "catalog": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+    "sha256": "e624df4c6d5f5705afce34e02162f643af6443afd3f79d660f3860451d727e14"
+  },
+  "proof_sidecar": {
+    "file": "../Audits_v3/V2Match_20261111/bg1.mat",
+    "sha256": "40e0b32a9edc5c94e1cf6c90d2915b169bb2266327538989b5d8be002dd9a9ab",
+    "path_anchor": "catalog_directory"
+  },
+  "audit_directory": "../Audits_v3/V2Match_20261111",
+  "gui": {
+    "controller_source": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/2_Graphic_ToolBox/GUI_v3/QuadrupedGUIController_v3.m",
+      "sha256": "0a1eeab690ed669e05adfaa23a2cb16d64758a169646eca2aa73e353c9870c5c"
+    },
+    "staging_file_discovered": true,
+    "staging_native_id": "native-orbit-record:sha256:8b0f8fc74573bcf06d682e078433e8f41ec6c585914b45a6cd0925d116408b98",
+    "published_file_discovered": true,
+    "catalog_resolution": {
+      "query": "P1BG1V2Seed20261111",
+      "match_count": 1,
+      "is_unique": true,
+      "family_alias": false,
+      "all_matching_branches_returned": true,
+      "connectivity_implied": false,
+      "canonical_parent_copies_created": 0,
+      "dataset_indices": 1
+    },
+    "selected_native_id": "native-orbit-record:sha256:8b0f8fc74573bcf06d682e078433e8f41ec6c585914b45a6cd0925d116408b98",
+    "component_count": 1,
+    "frame_count": 104,
+    "frame_time_interval": [
+      0,
+      3.95805796809419
+    ],
+    "frame_source": "Actual already-sealed BLprimary solution override after complete trajectory and current saved classification checks. No thin-orbit replay."
+  },
+  "new_maps": 0,
+  "new_ODE": 0,
+  "new_root_calls": 0,
+  "new_classification_calls": 0,
+  "new_admission": false,
+  "historical_family_identity_established": false,
+  "new_range_credit": false,
+  "physical_endpoint_claimed": false,
+  "bifurcation_claimed": false,
+  "Windows_execution_claimed": false,
+  "generated_utc": "2026-11-11T06:51:29Z"
+}

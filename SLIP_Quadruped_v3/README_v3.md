@@ -12,7 +12,7 @@ V3AddPaths_v3();
 SLIP_Quadruped_GUI_v3();
 ```
 
-The GUI starts in MATLAB's current working folder. **Select Folder** is on the left of Data Info and the dataset dropdown is on the right. Choose [P1](P1_Single_Flight_Phase_Continua/README.md), [P2](P2_Double_Flight_Phase_Continua/README.md), or a compact export folder, then **Plot** or **Plot All**. Discovery lists candidate datasets; plotting validates the selected file. Physical continuation edges appear as lines, with markers for isolated records. Select a plotted point to inspect its stored solution, edit axis limits in the separate input boxes, or open Visualization. Stored trajectories support viewing without a fresh numerical solve. Imported records require fresh validation before a new acceptance claim.
+The GUI starts in MATLAB's current working folder. **Select Folder** is on the left of Data Info and the dataset dropdown is on the right. Choose [P1](P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Index/README.md), [P2](P2_Double_Flight_Phase_Continua/README.md), or a compact export folder, then **Plot** or **Plot All**. Discovery lists candidate datasets; plotting validates the selected file. Physical continuation edges appear as lines, with markers for isolated records. Select a plotted point to inspect its stored solution, edit axis limits in the separate input boxes, or open Visualization. Stored trajectories support viewing without a fresh numerical solve. Imported records require fresh validation before a new acceptance claim.
 
 A native solver example uses the retained PK dataset directly:
 

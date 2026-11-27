@@ -1,0 +1,116 @@
+{
+  "schema": "periodic-profile-algorithm-regression-closure-v1",
+  "utc": "2026-11-11T05:56:06.814458+00:00",
+  "scope": "Public PrepareOnly on actual earned C1_BE1_PAL edge11 to12; no propagation, ODE, root solve, admission or branch creation.",
+  "source": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BE1_PAL_10_20_2.mat",
+    "sha256": "895704de9cbc1096929055823914f0e231c1f8c8cdcf38dfa75f5ad963099e64"
+  },
+  "point_indices": [
+    11,
+    12
+  ],
+  "cause": "explicitProblem copied profile.SolverOptions.Algorithm=newton into RootSolver while the entry configuration required root-newton.",
+  "red": {
+    "process_session_id": 56756,
+    "observed_exit_code": 1,
+    "expected_failure": "PrepareAlgorithm:Mismatch",
+    "configured_algorithm": "root-newton",
+    "actual_root_algorithm": "newton",
+    "prediction_checks": {
+      "profile_echo_equals_actual": true,
+      "standalone_root_newton_preserved": true,
+      "standalone_old_newton_preserved": true,
+      "all_emitted_source_epochs_match_current": true
+    },
+    "core": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/profile-algorithm-red.mat",
+      "bytes": 11931,
+      "sha256": "28eb8bb15cf7c297b477dd8ac82d8a4dc371a235e42260c043d71b8ecd8266f7"
+    },
+    "console_utf8": "\n\tStudent License -- for use by students to meet course requirements\n\tand perform academic research at degree granting institutions only.\n\nPREPARE_ALGORITHM_FEEDBACK configured=root-newton actual=newton equal0 maps0 ODE0\n{\bError using assert\nConfiguredroot-newton differs from actual Root.Algorithmnewton through the\npublic PrepareOnly path.\n\nError in repro_minimal_algorithm (line 41)\nassert(strcmp(configured,actual),'PrepareAlgorithm:Mismatch','Configured%s differs from actual Root.Algorithm%s through the public PrepareOnly path.',configured,actual);\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n}\b \n"
+  },
+  "reusable_regression_before_fix": {
+    "process_session_id": 99997,
+    "observed_exit_code": 1,
+    "expected_failure": "ProfileAlgorithmTest:ExpectedRefusal",
+    "console_utf8": "\n\tStudent License -- for use by students to meet course requirements\n\tand perform academic research at degree granting institutions only.\n\nPERIODIC_PROFILE_ALGORITHM_RED expectedPeriodicContinuation:ProfileAlgorithm returnedAlgorithmnewton newMaps0\n{\bError using assert\nboth-historical-algorithms expectedPeriodicContinuation:ProfileAlgorithm\nactual.\n\nError in PeriodicProfileAlgorithmRegression_v3/refuse (line 53)\n        assert(strcmp(actual,expected),'ProfileAlgorithmTest:ExpectedRefusal','%s expected%s actual%s.',label,expected,actual);\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nError in PeriodicProfileAlgorithmRegression_v3 (line 18)\nnegative{end+1}=refuse(base,'both-historical-algorithms','PeriodicContinuation:ProfileAlgorithm');\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nError in run_regression (line 4)\nresult=PeriodicProfileAlgorithmRegression_v3(struct('RunContext',ctx,'SourceFile',fixture.source.path,'PointIndices',fixture.indices, ...\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nError in run (line 112)\nevalin('caller', strcat(scriptStem, ';'));\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n}\b \n"
+  },
+  "green": {
+    "process_session_id": 50824,
+    "observed_exit_code": 0,
+    "observer": "child agent direct tools.write_stdin",
+    "core": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/profile-domain.mat",
+      "bytes": 12884,
+      "sha256": "c8980e1139aff0164d4eb7f4eef3ba01b7fdc71379be2e53974bd2e2ed1feac6"
+    },
+    "console_utf8": "\n\tStudent License -- for use by students to meet course requirements\n\tand perform academic research at degree granting institutions only.\n\nPERIODIC_PROFILE_ALGORITHM_GREEN actualroot-newton legacyPreserved1 refusals5 newMaps0 newODE0\n",
+    "actual_root_algorithm": "root-newton",
+    "old_profile_literal_preserved": true,
+    "negative_controls_passed": 5,
+    "negative_controls": [
+      "both historical solver algorithms refuse ProfileAlgorithm",
+      "primary-only mismatch refuses ProfileAlgorithm",
+      "seed-only mismatch refuses ProfileAlgorithm",
+      "nonscalar/cell-vector algorithm container refuses PeriodicProfile:SolverMethod",
+      "empty-profile PrepareOnly retains existing PrepareProfile refusal"
+    ],
+    "validation_scope": "Focused post-input-domain-edit check; executed before the later independent Root resource-cause-only patch. Native proof retains its literal recorded source epochs."
+  },
+  "observer": "child agent direct tools.write_stdin exit results",
+  "new_maps": 0,
+  "new_ODE": 0,
+  "new_admission_or_qualification": false,
+  "PSS_Root_Hybrid_physics_files_changed": false,
+  "changed_method_sources": [
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/ContinuePeriodicBranch_v3.m",
+      "bytes": 130516,
+      "sha256": "bbe756439c6d98850057435bc3975f299dea36ed0aed18055a4f2aeafc1ec9c9"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/PeriodicContinuationNumericalProfile_v3.m",
+      "bytes": 7608,
+      "sha256": "af923cf80299fd981e427fc07114a786adbbd5c4cf08c04be92668d9625cb87b"
+    }
+  ],
+  "regression_source": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/PeriodicProfileAlgorithmRegression_v3.m",
+    "bytes": 5328,
+    "sha256": "6c4c9549bad851f508d1f9d662216e040b99657afd46883b563bf618eca7dbf0"
+  },
+  "documented_contract": "Both profile SolverOptions.Algorithm and SeedSolverOptions.Algorithm must exactly equal the current entry Algorithm. Historical newton settings remain literal; no silent conversion. No-profile behavior is retained.",
+  "reproduction_driver_source": {
+    "path": "/private/tmp/sg33/repro_minimal_algorithm.m",
+    "bytes": 5112,
+    "sha256": "e0632d067abc91902804d3062cf912d812a05109d466d2533279c9be08de10fd"
+  },
+  "reproduction_driver_UTF8": "function repro_minimal_algorithm(label)\nr='/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3';addpath(r);V3AddPaths_v3(r);\nsource=fullfile(r,'P1_Single_Flight_Phase_Continua','C1_BE1_PAL_10_20_2.mat');before=RoundSHA256_v3(source);\n[~,reports]=BranchSolutionFile_v3.loadSolutions(source,[11 12]);report=reports{2};\nif isfield(report,'continuation_coordinates'),coordinates=report.continuation_coordinates;else,coordinates=report.final_coordinates;end\nD=ones(numel(coordinates),1);\nintegration=struct('RelTol',1e-12,'AbsTol',1e-14,'MaxStep',.001,'EventValueTolerance',1e-10,'EventTimeTolerance',1e-12, ...\n 'SimultaneousTimeTolerance',1e-10,'DirectionalDerivativeTolerance',1e-10,'DerivativeStep',1e-6,'ArmingTolerance',1e-10,'InteriorBias',1e-12,'MaxZeroTimeEvents',100);\nreplay=integration;replay.RelTol=1e-13;replay.AbsTol=1e-15;replay.MaxStep=.0005;\nsolver=struct('Algorithm','newton','MaxIterations',4,'MaxFunctionEvaluations',100,'FunctionTolerance',1e-12, ...\n 'ResidualAcceptanceTolerance',1e-10,'StepTolerance',1e-14,'OptimalityTolerance',1e-12,'InitialTrustRadius',.03,'MaximumTrustRadius',.08, ...\n 'InitialJacobian',[],'ReuseJacobian',false,'UseBroyden',false,'JacobianRefreshInterval',1,'StateScale',D);\nseed=solver;seed.MaxIterations=1;seed.UseBroyden=false;seed.StateScale=ones(size(D));\nprofile=struct('Integration',integration,'ReplayIntegration',replay,'SolverOptions',solver,'SeedSolverOptions',seed,'MetricScale',D, ...\n 'MaximumPredictorFactor',1.25,'MaximumAdjacentFactor',1.5,'MaximumHalvings',2,'StrictTolerance',1e-10,'AllowedFlightCounts',1, ...\n 'SeedPeriodAbsoluteTolerance',2e-10,'SeedStrideAbsoluteTolerance',2e-10,'MaximumRootSeconds',30,'MaximumNamedOutputBytes',1024^2, ...\n 'PointCheckBeforeChart',false,'StopAfterIsolatedAdmission',false);\nPeriodicContinuationNumericalProfile_v3(profile);\nctx=NumericalRunContext_v3(['prepare-algorithm-red-' label],180);\noptions=struct('PrepareOnly',true,'Algorithm','root-newton','NumericalProfile',profile,'RunContext',ctx,'Symmetry','left-right','MaxWallSeconds',90,'TrialSeconds',30,'DerivativeMethod','valid-sided', ...\n 'FiniteDifferenceSteps',1e-8,'ExperimentWindow',struct('start_utc','2026-11-11T05:30:00Z','finish_utc','2026-11-11T06:30:00Z'));\noutput=['/private/tmp/sg33/out-' label '.mat'];assert(~isfile(output));\nprepared=ContinuePeriodicBranch_v3(output,source,[11 12],options);\nassert(prepared.new_maps==0&&prepared.new_ODE==0&&~prepared.new_admission_or_qualification_performed&&ctx.snapshot().map_attempts==0&&ctx.snapshot().map_unfinished==0);\nassert(strcmp(RoundSHA256_v3(source),before));\nconfigured=prepared.configuration.method.Algorithm;actual=prepared.actual_root_properties.Algorithm;\nstandaloneRequested=RootSolver_v3(struct('Algorithm','root-newton'));standaloneOld=RootSolver_v3(struct('Algorithm','newton'));\npredictions=struct('profile_echo_equals_actual',strcmp(actual,prepared.configuration.method.NumericalProfile.SolverOptions.Algorithm), ...\n 'standalone_root_newton_preserved',strcmp(standaloneRequested.Algorithm,'root-newton'),'standalone_old_newton_preserved',strcmp(standaloneOld.Algorithm,'newton'), ...\n 'all_emitted_source_epochs_match_current',true);\nfor k=1:numel(prepared.configuration.method.source_epoch),e=prepared.configuration.method.source_epoch{k};assert(strcmp(which(e.name),e.file));predictions.all_emitted_source_epochs_match_current=predictions.all_emitted_source_epochs_match_current&&strcmp(RoundSHA256_v3(e.file),e.sha256);end\nassert(predictions.profile_echo_equals_actual&&predictions.standalone_root_newton_preserved&&predictions.standalone_old_newton_preserved&&predictions.all_emitted_source_epochs_match_current);\nevidence=struct('schema','public-prepare-algorithm-consistency-repro-v1','source',struct('path',source,'sha256',before),'indices',[11 12], ...\n 'prediction_checks',predictions,'configured_algorithm',configured,'input_algorithm',options.Algorithm,'profile_solver_algorithm',profile.SolverOptions.Algorithm, ...\n 'profile_seed_algorithm',profile.SeedSolverOptions.Algorithm,'actual_root_algorithm',actual,'equal',strcmp(configured,actual), ...\n 'new_maps',prepared.new_maps,'new_ODE',prepared.new_ODE,'new_admission',prepared.new_admission_or_qualification_performed, ...\n 'run_context',ctx.snapshot(),'prepared',prepared,'profile',profile, ...\n 'source_epochs',{{ref(which('ContinuePeriodicBranch_v3')),ref(which('PeriodicContinuationNumericalProfile_v3')),ref(which('RootSolver_v3'))}});\nsave(['/private/tmp/sg33/result-' label '.mat'],'evidence','-v7');small=rmfield(evidence,'prepared');f=fopen(['/private/tmp/sg33/result-' label '.json'],'w');assert(f>0);g=onCleanup(@()fclose(f));fprintf(f,'%s\\n',jsonencode(small,'PrettyPrint',true));clear g;\nfprintf('PREPARE_ALGORITHM_FEEDBACK configured=%s actual=%s equal%d maps%d ODE%d\\n',configured,actual,evidence.equal,evidence.new_maps,evidence.new_ODE);\nassert(strcmp(configured,actual),'PrepareAlgorithm:Mismatch','Configured%s differs from actual Root.Algorithm%s through the public PrepareOnly path.',configured,actual);\nend\nfunction v=ref(p),v=struct('path',p,'sha256',RoundSHA256_v3(p));end\n",
+  "native_regression_driver_source": {
+    "path": "/private/tmp/sg33/run_regression.m",
+    "bytes": 639,
+    "sha256": "85512c8314450c62add1e236edf39bb0d82aff2f885b8a3e27beb4eab9a50894"
+  },
+  "native_regression_driver_UTF8": "r='/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3';addpath(r);V3AddPaths_v3(r);addpath(fullfile(r,'Tests_v3'));\nz=load('/private/tmp/sg33/result-c.mat','evidence');fixture=z.evidence;\nctx=NumericalRunContext_v3('profile-algorithm-native-regression',180);\nresult=PeriodicProfileAlgorithmRegression_v3(struct('RunContext',ctx,'SourceFile',fixture.source.path,'PointIndices',fixture.indices, ...\n 'LegacyProfile',fixture.profile,'ExperimentWindow',struct('start_utc','2026-11-11T05:30:00Z','finish_utc','2026-11-11T06:30:00Z'), ...\n 'ScratchParent','/private/tmp/sg33','OutputFile','/private/tmp/sg33/regression.mat'));\n",
+  "initial_green": {
+    "process_session_id": 20019,
+    "observed_exit_code": 0,
+    "core": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/profile-algorithm.mat",
+      "bytes": 12982,
+      "sha256": "00eb66e6a0bbd4039e6baf7932cf2a49dd667dff1a54f816e969c0a5860f332c"
+    },
+    "console_utf8": "\n\tStudent License -- for use by students to meet course requirements\n\tand perform academic research at degree granting institutions only.\n\nPERIODIC_PROFILE_ALGORITHM_GREEN actualroot-newton legacyPreserved1 refusals4 newMaps0 newODE0\n",
+    "actual_root_algorithm": "root-newton",
+    "old_profile_literal_preserved": true,
+    "negative_controls_passed": 4,
+    "negative_controls": [
+      "both historical solver algorithms refuse ProfileAlgorithm",
+      "primary-only mismatch refuses ProfileAlgorithm",
+      "seed-only mismatch refuses ProfileAlgorithm",
+      "empty-profile PrepareOnly retains existing PrepareProfile refusal"
+    ]
+  },
+  "input_domain_contract": "Each profile Algorithm must be a char row or nonmissing scalar string with literal newton or root-newton; a collection of labels is not one algorithm."
+}

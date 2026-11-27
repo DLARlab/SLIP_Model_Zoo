@@ -1,7 +1,7 @@
 function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,options)
 %CONTINUEPERIODICBRANCH_V3 Persistent native state-PAL with coupled free energy.
 % RUN=ContinuePeriodicBranch_v3(OUTPUT,SOURCE,[PREVIOUS BASE],OPTIONS).
-% Supported native apex charts and complete BL1 one-flight policies only.
+% Supported native apex charts with complete BL1 or frozen anchored policies.
 % Existing EnergyFamilyResidual/ConstrainedEnergyResidual and all nine PSS
 % checks are unchanged. PAL uses the scaled STATE chord; E is a free unknown
 % with zero weight in the PAL normal. No classical derivative is claimed.
@@ -101,6 +101,18 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
         for sourceSlot=1:2
             assert(strcmp(OrbitContentIdentity_v3(sourceOrbits{sourceSlot}),o.SourceCoordinateNativeIDs{sourceSlot}));
             coordinates=o.SourceCoordinates{sourceSlot};validateattributes(coordinates,{'double'},{'real','column','finite'});
+            if strcmp(o.SourceIntakeEnergyAuthority,'literal-stored-independent9-v1')
+                assert(numel(coordinates)==9&&isfield(sourceReports{sourceSlot},'continuation_coordinates')&& ...
+                    isequaln(coordinates,sourceReports{sourceSlot}.continuation_coordinates)&& ...
+                    strcmp(C1ScientificDigest_v3(coordinates),C1ScientificDigest_v3(sourceReports{sourceSlot}.continuation_coordinates))&& ...
+                    isequal(coordinates(1:8),sourceOrbits{sourceSlot}.initial_state([2,3,5,6,7,8,11,12])), ...
+                    'PeriodicContinuation:Stored9Source','The literal stored report9, bound companion and native LR state must agree; never inject a replacement E.');
+                if isfield(sourceReports{sourceSlot},'final_coordinates')
+                    assert(isequaln(coordinates,sourceReports{sourceSlot}.final_coordinates)&& ...
+                        strcmp(C1ScientificDigest_v3(coordinates),C1ScientificDigest_v3(sourceReports{sourceSlot}.final_coordinates)), ...
+                        'PeriodicContinuation:Stored9FinalCoordinates','Any retained final_coordinates must be the same literal independent9.');
+                end
+            end
             sourceReports{sourceSlot}.continuation_coordinates=coordinates;
         end
         ra=sourceReports{1};rb=sourceReports{2};reports={ra,rb};
@@ -140,13 +152,19 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     config.method=methodContext(o,integrationProfile);
     config.source_reference=adoptedReference;
     config.initializer_owned_edge=ownedEdge;
+    if strcmp(o.SourceIntakeEnergyAuthority,'literal-stored-independent9-v1')
+        config.source_intake_energy_authority=struct('mode',o.SourceIntakeEnergyAuthority, ...
+            'literal_source_coordinates9',{o.SourceCoordinates},'source_coordinate_reference',o.SourceCoordinateSource, ...
+            'derived_H_used_as_selector',false,'fresh_intake_PSS_and_fine2_still_required',true);
+    end
     if ownedResume,config.source_native_ids=hold.configuration.source_native_ids;else,config.source_native_ids={OrbitContentIdentity_v3(a),OrbitContentIdentity_v3(b)};end
     if o.PrepareOnly
         assert(~isempty(o.NumericalProfile),'PeriodicContinuation:PrepareProfile','Zero-map emission is currently defined for the explicit optional profile.');
         schema=QuadrupedSchema_v3.shared();
+        preparedPolicy=sourcePolicy(rb);
         preparedMap=PoincareMap_v3(Quadrupedal_Dynamics_v3(),PoincareSection_v3.apex(schema.PhaseIndex), ...
-            HybridSimulator_v3(integration(work,o.IntegrationMaxStep,o.NumericalProfile)),sourcePolicy(rb), ...
-            struct('MaxReturnTime',30,'MaxCycleEvents',1000,'MaxSectionCrossings',64,'RunContext',runContext));
+            HybridSimulator_v3(integration(work,o.IntegrationMaxStep,o.NumericalProfile,runContext)),preparedPolicy, ...
+            continuationMapOptions(preparedPolicy,runContext));
         preparedFamily=EnergyFamilyResidual_v3(PeriodicOrbitResidual_v3(preparedMap,b.initial_state), ...
             b.initial_state,b.initial_mode,b.parameter,struct('Symmetry',symmetry));
         prepared=explicitProblem(preparedFamily,a,b,ra,rb,o.InitialStep,o.InitialDerivativeIndex,o,work,runContext);
@@ -279,7 +297,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     if recoveringNative
         summary.pending_result=prior.pending_result;summary.service_transaction=prior.service_transaction;
     end
-    summary.apex_height_policy=apexHeightPolicy(b,rb,o.MinimumApexHeightRatio);
+    summary.apex_height_policy=apexHeightPolicy(b,rb,o.MinimumApexHeightRatio,allowedCounts(o));
     summary.last_stop_requested=exist('prior','var')&&member(prior,'last_stop_requested',false);
     if exist('prior','var'),summary.last_stop_check=member(prior,'last_stop_check',struct());else,summary.last_stop_check=struct();end
     ds=o.InitialStep;method=o.InitialDerivativeIndex;
@@ -335,8 +353,8 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
             schema=QuadrupedSchema_v3.shared();
             map=PoincareMap_v3(Quadrupedal_Dynamics_v3(), ...
                 PoincareSection_v3.apex(schema.PhaseIndex), ...
-                HybridSimulator_v3(integration(child,o.IntegrationMaxStep,o.NumericalProfile)),pb, ...
-                struct('MaxReturnTime',30,'MaxCycleEvents',1000,'MaxSectionCrossings',64,'RunContext',runContext));
+                HybridSimulator_v3(integration(child,o.IntegrationMaxStep,o.NumericalProfile,runContext)),pb, ...
+                continuationMapOptions(pb,runContext));
             family=EnergyFamilyResidual_v3(PeriodicOrbitResidual_v3(map,seed.state), ...
                 seed.state,seed.mode,seed.parameter,struct('Symmetry',symmetry));
             ua=family.packState(a.initial_state);ub=family.packState(b.initial_state);
@@ -602,7 +620,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
                     nextDS=min(o.MaximumStep,ds*o.StepGrowth);
                     row.step_controller=struct('policy','fixed-growth','selected_radius',nextDS);
                 end
-                row.apex_height_policy=apexHeightPolicy(orbit,report,o.MinimumApexHeightRatio);
+                row.apex_height_policy=apexHeightPolicy(orbit,report,o.MinimumApexHeightRatio,allowedCounts(o));
                 transition=struct('next_step',nextDS,'next_derivative_index',1, ...
                     'apex_height_policy',row.apex_height_policy, ...
                     'stop_requested',member(row,'stop_requested',false), ...
@@ -763,7 +781,7 @@ function summary=ContinuePeriodicBranch_v3(outputFile,sourceFile,pointIndices,op
     summary.persistence_completion_confirmed=left(finish)>0; % Expired raw-pending durability is not timely completion.
 end
 
-function evidence=apexHeightPolicy(orbit,report,fraction)
+function evidence=apexHeightPolicy(orbit,report,fraction,counts)
     evidence=struct('schema','C1-marked-local-COM-apex-height-stop-v1', ...
         'enabled',fraction>0,'fraction',fraction,'supported',true,'stop',false, ...
         'triggered',false,'disposition','continue','height',NaN,'rest_length',NaN, ...
@@ -771,7 +789,7 @@ function evidence=apexHeightPolicy(orbit,report,fraction)
         'failure',struct(),'scope','Existing admitted BL-marked LOCAL COM apex, not the maximum over the whole cycle; strict inequality only.');
     if fraction==0,return;end
     try
-        [~,policyEvidence]=admitted(orbit,report,{}); %#ok<ASGLU>
+        [~,policyEvidence]=admitted(orbit,report,{},counts); %#ok<ASGLU>
         schema=QuadrupedSchema_v3.shared();x=schema.validateState(orbit.initial_state);p=schema.validateParameter(orbit.parameter);
         chart=orbit.section_chart;
         assert(isstruct(chart)&&isscalar(chart)&&isfield(chart,'id') ...
@@ -809,13 +827,17 @@ function o=defaults(value)
         'Symmetry','none','Storage','compact','DeadlineUTC','', ...
         'PointCheck',[],'StopCheck',[],'PredictorFunction',[],'PredictorCompareFunction',[], ...
         'MaxSavedAttempts',50,'IsolatedFile','','SeedSeconds',120,'AdapterSources',{{}}, ...
-        'NumericalProfile',[],'ReturnCaptureFunction',[],'ReturnCaptureOptions',struct(),'PrepareOnly',false,'SourceCoordinates',{{}},'SourceCoordinateNativeIDs',{{}},'SourceCoordinateSource',[],'ExperimentWindow',[]);
+        'SourceIntakeEnergyAuthority','fresh-derived-H0-v1','NumericalProfile',[],'ReturnCaptureFunction',[],'ReturnCaptureOptions',struct(),'PrepareOnly',false,'SourceCoordinates',{{}},'SourceCoordinateNativeIDs',{{}},'SourceCoordinateSource',[],'ExperimentWindow',[]);
     assert(isstruct(value)&&isscalar(value),'PeriodicContinuation:Options','Options must be scalar struct.');
     for key=fieldnames(value).'
         assert(isfield(o,key{1}),'PeriodicContinuation:Options','Unknown option %s.',key{1});o.(key{1})=value.(key{1});
     end
     if ~isempty(o.NumericalProfile)
         o.NumericalProfile=PeriodicContinuationNumericalProfile_v3(o.NumericalProfile);
+        assert(strcmp(o.NumericalProfile.SolverOptions.Algorithm,char(o.Algorithm))&& ...
+            strcmp(o.NumericalProfile.SeedSolverOptions.Algorithm,char(o.Algorithm)), ...
+            'PeriodicContinuation:ProfileAlgorithm', ...
+            'Both profile solver and seed algorithms must exactly match Algorithm; select an explicit new profile rather than reinterpreting historical settings.');
         assert(~o.UsePhasePredictor&&~strcmp(o.CorrectorInitializer,'predictor-energy'), ...
             'PeriodicContinuation:ProfileCombination','Explicit augmented metric does not silently alter phase predictors or reconstruct E from H.');
     end
@@ -824,6 +846,14 @@ function o=defaults(value)
         (isempty(o.SourceCoordinates)==isempty(o.SourceCoordinateNativeIDs)),'PeriodicContinuation:SourceCoordinates','The registered continuation invariant was refused.');
     assert(isempty(o.SourceCoordinates)||(~isempty(o.NumericalProfile)&&isstruct(o.SourceCoordinateSource)&&isscalar(o.SourceCoordinateSource)), ...
         'PeriodicContinuation:SourceCoordinates','The registered continuation invariant was refused.');
+    assert(ischar(o.SourceIntakeEnergyAuthority)&&isrow(o.SourceIntakeEnergyAuthority)&& ...
+        any(strcmp(o.SourceIntakeEnergyAuthority,{'fresh-derived-H0-v1','literal-stored-independent9-v1'})), ...
+        'PeriodicContinuation:IntakeEnergyAuthority','Choose the explicit existing H0 intake or registered literal stored independent9 intake.');
+    if strcmp(o.SourceIntakeEnergyAuthority,'literal-stored-independent9-v1')
+        assert(strcmp(o.Symmetry,'left-right')&&~isempty(o.NumericalProfile)&&numel(o.NumericalProfile.MetricScale)==9&& ...
+            numel(o.SourceCoordinates)==2&&numel(o.SourceCoordinateNativeIDs)==2, ...
+            'PeriodicContinuation:Stored9Registration','Literal9 intake requires the explicit LR augmented9 profile and both independently bound source coordinate records.');
+    end
     assert(isstruct(o.ReturnCaptureOptions)&&isscalar(o.ReturnCaptureOptions));C1ScientificDigest_v3(o.ReturnCaptureOptions);
     assert(isempty(o.RunContext)||(isa(o.RunContext,'NumericalRunContext_v3')&&isscalar(o.RunContext)), ...
         'PeriodicContinuation:RunContext','RunContext must be one existing NumericalRunContext_v3 handle or empty.');
@@ -911,11 +941,27 @@ function [policy,evidence]=admitted(orbit,report,allowed,counts)
     assert(supportedContract ...
         &&(isempty(allowed)||ismember(member(g,'validated_gait_type',''),allowed)) ...
         &&isequal(member(g,'flight_count_certain',false),true)&&ismember(count,counts), ...
-        'PeriodicContinuation:Family','Require an allowed actual physical C1 family with certain one flight.');
+        'PeriodicContinuation:Family','Require an allowed actual physical family with a certain permitted flight count.');
     [policy,evidence]=RecordedReturnPolicy_v3(report);
-    assert(evidence.complete&&isa(policy,'BLMarkedApexReturnPolicy_v3') ...
-        &&policy.BLTouchdownsPerReturn==1&&policy.RequireModeClosure, ...
-        'PeriodicContinuation:Policy','Preserve the actual complete marked BL1 policy.');
+    supported=false;
+    if evidence.complete && isa(policy,'BLMarkedApexReturnPolicy_v3')
+        supported=policy.BLTouchdownsPerReturn==1&&policy.RequireModeClosure;
+    elseif evidence.complete && isa(policy,'AnchoredApexReturnPolicy_v3')
+        supported=policy.Configuration.RequiredBLTouchdowns==1 && ...
+            isequal(policy.Configuration.InitialMode,orbit.initial_mode);
+        memory=member(report,'execution_memory_closure',struct());
+        initial=member(memory,'initial',struct());returned=member(memory,'returned',struct());
+        assert(isequal(member(initial,'canonical_enabled_flags_determined',false),true) && ...
+            isequal(member(returned,'canonical_enabled_flags_determined',false),true) && ...
+            isequal(member(initial,'mode',[]),orbit.initial_mode) && ...
+            isequal(member(returned,'mode',[]),orbit.initial_mode) && ...
+            isequal(member(initial,'canonical_enabled_armed_flags',[]),true(4,1)) && ...
+            isequal(member(returned,'canonical_enabled_armed_flags',[]),true(4,1)), ...
+            'PeriodicContinuation:AnchoredMemory', ...
+            'Anchored continuation requires the retained sufficient canonical guard-interior M6 evidence.');
+    end
+    assert(supported,'PeriodicContinuation:Policy', ...
+        'Preserve the complete marked BL1 or frozen anchored apex policy.');
 end
 
 function yes=nine(report)
@@ -986,6 +1032,17 @@ function value=compactReport(value)
             value.options.SolverOptions.Jacobian=jacobianDescriptor(j);
         end
     end
+    % Only exact framework-created budget hooks gain a portable historical role.
+    % Foreign live callbacks/descriptors retain the old generic compactor behavior.
+    for key={'integration','replay_integration'}
+        if isfield(value,key{1})&&isstruct(value.(key{1}))&&isscalar(value.(key{1}))&& ...
+                isfield(value.(key{1}),'ODEOptions')&&isstruct(value.(key{1}).ODEOptions)&& ...
+                isscalar(value.(key{1}).ODEOptions)&&isfield(value.(key{1}).ODEOptions,'OutputFcn')&& ...
+                isa(value.(key{1}).ODEOptions.OutputFcn,'function_handle')
+            [recognized,descriptor]=NumericalRunContext_v3.portableOutputControl(value.(key{1}).ODEOptions.OutputFcn);
+            if recognized,value.(key{1}).ODEOptions.OutputFcn=descriptor;end
+        end
+    end
     holder=CompactResearchBranch_v3(struct('report',value));value=holder.report;
 end
 
@@ -1005,12 +1062,13 @@ function out=jacobianDescriptor(j)
         'source_class',class(j),'settings',settings);
 end
 
-function value=integration(limit,maxStep,profile)
+function value=integration(limit,maxStep,profile,runContext)
     if nargin<3,profile=[];end
     value=struct('RelTol',1e-12,'AbsTol',1e-14,'MaxStep',maxStep, ...
         'ODEOptions',odeset('OutputFcn',@(~,~,~)double(left(limit)<=0)));
     if ~isempty(profile)
-        value=profile.Integration;value.ODEOptions=odeset('OutputFcn',@(~,~,~)double(left(limit)<=0));
+        hookLimit=struct('deadline_unix_seconds',limit.deadline_unix_seconds,'deadline_monotonic_ns',limit.deadline_monotonic_ns);
+        value=profile.Integration;value.ODEOptions=odeset('OutputFcn',NumericalRunContext_v3.absoluteBudgetOutputHook(runContext,hookLimit));
     end
 end
 function [summary,ix]=flushBatch(file,summary,ix,checkpoint,finish,runContext)
@@ -1371,8 +1429,9 @@ function context=methodContext(o,integrationProfile)
         'GuardFunctions_v3','ResetMap_v3','ContinuousDynamics_v3','QuadrupedAdmissibility_v3', ...
         'GaitIdentification_v3','PrimitiveCycleCheck_v3','BranchSolutionFile_v3', ...
         'EssentialBranchSolutionFile_v3','RecordedReturnPolicy_v3','CompactResearchBranch_v3', ...
+        'CompactPeriodicFailureReport_v3', ...
         'Quadrupedal_Dynamics_v3','QuadrupedSchema_v3','QuadrupedEnergy_v3','QuadrupedPhysicalChart_v3', ...
-        'PeriodicOrbitResidual_v3','ModeTransition_v3','BLMarkedApexReturnPolicy_v3', ...
+        'PeriodicOrbitResidual_v3','ModeTransition_v3','BLMarkedApexReturnPolicy_v3','AnchoredApexReturnPolicy_v3', ...
         'ReturnPolicyBase_v3','MatchingReturnSection_v3','HybridOrbit_v3','Trajectory_v3', ...
         'HybridCycleData_v3','EventCluster_v3','CircularPhase_v3','GaitSemanticTable_v3'};
     assert(iscell(o.AdapterSources)&&all(cellfun(@(n)ischar(n)&&isrow(n),o.AdapterSources)),'PeriodicContinuation:AdapterSources','Use names of additional adapter method providers.');
@@ -1490,6 +1549,10 @@ function [orbits,reports,state]=intakePair(orbits,reports,symmetry,o,config,chec
             state=saveCheckpoint(checkpoint,state,finish,runContext);
             child.NumericalProfile=o.NumericalProfile;child.ReturnCaptureFunction=o.ReturnCaptureFunction;
             child.ReturnCaptureOptions=o.ReturnCaptureOptions;child.return_capture_context=state.service_transaction;
+            if strcmp(o.SourceIntakeEnergyAuthority,'literal-stored-independent9-v1')
+                child.SourceIntakeEnergyAuthority=o.SourceIntakeEnergyAuthority;
+                child.StoredIndependentCoordinates9=o.SourceCoordinates{k};
+            end
             [fresh,report,evidence]=ValidatePeriodicContinuationSeed_v3(orbits{k},reports{k},symmetry,child,[],runContext);
             state.records{k,1}=struct('orbit',fresh,'report',compactReport(report),'evidence',evidence, ...
                 'original_timely',left(child)>0&&left(work)>0,'point_check_done',false, ...
@@ -1679,55 +1742,8 @@ function summary=applyCommittedTransition(summary,entry)
 end
 
 function out=thinFailureReport(report)
-    % Known-negative history is not an archive of map/FD/iteration tapes.
     % The actual returned candidate was durably held before this projection.
-    out=struct();keys={'schema_version','status','accepted','failure_stage', ...
-        'primary_failure','replay_failure','finalization_failure','full_closure', ...
-        'full_closure_residual','final_candidate','final_coordinates','final_residual', ...
-        'final_scaled_norm','final_physical_norm','acceptance_gates','elapsed_seconds', ...
-        'constraint_residual','last_finite_state','last_accepted_state', ...
-        'delegated_residual_definition','continuation_acquisition'};
-    for k=1:numel(keys)
-        if isfield(report,keys{k}),out.(keys{k})=boundedDiagnostic(report.(keys{k}));end
-    end
-    if isfield(report,'solver')
-        root=report.solver;selected=struct();
-        for key={'status','converged','primaryConverged','state','mode','residual', ...
-                'residualNorm','exitflag','primaryExitflag','primaryMessage', ...
-                'primaryErrorIdentifier','message','lastFiniteEvaluatedBase','lastAcceptedIterate','finalJacobian'}
-            if isfield(root,key{1})
-                value=root.(key{1});
-                if ismember(key{1},{'lastFiniteEvaluatedBase','lastAcceptedIterate'})&&isstruct(value)&&isfield(value,'diagnostic_info'),value=rmfield(value,'diagnostic_info');end
-                selected.(key{1})=boundedDiagnostic(value);
-            end
-        end
-        output=member(root,'output',struct());counters=struct();
-        for key={'iterations','funcCount','functionEvaluations','invalidEvaluations','initialJacobianUsed'}
-            if isfield(output,key{1}),counters.(key{1})=boundedDiagnostic(output.(key{1}));end
-        end
-        selected.output=counters;out.solver=selected;
-    end
-    out.diagnostic_storage=struct('schema','bounded-continuation-failure-head-v1', ...
-        'dense_map_replay_FD_iteration_and_classifier_tapes_retained',false, ...
-        'scope','Final/last-finite states, selected coordinates/residual/J/counters/gates and status only. No physical admission is created.');
-end
-
-function out=boundedDiagnostic(value)
-    if isnumeric(value)||islogical(value)
-        if numel(value)<=1024,out=value;
-        else,out=struct('omitted','large diagnostic array','class',class(value),'size',size(value));end
-    elseif ischar(value)||isstring(value)
-        if numel(value)<=4096,out=value;else,out='[long diagnostic text omitted]';end
-    elseif isstruct(value)
-        if numel(value)>16
-            out=struct('omitted','diagnostic struct tape','count',numel(value));return
-        end
-        out=value;keys=fieldnames(value);
-        for k=1:numel(value),for j=1:numel(keys),out(k).(keys{j})=boundedDiagnostic(value(k).(keys{j}));end;end
-    elseif iscell(value)
-        if numel(value)>16,out=struct('omitted','diagnostic cell tape','count',numel(value));return;end
-        out=value;for k=1:numel(value),out{k}=boundedDiagnostic(value{k});end
-    else,out=struct('omitted','runtime diagnostic','class',class(value));end
+    out=CompactPeriodicFailureReport_v3(report);
 end
 
 function assertPlainTransport(value)
@@ -1794,7 +1810,7 @@ residual=ContinuationAdmissionResidual_v3(base,[b.parameter(:);start(end)],11,[]
 jacobian=ValidSidedFiniteDifferenceJacobian_v3(struct('RelativeStep',o.FiniteDifferenceSteps(method), ...
  'DeadlineUnixSeconds',limit.deadline_unix_seconds,'DeadlineMonotonicNs',limit.deadline_monotonic_ns));
 assert(jacobian.MaximumHalvings==profile.MaximumHalvings&&~residual.Augmented);
-solver=profile.SolverOptions;solver.Jacobian=jacobian;solver.RunContext=context;
+solver=profile.SolverOptions;solver.Jacobian=jacobian;solver.RunContext=context;solver.EnableMapCache=false;
 solver.MaxWallSeconds=min(profile.MaximumRootSeconds,max(.001,left(limit)));
 initialization=struct('method',o.CorrectorInitializer,'start_state',startState,'start_mode',b.initial_mode, ...
  'start_coordinates',start,'capture_predictor_state',family.fullState(predictor(1:end-1)), ...
@@ -1805,6 +1821,16 @@ problem=struct('previous_coordinates',wa,'base_coordinates',wb,'scale',D,'tangen
 end
 function policy=sourcePolicy(report)
 [policy,evidence]=RecordedReturnPolicy_v3(report);assert(evidence.complete,'PeriodicContinuation:Policy','The registered continuation invariant was refused.');
+end
+
+function options=continuationMapOptions(policy,context)
+% Legacy limits are unchanged. A frozen chart carries its own map settings;
+% transporting/recentering its reference is a separate outer operation.
+options=struct('MaxReturnTime',30,'MaxCycleEvents',1000,'MaxSectionCrossings',64,'RunContext',context);
+if isa(policy,'AnchoredApexReturnPolicy_v3')
+    options=policy.Configuration.NumericalAuthority.ReferenceMapOptions;
+    options.RunContext=context;
+end
 end
 
 function assertCoordinateSource(o,sourceFile)

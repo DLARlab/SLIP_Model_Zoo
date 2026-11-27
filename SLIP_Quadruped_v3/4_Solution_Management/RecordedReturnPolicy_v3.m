@@ -32,6 +32,8 @@ function [policy,evidence]=RecordedReturnPolicy_v3(report)
         evidence.reason='policy_name_or_incomplete_runtime_descriptor';return
     end
     switch className
+        case 'AnchoredApexReturnPolicy_v3'
+            required={'Name','Configuration'};expectedName='anchored-apex-return';
         case 'BLMarkedApexReturnPolicy_v3'
             required={'Name','BLTouchdownsPerReturn','RequireModeClosure','LookaheadMaxTime','LookaheadMaxEvents','TimeTolerance'};
             expectedName='BL-marked-apex-return';
@@ -63,6 +65,7 @@ function [policy,evidence]=RecordedReturnPolicy_v3(report)
         else
             options=rmfield(settings,'Name');
             switch className
+                case 'AnchoredApexReturnPolicy_v3',policy=AnchoredApexReturnPolicy_v3(options.Configuration);
                 case 'BLMarkedApexReturnPolicy_v3',policy=BLMarkedApexReturnPolicy_v3(options);
                 case 'EventCycleReturnPolicy_v3',policy=EventCycleReturnPolicy_v3(options);
                 case 'IteratedReturnPolicy_v3'

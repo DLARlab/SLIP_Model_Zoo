@@ -45,7 +45,7 @@ classdef QuadrupedGUIController_v3 < handle
             if nargin < 3, mustExist = true; end
             path = char(path);
             if ~java.io.File(path).isAbsolute(), path = fullfile(obj.Folder,path); end
-            path = char(java.io.File(path).getCanonicalPath());
+            path = char(java.io.File(V3Path_v3(path)).getCanonicalPath());
             if mustExist && ~isfile(path) && ~isfolder(path)
                 error('QuadrupedGUIController_v3:MissingPath','Missing input path: %s',path);
             end
@@ -72,10 +72,21 @@ classdef QuadrupedGUIController_v3 < handle
             end
             obj.Folder = folder;
             listing = dir(fullfile(folder, '*.mat'));
+            pieces = fullfile(folder, 'Pieces');
+            if isfolder(pieces)
+                nested = dir(fullfile(pieces, '**', '*.mat'));
+                listing = [listing(:); nested(:)];
+            end
+            prefix = folder;
+            if ~endsWith(prefix, filesep), prefix = [prefix filesep]; end
             files = {};
             for fileIndex = 1:numel(listing)
+                candidate = fullfile(listing(fileIndex).folder, listing(fileIndex).name);
+                assert(startsWith(candidate,prefix),'QuadrupedGUIController_v3:ListingPath', ...
+                    'A listed dataset must be inside the selected folder.');
+                relative = candidate(numel(prefix)+1:end);
                 try
-                    variables = whos('-file', fullfile(listing(fileIndex).folder, listing(fileIndex).name));
+                    variables = whos('-file', candidate);
                 catch problem
                     warning('QuadrupedGUIController_v3:UnreadableFileSkipped', ...
                         'Skipping unreadable MAT file %s: %s',listing(fileIndex).name,problem.message);
@@ -84,19 +95,21 @@ classdef QuadrupedGUIController_v3 < handle
                 if any(strcmp({variables.name},'solution_core29'))
                     % Strict core validation happens on Plot, not for every
                     % file encountered while browsing a directory.
-                    files{end + 1} = listing(fileIndex).name;
+                    files{end + 1} = relative;
                 elseif any(ismember({variables.name}, {'branch_index','essential_branch'}))
                     % Listing candidates needs only the MAT header. Keep
                     % strict record/graph validation in loadDataset on Plot.
-                    files{end + 1} = listing(fileIndex).name;
+                    files{end + 1} = relative;
                 elseif any(ismember({variables.name}, {'solution','solutions','orbit','branch','study','results'}))
-                    files{end + 1} = listing(fileIndex).name;
+                    files{end + 1} = relative;
                 end
             end
             % Named continua are the usual entry point; historical evidence
-            % remains available after them in the same folder.
-            named = ~cellfun('isempty', regexp(files, '^C[0-9]+_[A-Za-z0-9]+_.+\.mat$', 'once'));
-            files = [sort(files(named)), sort(files(~named))];
+            % remains available in the designated Pieces subtree. Audit
+            % directories are never recursively enumerated by the picker.
+            direct = cellfun(@(file)isempty(fileparts(file)), files);
+            named = direct & ~cellfun('isempty', regexp(files, '^C[0-9]+_[A-Za-z0-9]+_.+\.mat$', 'once'));
+            files = [sort(files(named)), sort(files(direct & ~named)), sort(files(~direct))];
         end
         function index = loadDataset(obj, file, policy)
             if nargin < 3, policy = 'v2-exact'; end
@@ -251,6 +264,7 @@ classdef QuadrupedGUIController_v3 < handle
             first = obj.SecondSeedBase;
             if isempty(first), first = obj.currentSeed(); end
             second = obj.SecondSeed;
+            if ~isempty(second),obj.requireMatchingAnchoredPair(first,second);end
         end
         function record = candidate(obj, kind)
             kind=validatestring(kind,{'predicted','solved'});
@@ -418,6 +432,17 @@ classdef QuadrupedGUIController_v3 < handle
             record.accepted = record.residual_norm <= obj.AcceptanceTolerance && details.admissible && ...
                 details.discrete_closed && details.cycle_complete;
             record.validation = details;
+            if isa(framework.map.ReturnPolicy, 'AnchoredApexReturnPolicy_v3')
+                % This is the policy actually used by this GUI replay. Keep
+                % its complete configuration available for the next action.
+                record.validation.correction_return_policy = framework.map.ReturnPolicy;
+                record.validation.integration = framework.map.Simulator.Options;
+                % framework() refused saved custom callbacks and installed
+                % this GUI's ephemeral cancellation callback itself. Omit
+                % only that owned OutputFcn from the reusable numeric profile.
+                record.validation.integration.ODEOptions = odeset( ...
+                    record.validation.integration.ODEOptions,'OutputFcn',[]);
+            end
             if record.accepted, record.status = 'accepted forward replay';
             else, record.status = 'replayed; closure/admissibility acceptance failed'; end
             record.classification = GaitIdentification_v3(record.orbit);
@@ -868,6 +893,8 @@ classdef QuadrupedGUIController_v3 < handle
                 'occurrence',1,'provenance',record.provenance);
             if isa(framework.map.ReturnPolicy,'BLMarkedApexReturnPolicy_v3')
                 seed.occurrence=framework.map.ReturnPolicy.BLTouchdownsPerReturn;
+            elseif isa(framework.map.ReturnPolicy,'AnchoredApexReturnPolicy_v3')
+                seed.occurrence=framework.map.ReturnPolicy.Configuration.RequiredBLTouchdowns;
             end
             options=struct('Residual',problem,'Coordinates',u, ...
                 'AugmentedParameter',augmented,'SolverOptions',solverOptions, ...
@@ -1087,6 +1114,21 @@ classdef QuadrupedGUIController_v3 < handle
             if norm(first.initial_state-second.initial_state)<=eps
                 error('QuadrupedGUIController_v3:ScanPairCollapsed','The transported seed pair collapsed to one state.');
             end
+            obj.requireMatchingAnchoredPair(first,second);
+        end
+        function requireMatchingAnchoredPair(~,first,second)
+            names = {'anchored-apex-return','AnchoredApexReturnPolicy_v3'};
+            if ~ismember(first.return_policy_name,names) && ~ismember(second.return_policy_name,names),return;end
+            if ~isa(first.orbit,'HybridOrbit_v3') || ~isa(second.orbit,'HybridOrbit_v3')
+                error('QuadrupedGUIController_v3:ScanPairChart', ...
+                    'Anchored seed pairs require retained native orbits and complete chart evidence.');
+            end
+            chart = MatchingReturnSection_v3(first.orbit,second.orbit, ...
+                {first.validation,second.validation});
+            if ~chart.compatible
+                error('QuadrupedGUIController_v3:ScanPairChart', ...
+                    'Anchored seed pairs must retain the same complete frozen return chart.');
+            end
         end
         function requireScanRecord(~,record,label)
             if ~record.accepted||isempty(record.orbit)||~isfield(record.classification,'label')
@@ -1270,11 +1312,19 @@ classdef QuadrupedGUIController_v3 < handle
                 policyName = obj.ReturnPolicyOverride; occurrences = obj.ReturnOccurrences;
             end
             storedCore = isfield(record.provenance,'core29') && strcmp(obj.ReturnPolicyOverride,'stored');
+            storedAnchored = strcmp(obj.ReturnPolicyOverride,'stored') && ...
+                ismember(policyName, {'anchored-apex-return','AnchoredApexReturnPolicy_v3'});
             if storedCore
                 [policy,evidence] = RecordedReturnPolicy_v3(record.validation);
                 if ~evidence.complete
                     error('QuadrupedGUIController_v3:CorePolicy', ...
                         'The complete stored Core29 policy is unavailable; choose an explicit return-policy override.');
+                end
+            elseif storedAnchored
+                [policy,evidence] = RecordedReturnPolicy_v3(record.validation);
+                if ~evidence.complete || ~isa(policy,'AnchoredApexReturnPolicy_v3')
+                    error('QuadrupedGUIController_v3:AnchoredPolicy', ...
+                        'The complete stored anchored apex configuration is required for replay or correction.');
                 end
             elseif strcmp(policyName, 'BL-marked-apex-return')
                 if ~(isscalar(occurrences) && isfinite(occurrences) && occurrences >= 1 && occurrences == fix(occurrences))
@@ -1288,10 +1338,106 @@ classdef QuadrupedGUIController_v3 < handle
                 error('QuadrupedGUIController_v3:UnsupportedReturnChart', ...
                     'Unknown stored return chart %s; select a supported explicit policy to change charts.', policyName);
             end
-            map = PoincareMap_v3(system, section, simulator, policy, struct('MaxReturnTime', 8, ...
-                'MaxSectionCrossings', 24, 'MaxCycleEvents', 256, 'ArmTolerance', 1e-7));
+            mapOptions = struct('MaxReturnTime',8,'MaxSectionCrossings',24, ...
+                'MaxCycleEvents',256,'ArmTolerance',1e-7);
+            if isa(policy,'AnchoredApexReturnPolicy_v3')
+                mapOptions = policy.Configuration.NumericalAuthority.ReferenceMapOptions;
+                simulator = HybridSimulator_v3(obj.anchoredSimulatorOptions(record));
+            end
+            map = PoincareMap_v3(system, section, simulator, policy, mapOptions);
             residual = PeriodicOrbitResidual_v3(map, record.initial_state);
             framework = struct('map', map, 'residual', residual, 'system', system);
+        end
+        function settings = anchoredSimulatorOptions(obj,record)
+            % A thin record must retain the actual numeric integration
+            % contract; the policy name does not supply that information.
+            if ~isstruct(record.validation) || ~isscalar(record.validation) || ...
+                    ~isfield(record.validation,'integration') || ...
+                    ~isstruct(record.validation.integration) || ...
+                    ~isscalar(record.validation.integration)
+                error('QuadrupedGUIController_v3:AnchoredIntegration', ...
+                    'The stored anchored chart lacks its numeric integration settings.');
+            end
+            source = record.validation.integration;
+            required = {'RelTol','AbsTol','MaxStep','EventValueTolerance', ...
+                'EventTimeTolerance','SimultaneousTimeTolerance', ...
+                'DirectionalDerivativeTolerance','DerivativeStep', ...
+                'ArmingTolerance','InteriorBias','MaxZeroTimeEvents'};
+            settings = struct();
+            for k = 1:numel(required)
+                name = required{k};
+                if ~isfield(source,name)
+                    error('QuadrupedGUIController_v3:AnchoredIntegration', ...
+                        'The stored anchored integration lacks %s.',name);
+                end
+                value = source.(name);
+                validateattributes(value,{'numeric'}, ...
+                    {'real','scalar','finite','positive'},mfilename,name);
+                settings.(name) = value;
+            end
+            guards = {'ProcessGuardsAtStop','RecordStopEvent','FailurePolicy', ...
+                'MaxEvents','MaxEventBatches'};
+            for k = 1:numel(guards)
+                name = guards{k};
+                if ~isfield(source,name)
+                    error('QuadrupedGUIController_v3:AnchoredIntegration', ...
+                        'The stored anchored integration lacks %s.',name);
+                end
+                settings.(name) = source.(name);
+            end
+            if ~isfield(source,'ODESolver') || isempty(source.ODESolver)
+                error('QuadrupedGUIController_v3:AnchoredIntegration', ...
+                    'The stored anchored integration lacks its ODE solver identity.');
+            end
+            if isfield(source,'ODESolver') && ~isempty(source.ODESolver)
+                value = source.ODESolver;
+                if isa(value,'function_handle'),name = func2str(value);
+                elseif ischar(value) || (isstring(value) && isscalar(value)),name = char(value);
+                elseif isstruct(value) && isscalar(value) && ...
+                        isequal(sort(fieldnames(value)),sort({'source_class';'name';'closure_available'})) && ...
+                        strcmp(value.source_class,'function_handle') && isequal(value.closure_available,false)
+                    name = char(value.name);
+                else
+                    error('QuadrupedGUIController_v3:AnchoredCallback', ...
+                        'The saved ODE solver cannot be restored from its complete descriptor.');
+                end
+                if ~strcmp(name,'ode45')
+                    error('QuadrupedGUIController_v3:AnchoredCallback', ...
+                        'This anchored replay supports the registered ode45 integration.');
+                end
+                settings.ODESolver = @ode45;
+            end
+            ode = odeset();
+            if isfield(source,'ODEOptions') && ~isempty(source.ODEOptions)
+                saved = source.ODEOptions;
+                assert(isstruct(saved) && isscalar(saved), ...
+                    'QuadrupedGUIController_v3:AnchoredCallback','Invalid saved ODE options.');
+                callbacks = {'OutputFcn','Events','Jacobian','Mass'};
+                for key = fieldnames(saved).'
+                    value = saved.(key{1});
+                    if strcmp(key{1},'OutputFcn') && ~isempty(value)
+                        [portable,~] = NumericalRunContext_v3.portableOutputControl(value);
+                        if portable
+                            % Only the core's typed budget-only control is portable.
+                            % Keep the literal saved method descriptor in the input;
+                            % this local simulator uses the GUI's own cancellation.
+                            saved.OutputFcn = [];
+                            continue
+                        end
+                    end
+                    if ismember(key{1},callbacks) && ~isempty(value)
+                        error('QuadrupedGUIController_v3:AnchoredCallback', ...
+                            'The saved %s callback needs explicit reconstruction.',key{1});
+                    end
+                    if ~(isnumeric(value) || islogical(value) || ischar(value) || isstring(value))
+                        error('QuadrupedGUIController_v3:AnchoredCallback', ...
+                            'The saved %s ODE option is not a restorable plain value.',key{1});
+                    end
+                end
+                ode = odeset(saved);
+            end
+            settings.ODEOptions = odeset(ode,'OutputFcn', ...
+                @(t,x,flag)obj.integrationControl(t,x,flag));
         end
         function [problem, u, augmented] = correctionProblem(obj, framework, record, symmetry)
             if nargin < 4, symmetry = obj.CorrectionSymmetry; end
@@ -1374,7 +1520,11 @@ classdef QuadrupedGUIController_v3 < handle
                 if isfield(record.validation,'accepted'), record.historical_accepted = record.validation.accepted; end
                 configuration = c.policies{k}.configuration;
                 record.return_policy_name = configuration.settings.Name;
-                record.BL_touchdowns_per_return = configuration.settings.BLTouchdownsPerReturn;
+                if strcmp(configuration.source_class,'AnchoredApexReturnPolicy_v3')
+                    record.BL_touchdowns_per_return = configuration.settings.Configuration.RequiredBLTouchdowns;
+                else
+                    record.BL_touchdowns_per_return = configuration.settings.BLTouchdownsPerReturn;
+                end
                 record.provenance = struct('source_file',file,'point_metadata',c.point_metadata{k}, ...
                     'source_provenance',c.contexts{k},'recorded_policy_evidence',c.policies{k}, ...
                     'section_chart',c.section_charts{k},'core29',struct('file',file,'sha256',sha, ...
@@ -1514,7 +1664,7 @@ classdef QuadrupedGUIController_v3 < handle
             if ~isempty(orbit)
                 record.initial_state = orbit.initial_state; record.initial_mode = orbit.initial_mode; record.parameter = orbit.parameter;
                 if ~isempty(orbit.return_policy_name), record.return_policy_name = char(orbit.return_policy_name); end
-                if strcmp(record.return_policy_name, 'BL-marked-apex-return')
+                if ismember(record.return_policy_name, {'BL-marked-apex-return','anchored-apex-return','AnchoredApexReturnPolicy_v3'})
                     record.BL_touchdowns_per_return = NaN;
                     if isfield(orbit.section_chart, 'BL_touchdowns_per_return')
                         record.BL_touchdowns_per_return = orbit.section_chart.BL_touchdowns_per_return;
@@ -1545,7 +1695,7 @@ classdef QuadrupedGUIController_v3 < handle
                     isstruct(orbit.gait_identification) && isfield(orbit.gait_identification, 'label')
                 record.classification = orbit.gait_identification;
             end
-            if strcmp(record.return_policy_name, 'BL-marked-apex-return') && isempty(orbit) && ~isfield(source, 'BL_touchdowns_per_return')
+            if ismember(record.return_policy_name, {'BL-marked-apex-return','anchored-apex-return','AnchoredApexReturnPolicy_v3'}) && isempty(orbit) && ~isfield(source, 'BL_touchdowns_per_return')
                 record.BL_touchdowns_per_return = NaN;
             end
             record.initial_state = obj.Schema.validateState(record.initial_state);

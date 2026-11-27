@@ -25,6 +25,9 @@ function matches=matchesIdentity(configuration,identity)
     matches=ismember(identity.return_policy_name,{configuration.source_class,configuration.settings.Name});
     if strcmp(configuration.source_class,'BLMarkedApexReturnPolicy_v3')
         matches=matches&&isequal(configuration.settings.BLTouchdownsPerReturn,identity.return_occurrence);
+    elseif strcmp(configuration.source_class,'AnchoredApexReturnPolicy_v3')
+        matches=matches&&isequal(configuration.settings.Configuration.RequiredBLTouchdowns,identity.return_occurrence) ...
+            &&isequal(configuration.settings.Configuration.InitialMode,identity.initial_mode);
     elseif strcmp(configuration.source_class,'IteratedReturnPolicy_v3')
         matches=matches&&isequal(configuration.settings.Multiplicity,identity.return_occurrence);
     end
@@ -41,7 +44,8 @@ function [out,missing]=identity(orbit)
         else,out.section.(key)=chart.(key);end
     end
     if isempty(name),missing{end+1}='return_policy_name';end
-    if ismember(name,{'BL-marked-apex-return','BLMarkedApexReturnPolicy_v3'})
+    if ismember(name,{'BL-marked-apex-return','BLMarkedApexReturnPolicy_v3', ...
+            'anchored-apex-return','AnchoredApexReturnPolicy_v3'})
         if isfield(chart,'BL_touchdowns_per_return'),out.return_occurrence=chart.BL_touchdowns_per_return;
         else,missing{end+1}='BL_touchdowns_per_return';end
     elseif ismember(name,{'iterated-section-return','IteratedReturnPolicy_v3'})

@@ -3,6 +3,8 @@ function [profile,replayOverrides]=PeriodicContinuationNumericalProfile_v3(profi
 % PSS accepts seven explicit replay overrides. The other four simulator
 % guard settings are inherited from its delegated correction map, so this
 % adapter requires their complete replay values to match primary exactly.
+% Historical newton settings remain literal; the continuation entry checks
+% that both selected algorithms agree with its explicit current method.
 replayOverrides=struct();
 if isempty(profile),return,end
 names={'Integration','ReplayIntegration','SolverOptions','SeedSolverOptions','MetricScale', ...
@@ -54,7 +56,9 @@ solverFields={'Algorithm','MaxIterations','MaxFunctionEvaluations','FunctionTole
  'UseBroyden','JacobianRefreshInterval','StateScale'};
 for name={'SolverOptions','SeedSolverOptions'}
  v=profile.(name{1});assert(isstruct(v)&&isscalar(v)&&isequal(sort(fieldnames(v)),sort(solverFields(:))),'PeriodicProfile:SolverFields','The registered continuation invariant was refused.');
- assert(strcmp(v.Algorithm,'newton')&&isempty(v.InitialJacobian)&&islogical(v.ReuseJacobian)&&isscalar(v.ReuseJacobian)&& ...
+ algorithm=v.Algorithm;
+ scalarAlgorithm=(ischar(algorithm)&&isrow(algorithm))||(isstring(algorithm)&&isscalar(algorithm)&&~ismissing(algorithm));
+ assert(scalarAlgorithm&&any(strcmp(algorithm,{'newton','root-newton'}))&&isempty(v.InitialJacobian)&&islogical(v.ReuseJacobian)&&isscalar(v.ReuseJacobian)&& ...
   ~v.ReuseJacobian&&islogical(v.UseBroyden)&&isscalar(v.UseBroyden),'PeriodicProfile:SolverMethod','The registered continuation invariant was refused.');
  for field={'MaxIterations','MaxFunctionEvaluations','JacobianRefreshInterval'}
   validateattributes(v.(field{1}),{'double'},{'real','scalar','finite','positive','integer'});

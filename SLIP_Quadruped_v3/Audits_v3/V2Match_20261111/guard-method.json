@@ -1,0 +1,107 @@
+{
+  "schema": "native-positive-flight-guard-family-compact-index-v2",
+  "authoritative_MAT": {
+    "file": "guard-method.mat",
+    "variable": "audit",
+    "sha256": "402ead8a2f427e39bf47d3d7d76f9ff70adcb3e7af776973d3e4510a73c023d1",
+    "bytes": 105964
+  },
+  "stationary_regression": {
+    "passed": true,
+    "case_count": 6,
+    "MAT_field": "stationary_regression"
+  },
+  "family_regression": {
+    "passed": true,
+    "case_count": 6,
+    "MAT_field": "family_regression"
+  },
+  "shared_admission_control": {
+    "MAT_field": "shared_admission_control",
+    "scope": "The complete actual shared-service report, numeric witnesses and provenance remain in the authoritative MAT; this index does not recompute any decision."
+  },
+  "source_epoch_archive_index": [
+    {
+      "schema": "exact-nonexecuting-historical-MATLAB-method-source-v1",
+      "relative_v3_path": "4_Solution_Management/FlightGuardConstrainedEnergyResidual_v3.m",
+      "sha256": "f7f355b9864e89fe0d5888ad28122b5934317065ebac51265a703fa2f7a041d2",
+      "byte_count": 8749,
+      "executed_or_reinterpreted": false,
+      "scope": "Exact source-time bytes retained before an additive chart-selection API change. Historical results and method identity remain literal."
+    },
+    {
+      "schema": "exact-nonexecuting-historical-MATLAB-method-source-v1",
+      "relative_v3_path": "Tests_v3/FlightGuardFamilyRegression_v3.m",
+      "sha256": "1236febb56faacb90385d0ef6ea6bc6e752c13b7587bd6317801574faed2b390",
+      "byte_count": 4705,
+      "executed_or_reinterpreted": false,
+      "scope": "Exact source-time bytes retained before an additive chart-selection API change. Historical results and method identity remain literal."
+    }
+  ],
+  "initial_flight_chart_regression_20261112": {
+    "MAT_file": "guard-method.mat",
+    "MAT_field": "initial_flight_chart_regression_20261112",
+    "MAT_sha256": "402ead8a2f427e39bf47d3d7d76f9ff70adcb3e7af776973d3e4510a73c023d1",
+    "runtime_source": {
+      "path": "/private/tmp/slip-v2match-20261112/guard-family-joint-control01/result.mat",
+      "sha256": "a57bd49952a40f4e4efc79f606c00c79e47f1bf799d6d6a5545199180e3a02ba"
+    },
+    "case_count": 20,
+    "actual_maps": 8,
+    "actual_ODE45_calls": 97,
+    "new_Root": 0,
+    "new_PSS": 0,
+    "new_periodic_admission": 0,
+    "literal_initial_state14_preserved": true,
+    "selected_flight": "initial-all-swing",
+    "critical_leg": 3,
+    "critical_time": 0.81052471045595975,
+    "critical_guard_clearance": 1.0000000494336803E-8,
+    "full10_norm": 2.8332891588433995E-13,
+    "first_native_TD_time": 1.1367509822147213,
+    "default_chart_regression_passed": true,
+    "module_source": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/FlightGuardConstrainedEnergyResidual_v3.m",
+      "sha256": "aad45ac7935607473771e8aaa8012635049f79f44d5bf96486dd968af347ca63"
+    },
+    "regression_source": {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Tests_v3/FlightGuardFamilyRegression_v3.m",
+      "sha256": "9f30165bc401fe806b1a1add9eb0452b983a214a0dfa04390beae4a7075d43af"
+    },
+    "formal_global_minimum_claimed": false
+  },
+  "strict_contact_policy_unchanged": true,
+  "new_root_credit": false,
+  "new_range_credit": false,
+  "global_minimum_certificate_claimed": false,
+  "physical_boundary_admitted": false,
+  "scientific_target_completed": false,
+  "duplicate_index_replacement": {
+    "previous_JSON_sha256": "f5d9a1cacef4c8153a38eba0b2347f02ba92a5ca934ef258ea02fd8d7ac04863",
+    "previous_JSON_bytes": 1.62472E+6,
+    "all_common_fields_normalized_JSON_equal_to_MAT": true,
+    "compared_common_fields": [
+      "MATLAB_release",
+      "MATLAB_version",
+      "control_driver",
+      "family_regression",
+      "global_minimum_certificate_claimed",
+      "new_range_credit",
+      "new_root_credit",
+      "physical_boundary_admitted",
+      "platform",
+      "retained_at_utc",
+      "runtime_sources",
+      "schema",
+      "scientific_target_completed",
+      "shared_admission_control",
+      "sources",
+      "stationary_regression",
+      "strict_contact_policy_unchanged"
+    ],
+    "both_unique_index_fields_retained": true,
+    "MAT_bytes_unchanged": true,
+    "new_map_ODE_Root_calls": 0,
+    "scope": "Remove expanded JSON duplication after complete top-field coverage checks. All unique JSON index facts are retained here and all full scientific values remain in the unchanged MAT. Exact previous JSON bytes and a storage receipt are held outside the repository."
+  }
+}

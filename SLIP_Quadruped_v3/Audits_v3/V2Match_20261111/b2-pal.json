@@ -1,0 +1,140 @@
+{
+  "schema": "closed-native-B2-partial-P2-qualification-and-independent-phase-controls-v1",
+  "partial": true,
+  "dataset": {
+    "file": "../../P2_Double_Flight_Phase_Continua/C2_B2_10_20_2.mat",
+    "sha256": "bcfae87de07e35257ec82dda12e481c9b491b9a4cd03b3b0536370afebe73f15"
+  },
+  "proof": {
+    "file": "b2-pal.mat",
+    "sha256": "c5206bb1102b98fa685456f21ed83095c7e91420a9a2e2550a518b4a9bdaeebe",
+    "mat_variable": "core",
+    "storage_scope": "Byte-exact base proof for original33/27/6 only. Independently closed owner chunks below bind new occurrences/edges; current native SHA resolves here, not in proof chunks."
+  },
+  "adjacency": {
+    "file": "b2-pal-adj.json",
+    "sha256": "a77b413d9d36d80d4c2235c4eef631ea6757042ac7b88028e273c29e1216ed10",
+    "storage_scope": "Byte-exact original eleven-record/seven-edge/two-finite-phase receipt only. New successor receipts resolve via proof/core selectors in this index."
+  },
+  "actual_labels": [
+    "BG2",
+    "BE2"
+  ],
+  "points": 73,
+  "ordered_streams": 4,
+  "owner_groups": 9,
+  "ordinary_earned_edges": 64,
+  "isolated_BE2_phase_controls": [
+    10,
+    11
+  ],
+  "phase_alias_graph_rows": 0,
+  "finite_phase_correspondence_contracts_passed": true,
+  "known8_vs_free9_scope": "Original actual final_coordinates8 are retained in core. Stored9 on known initializers/phase controls is explicitly predictor geometry. Productioncorrectors preserve literal solved9.",
+  "historical_source_authority": {
+    "file": "../Audits_v3/V2Match_20261111/energy-journal.mat",
+    "sha256": "2892aea73c681f243c5c51fe8a72f918f5c0c623d7258e93afd6cc296d494a64",
+    "mat_variable": "core",
+    "field_selector": "core.historical_full_source_archive_once.sources",
+    "scope": "Historical full pre-metadata-repair source bytes, not current executable method restamps.",
+    "path_anchor": "P2_dataset_directory"
+  },
+  "source_paths_scope": "Absolute paths inside retained source-time facts are historical execution locators. Current dataset/proof/adjacency references above resolve relative to this index.",
+  "range_endpoint_PK_attachment_v2_identity_or_two_family_claimed": false,
+  "new_maps": 0,
+  "new_ODE": 0,
+  "new_Root": 0,
+  "old_prefix_count": 11,
+  "successor_nonedge_controls": [
+    12,
+    25
+  ],
+  "successor_edge_receipts": {
+    "mat_variable": "core",
+    "field_selector": "core.successor_edge_receipts",
+    "count": 20
+  },
+  "successor_source_control_receipts": {
+    "mat_variable": "core",
+    "field_selector": "core.successor_source_control_correspondences",
+    "count": 2,
+    "graph_alias_or_seam_claimed": false
+  },
+  "native_readbacks": 2,
+  "GUI_IDs33_owners6_edges27_saved_fine_displays_passed": true,
+  "owner_chunks": [
+    {
+      "file": "b2-l02.mat",
+      "sha256": "e4c31c7cc86a7d1b3b65bfc8de467b6261e1d4b1ba4cfa724e40a9865e0436ba",
+      "mat_variable": "chunk",
+      "point_selector": "chunk.points",
+      "edge_selector": "chunk.edge_receipts",
+      "global_indices": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "component_identity": "C2-native-B2-long-PAL-next02",
+      "fixture_only": false
+    },
+    {
+      "file": "b2-h02.mat",
+      "sha256": "75d09213b3ccffe07e83bc80b87d2235accf4844477178cc0968847cde72d618",
+      "mat_variable": "chunk",
+      "point_selector": "chunk.points",
+      "edge_selector": "chunk.edge_receipts",
+      "global_indices": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "component_identity": "C2-native-B2-higher-PAL-next02",
+      "fixture_only": false
+    },
+    {
+      "file": "b2-l03.mat",
+      "sha256": "b0e0fad1139058d922c8c8ba2f7d2dd6e94905e7ae1d3eb1684e10d6865d3f7e",
+      "mat_variable": "chunk",
+      "point_selector": "chunk.points",
+      "edge_selector": "chunk.edge_receipts",
+      "global_indices": [
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "component_identity": "C2-native-B2-long-generic-g03",
+      "fixture_only": false
+    }
+  ]
+}

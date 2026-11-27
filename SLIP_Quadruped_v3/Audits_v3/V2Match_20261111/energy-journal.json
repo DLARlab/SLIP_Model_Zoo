@@ -1,0 +1,88 @@
+{
+  "schema": "explicit-energy-journal-metadata-repair-and-real-delegated9-proof-v1",
+  "passed": true,
+  "selected_core": {
+    "file": "energy-journal.mat",
+    "sha256": "2892aea73c681f243c5c51fe8a72f918f5c0c623d7258e93afd6cc296d494a64",
+    "bytes": 560404,
+    "path_anchor": "index_directory",
+    "mat_variable": "core",
+    "historical_full_eleven_source_selector": "core.historical_full_source_archive_once.sources",
+    "historical_full_source_entry_fields": [
+      "relative_v3_path",
+      "source.sha256",
+      "literal_source_bytes"
+    ],
+    "actual_public_PSS9_selector": "core.actual_live_physical",
+    "complete_map_journal_selector": "core.actual_live_physical.result.owner_after.maps"
+  },
+  "historical_source_count": 11,
+  "replaced_live_source_count": 11,
+  "new_generic_fixture_count": 1,
+  "actual_public_PSS9_passed": true,
+  "source_index": 4,
+  "source_energy9": 25.804894520239255,
+  "initial_energy9": 25.804904520239255,
+  "final_energy9": 25.804894520237305,
+  "energy_correction": -1.0000001950061232E-5,
+  "fixed_outer_parameter11": 25.804894520239255,
+  "outer_Augmented": false,
+  "inner_Augmented": true,
+  "valid_journal_rows": 16,
+  "all_valid_energy_flags_true": true,
+  "source_state14_exact_after_correction": false,
+  "accepted_Newton_iterations": 1,
+  "all_nine": {
+    "full_closure": true,
+    "mode_closure": true,
+    "target_energy": true,
+    "trajectory_energy_variation": true,
+    "unscaled_family_equations": true,
+    "family_constraint": true,
+    "physical_inequalities": true,
+    "primitive_identity": true,
+    "replay_determinism": true
+  },
+  "fine_full_norms": [
+    2.3504982682442943E-13,
+    2.3199584614497226E-13
+  ],
+  "map_owner": {
+    "schema": "shared-native-deadline-map-journal-v1",
+    "identity": "live-energy-journal-public-PSS9-stable-BM4-01",
+    "start_utc": "12-Nov-2026 11:16:25",
+    "deadline_utc": "12-Nov-2026 11:46:25",
+    "max_wall_seconds": 1800,
+    "elapsed_seconds": 418.67836504166667,
+    "map_attempts": 48,
+    "map_completed": 48,
+    "map_unfinished": 0,
+    "count_scope": "Actual PoincareMap.evaluate entries including independent replay, derivatives and BL lookahead; not outer residual calls. Failed pre-integration entries are retained as attempts."
+  },
+  "old_full_sources_retained_once": true,
+  "historical_flags_modified": false,
+  "new_maps_by_selection": 0,
+  "new_ODE_by_selection": 0,
+  "new_Root_by_selection": 0,
+  "observed_execution": {
+    "install_session": 21476,
+    "install_exit_code": 0,
+    "live_algebraic_session": 61352,
+    "live_algebraic_exit_code": 0,
+    "physical_session": 65812,
+    "physical_exit_code": 0,
+    "observation_scope": "This agent directly observed all three terminal exit codes through the tool session API; the raw physical log is independently hashed.",
+    "physical_log": {
+      "path": "/private/tmp/slip-v2match-energy-public-PSS9-20261112.log",
+      "bytes": 482,
+      "sha256": "257da395ed29cb56c2e807d5ad0dd211eae40fd5ada2ccc8cadc0423e14ff8b9",
+      "scope": "Historical execution log locator and byte hash; selected proof and source bytes are retained in the clone-portable MAT authority above."
+    },
+    "new_maps_by_selection": 0,
+    "new_ODE_by_selection": 0,
+    "new_RHS_by_selection": 0,
+    "new_Root_by_selection": 0,
+    "new_physical_admissions_by_selection": 0
+  },
+  "historical_locator_scope": "Absolute paths under retained execution/source/log references describe the actual historical machine and run. They are not current clone authorities. This index resolves the retained MAT relative to its own directory; source bytes and selected scientific proof live under the explicit MAT selectors."
+}

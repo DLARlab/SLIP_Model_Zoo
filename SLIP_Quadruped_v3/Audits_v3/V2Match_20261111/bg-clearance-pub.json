@@ -1,0 +1,46 @@
+{
+  "schema": "BG1-positive-clearance-native-publication-receipt-v1",
+  "passed": true,
+  "native_file": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_Clr30h_10_20_2.mat",
+    "sha256": "674da12e4ad15e78ebd5ef0828ab931db07dc0f8162098dd93f2abd9b3b56938"
+  },
+  "core": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg-clearance.mat",
+    "sha256": "86e4df34daca1f1b3b8508cb29d8d9af9d49a52acb1913cf1e3fa0aef7d3e5ab"
+  },
+  "adjacency": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg-clearance-adj.mat",
+    "sha256": "2518ccfd3fbcd816d52de2f081e0cc2491ed141ffdb4f9c0c67564266d32051f"
+  },
+  "supplement": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg-clearance-supp.mat",
+    "sha256": "02a0b8f1a2ced886563ac0c896fcb99e4562a7b20aaeb3e1946b040ebcef752c"
+  },
+  "publication_receipt": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg-clearance-pub.mat",
+    "sha256": "a0d0ca7410d0da865d2c2eec98de6c4363ad3484732215f4cc48b017f881b375"
+  },
+  "point_count": 11,
+  "component_count": 2,
+  "edge_count": 9,
+  "saved_M6_flags": 44,
+  "minimum_saved_M6_margin": 0.35645596915562094,
+  "minimum_saved_TD_radial_margin": 5.7470255412426834,
+  "minimum_saved_incoming_TD_slope": 3.1968598596730979,
+  "old_catalog_entries_unchanged": true,
+  "all_old_native_files_unchanged": true,
+  "catalog": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+    "sha256": "6035fa9f8fb4934576437c21d0585fedcb08302e4e57d316d53c8c0514bc7e61"
+  },
+  "README": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/README.md",
+    "sha256": "afca88b708c6bdc76709e6c59be52f6ccf7c389ef03e3553921eb59b5bc89fd2"
+  },
+  "all_GUI_native_IDs_and_saved_fine_frames_passed": true,
+  "new_maps": 0,
+  "new_ODE": 0,
+  "new_Root": 0,
+  "new_classification": 0
+}

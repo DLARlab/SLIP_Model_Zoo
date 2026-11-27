@@ -1,0 +1,116 @@
+{
+  "schema": "strict-v3-BG-BE-time-grant-with-v3-storage-amendment-v3",
+  "authorized_request": "we can extend the store limit: the v3 folder should me smaller than 2.2 GB",
+  "start_utc": "2026-11-12T18:07:21Z",
+  "deadline_utc": "2026-11-14T14:00:00Z",
+  "maximum_wall_seconds": 157959,
+  "timezone": "America/New_York",
+  "maximum_heavy_MATLAB_workers": 4,
+  "protected_v2_read_only": true,
+  "scope_write_root": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3",
+  "runtime_root": "/private/tmp/slip-v2match-20261111",
+  "repository_bytes_limit_including_git": [],
+  "new_Git_visible_file_target_maximum": 300,
+  "initial_new_Git_visible_count": 0,
+  "initial_HEAD": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+  "principal_native_parameter": [
+    10,
+    10,
+    20,
+    20,
+    1,
+    1,
+    0,
+    0,
+    2,
+    0.5
+  ],
+  "legacy_sources": [
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped/P1_Breaking_Symmetries_Leads_to_Diverse_Qudrupedal_Gaits/1_Roadmap/BD1_20_2_BG.mat",
+      "bytes": 62440,
+      "sha256": "ccff690f6a6b468ee623259f68dfe71dc077dcf552e35869324bc39c132b2be0"
+    },
+    {
+      "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped/P1_Breaking_Symmetries_Leads_to_Diverse_Qudrupedal_Gaits/1_Roadmap/BD1_20_2_BE.mat",
+      "bytes": 58002,
+      "sha256": "3ab8e1f47ea788a95faa541bed9bf02ad53b5e4107f5601a19f96f5464b87d0c"
+    }
+  ],
+  "comparison_contract": [
+    "Exact state/parameter/event/mode index mappings and round trips",
+    "Prescribed v2 baseline versus native-v3 prescribed diagnostic using identical initial state and schedule",
+    "Native autonomous first-event chronology versus v2 baseline; preserve first divergence and domain/reset evidence",
+    "Resolve phase and primitive-flight count before identity/range comparison",
+    "Correct and independently admit migrated predictors through the existing v3 PSS nine gates and both canonical fine profiles",
+    "Preserve source-time failures, no silent event suppression/domain relaxation or step/time/seed reset",
+    "Keep saved v2 family identity, native pointwise gait label, phase, component ancestry and coverage separately"
+  ],
+  "scientific_target_completed": false,
+  "new_round_restarts_old_expired_grant": false,
+  "grant_id": "v2match-ext24-v3storage-20261112-to-20261114T1400Z",
+  "registered_at_utc": "2026-11-12T18:26:20Z",
+  "parent_registration": {
+    "path": "/private/tmp/slip-v2match-20261111/registration.json",
+    "sha256": "e49738d2440d4aff7119ade8929487bef706e8891a5f09c7c1eafee9160cac23",
+    "start_utc": "2026-11-11T05:03:50Z",
+    "deadline_utc": "2026-11-12T11:03:50Z",
+    "maximum_wall_seconds": 108000
+  },
+  "deadline_local": "2026-11-14T09:00:00-05:00",
+  "contact_contract": "Strict v3; v2 predictors only; seek admissible cycles; no frozen legacy schedule or skipped early contacts.",
+  "target_apex_vx_BG": [
+    4.1919281028023025,
+    20.347954180329459
+  ],
+  "target_apex_vx_BE": [
+    4.4176402834261328,
+    20.410831878999865
+  ],
+  "old_invocations_and_windows_immutable": true,
+  "extension_scope": "Storage scope amendment only; final deadline remains2026-11-14T14Z and compute cutoff13Z. Existing grant bytes, source-pinned owners, clocks, seeds and outcomes remain literal. Future publication uses this explicit v3-only2.2e9 logical/allocated/atomic cap. v2 remains read-only. Original-baseline new-file allowance at most300 is unchanged; only reusable framework, core results and core audits belong in the repository.",
+  "compute_cutoff_utc": "2026-11-14T13:00:00Z",
+  "parent_extension": {
+    "file": "extension-20261112b.json",
+    "sha256": "049a339c349e03434776b4cfb8664b7fb050fbb55133e946ff88ab76b5038a0b",
+    "path_anchor": "directory containing this retained grant"
+  },
+  "original_active_runtime_source": {
+    "path": "/private/tmp/slip-v2match-20261111/active-registration.json",
+    "sha256": "375d34f46d98a6f64241882dcf0226710480e4e9145bf0e4b5c99356250b9b56",
+    "scope": "Immutable prior runtime source; not overwritten by this extension."
+  },
+  "additional_authorized_seconds": 0,
+  "existing_owners_and_windows_renewed": false,
+  "existing_active_registration_changed": false,
+  "new_file_budget_reset": false,
+  "storage_budget_reset": false,
+  "extension_new_Git_visible_count_before": 123,
+  "extension_HEAD": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+  "time_authorization_unchanged": true,
+  "storage_amendment_only": true,
+  "storage_limit_scope": "SLIP_Quadruped_v3 only",
+  "v3_folder_bytes_limit": 2.2E+9,
+  "storage_measurements_required": [
+    "v3 regular-file logical bytes",
+    "v3 allocated bytes including directory blocks",
+    "conservative atomic v3 temporary-image peak"
+  ],
+  "whole_repository_byte_limit_is_superseded": true,
+  "superseded_whole_repository_limit": {
+    "bytes": 2.2E+9,
+    "literal_parent_grant": "049a339c349e03434776b4cfb8664b7fb050fbb55133e946ff88ab76b5038a0b",
+    "kept_as_historical_provenance": true
+  },
+  "new_Git_visible_count_at_verified_registration": 124,
+  "registration_verified_at_utc": "2026-11-12T18:28:57Z",
+  "initial_registration_accounting_refusal": {
+    "unbound_attempt_sha256": "2663fdb2bbe1d529243eb72b6a15e21928a744c1232a4edc16329197e340cc26",
+    "unbound_attempt_preserved_outside_repository": true,
+    "literal_initial_count": 1,
+    "cause": "MATLAB system text stdout capture truncated the NUL-delimited Git path listing. The mandatory after-before count assertion refused registration before any consumer used this grant. Corrected reader captures complete raw bytes in an outside temporary file.",
+    "original_count_before_new_grant": 123,
+    "verified_count_with_new_grant": 124,
+    "scientific_owners_or_grants_modified": false
+  }
+}

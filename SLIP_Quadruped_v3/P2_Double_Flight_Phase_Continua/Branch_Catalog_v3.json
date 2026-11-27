@@ -123,6 +123,51 @@
       ],
       "note": "Exact byte copy of the latest all-nine-gate primitive one-flight C1 PIP dataset. C2 is its logical shared-parent catalog location; native content keeps C1 identity. This is no two-flight admission, continuation increment, new family or ancestry edge.",
       "audit_directory": "P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Shared_PIP_Parent_Reference/20261009T072736112/C2_PIP_10_20_2"
+    },
+    {
+      "file": "C2_B2_10_20_2.mat",
+      "id": "C2",
+      "continuum_id": "C2",
+      "continuum_number": 2,
+      "dataset_key": "C2|BG2-native-closed-PAL-and-BE2-phase-controls-20261112|[10,10,20,20,1,1,0,0,2,0.5]",
+      "abbreviation": "BG2",
+      "branch_designation": "",
+      "display_name": "Partial native BG2 streams and isolated BE2 phase controls",
+      "solution_count": 73,
+      "dataset_type": "partial_native_qualified_continuation_streams_and_phase_controls",
+      "component_count": 9,
+      "source_group_count": 9,
+      "source_group_keys": [
+        "C2-native-B2-closed-B2-long-PAL04",
+        "C2-native-B2-closed-B2-higher-PAL01",
+        "C2-isolated-BE2-phase-control-1",
+        "C2-isolated-BE2-phase-control-2",
+        "C2-native-B2-long-PAL-next01",
+        "C2-native-B2-higher-PAL-next01",
+        "C2-native-B2-long-PAL-next02",
+        "C2-native-B2-higher-PAL-next02",
+        "C2-native-B2-long-generic-g03"
+      ],
+      "dataset_sha256": "bcfae87de07e35257ec82dda12e481c9b491b9a4cd03b3b0536370afebe73f15",
+      "dataset_role": "partial_native_B2_qualified_streams_and_phase_controls",
+      "content_continuum_id": "C2",
+      "content_dataset_key": "C2|BG2-native-closed-PAL-and-BE2-phase-controls-20261112|[10,10,20,20,1,1,0,0,2,0.5]",
+      "copy_source_path": "",
+      "copy_source_sha256": "",
+      "physical_parameter": [
+        10,
+        10,
+        20,
+        20,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0.5
+      ],
+      "note": "Partial native B2 stored occurrences:73 across9 independent execution-owner groups with64 actual within-owner edges. Original33 native orbit/report/metadata/coordinates and27edges remain value-exact; base b2-pal.mat unchanged. New15 closed-owner occurrences and14 edges are scoped to immutable b2-l03.mat through b2-pal.json. New initializer is a separate nonedge; no cross-owner alias/seam, physical-family count, B1 credit, complete range or endpoint inferred. Fixture-only=0.",
+      "audit_directory": "Audits_v3/V2Match_20261111"
     }
   ],
   "naming": "C<continuum number>_<actual/descriptive gait abbreviation>_<linear stiffness>_<torsional stiffness>_<pitching inertia>.mat",
@@ -140,5 +185,6 @@
   "continuum_number_scope": "User convention: C1/P1 and C2/P2. Source groups do not imply mathematical connectivity.",
   "historical_files_retained": true,
   "new_simulations": 0,
-  "new_map_evaluations": 0
+  "new_map_evaluations": 0,
+  "updated_utc": "2026-11-13T00:13:23Z"
 }

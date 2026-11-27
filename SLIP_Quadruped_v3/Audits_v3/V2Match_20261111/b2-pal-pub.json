@@ -1,0 +1,261 @@
+{
+  "schema": "closed-owner-immutable-B2-chunk-staging-receipt-v1",
+  "passed": true,
+  "fixture_only": false,
+  "publication_performed": false,
+  "dataset": {
+    "file": "../../P2_Double_Flight_Phase_Continua/C2_B2_10_20_2.mat",
+    "sha256": "bcfae87de07e35257ec82dda12e481c9b491b9a4cd03b3b0536370afebe73f15"
+  },
+  "base_proof": {
+    "file": "b2-pal.mat",
+    "sha256": "c5206bb1102b98fa685456f21ed83095c7e91420a9a2e2550a518b4a9bdaeebe",
+    "mat_variable": "core",
+    "storage_scope": "Byte-exact base proof for original33/27/6 only. Independently closed owner chunks below bind new occurrences/edges; current native SHA resolves here, not in proof chunks."
+  },
+  "owner_chunks": [
+    {
+      "file": "b2-l02.mat",
+      "sha256": "e4c31c7cc86a7d1b3b65bfc8de467b6261e1d4b1ba4cfa724e40a9865e0436ba",
+      "mat_variable": "chunk",
+      "point_selector": "chunk.points",
+      "edge_selector": "chunk.edge_receipts",
+      "global_indices": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "component_identity": "C2-native-B2-long-PAL-next02",
+      "fixture_only": false
+    },
+    {
+      "file": "b2-h02.mat",
+      "sha256": "75d09213b3ccffe07e83bc80b87d2235accf4844477178cc0968847cde72d618",
+      "mat_variable": "chunk",
+      "point_selector": "chunk.points",
+      "edge_selector": "chunk.edge_receipts",
+      "global_indices": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "component_identity": "C2-native-B2-higher-PAL-next02",
+      "fixture_only": false
+    },
+    {
+      "file": "b2-l03.mat",
+      "sha256": "b0e0fad1139058d922c8c8ba2f7d2dd6e94905e7ae1d3eb1684e10d6865d3f7e",
+      "mat_variable": "chunk",
+      "point_selector": "chunk.points",
+      "edge_selector": "chunk.edge_receipts",
+      "global_indices": [
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "component_identity": "C2-native-B2-long-generic-g03",
+      "fixture_only": false
+    }
+  ],
+  "old33_value_exact": true,
+  "old27_edges_exact": true,
+  "base_core_bytes_exact": true,
+  "old_adj_bytes_exact": true,
+  "two_native_readbacks": true,
+  "named_C2_B2_unique": true,
+  "GUI_record_count": 73,
+  "GUI_owner_groups": 9,
+  "GUI_edge_count": 64,
+  "saved_fine_frames": [
+    {
+      "global_index": 59,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p001_fine2.mat",
+        "sha256": "b93a675d17f25daedef756978e9f8bfdacc919f27e1e593eb2fc64f14c487067"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -3.3573144264664734E-13
+    },
+    {
+      "global_index": 60,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p002_fine2.mat",
+        "sha256": "210c0f7d7b188e3a12c1a905e327d9f5a4fc27b0d30bdbc0950e03ffbc267873"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": 4.6007642140466487E-13
+    },
+    {
+      "global_index": 61,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p003_fine2.mat",
+        "sha256": "c03d4eab87c3a79acf759417049ad7244047dcd4fbb075a44dc9e4a2a9ef94a0"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": 2.1671553440683056E-13
+    },
+    {
+      "global_index": 62,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p004_fine2.mat",
+        "sha256": "0762f0a66aedcd9505bdc767f7b8c863762d5312c237e24af8a886370e7a8bda"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -4.4408920985006262E-14
+    },
+    {
+      "global_index": 63,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p005_fine2.mat",
+        "sha256": "540febd030b89a364e2ba47e088a58dbecb072a79aab0a9dc3cd892d94e431dc"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -1.2967404927621828E-13
+    },
+    {
+      "global_index": 64,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p006_fine2.mat",
+        "sha256": "29a6bbc19c13caf0385db39aa6a5342a7ae55341e66f7fded63259bc154f2cf6"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": 7.460698725481052E-14
+    },
+    {
+      "global_index": 65,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p007_fine2.mat",
+        "sha256": "68eee873570e46536436178da340a81986f4d376f5c00a90800f12657a8c4130"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": 5.5155879863377777E-13
+    },
+    {
+      "global_index": 66,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p008_fine2.mat",
+        "sha256": "bc0a52c5f3d473cef8e46a523552b5b1813e95acff49d1f40d88d09be895f1a7"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -1.6875389974302379E-13
+    },
+    {
+      "global_index": 67,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p009_fine2.mat",
+        "sha256": "c5802ae30f6eb7a253b7434c768000cf49864d23e2f91dc2237af1d9903c384b"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -6.2261307220978779E-13
+    },
+    {
+      "global_index": 68,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p010_fine2.mat",
+        "sha256": "076c386d16a6dd87e6cbec1e22d340f708f46ae68e5fc5632cffbe2635146744"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -4.9382720135326963E-13
+    },
+    {
+      "global_index": 69,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p011_fine2.mat",
+        "sha256": "088c82abcb571cc78717861457115b06c8e26871ed5177358b02a9de6b22f77d"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -6.8567374000849668E-13
+    },
+    {
+      "global_index": 70,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p012_fine2.mat",
+        "sha256": "bf0e71b2aa25025f31bdbba1ae8c54c5ebd4f3d56438b7c6316c2832219299d9"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -3.8813396940895473E-13
+    },
+    {
+      "global_index": 71,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p013_fine2.mat",
+        "sha256": "8ed27a03d24c30dd044c4829598e9e4a1b6b9d18e922438f47b14989459af2ad"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -1.5099033134902129E-14
+    },
+    {
+      "global_index": 72,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p014_fine2.mat",
+        "sha256": "65791d93a39f1306915ee60d21018b01fcfdc14978fc728eeabaa5ac8dc94904"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -2.9309887850104133E-13
+    },
+    {
+      "global_index": 73,
+      "fine_source": {
+        "path": "/private/tmp/slip-v2match-20261112/B2-generic-owners01/long/g03/p015_fine2.mat",
+        "sha256": "6cf165d3f32c9e7df720631f75f4d2624d27766602d7cf15d5798801d6c2f57a"
+      },
+      "frame_count": 147,
+      "display_only_fine_trajectory_not_primary_runtime": true,
+      "period_difference_from_primary": -9.50350909079134E-14
+    }
+  ],
+  "current_relative_proof_bindings_checked": true,
+  "new_physics_profiler": {
+    "point_RHS": 0,
+    "ODE": 0,
+    "maps": 0,
+    "Root_solve": 0
+  },
+  "all_new_occurrences_all9_M6_fine2_count2": true,
+  "no_cross_owner_seam_alias_or_B1_credit": true
+}

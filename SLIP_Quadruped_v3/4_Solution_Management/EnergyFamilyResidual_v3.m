@@ -174,6 +174,8 @@ classdef EnergyFamilyResidual_v3 < handle
             info.full_physical_closure_residual = info.next_state(2:end)-x(2:end);
             info.full_physical_closure_norm = norm(info.full_physical_closure_residual,inf);
             info.energy = energy;
+            info.energy_is_free = false;
+            info.energy_parameter_index = 11;
             info.energy_pivot = obj.CoordinateIndices(obj.EnergyPivot);
             info.energy_pivot_derivative = grad(obj.EnergyPivot);
             info.full_physical_closure_tolerance = obj.ClosureTolerance;

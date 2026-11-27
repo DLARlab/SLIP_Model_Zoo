@@ -83,3 +83,13 @@ Task: `PK_endpoint_spectrum_D_adaptive_h1e5_h3e6_step00125_11a36ae7e308`; experi
 - [spectrum_plot_data.mat](./0ea9e039958f/spectrum_plot_data.mat), 8418 bytes, SHA-256 `ca59feced75acd9ceb9c274097a6e3fad0d0d837d9ffa9b77540d9955a94fb51`
 - [spectrum_plot_scope.json](./0ea9e039958f/spectrum_plot_scope.json), 18649 bytes, SHA-256 `269ffae6f94dd55646a08817fc522f36ba621714380aa31922946cec20dceadb`
 
+
+## 62fd046196bd
+
+Task: `opposed_spectral_scan`; experiment: `post_3e4d311_research`; point: 1.
+
+- [full_physical_energy_leaf_spectrum.pdf](./62fd046196bd/full_physical_energy_leaf_spectrum.pdf), 42676 bytes, SHA-256 `eb44d94226160b2232d832e212a782e439aacb31498f3fb919f328741662b42e`
+- [full_physical_energy_leaf_spectrum.png](./62fd046196bd/full_physical_energy_leaf_spectrum.png), 154792 bytes, SHA-256 `7d89284507c4bb93c94de96a9db85b1b5b01f32dc49d149ce5dedacd39bcc7bb`
+- [spectrum_plot_data.mat](./62fd046196bd/spectrum_plot_data.mat), 4806 bytes, SHA-256 `d5ab4384a5443d6cd6f1243e6b6f7dbe16858ad4e54e5d143afe93c7efb31d34`
+- [spectrum_plot_scope.json](./62fd046196bd/spectrum_plot_scope.json), 6749 bytes, SHA-256 `3aad60608d6f57a9d6a9ecf92195392397e1239f0674d4ff62175c3afa5911a0`
+

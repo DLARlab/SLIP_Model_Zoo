@@ -70,9 +70,9 @@ classdef EssentialBranchSolutionFile_v3
         end
 
         function ix=index(file)
-            K=EssentialBranchSolutionFile_v3;p=K.read(file);points=cell(p.point_count,1);nativeIDs=points;occurrenceIDs=points;actualDigests=zeros(32,p.point_count,'uint8');
+            K=EssentialBranchSolutionFile_v3;[p,records]=K.read(file);points=cell(p.point_count,1);nativeIDs=points;occurrenceIDs=points;actualDigests=p.point_digests;
             for k=1:p.point_count
-                r=K.record(p,k);m=r.metadata;nativeIDs{k}=r.native_id;occurrenceIDs{k}=r.context.occurrence_id;actualDigests(:,k)=K.hexBytes(K.digest(r));
+                r=records{k};m=r.metadata;nativeIDs{k}=r.native_id;occurrenceIDs{k}=r.context.occurrence_id;
                 points{k}=struct('index',k,'component_identity',m.component_identity,'order',m.order, ...
                     'classification',{K.optional(m,'classification',[])},'nativeE',{K.optional(m,'nativeE',[])}, ...
                     'signedmeanU',{K.optional(m,'signedmeanU',[])},'provenance',r.context, ...
@@ -197,6 +197,11 @@ classdef EssentialBranchSolutionFile_v3
             method=K.method(report);
             if isempty(prior),[~,policy]=RecordedReturnPolicy_v3(report);else,policy=prior.recorded_policy_evidence;end
             K.policy(policy);
+            if policy.complete&&strcmp(policy.configuration.source_class,'AnchoredApexReturnPolicy_v3')
+                out=K.reportProjection(report,true);
+                K.anchoredChart(orbit.section_chart,policy);
+                v.section_chart=K.select(orbit.section_chart,K.anchoredSectionFields(),{},'anchored section_chart',14);
+            end
             nativeID=K.identity(orbit);
             if isfield(context,'native_id'),assert(isequal(context.native_id,nativeID),'EssentialBranch:NativeID','The supplied NativeID differs from the literal source.');end
             r=struct('schema',contract.schema,'native_id',nativeID,'orbit',v,'report',out,'method',method,'policy',policy,'metadata',metadata,'context',context);
@@ -205,7 +210,8 @@ classdef EssentialBranchSolutionFile_v3
     end
 
     methods (Static, Access=private)
-        function out=reportProjection(report)
+        function out=reportProjection(report,keepAnchoredMemory)
+            if nargin<2,keepAnchoredMemory=false;end
             K=EssentialBranchSolutionFile_v3;c=K.fields();
             out=K.select(report,c.report,{},'report',14);
             for j=1:numel(c.report_nested)
@@ -219,6 +225,31 @@ classdef EssentialBranchSolutionFile_v3
                     otherwise,out.(key)=K.select(report.(key),c.(key),c.([key '_omitted']),key,14);
                 end
             end
+            if keepAnchoredMemory&&isfield(report,'execution_memory_closure')
+                out.execution_memory_closure=K.anchoredMemoryClosure(report.execution_memory_closure);
+            end
+        end
+
+        function memory=anchoredMemoryClosure(memory)
+            K=EssentialBranchSolutionFile_v3;K.exact(memory,{'initial','returned','scope'},'anchored M6 closure');
+            K.text(memory.scope,'anchored M6 scope');
+            names={'schema','mode','guard_values','proper_interior_values','arming_tolerance','interior_margins', ...
+                'minimum_interior_margin','canonical_enabled_flags_determined','canonical_enabled_armed_flags','scope'};
+            for key={'initial','returned'}
+                m=memory.(key{1});K.exact(m,names,'anchored canonical guard interior');
+                assert(strcmp(m.schema,'enabled-guard-interior-arming-v1'),'EssentialBranch:Memory','Unknown anchored M6 schema.');
+                for name=names,K.value(m.(name{1}),['anchored M6.' name{1}],14);end
+                for name={'mode','guard_values','proper_interior_values','interior_margins','canonical_enabled_armed_flags'}
+                    v=m.(name{1});assert((isnumeric(v)||islogical(v))&&isvector(v)&&numel(v)==4, ...
+                        'EssentialBranch:Memory','Preserve four-leg M6 shape/type evidence.');
+                end
+                assert(islogical(m.canonical_enabled_flags_determined)&&isscalar(m.canonical_enabled_flags_determined)&& ...
+                    islogical(m.canonical_enabled_armed_flags),'EssentialBranch:Memory','M6 status/flags must remain logical evidence.');
+                validateattributes(m.arming_tolerance,{'numeric'},{'scalar','real','finite','positive'});
+                assert(isnumeric(m.minimum_interior_margin)&&isscalar(m.minimum_interior_margin));
+            end
+            % Return the original complete value: no recomputation, coercion
+            % or qualification from an unavailable/false saved M6 report.
         end
 
         function c=fields()
@@ -346,6 +377,8 @@ classdef EssentialBranchSolutionFile_v3
         end
 
         function out=callableName(value)
+            [portable,descriptor]=NumericalRunContext_v3.portableOutputControl(value);
+            if portable,out=descriptor;return,end
             if isa(value,'function_handle'),out=struct('source_class','function_handle','name',func2str(value),'closure_available',false);
             elseif ischar(value)||isstring(value),out=value;
             elseif isstruct(value)
@@ -361,6 +394,27 @@ classdef EssentialBranchSolutionFile_v3
             else,error('EssentialBranch:Callback','Only an explicit solver function name/descriptor is retained.');end
         end
 
+        function names=anchoredSectionFields()
+            names={'schema','id','geometry','crossing_orientation','boundary_ownership','translational_gauge', ...
+                'configuration_C1','BL_touchdowns_per_return','contact_mode','time_translation', ...
+                'return_multiplicity','return_selection','later_hits_not_examined','runtime_unique_window_certificate','local_domain'};
+        end
+
+        function anchoredChart(chart,policy)
+            K=EssentialBranchSolutionFile_v3;K.exact(chart,K.anchoredSectionFields(),'anchored section chart');
+            K.policy(policy);c=policy.configuration.settings.Configuration;identity=C1ScientificDigest_v3(c);
+            assert(strcmp(chart.schema,'anchored-apex-section-chart-v1')&& ...
+                strcmp(chart.id,['anchored-apex-local-v1:' identity])&&strcmp(chart.configuration_C1,identity)&& ...
+                chart.BL_touchdowns_per_return==c.RequiredBLTouchdowns&&chart.crossing_orientation==-1&& ...
+                strcmp(chart.boundary_ownership,'post-reset/right-continuous')&& ...
+                isequal(logical(chart.contact_mode(:)),c.InitialMode)&& ...
+                chart.time_translation>c.ReturnTimeWindow(1)&&chart.time_translation<c.ReturnTimeWindow(2)&& ...
+                strcmp(chart.return_selection,'first-eligible-in-frozen-space-time-chart')&& ...
+                isequal(chart.later_hits_not_examined,true)&&isequal(chart.runtime_unique_window_certificate,false), ...
+                'EssentialBranch:Policy','Anchored section chart and complete policy configuration disagree.');
+            K.integer(chart.return_multiplicity,1);
+        end
+
         function policy(value)
             K=EssentialBranchSolutionFile_v3;
             K.known(value,{'complete','source_path','configuration','reason','failure'},'recorded policy evidence');
@@ -369,6 +423,7 @@ classdef EssentialBranchSolutionFile_v3
                 K.exact(value.configuration,{'source_class','settings'},'policy configuration');
                 source=char(value.configuration.source_class);
                 switch source
+                    case 'AnchoredApexReturnPolicy_v3',fields={'Name','Configuration'};
                     case 'BLMarkedApexReturnPolicy_v3',fields={'Name','BLTouchdownsPerReturn','RequireModeClosure','LookaheadMaxTime','LookaheadMaxEvents','TimeTolerance'};
                     case 'EventCycleReturnPolicy_v3',fields={'Name','LegCount','LegNames','RequireModeClosure','EventClassifier'};
                     case 'IteratedReturnPolicy_v3',fields={'Name','Multiplicity'};
@@ -376,6 +431,11 @@ classdef EssentialBranchSolutionFile_v3
                     otherwise,error('EssentialBranch:Policy','Unknown complete policy configuration.');
                 end
                 K.exact(value.configuration.settings,fields,'policy settings');
+                if strcmp(source,'AnchoredApexReturnPolicy_v3')
+                    assert(strcmp(value.configuration.settings.Name,'anchored-apex-return'),'EssentialBranch:Policy','Anchored policy name/configuration mismatch.');
+                    validated=AnchoredApexReturnPolicy_v3(value.configuration.settings.Configuration);
+                    assert(isequaln(validated.Configuration,value.configuration.settings.Configuration),'EssentialBranch:Policy','Anchored configuration changed during validation.');
+                end
             end
             K.plain(value,0,256);
         end
@@ -608,7 +668,7 @@ classdef EssentialBranchSolutionFile_v3
             end
         end
 
-        function p=read(file)
+        function [p,records]=read(file)
             K=EssentialBranchSolutionFile_v3;K.requireV7(file);vars=whos('-file',file);
             assert(isequal(sort({vars.name}),{'branch_index','essential_branch'}),'EssentialBranch:Variables','Schema4 contains only its discovery marker and essential table.');
             limits=K.wireLimits();discovery=vars(strcmp({vars.name},'branch_index'));
@@ -910,12 +970,16 @@ classdef EssentialBranchSolutionFile_v3
             assert(strcmp(r.schema,contract.schema),'EssentialBranch:Contract','Scientific projection contract mismatch.');if ~isempty(r.native_id),K.nativeID(r.native_id);end;K.point(r.metadata,r.context);
             K.exact(r.orbit,[c.orbit,{'mode_history','event_history','event_clusters','section_chart','primitive_cycle','gait_identification','topology_margins','minimum_physical_margins','event_cluster_split_merge_diagnostics','initial_section_admissibility','section_return_admissibility'}],'essential orbit');
             for name=c.orbit,K.value(r.orbit.(name{1}),name{1},4096);end
+            sectionFields=c.section;keepAnchoredMemory=false;
+            if r.policy.complete&&strcmp(r.policy.configuration.source_class,'AnchoredApexReturnPolicy_v3')
+                K.anchoredChart(r.orbit.section_chart,r.policy);sectionFields=K.anchoredSectionFields();keepAnchoredMemory=true;
+            end
             checks={K.events(r.orbit.event_history),r.orbit.event_history;K.clusters(r.orbit.event_clusters),r.orbit.event_clusters; ...
                 K.primitive(r.orbit.primitive_cycle),r.orbit.primitive_cycle;K.classifier(r.orbit.gait_identification),r.orbit.gait_identification; ...
-                K.select(r.orbit.section_chart,c.section,{},'retained section',14),r.orbit.section_chart; ...
+                K.select(r.orbit.section_chart,sectionFields,{},'retained section',14),r.orbit.section_chart; ...
                 K.admissibility(r.orbit.initial_section_admissibility),r.orbit.initial_section_admissibility; ...
                 K.admissibility(r.orbit.section_return_admissibility),r.orbit.section_return_admissibility; ...
-                K.reportProjection(r.report),r.report;K.method(r.method),r.method; ...
+                K.reportProjection(r.report,keepAnchoredMemory),r.report;K.method(r.method),r.method; ...
                 K.margins(r.orbit.topology_margins,'topology_margins'),r.orbit.topology_margins; ...
                 K.margins(r.orbit.minimum_physical_margins,'minimum_physical_margins'),r.orbit.minimum_physical_margins; ...
                 K.margins(r.orbit.event_cluster_split_merge_diagnostics,'event_cluster_split_merge_diagnostics'),r.orbit.event_cluster_split_merge_diagnostics};

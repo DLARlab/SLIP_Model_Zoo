@@ -1,0 +1,54 @@
+{
+  "schema": "BE1-head-positive-clearance-direct-P1-publication-receipt-v1",
+  "passed": true,
+  "native_file": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BE1_Clr_10_20_2.mat",
+    "bytes": 42182,
+    "sha256": "deb4850684fc1aff03417302ac2fb399f77de6ec0dd673bdbcb9f1c22562ddcd"
+  },
+  "core_file": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/be-clearance.mat",
+    "bytes": 1.150257E+6,
+    "sha256": "96216ae1aeaab49d94912bea2d931dfdd6187867017f2b5d96e5544af169a1f2"
+  },
+  "adjacency_receipt": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/be-clearance-adj.mat",
+    "bytes": 12312,
+    "sha256": "2b5a4e46ac00a55bad709693c7e1de1a70c222622a25288c4efee4c467f50993"
+  },
+  "publication_receipt": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/be-clearance-pub.mat",
+    "bytes": 6316,
+    "sha256": "3cb8aa87bfcfd4519fe9a2a854f1a8c7f10be67a8d620777cb6208a1d1151977"
+  },
+  "points": 4,
+  "components": 1,
+  "execution_owners": 2,
+  "edges": 3,
+  "all_nine_four_fines_M6_initial_geometry": true,
+  "catalog": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+    "bytes": 35674,
+    "sha256": "d1eaf9f225d5937555fd649b184a13c277e2a612fdfcbcbfcbf356812eb4c4b6"
+  },
+  "README": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/README.md",
+    "bytes": 19516,
+    "sha256": "e5725502b559771e8130d4254e5e6c395c806b7e7a46b5522164f8057285c36c"
+  },
+  "new_maps": 0,
+  "new_ODE": 0,
+  "new_Root": 0,
+  "new_classification": 0,
+  "new_admission": false,
+  "outside_y_probe": {
+    "schema": "BE-clearance-existing-proof-six-ray-causal-enrichment-v1",
+    "actual_source_calls": 6,
+    "finite_admissible_return_nominees": 0,
+    "accepted_prefix_two_flights_not_primitive_or_periodic": true,
+    "all_later_TensileStance": true,
+    "all_old_scientific_fields_preserved": true,
+    "new_physics_in_fold": 0,
+    "endpoint_claimed": false
+  }
+}

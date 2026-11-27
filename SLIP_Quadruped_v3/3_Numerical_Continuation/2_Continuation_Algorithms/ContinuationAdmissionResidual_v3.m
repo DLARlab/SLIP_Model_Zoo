@@ -55,6 +55,33 @@ classdef ContinuationAdmissionResidual_v3 < handle
             end
             info.physical_residual=physical;info.constraint_residual=selector;
             if isa(obj.Base,'EnergyFamilyResidual_v3'),info.requested_energy=p(11);end
+            % A nested residual declares whether its own unknowns include E.
+            % A parameter index describes this Base call only, not p(11)
+            % by convention: index11 can instead be an observable such as
+            % clearance. Never replace an already-owned inner E by it.
+            energyFree=[];energyIndex=[];
+            if isfield(info,'energy_is_free'),energyFree=info.energy_is_free;end
+            if isfield(info,'energy_parameter_index'),energyIndex=info.energy_parameter_index;end
+            if isempty(energyFree)&&(isnumeric(energyFree)||islogical(energyFree))&&isreal(energyFree)&&~issparse(energyFree)
+                energyFree=[];
+            else
+                assert(islogical(energyFree)&&isscalar(energyFree), ...
+                    'ContinuationAdmissionResidual_v3:EnergyMetadata','energy_is_free must be scalar logical or empty unknown.');
+            end
+            if isempty(energyIndex)&&(isnumeric(energyIndex)||islogical(energyIndex))&&isreal(energyIndex)&&~issparse(energyIndex)
+                energyIndex=[];
+            else
+                assert(isnumeric(energyIndex)&&isreal(energyIndex)&&isscalar(energyIndex)&&~issparse(energyIndex)&& ...
+                    isfinite(energyIndex)&&energyIndex>=1&&energyIndex==fix(energyIndex)&&energyIndex<=numel(p), ...
+                    'ContinuationAdmissionResidual_v3:EnergyMetadata','An energy parameter index must name one supplied parameter.');
+            end
+            if obj.Augmented&&isequal(energyFree,false)&&~isempty(energyIndex)&&energyIndex==obj.ActiveParameterIndex
+                energyFree=true;info.augmented_energy=p(obj.ActiveParameterIndex);
+            end
+            info.energy_is_free=energyFree;
+            % This wrapper captures ReferenceParameter and ignores its
+            % caller's p. No external parameter now owns the nested energy.
+            info.energy_parameter_index=[];
         end
         function orbit=createOrbit(obj,w,~,q,info)
             [u,p]=obj.unpack(w);

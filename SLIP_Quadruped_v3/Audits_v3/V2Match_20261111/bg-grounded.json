@@ -1,0 +1,38 @@
+{
+  "schema": "grounded-native-BG1-partial-public-PAL-graph-index-v2",
+  "partial": true,
+  "dataset": {
+    "file": "../../P1_Single_Flight_Phase_Continua/C1_BG1_Grounded_10_20_2.mat",
+    "sha256": "71f7d0cf7290cc30e78052bed0fe800fea991a9f0c6d35fe3dd3272157e42e39"
+  },
+  "proof": {
+    "file": "bg-grounded.mat",
+    "sha256": "db5b655c1acc0d007fb9461bdef32b3761e5f1ae0c68fa00d0d59cd1aba73f3b",
+    "mat_variable": "proof"
+  },
+  "observations": {
+    "file": "bg-grounded.mat",
+    "sha256": "db5b655c1acc0d007fb9461bdef32b3761e5f1ae0c68fa00d0d59cd1aba73f3b",
+    "mat_variable": "observations"
+  },
+  "point_count": 9,
+  "ordinary_edges": 6,
+  "actual_labels": [
+    "BG1"
+  ],
+  "new_range_credit": false,
+  "method_point_inside_previously_sampled_intervals": true,
+  "no_alias_ancestry_endpoint_or_bifurcation_claim": true,
+  "component_count": 3,
+  "execution_owner_groups": 3,
+  "adjacency": {
+    "file": "bg-grounded-adj.mat",
+    "sha256": "cbf977cffc7aa9c62c1cf70930372e7bf71f2dd0d1391e7d9c9c7982e2a9c474"
+  },
+  "initializers_nonedge": [
+    2,
+    6
+  ],
+  "occurrence_counts_are_not_unique_physical_cycles": true,
+  "literal_coupled9_scope": "Eight appended PAL occurrences only, under adjacency.occurrences; initializer values are known8-plusE geometry, correctors actual independent solved9. Original isolated point retains its distinct known-energy provenance."
+}

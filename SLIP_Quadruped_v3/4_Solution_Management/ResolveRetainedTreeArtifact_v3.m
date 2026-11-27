@@ -22,17 +22,32 @@ at=find(strcmp(slash(logicalPath),aliases));assert(isscalar(at),'TreeArtifact:Un
 record=files{rows(at)};assert(strcmp(record.sha256,expectedSHA),'TreeArtifact:ExpectedSHA','The requested original SHA must match its declaration.');
 assert(strcmp(cacheRoot,canonical(cacheRoot))&&~startsWith(cacheRoot,[fileparts(r) filesep])&& ...
  ~strcmp(cacheRoot,fileparts(r))&&~java.nio.file.Files.isSymbolicLink(java.io.File(cacheRoot).toPath()),'TreeArtifact:CacheRoot','Use a canonical cache outside the repository.');
-restoredNow=false;restoration=struct();
+restoredNow=false;restoration=struct();preparation=struct();
 if ~isfolder(cacheRoot)
  assert(~isfile(cacheRoot)&&isfolder(fileparts(cacheRoot)),'TreeArtifact:CacheRoot','Use a fresh directory under an existing parent.');
- parts=asCells(m.archive.parts);sources={manifestSource};
+ parts=asCells(m.archive.parts);sources={manifestSource};missing=false;
  for k=1:numel(parts)
   p=parts{k};source=struct('path',fullfile(fileparts(manifestSource.path),p.file),'bytes',p.bytes,'sha256',p.sha256);
-  verify(source);sources{end+1}=source; %#ok<AGROW>
+  if isfile(source.path)||isfolder(source.path),verify(source);else,missing=true;end
+  sources{end+1}=source; %#ok<AGROW>
  end
- meta=RetainedTreeArchive_v3(struct('Action','methods'));sources=[sources,meta.sources];
- restoration=RetainedTreeArchive_v3(struct('Action','restore','RunContext',context,'ManifestSource',manifestSource, ...
+ restoreManifest=manifestSource;
+ if missing
+  locator=fullfile(fileparts(manifestSource.path),'git-parts.json');
+  assert(isfile(locator),'TreeArtifact:MissingArchiveParts', ...
+   'Archive parts are missing and no pinned Git descriptor is present. Use the complete ordinary bank or a full Git clone.');
+  storageSource=identity(locator);stage=canonical(tempname(fileparts(cacheRoot)));
+  [prepared,preparation]=PrepareRetainedArchiveSource_v3(manifestSource,storageSource,stage,context);
+  restoreManifest=prepared.manifest_source;sources=prepared.source_files;
+ else
+  meta=RetainedTreeArchive_v3(struct('Action','methods'));sources=[sources,meta.sources];
+ end
+ restoration=RetainedTreeArchive_v3(struct('Action','restore','RunContext',context,'ManifestSource',restoreManifest, ...
   'OutputRoot',cacheRoot,'SourceFiles',{sources}));restoredNow=true;
+ if missing
+  verify(storageSource);rmdir(prepared.owned_folder,'s');
+  preparation.owned_prepared_folder_removed_after_native_postguards=true;
+ end
 end
 file=fullfile(cacheRoot,strrep(record.relative_path,'/',filesep));
 assert(strcmp(file,canonical(file))&&startsWith(file,[cacheRoot filesep])&&isfile(file)&& ...
@@ -42,7 +57,8 @@ verify(manifestSource);verify(self);context.check();
 receipt=struct('schema','retained-tree-exact-original-path-and-byte-resolution-v1','requested_literal_alias',logicalPath, ...
  'manifest_source',manifestSource,'original_relative_path',[base '/' record.relative_path], ...
  'read_path',file,'restored_source',actual,'original_container_bytes_verified',true,'restored_now',restoredNow, ...
- 'restoration',restoration,'existing_cache_hit_does_not_recheck_unused_compressed_parts',~restoredNow, ...
+ 'restoration',restoration,'archive_source_preparation',preparation, ...
+ 'existing_cache_hit_does_not_recheck_unused_compressed_parts',~restoredNow, ...
  'historical_embedded_paths_rewritten',false,'scientific_requalification_claimed',false,'resolver_source',self);
 end
 function v=asCells(v),if iscell(v),v=reshape(v,1,[]);else,assert(isstruct(v));v=reshape(num2cell(v),1,[]);end,end

@@ -1,0 +1,178 @@
+{
+  "schema": "verified-git-backed-archive-worktree-retirement-v1",
+  "scope": "Only the ten listed ordinary D01 working-tree archive parts; do not alter Git objects/history, manifest, descriptor, audit evidence, P1/P2 or any v2 path.",
+  "action": "remove-listed-working-tree-duplicates-after-review",
+  "source_count": 10,
+  "source_bytes": 462349332,
+  "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+  "manifest_source": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/manifest.json",
+    "bytes": 136140,
+    "sha256": "be96067ee08aef6192d16eb3534df8d8aa37d19df5586ad77a3fa1f2e5aae3f9"
+  },
+  "storage_descriptor": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/git-parts.json",
+    "bytes": 3222,
+    "sha256": "671fed2afd11b082ca5cfc6da23ea340534a6540568b2fae06b577e54fc458cf"
+  },
+  "native_validation_closure": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/git-closed.json",
+    "bytes": 4488,
+    "sha256": "32bd3497e4e28cb270b791f71878803f52d20384ef59178de95371fb4c4909ce"
+  },
+  "native_byte_proof": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/git-audit.mat",
+    "bytes": 135723,
+    "sha256": "5c75526ce19b56c598fe68277dd6ec40960b5a843294e2b559076c7db7401f9b"
+  },
+  "filesystem_conformance_proof": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/fs-conformance.mat",
+    "bytes": 2400,
+    "sha256": "5cec6015a884fa3ef9d3fdb95f427bb6dfdc6372f30d1379d83d7193261fa0b5"
+  },
+  "sources": [
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p01.bin",
+        "bytes": 50331648,
+        "sha256": "d3baaee98b43fb25855e1773454f46fc285494033471406f11c5e0519f3c438c"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p01.bin",
+      "git_blob_oid": "8e6d2febf9d2e28f5c1181ee1b0ec81c0783cdd8",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "d3baaee98b43fb25855e1773454f46fc285494033471406f11c5e0519f3c438c",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p02.bin",
+        "bytes": 50331648,
+        "sha256": "9a261638c3878e1e373ee67261284cd9e735853add80190188d9f1f5f668924f"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p02.bin",
+      "git_blob_oid": "dc3e3627e13131b46b4ab79687e19c2d3807aef0",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "9a261638c3878e1e373ee67261284cd9e735853add80190188d9f1f5f668924f",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p03.bin",
+        "bytes": 50331648,
+        "sha256": "5c45072823de864f4d0767e66816537c6ada652084cc43c16bbbdfad48f3c2cd"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p03.bin",
+      "git_blob_oid": "1d6bdff77ec2f1876efb8f2ac5cdaeb8640c4e45",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "5c45072823de864f4d0767e66816537c6ada652084cc43c16bbbdfad48f3c2cd",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p04.bin",
+        "bytes": 50331648,
+        "sha256": "2d1d49cd814c59224a9325f6085a737e2d6fcf3b0b8232c1ebf45c260b63e28e"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p04.bin",
+      "git_blob_oid": "e1b1209cda2a9f0f708c6e54f8aece417107508f",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "2d1d49cd814c59224a9325f6085a737e2d6fcf3b0b8232c1ebf45c260b63e28e",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p05.bin",
+        "bytes": 50331648,
+        "sha256": "3651205bf497c77d3c0f8d57aeb40fb90c5786005223cef3241333b53d0c5a22"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p05.bin",
+      "git_blob_oid": "414b8ef754a4e1d24bbe932f9a2174a7f1289104",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "3651205bf497c77d3c0f8d57aeb40fb90c5786005223cef3241333b53d0c5a22",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p06.bin",
+        "bytes": 50331648,
+        "sha256": "46ef51b80606894c84e53f9fb9ee9fc21104bbf94ab93b4a59d3285d32006387"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p06.bin",
+      "git_blob_oid": "3fe3f744698ad1b4bfcdd76116af64a3bed22918",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "46ef51b80606894c84e53f9fb9ee9fc21104bbf94ab93b4a59d3285d32006387",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p07.bin",
+        "bytes": 50331648,
+        "sha256": "044998ad3f01adb5183bbd51d2046553c736d8b0186e6db5f4ac028010505dcf"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p07.bin",
+      "git_blob_oid": "96115c15b3b0cdd1d468526b539eecc445ac9d07",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "044998ad3f01adb5183bbd51d2046553c736d8b0186e6db5f4ac028010505dcf",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p08.bin",
+        "bytes": 50331648,
+        "sha256": "958786f4ac6ca74bbfdc38a05778052c9da2e4cf9b1aaaee2d3bd152777e1326"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p08.bin",
+      "git_blob_oid": "1ecd414cf62d9c2ea81f24622b9c0d62403f3e71",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "958786f4ac6ca74bbfdc38a05778052c9da2e4cf9b1aaaee2d3bd152777e1326",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p09.bin",
+        "bytes": 50331648,
+        "sha256": "c7d29aad5733321adbd56c93a43039800e9bcb558a6b4e17f696d816e7a509c2"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p09.bin",
+      "git_blob_oid": "d03e4ef2dd14fce1598ba39f8d8519f00c178378",
+      "verified_git_bytes": 50331648,
+      "verified_git_sha256": "c7d29aad5733321adbd56c93a43039800e9bcb558a6b4e17f696d816e7a509c2",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    },
+    {
+      "source": {
+        "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/p10.bin",
+        "bytes": 9364500,
+        "sha256": "7e35371a45ccc0ab2d5618fb5621285507500bdba24319798c516bdd6b7e0d36"
+      },
+      "pinned_commit": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+      "repo_path": "SLIP_Quadruped_v3/Audits_v3/Store/d01/p10.bin",
+      "git_blob_oid": "fa52e21bc52747e8371b7840ace4c6b3add2a02a",
+      "verified_git_bytes": 9364500,
+      "verified_git_sha256": "7e35371a45ccc0ab2d5618fb5621285507500bdba24319798c516bdd6b7e0d36",
+      "role": "working-tree duplicate of pinned reachable archive-part blob"
+    }
+  ],
+  "restoration": "Public ResolveRetainedTreeArtifact_v3 cold reads use git-parts.json and PrepareRetainedArchiveSource_v3 with read-only --no-lazy-fetch --no-optional-locks Git; exact ordinary files are materialized externally and checked by unchanged native RetainedTreeArchive_v3. A full clone containing the pinned ancestor objects is required.",
+  "validation_passed": {
+    "all_ten_actual_git_blob_streams_match_length_and_SHA256": true,
+    "native_cold_public_Git_restore617_members": true,
+    "fresh_all617_member_SHA256_and_lengths": true,
+    "warm_public_read": true,
+    "wrong_blob_and_missing_object_refused_without_fetch": true,
+    "eight_provider_refusal_controls": true,
+    "ten_existing_archive_hostile_controls": true,
+    "native_process_exit0_observed": true
+  },
+  "deletion_executed": false,
+  "git_mutation_executed": false
+}

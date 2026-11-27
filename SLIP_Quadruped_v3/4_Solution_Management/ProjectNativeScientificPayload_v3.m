@@ -1,33 +1,48 @@
-function [plain,audit]=ProjectNativeScientificPayload_v3(value,context)
+function [plain,audit]=ProjectNativeScientificPayload_v3(value,context,varargin)
 %PROJECTNATIVESCIENTIFICPAYLOAD_V3 Data-only projection with explicit losses.
 % Retain every plain numeric/text/container member and every registered
 % native orbit property. Only dense Trajectory time/state/mode samples are
 % omitted, after checking their entire array/container types. Events and
 % termination metadata remain literal. Unknown objects/callbacks refuse.
+% Optional exact char enum 'full-native-v2' retains all registered native
+% properties, including every dense Trajectory array. The two-input default
+% keeps its original value and audit contract. Unknown retention modes refuse.
 % BL-marked return policies retain only their six stored property values,
 % after a complete metaclass check excludes hidden state and accessors.
 assert(isa(context,'NumericalRunContext_v3'));context.check();
+assert(numel(varargin)<=1,'NativeFacts:Arity','Only one optional exact retention enum is supported.');
+fullNative=false;
+if ~isempty(varargin)
+ mode=varargin{1};assert(ischar(mode)&&isrow(mode)&&strcmp(mode,'full-native-v2'), ...
+  'NativeFacts:RetentionMode','Only the exact char enum full-native-v2 is supported.');
+ fullNative=true;
+end
 state=struct('nodes',0,'literal_elements',0,'omissions',{{}},'object_descriptors',{{}});
-[plain,state]=visit(value,'payload',0,state,context);
+[plain,state]=visit(value,'payload',0,state,context,fullNative);
 audit=state;audit.schema='native-scientific-payload-explicit-trajectory-projection-v1';
 audit.all_members_traversed_without_size_filter=true;audit.new_maps=0;audit.new_ODE=0;audit.new_model_evaluations=0;
+if fullNative
+ assert(isempty(audit.omissions),'NativeFacts:FullRetentionOmission','Full retention must not omit registered dense arrays.');
+ audit.schema='native-scientific-payload-full-native-v2';
+ audit.all_registered_native_dense_arrays_retained=true;audit.dense_trajectory_omission_count=0;
+end
 end
 
-function [out,s]=visit(v,path,depth,s,ctx)
+function [out,s]=visit(v,path,depth,s,ctx,fullNative)
 s.nodes=s.nodes+1;assert(depth<=128&&s.nodes<=2000000,'NativeFacts:StructuralHold','Excessive unknown structure remains HOLD.');
 if mod(s.nodes,512)==0,ctx.check();end
 if isnumeric(v)||islogical(v)||ischar(v)||isstring(v),assert(~issparse(v),'NativeFacts:SparseHold');s.literal_elements=s.literal_elements+numel(v);out=v;return,end
 if iscell(v)
- out=cell(size(v));for k=1:numel(v),[out{k},s]=visit(v{k},sprintf('%s{%d}',path,k),depth+1,s,ctx);end;return
+ out=cell(size(v));for k=1:numel(v),[out{k},s]=visit(v{k},sprintf('%s{%d}',path,k),depth+1,s,ctx,fullNative);end;return
 end
 if isstruct(v)
- out=v;keys=fieldnames(v);for k=1:numel(v),for j=1:numel(keys),n=keys{j};[out(k).(n),s]=visit(v(k).(n),sprintf('%s(%d).%s',path,k,n),depth+1,s,ctx);end,end;return
+ out=v;keys=fieldnames(v);for k=1:numel(v),for j=1:numel(keys),n=keys{j};[out(k).(n),s]=visit(v(k).(n),sprintf('%s(%d).%s',path,k,n),depth+1,s,ctx,fullNative);end,end;return
 end
 if isa(v,'function_handle')||ismember(class(v),{'FiniteDifferenceJacobian_v3','ValidSidedFiniteDifferenceJacobian_v3'})
  [out,rows]=ProjectPointQualificationFacts_v3(v,path);s.object_descriptors=[s.object_descriptors;rows];return
 end
 if strcmp(class(v),'BLMarkedApexReturnPolicy_v3')
- [out,s]=policyMetadata(v,path,depth,s,ctx);return
+ [out,s]=policyMetadata(v,path,depth,s,ctx,fullNative);return
 end
 if ismember(class(v),{'Quadrupedal_Dynamics_v3','PoincareSection_v3','HybridSimulator_v3'})
  % The helper permits only its observed exact path/class and complete
@@ -65,16 +80,22 @@ for k=1:numel(keys)
    assert(strcmp(key,'mode'),'NativeFacts:DenseCell','Only a native mode array may be a cell container.');
    for j=1:numel(a),if mod(j,512)==0,ctx.check();end;assert((isnumeric(a{j})||islogical(a{j}))&&~issparse(a{j}),'NativeFacts:DenseCell','Unknown omitted mode-cell content at %s{%d}.',here,j);end
   else,assert(~issparse(a),'NativeFacts:SparseHold');end
+  if fullNative
+   [p.(key),s]=visit(a,here,depth+1,s,ctx,fullNative);
+  else
   descriptor=struct('kind','omitted-native-dense-trajectory-array','source_class',class(a),'source_size',size(a),'source_numel',numel(a),'first_row',[],'last_row',[],'requires_fresh_replay',true);
   if ~isempty(a),descriptor.first_row=a(1,:);descriptor.last_row=a(end,:);end
   p.(key)=descriptor;s.omissions{end+1,1}=struct('path',here,'class',class(a),'size',size(a),'numel',numel(a),'dense_array_retained',false);
- else,[p.(key),s]=visit(a,here,depth+1,s,ctx);end
+  end
+ else,[p.(key),s]=visit(a,here,depth+1,s,ctx,fullNative);end
 end
 out=struct('source_class',class(v),'properties',p,'requires_runtime_reconstruction',true);
-s.object_descriptors{end+1,1}=struct('field_path',path,'original_class',class(v),'action','all_registered_native_properties_retained_except_declared_dense_trajectory_arrays');
+action='all_registered_native_properties_retained_except_declared_dense_trajectory_arrays';
+if fullNative,action='all_registered_native_properties_and_dense_trajectory_arrays_retained';end
+s.object_descriptors{end+1,1}=struct('field_path',path,'original_class',class(v),'action',action);
 end
 
-function [out,s]=policyMetadata(v,path,depth,s,ctx)
+function [out,s]=policyMetadata(v,path,depth,s,ctx,fullNative)
 assert(isscalar(v),'NativeFacts:PolicyShape','Only a scalar BL policy has a registered metadata schema.');
 keys={'Name','BLTouchdownsPerReturn','RequireModeClosure','LookaheadMaxTime','LookaheadMaxEvents','TimeTolerance'};
 mc=metaclass(v);listed=mc.PropertyList;
@@ -107,7 +128,7 @@ for k=1:numel(keys)
 end
 settings=struct();
 for k=1:numel(keys)
- key=keys{k};[settings.(key),s]=visit(v.(key),[path '.' key],depth+1,s,ctx);
+ key=keys{k};[settings.(key),s]=visit(v.(key),[path '.' key],depth+1,s,ctx,fullNative);
 end
 out=struct('diagnostic_kind','runtime-object-descriptor','source_class',class(v), ...
  'source_size',size(v),'settings',settings, ...

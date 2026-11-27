@@ -38,6 +38,7 @@ classdef SphereFamilyResidual_v3 < handle
             info.constraint_residual=constraint;info.physical_residual=r;
             info.sphere_radius=obj.Radius;info.sphere_distance=constraint+obj.Radius;
             info.sphere_scale=obj.Scale;info.eliminated_family_energy=energy;
+            info.energy_is_free=false;info.energy_parameter_index=[];
         end
         function orbit=createOrbit(obj,u,p,q,info)
             if nargin<5,[~,info]=obj.evaluateWithInfo(u,p,q);end

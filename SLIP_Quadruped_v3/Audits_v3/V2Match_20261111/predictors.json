@@ -1,0 +1,617 @@
+{
+  "schema": "retained-strict-v3-v2-informed-predictor-causal-audit-v1",
+  "core": {
+    "file": "predictors.mat",
+    "bytes": 3.7472809E+7,
+    "sha256": "429b71a127b7bfa5f1cd982633682e49cd41907a4221b3d10da9408f4aa10ad9",
+    "path_anchor": "audit_directory"
+  },
+  "source_selected_container_identities": [
+    {
+      "path": "/private/tmp/slip-v2match-20261112/v2-height-envelope02/selected.mat",
+      "bytes": 123067,
+      "sha256": "dab6621297baf3f4466e66960a58c8a9b8e774d34979f2a85fcd4ad28f1745dc"
+    },
+    {
+      "path": "/private/tmp/slip-v2match-20261112/v2-rate-action-height01/selected.mat",
+      "bytes": 270503,
+      "sha256": "3542ef1154d8e4bcb1866a949ed6790dc34f29f2d10bac4a8167a27ab6206845"
+    },
+    {
+      "path": "/private/tmp/slip-v2match-20261112/v2-predictor-orientation-samples01/audit.mat",
+      "bytes": 88170,
+      "sha256": "23d52c8b3af6fdcadbd39f61fd2334e877d09c7e6e846bc77df5a8a63fbb9ed9"
+    },
+    {
+      "path": "/private/tmp/v2-595-history-intake-20261112/assessment.mat",
+      "bytes": 12542,
+      "sha256": "6499ba6ed905477e9e732e65af609af270cc3c84f2e87dbdf30f20687f26fac4"
+    }
+  ],
+  "baseline": {
+    "file": "baseline.mat",
+    "sha256": "b7c2ca7d4531c797adf7332b86fcc1f15cc8b69c99267e3a5aae1bde1622fa7b",
+    "path_anchor": "audit_directory"
+  },
+  "historical_census_members": [
+    {
+      "bundle_file": "../Scientific_Evidence/Essential_Scientific_Evidence_20261105.zip",
+      "bundle_sha256": "410f83c79b14e53e68ad3dbf428a44cbff18c094e125ce9218c6901112c55508",
+      "member": "Research_v3/legacy_seed_recovery/autonomous_screen/20261009T110218202594Z/summary.json",
+      "member_bytes": 732158,
+      "member_sha256": "4404beee96031e6765353bc500444a68a47b2961ab38f88248b5b89fca99e1c3",
+      "archive_member_custody_already_verified_in_history_join": true
+    },
+    {
+      "bundle_file": "../Scientific_Evidence/Essential_Scientific_Evidence_20261105.zip",
+      "bundle_sha256": "410f83c79b14e53e68ad3dbf428a44cbff18c094e125ce9218c6901112c55508",
+      "member": "Research_v3/legacy_seed_recovery/autonomous_screen/20261009T110218202594Z/summary.mat",
+      "member_bytes": 97145,
+      "member_sha256": "d403beffb2f1aad576e950119f5c35dded65a9c2ca4dbb710c97744349042c11",
+      "archive_member_custody_already_verified_in_history_join": true
+    }
+  ],
+  "counts": {
+    "changed_height_inputs": 4,
+    "changed_common_rate_and_height_inputs": 12,
+    "actual_strict_EC_map_attempts": 16,
+    "actual_valid_EC_map_completions": 0,
+    "actual_unfinished_maps": 0,
+    "mathematical_design_ODE_calls": 20,
+    "counted_design_RHS_calls": 270500,
+    "counted_geometry_RHS_point_calls": 90672,
+    "all_native_map_RHS_count_separately_instrumented": false,
+    "independent_source_runtime_owners": 2,
+    "RootSolver_calls": 0,
+    "PSS_calls": 0,
+    "new_admissions": 0
+  },
+  "known_prior_census_BG_BE_eligible": 595,
+  "historical_814_registry_epoch_not_reconstructed": true,
+  "first_observed_invalid_orientation_rows": 16,
+  "raw_exact_source_census_rerun": false,
+  "finite_admissible_returns": 0,
+  "new_RootSolver_calls": 0,
+  "new_PSS_calls": 0,
+  "new_admissions": 0,
+  "no_endpoint_global_absence_or_historical_novelty_proof": true,
+  "current_phase_constraints_preserved": true,
+  "new_physics_during_packaging": 0,
+  "NEW_grounded_synchronous_phase_nominations": {
+    "selected_source": {
+      "path": "/private/tmp/slip-v2match-20261112/grounded-near-horizontal01/selected.mat",
+      "bytes": 132988,
+      "sha256": "2f59c2eab52a0a551beca6d68655496df8489e4b283715b3d4b81012b739b2d9"
+    },
+    "actual_direct_Hybrid_calls": 6,
+    "actual_ode45_calls": 24,
+    "actual_native_flow_evaluate_calls": 261295,
+    "actual_EC_entries": 0,
+    "Root": 0,
+    "PSS": 0,
+    "admissions": 0,
+    "rows": [
+      {
+        "index": 1,
+        "vx_grounded": 8,
+        "initial_cosine": 0.025,
+        "initial_y": 0.0125,
+        "initial_projected_rate": -0.399999999999998,
+        "initial_ddy": -0.50000000000000244,
+        "allflight_entry_time": 0.2014184860225979,
+        "entry_vy": 0.64193139657347453,
+        "entry_alpha": -1.4792443958951378,
+        "entry_projected_rate": -0.14418235859098782,
+        "following_TD_time": 0.25319929265417718,
+        "following_TD_vy": 0.590150589941901,
+        "TD_radial_min": 8.5765023542320478,
+        "TD_radial_max": 8.5765023542320478,
+        "TD_reset_consistent": true,
+        "later_failure_identifier": "EventDetector_v3:IntegrationFailed",
+        "later_cause_observed_in_saved_error_report": "ContinuousDynamics_v3:SingularConstraint / Back-leg stance acceleration constraint is singular.",
+        "exact_internal_singular_state_or_time_retained": false,
+        "nominee": false,
+        "EC_maps": 0,
+        "raw_source": {
+          "path": "/private/tmp/slip-v2match-20261112/grounded-near-horizontal01/p1_phase.mat",
+          "bytes": 1.621415E+6,
+          "sha256": "1da6734092d72799295b3d4216c2fe159d1bec8462c14798c280307b230e48ed"
+        }
+      },
+      {
+        "index": 2,
+        "vx_grounded": 8,
+        "initial_cosine": 0.04,
+        "initial_y": 0.02,
+        "initial_projected_rate": -0.64000000000000323,
+        "initial_ddy": -0.19999999999999574,
+        "allflight_entry_time": 0.20095901573660041,
+        "entry_vy": 1.000977720668996,
+        "entry_alpha": -1.4302526219211458,
+        "entry_projected_rate": -0.20376216563227173,
+        "following_TD_time": 0.28404670980688984,
+        "following_TD_vy": 0.91789002659871577,
+        "TD_radial_min": 8.5229794172445157,
+        "TD_radial_max": 8.5229794172445157,
+        "TD_reset_consistent": true,
+        "later_failure_identifier": "EventDetector_v3:IntegrationFailed",
+        "later_cause_observed_in_saved_error_report": "ContinuousDynamics_v3:SingularConstraint / Back-leg stance acceleration constraint is singular.",
+        "exact_internal_singular_state_or_time_retained": false,
+        "nominee": false,
+        "EC_maps": 0,
+        "raw_source": {
+          "path": "/private/tmp/slip-v2match-20261112/grounded-near-horizontal01/p2_phase.mat",
+          "bytes": 1.569831E+6,
+          "sha256": "c959f816d2e42c58e8846b622c940efb6ef5f7a0ee7850ceeb9140b4893e883f"
+        }
+      },
+      {
+        "index": 3,
+        "vx_grounded": 12,
+        "initial_cosine": 0.025,
+        "initial_y": 0.0125,
+        "initial_projected_rate": -0.599999999999997,
+        "initial_ddy": -0.50000000000000244,
+        "allflight_entry_time": 0.12830678849151,
+        "entry_vy": 0.27583087752330043,
+        "entry_alpha": -1.534018827993461,
+        "entry_projected_rate": -0.18046486224259736,
+        "following_TD_time": 0.1571337226964189,
+        "following_TD_vy": 0.24700394331839157,
+        "TD_radial_min": 12.403414260647324,
+        "TD_radial_max": 12.403414260647324,
+        "TD_reset_consistent": true,
+        "later_failure_identifier": "EventDetector_v3:IntegrationFailed",
+        "later_cause_observed_in_saved_error_report": "ContinuousDynamics_v3:SingularConstraint / Back-leg stance acceleration constraint is singular.",
+        "exact_internal_singular_state_or_time_retained": false,
+        "nominee": false,
+        "EC_maps": 0,
+        "raw_source": {
+          "path": "/private/tmp/slip-v2match-20261112/grounded-near-horizontal01/p3_phase.mat",
+          "bytes": 1.641708E+6,
+          "sha256": "c0783aa21f4bd075c41a26aa7cf41713162f1e2b797bc2046dfdbf2e61d15361"
+        }
+      },
+      {
+        "index": 4,
+        "vx_grounded": 12,
+        "initial_cosine": 0.04,
+        "initial_y": 0.02,
+        "initial_projected_rate": -0.960000000000005,
+        "initial_ddy": -0.19999999999999574,
+        "allflight_entry_time": 0.12820649551809554,
+        "entry_vy": 0.44743052362668645,
+        "entry_alpha": -1.5129272313148405,
+        "entry_projected_rate": -0.2704111428983203,
+        "following_TD_time": 0.17423368613041748,
+        "following_TD_vy": 0.40140333301436454,
+        "TD_radial_min": 12.39244406324293,
+        "TD_radial_max": 12.39244406324293,
+        "TD_reset_consistent": true,
+        "later_failure_identifier": "EventDetector_v3:IntegrationFailed",
+        "later_cause_observed_in_saved_error_report": "ContinuousDynamics_v3:SingularConstraint / Back-leg stance acceleration constraint is singular.",
+        "exact_internal_singular_state_or_time_retained": false,
+        "nominee": false,
+        "EC_maps": 0,
+        "raw_source": {
+          "path": "/private/tmp/slip-v2match-20261112/grounded-near-horizontal01/p4_phase.mat",
+          "bytes": 1.55838E+6,
+          "sha256": "a159f036d75ffedb0612c7eb362de0523d2f3c880be5190b0760a32d76d1f040"
+        }
+      },
+      {
+        "index": 5,
+        "vx_grounded": 16,
+        "initial_cosine": 0.025,
+        "initial_y": 0.0125,
+        "initial_projected_rate": -0.799999999999996,
+        "initial_ddy": -0.50000000000000244,
+        "allflight_entry_time": 0.09504617732387205,
+        "entry_vy": 0.1814128509888572,
+        "entry_alpha": -1.5459920301450751,
+        "entry_projected_rate": -0.22310357449981139,
+        "following_TD_time": 0.12039215257752006,
+        "following_TD_vy": 0.15606687573520919,
+        "TD_radial_min": 16.305385236734669,
+        "TD_radial_max": 16.305385236734669,
+        "TD_reset_consistent": true,
+        "later_failure_identifier": "EventDetector_v3:IntegrationFailed",
+        "later_cause_observed_in_saved_error_report": "ContinuousDynamics_v3:SingularConstraint / Back-leg stance acceleration constraint is singular.",
+        "exact_internal_singular_state_or_time_retained": false,
+        "nominee": false,
+        "EC_maps": 0,
+        "raw_source": {
+          "path": "/private/tmp/slip-v2match-20261112/grounded-near-horizontal01/p5_phase.mat",
+          "bytes": 1.643293E+6,
+          "sha256": "4f1585d6e8f28c88a7196543934343d4fc6f5943ecbe404e6cc178299b7f2adb"
+        }
+      },
+      {
+        "index": 6,
+        "vx_grounded": 16,
+        "initial_cosine": 0.04,
+        "initial_y": 0.02,
+        "initial_projected_rate": -1.2800000000000065,
+        "initial_ddy": -0.19999999999999574,
+        "allflight_entry_time": 0.094997915016197712,
+        "entry_vy": 0.29735519470031435,
+        "entry_alpha": -1.5315229487330764,
+        "entry_projected_rate": -0.34308603896913586,
+        "following_TD_time": 0.13549958727933412,
+        "following_TD_vy": 0.25685352243717791,
+        "TD_radial_min": 16.29778797635516,
+        "TD_radial_max": 16.29778797635516,
+        "TD_reset_consistent": true,
+        "later_failure_identifier": "EventDetector_v3:IntegrationFailed",
+        "later_cause_observed_in_saved_error_report": "ContinuousDynamics_v3:SingularConstraint / Back-leg stance acceleration constraint is singular.",
+        "exact_internal_singular_state_or_time_retained": false,
+        "nominee": false,
+        "EC_maps": 0,
+        "raw_source": {
+          "path": "/private/tmp/slip-v2match-20261112/grounded-near-horizontal01/p6_phase.mat",
+          "bytes": 1.590202E+6,
+          "sha256": "64cb2fe61b17ffa4a2f5e365f665b11542a1f8409e3c3fa53679227f6b7dec77"
+        }
+      }
+    ],
+    "all_original_v2_predictor_fields_and_counts_preserved": true,
+    "separate_NEW_grounded_state_family": true,
+    "no_global_novelty_or_absence_claim": true
+  },
+  "moderate_vault_native_prefix_and_root_trial": {
+    "schema": "changed-native-moderate-vault-prefix-return-and-single-correction-audit-v1",
+    "source_selected_containers": [
+      {
+        "path": "/private/tmp/slip-v2match-20261112/moderate-vault01/selected.mat",
+        "bytes": 86469,
+        "sha256": "283ce44d72e15c388e0e11d5b38ff6888cec301f9b8ad15ba884c2080878769b"
+      },
+      {
+        "path": "/private/tmp/slip-v2match-20261112/moderate-vault-return-case2-02/selected-causal02.mat",
+        "bytes": 184473,
+        "sha256": "d0a7bcfda56bf2241d8e7ddadc78c54af11c71ce8c1f15e7e84893a9211b4f02"
+      },
+      {
+        "path": "/private/tmp/slip-v2match-20261112/vault-E37p2-EC-trial01/selected.mat",
+        "bytes": 368352,
+        "sha256": "40d0a9c71569eedb208e13f2c9f5c23d83eb2435ffdb7100044e7211d41a4697"
+      }
+    ],
+    "primary_Hybrid_calls": 4,
+    "conditional_profile2_calls": 2,
+    "actual_proper_apex_nominees_both_profiles": [
+      1,
+      3
+    ],
+    "no_admitted_periodic_points": true,
+    "finite_return_outer_map_calls": 12,
+    "finite_return_owned_map_entries": 21,
+    "case1_ODE_RHS_unmeasured_after_caller_abort": true,
+    "case2_only_actual_profiler_counts": {
+      "point_RHS": 817902,
+      "ODE": 72,
+      "maps": 12,
+      "Root_solve": 0
+    },
+    "three_profile_EC_finite_consistent": true,
+    "matched_candidate_subsequent_BL_return_lookahead_failure": true,
+    "single_known_E_input": 37.2,
+    "Root_unknown_dimension": 4,
+    "Root_newton_iteration_cap": 20,
+    "Root_final_scaled_norm": 2.9562334330923905,
+    "Root_accepted": false,
+    "Root_map_entries": 192,
+    "Root_map_completed": 38,
+    "Root_map_unfinished": 0,
+    "new_P1_point_edge_or_BG_BE_range_credit": 0,
+    "all_prior_fields_value_exact": true
+  },
+  "asym_vault_return_and_coupled_trials": {
+    "schema": "closed-asymmetric-vault-return-and-coupled-numerical-methods-v1",
+    "retained_core_variable": "predictors",
+    "retained_field": "asym_vault_return_and_coupled_trials",
+    "sources": [
+      {
+        "role": "two asymmetric grounded first-flight observations",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/asym-forward-vault01/selected.mat",
+          "bytes": 53341,
+          "sha256": "c3ce3085f0ffa4f6f9a8e48c0b7e8fe689e04cbce7a2751ca63f2e275d803f85"
+        },
+        "source_variable": "selected",
+        "retained_locator": "predictors.asym_vault_return_and_coupled_trials.sources{1}.retained_value_exact_once"
+      },
+      {
+        "role": "two literal asymmetric apex strict finite-return studies",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/asym-forward-return01/selected.mat",
+          "bytes": 241554,
+          "sha256": "8fd15dbee3833fb749bbcf8ce380aa0ced5ed835121494bc7f17aae89e7e0b18"
+        },
+        "source_variable": "selected",
+        "retained_locator": "predictors.asym_vault_return_and_coupled_trials.sources{2}.retained_value_exact_once"
+      },
+      {
+        "role": "one closed root-newton nonzero-A freeE9 failed acquisition",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/asym-case1-freeE9-EC-trial01/selected02.mat",
+          "bytes": 237024,
+          "sha256": "518766a0f68c71ab429120aba54777de27900de72a28a9e92f94be77acced589"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.asym_vault_return_and_coupled_trials.sources{3}.retained_value_exact_once"
+      },
+      {
+        "role": "one changed eta+.01 observation and finite-return study",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/positive-eta-midpoint01/selected.mat",
+          "bytes": 195666,
+          "sha256": "874c73ce158529749a13aae4fb352a09d1b370c81efb7dc338821fffdc7f8874"
+        },
+        "source_variable": "selected",
+        "retained_locator": "predictors.asym_vault_return_and_coupled_trials.sources{4}.retained_value_exact_once"
+      },
+      {
+        "role": "one distinct damped-LM direction acquisition from verified numerical progress",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/asym-case1-freeE9-LM-trial01/selected.mat",
+          "bytes": 700659,
+          "sha256": "57f8e25d7fbf504672589800abe7ceb1cdb5c70b5059d77bb42395b00afc7534"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.asym_vault_return_and_coupled_trials.sources{5}.retained_value_exact_once"
+      }
+    ],
+    "new_P1_catalog_or_source_writes": 0,
+    "new_packaging_physics": 0,
+    "scope": "Immutable selected observations and numerical-method outcomes, not an inferred continuous branch or inherited PK ancestry. Root accepted numerical iterates remain distinct from PSS9/M6/fine2-admitted cycles. No P1/catalog/source writes or new physics by consolidation."
+  },
+  "upright_midstance_scalar_and_known_PK_comparison": {
+    "schema": "closed-upright-firstflight-scalar-knownPK-and-saved-R-event-core-v1",
+    "retained_core_variable": "predictors",
+    "retained_field": "upright_midstance_scalar_and_known_PK_comparison",
+    "sources": [
+      {
+        "role": "four v8 upright midstance first-flight observations and failure forensics",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/upright-midstance01/selected-forensic.mat",
+          "bytes": 110556,
+          "sha256": "b9673a3b95c59de57630f29ce091b11e99fcb230184bca3373f14d9d7ea506c0"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.upright_midstance_scalar_and_known_PK_comparison.sources{1}.retained_value_exact_once"
+      },
+      {
+        "role": "two valid v6 first-flight endpoints and their independent tight repeats",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/upright-midstance-v6-01/selected-bracket.mat",
+          "bytes": 62317,
+          "sha256": "e10dd32d97cdaddf9706c3aaa9c7b1d58ad006ef40f4bce8268654a293d843fe"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.upright_midstance_scalar_and_known_PK_comparison.sources{2}.retained_value_exact_once"
+      },
+      {
+        "role": "three lower-v6 first-flight observations and exact failure forensics",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/upright-midstance-v6-lower01/selected-forensic.mat",
+          "bytes": 86497,
+          "sha256": "58fbd1e27c0338ed6b0391a7cdbd1b80ca1cfa66b0b690d8ec717dd603758dbb"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.upright_midstance_scalar_and_known_PK_comparison.sources{3}.retained_value_exact_once"
+      },
+      {
+        "role": "one scalar first-flight alpha-zero nomination, not admission",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/upright-v6-scalar01/selected-candidate.mat",
+          "bytes": 139734,
+          "sha256": "d97afd0b3e3197dbb1eea71610fa68b139d16154fc938048bcf13ca9f394821e"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.upright_midstance_scalar_and_known_PK_comparison.sources{4}.retained_value_exact_once"
+      },
+      {
+        "role": "one scalar-nominated fixed-knownH PK point qualified under EC and literal BL",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/upright-scalar-knownH-PSS01/selected-outcome.mat",
+          "bytes": 187903,
+          "sha256": "1b49646e3214033681af578f08a29d207937fa6cdc5924ef3dec18bd89141ae1"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.upright_midstance_scalar_and_known_PK_comparison.sources{5}.retained_value_exact_once"
+      },
+      {
+        "role": "independent retained-native PK source control and same-H EC/BL numerical point comparison",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/upright-known-PK-sameH02/selected-comparison.mat",
+          "bytes": 337667,
+          "sha256": "c7df85ca08f444c8d98499634c2c6075dc835d10274fed9bf3768f06766cf77a"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.upright_midstance_scalar_and_known_PK_comparison.sources{6}.retained_value_exact_once"
+      },
+      {
+        "role": "saved R-event candidates and numerical evidence with missing BE20 source M6 explicitly unavailable",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/R-event-audit01/audit.mat",
+          "bytes": 187832,
+          "sha256": "e95a3469be339928afa55fb46f717e14cbcb3fe9f44e5a784dbfb51f4b3674c9"
+        },
+        "source_variable": "audit",
+        "retained_locator": "predictors.upright_midstance_scalar_and_known_PK_comparison.sources{7}.retained_value_exact_once"
+      }
+    ],
+    "method_authority_count": 50,
+    "new_repository_paths": 0,
+    "packaging_new_physics": 0,
+    "observed_scalar_known_H": 23.18706381118545,
+    "sameH_EC_state13_inf": 1.3766765505351941E-13,
+    "sameH_BL_state13_inf": 1.3766765505351941E-13,
+    "sameH_period_difference": 6.6613381477509392E-15,
+    "new_BG_BE_range_or_edge_credit": 0,
+    "scope": "Seven exact selected scientific values from directly closed owners/metadata audits. The scalar nomination was separately qualified by public PSS9/M6/canonicalfine2 and independent literal BL; the independently native-PK-seeded same-H point agrees numerically. No new BG/BE coverage, PK component, continuation ancestry, endpoint, global absence, exact identity or bifurcation theorem is inferred. R-event audit keeps genuine unavailable original BE20 M6 unavailable."
+  },
+  "grounded_R_halfprefix_control": {
+    "schema": "closed-native-B1-R-grounded-halfprefix-core-retention-v1",
+    "current_file": "predictors.mat",
+    "variable": "predictors",
+    "retained_field": "grounded_R_halfprefix_control",
+    "selected_control_selector": "predictors.grounded_R_halfprefix_control.retained_value_exact_once",
+    "original_selected_file_historical": {
+      "path": "/private/tmp/slip-v2match-20261112/B1-R-grounded-control01/selected-control.mat",
+      "bytes": 153270,
+      "sha256": "8a4c558a85a6e0b3ccfe1d8202cdf17cbe2d08a1bb8e56dc97f0cf18cc86c6a9"
+    },
+    "prior_event_audit_selector": "predictors.upright_midstance_scalar_and_known_PK_comparison.sources{7}.retained_value_exact_once",
+    "method_authority_count": 22,
+    "actual_native_calls": 6,
+    "actual_ode45_calls": 36,
+    "actual_RHS_calls": 263333,
+    "packaging_new_physics": 0,
+    "new_periodic_admission": false,
+    "new_BG_BE_range_or_edge_credit": 0,
+    "external_producer_exit_zero_claimed": false,
+    "scope": "Actual native allstance upward root and source-bound baseline/projected LO-only flow controls at two exact fine profiles. Source qualification remains original all9/M6/fine2 evidence; these prefixes create no periodic admission, branch identity, continuation edge, coverage, existence or symmetry theorem."
+  },
+  "grounded_legacy_intake_and_native_prefix_studies": {
+    "schema": "closed-legacy-derived-grounded-intake-native-prefix-and-Root3-observations-v1",
+    "retained_core_variable": "predictors",
+    "retained_field": "grounded_legacy_intake_and_native_prefix_studies",
+    "sources": [
+      {
+        "role": "literal legacy-derived grounded-guess intake and explicit native-state construction, not an admitted legacy/native orbit",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/legacy-grounded-guess-intake01/intake.mat",
+          "bytes": 26469,
+          "sha256": "487599e5dc7f57e0374bf0e105ae7b3b67aa01673bf2cef88d0f322f8aae0e9e"
+        },
+        "source_variable": "intake",
+        "retained_locator": "predictors.grounded_legacy_intake_and_native_prefix_studies.sources{1}.retained_value_exact_once"
+      },
+      {
+        "role": "eight real autonomous strict-prefix tensile failures from four explicitly changed guesses and two profiles, with exact failed meshes",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/legacy-grounded-prefix01/selected-failures.mat",
+          "bytes": 1.083706E+6,
+          "sha256": "4aeffa4180eac3e820426286df386c2b3050dc38be5dc9d2b749b53fcf46c4f0"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.grounded_legacy_intake_and_native_prefix_studies.sources{2}.retained_value_exact_once"
+      },
+      {
+        "role": "six absolute-height changed guesses, twelve actual eligible nonperiodic LO-only prefixes and profile/reset comparisons",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/legacy-grounded-height-grid01/selected-observations.mat",
+          "bytes": 250005,
+          "sha256": "5f1a41e331893df747fcecb9775f8baea956fdeed3c177811141a37c38cb9935"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.grounded_legacy_intake_and_native_prefix_studies.sources{3}.retained_value_exact_once"
+      },
+      {
+        "role": "successful native known-G lifecycle and perturbed Root3 control, complete numerical Ju/Fa, invalid positive predictor, and separate prior prepropagation API failure diagnosis",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/B1-grounded-root3-03/selected-closed.mat",
+          "bytes": 1.279177E+6,
+          "sha256": "0487dc1ed82e8d7da1127b139505c38b461f525f5a5f7fde595227f8245817af"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.grounded_legacy_intake_and_native_prefix_studies.sources{4}.retained_value_exact_once"
+      }
+    ],
+    "method_authority_count": 44,
+    "new_repository_paths": 0,
+    "packaging_new_physics": 0,
+    "scope": "Four closed scientific capsules retained whole-value exact once. Intake is a changed-state predictor construction; eight earlier autonomous observations have real tensile failures; twelve later height-grid observations are eligible NONPERIODIC half-prefixes; Root3-03 recovers the source control but its single positive tangent predictor reaches outward fore touchdown and tensile stance. Earlier Root3-02 failures were a nonexecutable ODE-descriptor CALLER/API error before trajectory progress, not physical invalidity. No live negative-direction or BG-height45 Root3 result is included. No new cycle, B1 range, edge, ancestry, endpoint, component or bifurcation credit is inferred.",
+    "new_periodic_admissions": 0,
+    "new_edges_or_range_credit": 0
+  },
+  "BG_native_halfprefix_acquisition_audits": {
+    "schema": "closed-BG-native-halfprefix-acquisition-and-merit-cause-audits-v1",
+    "retained_core_variable": "predictors",
+    "retained_field": "BG_native_halfprefix_acquisition_audits",
+    "sources": [
+      {
+        "role": "First explicit BG-informed acquisition region: eight Newton steps reduced the residual but the radius.25 blocked44 pre-Hybrid trials; all15 actual native prefixes eligible, no periodic admission.",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/BG-legacy-height45-Root3-01/selected-closed.mat",
+          "bytes": 751256,
+          "sha256": "2be3430ebe7818d7baea4ac2eb906ed18910de834dbc01a087e2d1da812e6aea"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.BG_native_halfprefix_acquisition_audits.sources{1}.retained_value_exact_once"
+      },
+      {
+        "role": "New region from actual lastAcceptedIterate: documented domain-only Newton accepted residual growth, then55 native tensile failures; full failed scientific segments retained once. No periodic admission or improvement claim.",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/BG-legacy-height45-Root3-recovery01/selected-closed.mat",
+          "bytes": 1.7676978E+7,
+          "sha256": "c45c48073445b99e33f2e1cdb13f020d4836d7259eb97425ada0130a6aac9dae"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.BG_native_halfprefix_acquisition_audits.sources{2}.retained_value_exact_once"
+      },
+      {
+        "role": "Exact closed accepted-iterate/merit/candidate-role/native-cause audit: eight actual Newton updates separate from initial validated base, returned.353 versus bestinitial.200, all55 genuine native tensile causes.",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/BG-legacy-height45-Root3-recovery01/merit-forensic.mat",
+          "bytes": 52662,
+          "sha256": "b5dad57a3ac803b838c27ebb32cab5d42d82a46ebc7940f11c23ae696b961bae"
+        },
+        "source_variable": "forensic",
+        "retained_locator": "predictors.BG_native_halfprefix_acquisition_audits.sources{3}.retained_value_exact_once"
+      }
+    ],
+    "method_authority_count": 37,
+    "new_repository_paths": 0,
+    "packaging_new_physics": 0,
+    "scope": "Three exact CLOSED capsules: first registered numerical region stopped at its declared locality bound; the next independent region produced55 genuine native tensile failures and no residual improvement. Its full failed scientific segments and the exact merit/candidate-role table are retained. Documented domain-only Newton may accept residual increases, so accepted-step count is not a progress claim or algorithm regression. NEW64MiB internal retention cap preserves these55 full segments; earlier immutable16MiB staging contracts are unchanged. No live damped/PAL data, new periodic cycle, B1 range, ordinary edge, ancestry, endpoint, component or bifurcation credit is included.",
+    "new_periodic_admissions": 0,
+    "new_edges_or_range_credit": 0
+  },
+  "BG_damped_halfprefix_acquisition_audits": {
+    "schema": "closed-BG-damped-native-halfprefix-acquisition-and-merit-cause-audits-v1",
+    "retained_core_variable": "predictors",
+    "retained_field": "BG_damped_halfprefix_acquisition_audits",
+    "sources": [
+      {
+        "role": "One closed merit-decreasing damped acquisition with a successful known-G control and18 target updates; no periodic qualification. All21 native failed scientific segments retained exact once.",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/BG-grounded-damped02/selected-closed.mat",
+          "bytes": 1.1334793E+7,
+          "sha256": "59deedbcffb105cbe8dde7076f6c7b639959632ce3c18dad32b67142081286b2"
+        },
+        "source_variable": "core",
+        "retained_locator": "predictors.BG_damped_halfprefix_acquisition_audits.sources{1}.retained_value_exact_once"
+      },
+      {
+        "role": "Source-bound squared-merit/trust/candidate-role/native-cause audit. Terminal FD deadline sentinel is distinct from21 TensileStance failures; columns2/3 were unattempted. No endpoint or exhausted-region claim.",
+        "source": {
+          "path": "/private/tmp/slip-v2match-20261112/BG-grounded-damped02/damped-merit-forensic.mat",
+          "bytes": 629315,
+          "sha256": "39d6cd8d0b6898fdadcde0f822ca167c3a6a0838035704237500923f33ca1b21"
+        },
+        "source_variable": "forensic",
+        "retained_locator": "predictors.BG_damped_halfprefix_acquisition_audits.sources{2}.retained_value_exact_once"
+      }
+    ],
+    "method_authority_count": 39,
+    "new_repository_paths": 0,
+    "packaging_new_physics": 0,
+    "scope": "Two exact CLOSED damped audit capsules. A fresh known-G control converged in3 updates and passed its finite source-recovery gate. The target accepted18 decreasing-squared-merit updates, with literal infinity residual .2003208316055316 to .15479008146589646, but did not converge or call PSS. Its21 native TensileStance failures and full failed scientific segments remain literal. The terminal derivative refusal is a registered phase/deadline event with an all-NaN sentinel and unattempted columns2/3, not a physical obstruction in every column. Actual source/J/FD flags, control and target roles, trust and line fractions, owner clocks and original preparation refusals are preserved. NEW64MiB internal retention contract; earlier nested contracts remain unchanged. No periodic cycle, edge, ancestry, component, range, endpoint, exhausted-region or derivative-certificate credit. No live PAL data.",
+    "new_periodic_admissions": 0,
+    "new_edges_or_range_credit": 0
+  },
+  "BE12_damped_halfprefix_acquisition_audits": {
+    "schema": "closed-BE12-damped-acquisition-audit-bank-v1",
+    "file": "be12-acq.mat",
+    "bytes": 6.0302262E+7,
+    "sha256": "0937d126d10857e5dfe8ad1fb0f4a0155c669d006120a4a2caefcff1b06d7481",
+    "variable": "bank",
+    "scope": "Failed nomination evidence only. The known control recovered its source; the target accepted 19 decreasing squared-merit steps but stopped at nonzero residual. All 142 native tensile failures remain literal, with every full failed segment retained once in the selected capsule. Terminal FD deadline refused before all three columns. No periodic solution, edge, range, endpoint, exhausted-region, ancestry or derivative certificate is claimed.",
+    "new_periodic_admissions": 0,
+    "new_edges_or_range_credit": 0,
+    "whole_capsules_in_bank": 2
+  }
+}

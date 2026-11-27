@@ -1,0 +1,343 @@
+{
+  "schema": "BG-main-bounded-public-continuation-summary-v1",
+  "core_source": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/V2Match_20261111/bg-main.mat",
+    "bytes": 94711,
+    "sha256": "dc03f520782c2e7ac5263f8df8238e581e0aff751e013e1b966bced73e73c635"
+  },
+  "scope": "Existing earned BG main-component edge89 to90. No new point, edge, v2 correspondence, physical endpoint, nonexistence or formal bifurcation is established.",
+  "status": "state_step_resolution",
+  "source": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/P1_Single_Flight_Phase_Continua/C1_BG1_10_20_2.mat",
+    "bytes": 254944,
+    "sha256": "2b28be464d44b34ee77f282d22363d605e8b1aeae0392150b005b2a89bfdbcf6"
+  },
+  "source_indices": [
+    89,
+    90
+  ],
+  "physical_component_nodes": 90,
+  "initial_dx_range": [
+    5.8094676068937039,
+    6.5328718473736531
+  ],
+  "source_point_periods": [
+    2.6331345272052777,
+    2.6331345161566708
+  ],
+  "source_point_initial_dx": [
+    6.5328716297865954,
+    6.5328718473736531
+  ],
+  "initial_scaled_state_chord": 6.6549678140444383E-8,
+  "initial_step": 3.3274839070222191E-8,
+  "minimum_step": 5.1991936047222174E-10,
+  "next_step": 2.5995968023611087E-10,
+  "attempt_count": 7,
+  "qualified_points": 0,
+  "new_edges": 0,
+  "isolates": 0,
+  "canonical_fine_count": 0,
+  "map_attempts": 182,
+  "map_completed": 98,
+  "map_unfinished": 0,
+  "original_budget": {
+    "schema": "absolute-UTC-native-budget-v1",
+    "research_deadline_unix_seconds": 1.79448143E+9,
+    "deadline_unix_seconds": 1.79448143E+9,
+    "research_deadline_monotonic_ns": 3.715694033177434E+15,
+    "deadline_monotonic_ns": 3.715694033177434E+15,
+    "capture": {
+      "pid": 63201,
+      "registration": {
+        "path": "/private/tmp/slip-v2match-20261111/registration.json",
+        "bytes": 2382,
+        "sha256": "e49738d2440d4aff7119ade8929487bef706e8891a5f09c7c1eafee9160cac23"
+      }
+    }
+  },
+  "run_context_ownership": {
+    "identity": "v2match-BG-main-public-PAL-01",
+    "inherited": true,
+    "created_here": false,
+    "deadline_reset": false,
+    "handle_serialized": false,
+    "scope": "One context owns the internally constructed source intake, correction, derivatives, independent replay and BL lookahead. Four-argument PointCheck/StopCheck adapters and PredictorFunction can inherit it; legacy three-argument observational adapters keep plain clocks. Context identity and wall limits are invocation facts, not numerical method identity."
+  },
+  "elapsed_seconds": 875.55460583333331,
+  "source_unchanged": true,
+  "all_transactions_returned": true,
+  "exact_native_selected_readback": true,
+  "new_projection_propagation": false,
+  "no_renewed_tiny_batch": true,
+  "physical_endpoint_claimed": false,
+  "executed_epoch_sources": [
+    {
+      "name": "ContinuePeriodicBranch_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/ContinuePeriodicBranch_v3.m",
+      "sha256": "bbe756439c6d98850057435bc3975f299dea36ed0aed18055a4f2aeafc1ec9c9"
+    },
+    {
+      "name": "ValidatePeriodicContinuationSeed_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/ValidatePeriodicContinuationSeed_v3.m",
+      "sha256": "8038d0befa7ab2c4ea37ba47938bf1270766d9335062703ce10bd38a3a0f0d17"
+    },
+    {
+      "name": "PeriodicSolutionSolver_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/PeriodicSolutionSolver_v3.m",
+      "sha256": "ec66d23d687a0b0a464143cd4f94efb006495b7ccc573a77d4a6eb5ff4c7fe86"
+    },
+    {
+      "name": "EnergyFamilyResidual_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/EnergyFamilyResidual_v3.m",
+      "sha256": "5c1d91461db5aaa2e365b935f54ec689950e1b2fa7c0200450141899a1d19dfc"
+    },
+    {
+      "name": "ConstrainedEnergyResidual_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ConstrainedEnergyResidual_v3.m",
+      "sha256": "fe268e02bbe2747ce341800bda1b4ec5d46a7233892d6b4ec2a79766b697508e"
+    },
+    {
+      "name": "RootSolver_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/RootSolver_v3.m",
+      "sha256": "ca7d3595d72f762c314881cc1a3dfc3b1bddf68870c1139ebc9c0a7d20870731"
+    },
+    {
+      "name": "FiniteDifferenceJacobian_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/FiniteDifferenceJacobian_v3.m",
+      "sha256": "849be28b575f8b857aa98410d2e4fccca439dd120f391ad870948242e3b21e59"
+    },
+    {
+      "name": "ValidSidedFiniteDifferenceJacobian_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/ValidSidedFiniteDifferenceJacobian_v3.m",
+      "sha256": "5510ccd2866fe857bbcafe562088a9318dae0fe8d7f371d96c6997b507787e3b"
+    },
+    {
+      "name": "NumericalRunContext_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/1_Root_Solving/NumericalRunContext_v3.m",
+      "sha256": "de2e949339758ae06f7649c1b4dc9c582352151f288e655a52eec0bba4e2cf69"
+    },
+    {
+      "name": "PoincareMap_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PoincareMap_v3.m",
+      "sha256": "06d245260fa58e44797a2a4135349fc3b1411cde315bf177413d9816594d9688"
+    },
+    {
+      "name": "PoincareSection_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PoincareSection_v3.m",
+      "sha256": "6be1ea1fe1d5679c18fcfaf66244c658cc5e5ddfc4833e983bebcbe99665d7b9"
+    },
+    {
+      "name": "HybridSimulator_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/HybridSimulator_v3.m",
+      "sha256": "41873e3a7b907b5d7a93c1bacce89bb5ab4c3d829caa80f04974832048cf37ab"
+    },
+    {
+      "name": "EventDetector_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/EventDetector_v3.m",
+      "sha256": "05c1e2a923789d26a55c0e7bc61fac155f6b65b646de6ed553b7203031d2b1c4"
+    },
+    {
+      "name": "GuardFunctions_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/GuardFunctions_v3.m",
+      "sha256": "23dfdd445e3fc0a535bbe84d4e001654776e5c8678bc46b803caa55019c0112b"
+    },
+    {
+      "name": "ResetMap_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ResetMap_v3.m",
+      "sha256": "92a281dc5b2ccb92d740e89eb9b639f34c621d5d42dc810561af8d8bc59dd715"
+    },
+    {
+      "name": "ContinuousDynamics_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ContinuousDynamics_v3.m",
+      "sha256": "f84f97312328d8d582ed57548a6b27535b776e6c4e332499fe65e0a160144195"
+    },
+    {
+      "name": "QuadrupedAdmissibility_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedAdmissibility_v3.m",
+      "sha256": "36890b0c3a8bd994560146b8a676375f5cf9b214c818503f47e66cd8c4072ca7"
+    },
+    {
+      "name": "GaitIdentification_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GaitIdentification_v3.m",
+      "sha256": "7d6e2082bbe1182f5387fbc32c78813c4c09194f8fb1e36b974b0ac2977e4112"
+    },
+    {
+      "name": "PrimitiveCycleCheck_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PrimitiveCycleCheck_v3.m",
+      "sha256": "4ea3628241a459f2237c115fb789fc300c2b1f77f8e24814003d8328e1e130a2"
+    },
+    {
+      "name": "BranchSolutionFile_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/BranchSolutionFile_v3.m",
+      "sha256": "48ca4f75e2ba5967378cb94e7d617d84aaf387a7495a1492481fc6709ea45b1b"
+    },
+    {
+      "name": "EssentialBranchSolutionFile_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/EssentialBranchSolutionFile_v3.m",
+      "sha256": "60a9ff5336ac094be2254d863511139c3488f32fc39b17837b18935d851fd792"
+    },
+    {
+      "name": "RecordedReturnPolicy_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/RecordedReturnPolicy_v3.m",
+      "sha256": "839cf5afd1eb75a3430a4bc57b122778c962596b50079de578d36d901aca330b"
+    },
+    {
+      "name": "CompactResearchBranch_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/3_Numerical_Continuation/2_Continuation_Algorithms/CompactResearchBranch_v3.m",
+      "sha256": "1ef113445cf25c6e15e6cb594b1a36037084986a4f219fc04691267d4fbb9249"
+    },
+    {
+      "name": "Quadrupedal_Dynamics_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/Quadrupedal_Dynamics_v3.m",
+      "sha256": "dfd39a1c7ab2fa393f84adb43963c7d1448f4d5740a83828f4dfe9aaed01ee5d"
+    },
+    {
+      "name": "QuadrupedSchema_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Schema_v3/QuadrupedSchema_v3.m",
+      "sha256": "966bfc51791dc0096a1c04c5ec698426df8cfbc18bb6be0fae78c776f94e98b5"
+    },
+    {
+      "name": "QuadrupedEnergy_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedEnergy_v3.m",
+      "sha256": "e7984e14fcb1e10f4704e9f912495eb86cd18c798fe8151a0c06161f9822e169"
+    },
+    {
+      "name": "QuadrupedPhysicalChart_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/QuadrupedPhysicalChart_v3.m",
+      "sha256": "4cae5dc8027bb2d8fa9063273bfa3b19067612c4b622df844971ae2bcc9de701"
+    },
+    {
+      "name": "PeriodicOrbitResidual_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/PeriodicOrbitResidual_v3.m",
+      "sha256": "0da58152164156b56654bd9e2acc1a1bd650b8192e93fde6b291ea621cc8bd3d"
+    },
+    {
+      "name": "ModeTransition_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Dynamics_v3/ModeTransition_v3.m",
+      "sha256": "07856a5220e842bdf6524adfd2d9a621e95fe995e310394680094b042c228832"
+    },
+    {
+      "name": "BLMarkedApexReturnPolicy_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/BLMarkedApexReturnPolicy_v3.m",
+      "sha256": "d765d164b882b73367c6b711cb0c539b21d8033b70ccb0839cf69fd0859adb2a"
+    },
+    {
+      "name": "ReturnPolicyBase_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/ReturnPolicyBase_v3.m",
+      "sha256": "7f8f778719362e4ddad95829aa64178e9105f447525eb40701c72a4ac8ab85b8"
+    },
+    {
+      "name": "MatchingReturnSection_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/MatchingReturnSection_v3.m",
+      "sha256": "f0d0aa4d1462b94ed288ce6a3b7d2cf470c9e70285b945a63734fcfb8400b00b"
+    },
+    {
+      "name": "HybridOrbit_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/HybridOrbit_v3.m",
+      "sha256": "bd73f9411bea2443a6af17d78bba41f4134772333ad3cb073f32d1d02250bf87"
+    },
+    {
+      "name": "Trajectory_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/Trajectory_v3.m",
+      "sha256": "e963be3af5e49d856bd90d0b1c9d56ce9509ce5c72b4f3ebe991cd3ca7707f9c"
+    },
+    {
+      "name": "HybridCycleData_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/HybridCycleData_v3.m",
+      "sha256": "b0419cc58e03ba24fc409f56e37d5de607d3d3b32d90797601418e9ce636ec89"
+    },
+    {
+      "name": "EventCluster_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/1_Dynamic_Frameworks/Simulation_v3/EventCluster_v3.m",
+      "sha256": "e3be57e25cddd85bb02c751462653c66748a60734e5f88940d9861d4f09f4cfc"
+    },
+    {
+      "name": "CircularPhase_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/CircularPhase_v3.m",
+      "sha256": "1d3bd1dcf673eda86d98d2e744c4d6b53cba0ab3e3a4b3837e43ee05d3d64063"
+    },
+    {
+      "name": "GaitSemanticTable_v3",
+      "file": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/4_Solution_Management/GaitSemanticTable_v3.m",
+      "sha256": "2a65e7ccb1ed75c715b76200e05c661baed305960d3a85c8e979472e614146d0"
+    }
+  ],
+  "causal_FD_capture_limit": "Historical exact failed FD column/probe is unavailable: thinFailureReport drops jacobianDiagnostics/output.jacobianInfo/lastFailedProbe; its all-NaN matrix is an unusable refusal sentinel, not a partial-matrix or all-columns-failed claim.",
+  "execution_observation": {
+    "MATLAB_session_id": 33313,
+    "exit_code": 0,
+    "observer": "child agent direct tools.write_stdin final output",
+    "first_pre_map_launch": {
+      "session_id": 89886,
+      "exit_code": 1,
+      "new_maps": 0,
+      "cause": "Temporary preparer orbit cell variable named all shadowed MATLAB all(); local nine-field gate check avoided the name collision. The source contains exactly nine logical gates; no framework/metadata defect."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "step": 3.3274839070222191E-8,
+      "status": "derivative_failure",
+      "all_nine": false,
+      "timely": true,
+      "edge_committed": false,
+      "isolated_committed": false
+    },
+    {
+      "attempt": 2,
+      "step": 1.6637419535111096E-8,
+      "status": "derivative_failure",
+      "all_nine": false,
+      "timely": true,
+      "edge_committed": false,
+      "isolated_committed": false
+    },
+    {
+      "attempt": 3,
+      "step": 8.3187097675555478E-9,
+      "status": "derivative_failure",
+      "all_nine": false,
+      "timely": true,
+      "edge_committed": false,
+      "isolated_committed": false
+    },
+    {
+      "attempt": 4,
+      "step": 4.1593548837777739E-9,
+      "status": "derivative_failure",
+      "all_nine": false,
+      "timely": true,
+      "edge_committed": false,
+      "isolated_committed": false
+    },
+    {
+      "attempt": 5,
+      "step": 2.079677441888887E-9,
+      "status": "derivative_failure",
+      "all_nine": false,
+      "timely": true,
+      "edge_committed": false,
+      "isolated_committed": false
+    },
+    {
+      "attempt": 6,
+      "step": 1.0398387209444435E-9,
+      "status": "derivative_failure",
+      "all_nine": false,
+      "timely": true,
+      "edge_committed": false,
+      "isolated_committed": false
+    },
+    {
+      "attempt": 7,
+      "step": 5.1991936047222174E-10,
+      "status": "derivative_failure",
+      "all_nine": false,
+      "timely": true,
+      "edge_committed": false,
+      "isolated_committed": false
+    }
+  ]
+}

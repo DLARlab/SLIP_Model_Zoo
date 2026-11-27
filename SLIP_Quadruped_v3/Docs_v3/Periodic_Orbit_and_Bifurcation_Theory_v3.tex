@@ -22,7 +22,7 @@
 \newcommand{\code}[1]{\nolinkurl{#1}}
 \title{Physical Relative Periodic Orbits and Local Branching\\in the Quadruped v3 Hybrid Model}
 \author{SLIP Model Zoo: research methods and conditional results}
-\date{Audit revision: 10 November 2026}
+\date{Audit revision: 12 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -495,7 +495,7 @@ exchanged. This action preserves $A=\alpha_{BL}-\alpha_{FL}$: it supplies
 neither $A\mapsto-A$ nor energy-evenness.
 
 The zero-ODE saved-cycle audit
-\code{Audits_v3/Bounding_Reversing_20261106/reversing_hypothesis_v3.mat}
+\href{Retained_Evidence_v3.md\#f02}{\code{f02}} (historical external hold; clone custody HOLD)
 checks two BG, two BE and one PK cycle. Sampled full-state reversal defects
 are at most $2.71\,10^{-10}$, with empirical interpolation-coarsening
 variation up to $4.15\,10^{-10}$. Physical atomic-cohort side-state defects
@@ -511,6 +511,57 @@ Even $R(x_*)=x_*$ does not make the projection derivative invertible: an
 independent incoming rate direction can lie in its kernel. No inverse reset
 or pitchfork symmetry follows, and $J$ preserves the signed daughter
 contrast.
+
+\subsection{Conditional reflected half-trajectory acquisition}
+At the principal symmetric parameters, the same involution $J$ satisfies
+$f(Jx,Jq)=-Jf(x,q)$ on regular mode domains. Hip offsets exchange sign,
+leg lengths and guards are permuted, horizontal and pitch accelerations
+change sign, and vertical acceleration does not. The native stance-rate
+projection is equivariant; TD projection still has no general inverse.
+
+\begin{proposition}[Conditional physical path construction]
+Suppose an actual native prefix starts in the all-stance fixed set of $J$
+and ends at its first proper downward all-flight apex in the corresponding
+translated fixed set. Suppose it contains only outgoing LO cohorts whose
+projections leave the physical state unchanged. Assume the reflected
+domain and guard crossings are regular and first-eligible, and every
+mirrored incoming TD already satisfies its native rate projection.
+Reflection and time reversal then construct a relative periodic physical
+path of twice the prefix duration.
+\end{proposition}
+\begin{proof}
+Flow equivariance gives each continuous piece. Inactive LO and mirrored TD
+projections give the event joins. The endpoint fixed sets give the apex
+join and final horizontally translated initial state and mode.
+\end{proof}
+Canonical forward execution, essential detector-memory closure and
+primitivity remain separate checks. The proposition is conditional; it
+proves neither a global hybrid inverse nor existence of a root.
+
+In the bilateral subspace write the initial fixed-set state as
+$x=\dot y=\phi=0$, $\alpha_H=a$, $\alpha_F=-a$, $\dot\phi=b$,
+$\dot x=v$, $y=h$. Rates come from the native constraint projection:
+\[
+\omega=-b-\frac{v\cos^2a}{h}
+       +\frac{b\sin a\cos a}{2h},\qquad
+\ddot y=40(\cos a-h)-1.
+\]
+Positive regular stance lengths, strict compression and orientation, and
+positive initial vertical acceleration are required. At fixed $a$, three
+candidate unknowns $(v,h,b)$ can be tested against
+$\phi_{\rm AP}=0$, $\alpha_{H,\rm AP}+\alpha_{F,\rm AP}=0$ and
+$\omega_{H,\rm AP}-\omega_{F,\rm AP}=0$.
+An invalid prefix or intervening TD is an invalid residual sample, not a
+finite penalty or interpolation interval. With nonzero pitch rate the
+native swing equations retain hip-offset terms proportional to
+$b^2\cos\alpha$; the common-pronk harmonic shortcut
+$\ddot\alpha=-20\alpha$ is inapplicable.
+
+This additional predictor method excludes asymmetric cycles outside its
+fixed-set class. Every nominee still requires full-cycle public nine-gate
+admission, actual M6, both canonical fine replays, and phase and primitive
+flight identification. Endpoint equations supply no continuation edge,
+legacy identity, attachment, normal unit multiplier or pitchfork.
 
 \section{Local branching, multiple critical modes, and missing hypotheses}
 \begin{proposition}[A sufficient simple local branching theorem]\label{prop:cr}
@@ -777,7 +828,7 @@ attachment remain additional gates. No S4 equivariance or pitchfork follows.
 
 \subsection{Resumed principal application: 7 November 2026}
 The new audit in
-\code{Research_v3/PKBounding/Campaign_24h_20261107/PK_Regularity}
+\code{Research_v3/PKBounding/Campaign_24h_20261107/PK_Regularity} (historical directory; selected-value authorities and their original scope are indexed in \href{Retained_Authorities_v3.md}{\code{Retained_Authorities_v3.md}}, not a restoration of that directory)
 uses analytical native reset derivatives, rectangular physical tangent
 transport and whole-return variational compositions. Common-time LR mode
 dimensions are $10,9,8$ through TD and $8,9,10$ through LO. With
@@ -1221,9 +1272,9 @@ are retained. Actual guard/proxy defects, beyond batched timestamps,
 resolve coincidence numerically. These are qualified physical cycles,
 without automatic ordinary-edge or common-neighborhood derivative upgrades.
 The sources are
-\code{PK_Regularity/PeriodTwo_Long_Second_LO_Coincidence_001},
-\code{PK_Regularity/PeriodTwo_Long_TD_Coincidence_001}, and
-\code{Acquisition/Higher_P2_LO_Retained_Recovery_001}.
+\code{PK_Regularity/PeriodTwo_Long_Second_LO_Coincidence_001} (\href{Retained_Evidence_v3.md\#f07}{historical result locator f07}; clone-custody HOLD),
+\code{PK_Regularity/PeriodTwo_Long_TD_Coincidence_001} (\href{Retained_Evidence_v3.md\#f08}{historical result locator f08}; clone-custody HOLD), and
+\code{Acquisition/Higher_P2_LO_Retained_Recovery_001} (\href{Retained_Evidence_v3.md\#f09}{historical result locator f09}; clone-custody HOLD).
 
 At the long TD cycle, the $9\mathbin\times9$ correction Jacobian is resolved
 over two finite-difference steps and two fine integration profiles; it is
@@ -1358,7 +1409,7 @@ The smooth old-word extension is a mathematical hypothesis, never a
 trajectory-admission procedure that ignores an eligible guard. Finite reset
 jump alone proves none of the assumptions. The full criterion and numerical
 status are in
-\code{Audits_v3/Unfired_BG_Guard_20261106/Conditional_Local_Terminal_Criterion_v3.md}.
+\href{Retained_Evidence_v3.md\#f10}{\code{f10}} (historical external hold; clone custody HOLD).
 Three shared-admitted positive-margin levels and six native neighboring
 forward traces support an activation-frontier candidate and sampled new-word
 obstruction. The exact zero-margin periodic limit, uniform limiting
@@ -1368,7 +1419,7 @@ claimed.
 
 This is a first-activation coordinate, not a unique whole-cycle guard
 minimum. The whole-cycle BG audit
-\code{Audits_v3/BG_Positive_Margin_All_Swing_20261106/BG_positive_margin_all_swing.mat}
+\href{Retained_Evidence_v3.md\#f13}{\code{f13}} (historical external hold; clone custody HOLD)
 finds equal early hind and later fore minima at all three qualified positive
 levels, paired within $3.55\,10^{-15}$; sampled BE cycles also have paired
 low pockets. A later equal pocket does not remove a uniquely earliest
@@ -1379,6 +1430,49 @@ Three transverse $y$-conditioned rays do not supply it. More ordinary finite
 samples cannot prove universal exclusion. An admitted neighboring-word
 cycle could establish existence; continuous attachment would still require
 its own overlap/limit argument.
+
+\section{Positive-clearance continuation on a selected native flight}
+\paragraph{Definition and implementation.}
+Let $z=(u,E)$ and let $G(z)=0$ be the existing $d$ energy-family equations.
+On a declared positive-duration post-event all-swing interval, let $g(u,t)$
+be a native leg guard along ordinary flow from the actual autonomous
+flight-entry state. The entry state and time are native-return outputs,
+not imported timings. For registered clearance $\delta>0$, the square
+system in $(u,E,t)$ is
+\[
+G(u,E)=0,\qquad g(u,t)-\delta=0,\qquad g_t(u,t)=0.
+\]
+\code{FlightGuardConstrainedEnergyResidual_v3} supplies these rows through
+the existing numerical continuation and shared physical admission path.
+Parameter 11 is clearance, energy is an independent unknown, and physical
+$p_{1:10}$ remains fixed. A fixed time window and flight-entry guard ID
+define a local chart. The extra flow evaluates guards; it introduces no
+event execution rule and suppresses no autonomous contact.
+
+\paragraph{Conditional regularity proposition.}
+Assume $G$ is $C^1$ with rank $d$ in its $d+1$ variables, $g$ is $C^2$
+on the chart, and $g_{tt}>0$ at the selected stationary point. Parametrize
+the local periodic curve by $s$ with nonzero tangent $z'(s)$ and let
+$m(s)=g(u(s),t_*(s))$ be its isolated local minimum. If $m'(s)\ne0$, the
+augmented square Jacobian is nonsingular: its first $d$ rows force a
+kernel vector in $z$ to be $a z'(s)$; because $g_t=0$, the clearance row
+then gives $a m'(s)=0$, hence $a=0$. The stationarity row yields
+$g_{tt}\,dt=0$, hence $dt=0$. The implicit-function theorem gives a
+local clearance coordinate under these hypotheses. This is neither a
+Floquet certificate nor a numerical rank or regularity verification.
+
+\paragraph{Numerical evidence and limits.}
+The 2026-11-11 method control in
+\code{Audits_v3/V2Match_20261111/guard-method.json} passes all nine gates
+on an existing BG root, with full closure about $2.99\times10^{-13}$.
+An independent finer stationary search agrees with requested positive
+clearance $2.416778943636899\times10^{-8}$ within $1.54\times10^{-14}$.
+This earns no new root or endpoint. The finite scan refines detected
+extrema; it does not prove completeness or a whole-cycle global minimum.
+New points require canonical fine replays and qualification under their
+claimed section policy. Principal orbit creation at $\delta=0$ is refused.
+A grazing candidate still needs limiting, admissibility, neighboring-chart
+and endpoint analysis. Small positive clearance is not completion.
 
 \section{Vertical-pronk restricted energy-leaf map}
 Assume four identical radial stiffnesses, swing stiffnesses $k_s>0$ and
@@ -1506,7 +1600,7 @@ The frozen \code{4_Solution_Management/VerticalPronkLinearMap_v3.m}
 implements these factors. At principal $p$, heights
 $1.06168502750681$ and $1.55516524756128$ pass actual shared nine-gate
 admission and both plain fine replays in the 180-map conformance source
-\code{Research_v3/PKBounding/Core_Audits/Vertical_Pronk_Native_Conformance_20261108/scientific_core.mat}.
+\href{Retained_Evidence_v3.md\#f15}{\code{f15}} (exact archived member; historical evidence).
 All three eigenvalues are retained. The positive-unit directions, normalized
 to $v=1$, are respectively
 \[
@@ -1518,7 +1612,7 @@ MaxSteps $.0005,.00025$ agree with analytic actions within
 $4.84\,10^{-9}$. This is empirical conformance, not a validated bound.
 
 The saved review
-\code{Research_v3/PKBounding/Core_Audits/PIP_Unit_Direction_Catalog_Review_20261108/audit.mat}
+\href{Retained_Evidence_v3.md\#f16}{\code{f16}} (exact archived member; historical evidence)
 finds both directions already represented in the 177-record PK catalog:
 \code{P1/PIP_n0} at the first height and
 \code{P1/restricted_daughter_1} at the second. The latter spans stored
@@ -1536,7 +1630,7 @@ at $E=1.55633497049601$, $T=2.65115097060582$, common apex angle
 $.00819396956206$ and full closure about $9.76\,10^{-12}$. Period and
 contact times come from the autonomous map. The primary and fine source
 identities are bound in
-\code{Research_v3/PKBounding/Core_Audits/Vertical_Pronk_Derivation_20261108/audit.mat}.
+\href{Retained_Evidence_v3.md\#f17}{\code{f17}} (exact archived member; historical evidence).
 This exceeds that stored group's finite speed range, but establishes no
 ordinary edge to the old catalog or new basin. The original saved Broyden
 correction-Jacobian reliable flag is false; admission implies neither a tangent/rank
@@ -1604,8 +1698,8 @@ $E=1.246540116693812$, $T=1.971856244707729$. The independently registered
 $a=-.02$ experiment also passes nine/fine2 with BE1 qualified in the primary
 and both fine returns. These are standing points, with no travelling target
 credit. The positive observation is
-\code{Core_Audits/Standing_Bilateral_Core_20261109/Standing_Bilateral_Qualified_Observation.md};
-the same directory's \code{scientific_core.mat} also retains the independent
+\href{Retained_Evidence_v3.md\#f18}{\code{f18}} (exact archived observation text; historical evidence);
+the same historical directory's \href{Retained_Evidence_v3.md\#f19}{\code{scientific_core.mat}} also retains the independent
 negative result. Distinct primary/fine owners
 and historical extra-check failures are preserved. Same-time scalar reset
 intermediates remain raw evidence; physical opposition uses the external
@@ -1752,7 +1846,7 @@ BM1 data supply no historical BG1/BE1 target credit.
 Figures~\ref{fig:current202}--\ref{fig:standing6} are immutable saved-data
 snapshots of the 202-point publication, rather than new integrations.
 The native data and actual producer receipts are retained in
-\code{Core_Audits/Current_P1_Figures_20261109/manifest.mat}.
+\href{Retained_Evidence_v3.md\#figures-manifest}{\code{figures-manifest}} (exact archived saved-figure manifest).
 Later branch growth does not alter this source epoch.
 \begin{figure}[htbp]
 \centering
@@ -1861,7 +1955,7 @@ $25.5829322623$ and $25.6994288020$; signed mean speeds are
 $6.78482424695$, $6.80171206333$ and $6.81980636256$. Generic bounding
 physical admission does not establish the requested BG1 posture. Saved
 BM1-candidate labels remain uncertain under the finer classifier and earn
-no new canonical BG1/BM1 target credit. There were791 attempted,436 completed
+no new canonical BG1/BM1 target credit. There were 791 attempted, 436 completed
 and zero unfinished maps. The next correction returned
 \code{failed_full_closure} after an optimizer step-tolerance exit; literal
 capture then missed its original child-clock bound. Its raw-byte cap was
@@ -1872,8 +1966,8 @@ smaller-step successor executed to disguise the outcome.
 Actual closed BE owner \texttt{63507095} retains twelve indexed records:
 two fresh NONEDGE initializers and ten new independently qualified BE1
 steps, with ten explicit ordinary edges. The new steps range from
-$E=20.9048075442$, signed mean speed$6.23401895946$, to
-$E=18.3486354982$, signed mean speed$5.79950169387$. All756 attempted maps
+$E=20.9048075442$, signed mean speed $6.23401895946$, to
+$E=18.3486354982$, signed mean speed $5.79950169387$. All 756 attempted maps
 completed, with zero unfinished maps and no execution failure. The literal
 stop \code{whole_child_does_not_fit} records the unchanged resource
 allocation. It is an incomplete, resumable frontier, not an endpoint or
@@ -1893,6 +1987,381 @@ apex cells remain OPEN. The twenty-level mean-speed audit is separate.
 Flight-count transitions and uncertain postures are pointwise observations,
 not terminal conditions or proof that legacy filenames define separate
 connected families.
+
+\section{12 November: partial native branches and numerical scope}
+The earlier prospective extension sets 13 November 2026 at 09:00
+America/New\_York (14:00 UTC). A separate additional 24-hour grant,
+\code{extension-20261112b.json}, sets the current final deadline to
+14 November at 09:00 America/New\_York (14:00 UTC), with a 13:00 UTC
+compute cutoff for its new work. Existing source-pinned owners keep their
+earlier clocks and cutoff; storage and original-head file allowances do
+not reset. Original grants and source-time decisions remain immutable.
+Strict autonomous contacts, principal parameters,
+original velocity objectives and admission conditions remain in force.
+The following includes P1 publications sealed by 12 November 14:30 UTC;
+ongoing runtime searches are excluded.
+
+The subsequent storage-scope amendment, \code{extension-20261112c.json},
+applies the 2.2-billion-byte limit to the v3 folder only, checking logical,
+allocated and atomic temporary-image peaks. Whole-repository/Git totals
+are descriptive; v2 remains read-only and the original total new-file
+allowance remains at most 300. Previous whole-repository ceilings remain
+source-time settings in earlier audit receipts.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Direct P1 file & Records & Ordinary edges\\\midrule
+\code{C1_BE1_PAL30h_10_20_2.mat} &62&52\\
+\code{C1_BG1_Clr30h_10_20_2.mat} &11&9\\
+\code{C1_BG1_Bridge_10_20_2.mat} &5&4\\
+\code{C1_BE1_Clr_10_20_2.mat} &4&3\\
+\code{C1_PK_Clr_10_20_2.mat} &6&5\\
+\code{C1_BE1_PK73_10_20_2.mat} &13&7\\
+\code{C1_BM1_PK164_30h_10_20_2.mat} &13&7\\\bottomrule
+\end{tabular}\end{center}
+These are records, not distinct physical cycles or connected components.
+The BE PAL proof retains five producer windows and ten raw graph pieces;
+its actual labels are 21 BE1 and 41 BG1, all primitive one-flight.
+Section velocity spans approximately $5.780596$--$6.53287176$; signed
+mean speed spans $5.753948$--$6.506866$. Its last producer stopped when
+the requested state step fell below $10^{-7}$, after 593 map attempts,
+515 completions and zero unfinished maps. This is a numerical resolution
+frontier. Original M6 witnesses are available for 27 of 62 records;
+missing old witnesses are not inferred from fresh-start reproducibility.
+
+The additive BE junction audit examines the recorded step 21 to 22.
+The full hind-minus-fore angle selector changes from
+$-.023844725351550668$ to $+.004119391124193027$, with energies
+bracketing the sampled PK73 parent. The actual corrector predictor
+already has positive selector. The original Newton-interior tape is
+missing, and no zero-selector cycle is sampled. Retaining this numerical
+relation certifies neither a regular arc through the PK neighborhood,
+PK avoidance nor typed PK attachment. Interpolation is not a solved orbit.
+
+The BG bridge proof retains five same-state acquisition/BL-qualified
+records and four caller-sequential corrector links, reaching positive
+initial hind-guard clearance $10^{-10}$. All nine gates, actual M6 and
+four fine profiles pass. Final energy is $22.64198224756377$, section
+velocity $6.532871923905576$, period $2.633134512270251$.
+Three separate finite receipts compare matching-clearance records with
+the older BG chain, using raw14/period/energy allowances $10^{-10}$
+and clearance allowance $10^{-12}$. They create no cross-file ordinary
+edge or alias row. The new $10^{-10}$ point remains distinct from
+the older $10^{-9}$ point under that contract. A looser generic
+duplicate test would conflate them. Source/control identity is not
+an ancestry edge.
+
+The BE clearance proof uses the literal initial all-swing state and a
+stationary fore-guard point near $t=.81052471046$, before the first actual
+touchdown. Eight bilateral section coordinates, independent energy and
+stationary time are solved together; parameter 11 is clearance. Targets
+are an existing control near $10^{-8}$, then $10^{-9}$, $3\,10^{-10}$
+and $10^{-10}$. All four records pass nine gates, two acquisition fine
+profiles and two BL fine profiles on exactly the same initial state,
+with actual M6 witnesses. The final section velocity is
+$6.316097270146257$, energy $21.2561627014573$, period
+$2.643456762142438$. Small positive clearance is not a zero-clearance
+admission or an endpoint certificate.
+
+Six neighboring-state integrations lower only the initial height by
+two, ten or one hundred times the last clearance under two fine profiles.
+The newly exposed early fore TD is compressive. Later fore LO and hind
+TD are followed by an outward second fore TD. These accepted prefixes
+do not close an admissible two-flight cycle; finite rays do not exclude
+other nearby solutions.
+
+Fresh finite-difference acquisition at $3\,10^{-10}$ acquired column 1,
+refused column 2 and never attempted columns 3--10. A separately declared
+recovery used a prior complete finite matrix and Broyden updates. Its
+reliability flags remain false: this is a numerical correction model,
+not a physical derivative certificate. The original refusal is retained.
+
+The PK clearance proof retains six pronk records and five
+caller-sequential links. Unknowns are four pronk coordinates, energy
+and stationary time; p11 is clearance. All nine
+gates, actual M6 and four fine profiles pass. Clearance decreases from
+$2.3606536437292824\,10^{-5}$ to $10^{-7}$; final energy is
+$31.127460151974148$, section velocity $7.7294487360392727$, period
+$2.6131994284701494$. This extends beyond the fixed-energy solver's
+earlier stop, which was therefore numerical. No endpoint, zero-clearance
+cycle or bounding target cell is certified.
+
+The reusable initial-flight chart complements the default final
+post-event chart. It has no fabricated entry ID, time wrap, reset or
+contact suppression. A real control passed 20 method checks with eight
+completed maps and 97 actual ODE calls, without Root/PSS admission.
+The configured flight-count set now reaches both continuation height
+policy calls. Synthetic count-two fixtures check policy propagation only.
+The dedicated \code{ContinuePeriodicBranch_v3} still requires BL1;
+complete BL2 policies use the generic public pseudo-arclength engine and
+shared admission.
+
+The PK73 proof retains six signed acquisitions at
+$A=\pm.001,\pm.0005,\pm.00025$, six independent same-energy PK parents
+and complete physical matrices. Paired first quotients
+$(E(A)-E(-A))/(2A)$ are
+$[1.4926600102,1.4926489929,1.4924763675]$; centered second quotients
+are $[4.230308,4.166752,3.647610]$. Finite samples support nonzero odd
+energy response, while the second sequence has not converged. Full
+energy11 has three near-unit weak directions despite numerical isolation
+of the bilateral energy7 bounding direction. A full simple kernel,
+$C^2$ and a pitchfork theorem do not follow.
+
+The later junction experiment independently solves full selectors
+$[-.01,-.002,+.002]$ from literal qualified signed-source coordinates
+and independent energies. Each daughter and its independently corrected
+exact-pronk parent at the same literal returned energy passes
+nine/M6/fine2. Energies are
+$[18.25604547551473,18.26777747319975,18.27374811365258]$; actual
+stable primary/fine labels are BE1, BE1 and BG1. Eight qualified instances,
+including two source controls, use 420 completed maps, none unfinished.
+Only the three daughters are appended to P1, as isolated records.
+The old ten-record scientific prefix, seven edges and two aliases are
+unchanged. No zero-selector orbit, ordinary seam, PK attachment or
+regularity theorem is added.
+
+The PK164 proof retains six signed full-state BM1 acquisitions and
+matched parents. Its newest ordinary edge ends at
+$E=25.969936899593758$, section velocity $6.917559538521271$ and mean
+speed $6.863175989517091$. The next failed predictor takes an earlier
+hind TD/LO pocket and then an outward hind TD. This pointwise obstruction
+does not exclude other nearby cycles. Twelve neighboring-chart probes
+found five finite one-flight nonperiodic returns and no two-flight
+nominee; there was no root correction or absence theorem.
+
+Durable cores are in \code{Audits_v3/V2Match_20261111/}:
+\code{be-pal.mat}, \code{bg-clearance.mat}, \code{bg-bridge.mat},
+\code{be-clearance.mat}, \code{pk-clearance.mat}, \code{pk73.mat},
+\code{pk164.mat} and \code{guard-method.mat}.
+No new original velocity-grid cell is filled; 38 of 40 remain open.
+Typed PK limit observations are distinct from ordinary edges.
+
+\subsection{Closed two-flight streams and phase labels}
+The direct P2 carrier \code{C2_B2_10_20_2.mat} and compact
+\code{b2-pal.mat} proof initially retained 33 qualified records with 27 within-owner
+public PAL edges. The original eleven comprise eight BG2 records/seven
+edges, one independent higher-energy BG2 record and two isolated BE2
+phase controls. Two closed successors add thirteen and nine BG2
+occurrences with twelve and eight edges. Their two exact-content source
+controls remain nonedges, without aliases or cross-owner seams. All have
+nine-gate, original M6 and both fine-profile evidence. Six execution-owner
+groups are not six physical families.
+
+The later closed publication at 12 November 22:06 UTC contains 58 records
+and 50 earned within-owner edges in eight execution-owner groups.
+Separate \code{b2-l02.mat} and \code{b2-h02.mat} chunks retain eighteen
+and seven additional qualified occurrences, seventeen and six edges,
+and six failed Root reports with their original scientific flags.
+Initializers 34 and 52 remain nonedges. All preceding native values and
+edges are exact; the base proof and flat receipt are byte-exact.
+The current index binds both chunks. Two fresh native readbacks, all 58
+GUI identities and seven saved fine display overrides pass without new
+integration. This storage publication earns no alias, cross-owner seam,
+B1 target cell, attachment or physical-family count. Later live
+generations remain excluded.
+
+Each BE2 control starts from the other proper downward flight apex
+of its corresponding BG2 trajectory and is corrected independently
+at the same known energy. Separate finite $10^{-10}$ contracts compare
+raw14, period, energy, proper forward/backward phase sum, modes and
+cyclic contact word. Both pass; raw phase-state corrections are below
+$1.3\,10^{-12}$. Literal source equality and old false phase-relation
+flags remain false. The qualified alias graph is empty. These finite
+correspondences do not establish two physical cycle families,
+cross-producer ordinary edges, PK attachment or BG1/BE1 coverage.
+
+The original base-proof long producer returned a native partial branch before its caller's
+final raw-quota seal failed. The original base-proof higher producer retained an initializer
+and five numerical/resource refusals. Source-time statuses are literal;
+neither is an endpoint. Initializer/phase controls actually solve eight
+fixed-energy coordinates; production PAL correctors solve nine independent
+state/energy coordinates with their declared metric. A predictor vector
+does not restamp an eight-variable solve as nine.
+
+The earlier \code{next01} closed successors return \code{interrupted_resumable}, with 915
+and 516 completed maps, respectively, and none unfinished. Original
+failure records remain literal. Shared-ledger storage removes 60,684
+duplicate snapshot rows while reconstructing every selected snapshot
+exactly; scientific decisions are unchanged.
+
+\subsection{Energy metadata and regression}
+The \code{energy-journal.mat} audit records a metadata repair. Residuals
+explicitly declare whether energy is free and, when applicable, its
+known-energy parameter index. Root preserves the declaration. An outer
+admission wrapper augments only its actual owned energy input; an
+internally owned free energy is not replaced by clearance. Unknown
+declarations remain unknown. Equations, physical tolerances and admission
+gates are unchanged; historical false journal fields are not rewritten.
+
+Algebraic regressions cover fixed, free and unknown declarations and
+integer-valued indices. A real public nine-variable solve perturbs only
+independent energy by $10^{-5}$ at a qualified BM1 point. One accepted
+Newton step restores closure; all sixteen valid journal rows report the
+actual ninth-coordinate energy as free. Nine gates and both fine profiles
+pass, with fine full residuals below $2.4\,10^{-13}$ and 48 completed
+maps, none unfinished. This checks the delegated solver path, not
+derivative regularity or a change to old solutions.
+
+\subsection{Changed v2-informed predictors}
+The \code{predictors.mat} audit separates changed-input experiments
+from the historical invalid exact-seed census. Four height-only and
+twelve common-rate/height return attempts expose compressive first
+contacts but later violate swing orientation after reset-owned clock
+changes; none returns validly. Six distinct near-horizontal grounded
+integrations pass initial physical-chart checks, but reach TD while
+still rising in their first all-flight interval, with outward radial
+rate. No downward all-flight apex nominee or Root solve results.
+Subsequent nested singular-constraint failures have no retained internal
+failure state or time; missing values and global obstructions are not
+inferred. These finite failures motivate a changed search mechanism,
+not rerunning the forbidden exact-seed sweep or declaring absence.
+
+Later vaulting studies give actual all-flight apex predictors. A common-leg
+case, one asymmetric case and a single positive-asymmetry midpoint have
+consistent finite EventCycle returns under three profiles, but full13
+closure norms are about $3.4900$, $4.8995$ and $3.4840$. Source-backed
+candidate/event-suffix joins place their BL refusals in later lookahead.
+These nonperiodic observations establish neither formal M6 nor a branch;
+the opposite asymmetric case remains refused. The finite midpoint bracket
+gives no interval-wide admissibility result.
+
+Known-energy common-leg correction and two coupled asymmetric acquisitions
+are also unadmitted. The asymmetric problem keeps energy as the ninth
+unknown, with its original angle selector, metric, chart and locality
+centers fixed. Root Newton stops after twelve inadmissible direction
+fractions at residual $3.28982020737$. A separately registered damped method
+starts from the actual last accepted numerical iterate, takes 21 further
+numerical steps and reaches residual $2.98527080468$ before its evaluation
+budget is exhausted. It approaches the original radius $.5$; its last
+selector error is about $.00604047$. Both owners close with zero unfinished
+maps. Selected progress/failure roles, Jacobians, literal flags and counters
+remain in the predictor core. Numerical iterates and derived energies are
+not admitted solutions or solved energy/selector conditions. No fine/BL
+qualification, new P1 point, physical endpoint or absence claim is earned.
+
+\subsection{Short-clock PK parent: an initial-guard boundary}
+The \code{short-pk.mat} proof retains the three qualified known-energy
+parents $8.75,8.80,8.85$. Their selected bilateral normal multiplier
+increases from about $.97094$ to $.97264$, while apex height decreases
+toward one. Spectral extrapolation must check an earlier boundary of
+the flight-apex chart.
+
+One current-framework known-energy $E=9$ test starts from a fresh
+literal $8.85$ control, which passes nine/M6/fine2. Six accepted Newton
+steps reduce residual $.15$ to $.12447608747318561$; the last twelve
+fractions are refused, ten by physical admissibility and two by tensile
+stance. The last finite iterate has height $1.0000009913187786$ and
+mechanical energy $8.875523912526814$. This derived energy is not the
+fixed requested parameter $9$; the iterate is unadmitted. Failure heads
+do not locate the tensile refusals in the first cycle versus BL lookahead.
+No endpoint, unit crossing or daughter is inferred.
+
+\begin{samepage}
+For exact upright common pronk at baseline $k_s=20,l_0=1,\mathrm{rsla}=0$,
+with initial angle zero, height $h$,
+vertical velocity zero and common swing rate $\omega$, native
+all-flight equations give, before the first actual contact,
+\[
+g(t)=h-\tfrac12t^2-
+\cos\!\left[\frac{\omega}{\sqrt{20}}\sin(\sqrt{20}\,t)\right],
+\qquad g(0)=h-1,\quad g''(0)=\omega^2-1.
+\]
+This follows from ballistic torso motion and harmonic swing. For
+$\omega^2>1$, $h=1$ is an apex guard tangency; $h<1$ violates the exact
+zero-angle all-flight geometric domain. Finite numerical penetration
+tolerances are separate policy. This conditional calculation
+motivates a boundary check before extrapolation. It excludes neither
+other charts, components nor nearby nonpronk cycles, and supplies no
+validated enclosure of the numerical boundary.
+\end{samepage}
+
+\subsection{A qualified upright predictor returns to the known PK regime}
+The additive predictor core retains one strict first-flight scalar
+nomination and its separate public known-energy pronk correction. At
+known input $H=23.18706381118545$ the corrected apex has velocity
+$6.6099670883581787$ and period $2.6523027300114737$. EventCycle and
+literal same-state BL calls each pass all nine gates, actual M6 and both
+canonical fine profiles.
+
+An independent predictor uses retained native PK point183, changing only
+horizontal velocity to supply that same known energy. Its fresh source
+control and target qualify separately. The targets differ by at most
+$1.38\,10^{-13}$ in apex state13 and $6.67\,10^{-15}$ in period.
+Complete return policies, modes, physical parameters, word, multiplicity,
+certain flight count and M6 observations agree; literal bits and NativeIDs
+differ. This is finite numerical agreement with the known negative-rate
+PK regime, not uniqueness, a new component, continuation ancestry,
+BG/BE target coverage or a bifurcation.
+
+The same core retains a zero-propagation contact audit of both fine
+profiles for three main B1 samples and one asymmetric BM1 sample.
+The main samples have TD/LO rate changes and physical cohort reversal
+defects below $2.4\,10^{-12}$. The asymmetric sample has a TD rate jump
+about $.021223$ and fails the tested reversal relation. No retained exact
+grounded upward root is available: nearest mesh samples are not root
+witnesses. Older BE20 primary M6 remains explicitly unavailable.
+These observations motivate the conditional half-trajectory construction;
+they establish no invariant zero-jump family. Evidence is retained in
+\code{Audits_v3/V2Match_20261111/predictors.mat}, field
+\code{upright_midstance_scalar_and_known_PK_comparison}.
+
+The subsequent \code{grounded_R_halfprefix_control} field tests qualified
+BG62 under both exact fine profiles. The actual upward all-stance root,
+detected by the native simulator, has finer-profile time
+$1.3165672603589422$, $v=6.165962089166119$,
+$h=.5120216483602731$, $b=.19178758270619695$ and
+$a=.5678567387427702$. It is neither a nearest mesh sample nor an assumed
+half-period. The unchanged-state opaque restart and the separately
+recorded $J$/native-rate projection with fresh physical restart both have
+LO-only outbound prefixes to the first proper all-flight apex.
+Across profiles the projection delta13 is at most $1.61\,10^{-12}$,
+endpoint three-condition defects are below $5.32\,10^{-13}$,
+and original-apex agreement is within $3.57\,10^{-13}$ in state13 and
+$4.18\,10^{-14}$ in time. Six direct Hybrid calls, 36 ODE calls and
+263,333 RHS evaluations were recorded separately from zero PoincareMap,
+Root and PSS calls. This is a finite flow-control result, not a new
+periodic admission, derivative certificate, branch edge, coverage cell
+or inverse phase map.
+
+\subsection{Grounded nomination and independent full admission}
+At a prescribed grounded half-angle $a$, impose $\phi=\dot y=0$,
+hind angles $a$ and fore angles $-a$, with unknowns $u=(v,h,b)$,
+where $b$ is torso pitch rate. Native stance constraints determine the
+body-relative leg rates. A strict LO-only prefix to the first downward all-flight apex
+supplies the nomination residual
+\[
+ R(u;a)=
+ \begin{pmatrix}
+ \phi_{\rm AP}\\
+ \alpha_{{\rm BL},{\rm AP}}+\alpha_{{\rm FL},{\rm AP}}\\
+ \omega_{{\rm BL},{\rm AP}}-\omega_{{\rm FL},{\rm AP}}
+ \end{pmatrix}.
+\]
+Energy is derived in this three-variable solve. A zero is a predictor;
+full relative periodicity, first-eligible contacts, execution memory and
+primitive identity still require separate public admission. Its numerical
+Jacobian is not a Floquet matrix.
+
+The fixed increment $a-a_{\rm source}=-.01$ produces one independently
+qualified BG1 point. The nomination takes two Newton steps, with
+residual infinity norm $2.96\,10^{-12}$. Its actual grounded energy
+becomes the \emph{known per-call input} to a separate eight-coordinate
+left-right periodic solve. One further Newton step gives full closure
+$1.09\,10^{-13}$. A twelve-coordinate literal-state BL check takes zero
+Newton steps and preserves the EC initial14, mode and physical parameters.
+Both formulations pass nine gates, actual M6 and both canonical fine
+profiles, without changing an event schedule or physical rule.
+
+Flight-apex velocity is $6.5021546574218982$, signed mean velocity
+$6.4761524147353242$, period $2.6347037037227365$ and energy
+$22.445166910401419$. The actual canonical posture is BG1.
+\code{C1_BG1_Grounded_10_20_2.mat} under P1 and \code{bg-grounded.mat}
+retain the point and four fine observations. It is an isolated interior
+method result with zero earned edges: all four observables lie inside
+recorded endpoint brackets of existing BG and BE-lineage edges.
+The closest stored point differs by $.00174222$ in state13; no literal
+identity or new alias is asserted. No new target cell, physical component,
+PK attachment, repaired junction or bifurcation follows.
 
 \clearpage
 \begin{figure}[htbp]

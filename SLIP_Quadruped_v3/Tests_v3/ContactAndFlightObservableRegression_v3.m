@@ -33,7 +33,7 @@ assert(~surface.canonical_enabled_flags_determined);
 pkfile=fullfile(root,'P1_Single_Flight_Phase_Continua','C1_PK_10_20_2.mat');
 bfile=fullfile(root,'P1_Single_Flight_Phase_Continua','Bifurcation_Audits', ...
  'Strict_Contact_Results','Validated_Generic_Principal_Points','B_Amplitude_06505','C1_B_10_20_2.mat');
-sources={pkfile,bfile};observables=cell(1,2);savedViability=cell(1,2);
+sources=cellfun(@V3Path_v3,{pkfile,bfile},'UniformOutput',false);observables=cell(1,2);savedViability=cell(1,2);
 for k=1:2
     hash=RoundSHA256_v3(sources{k});z=load(sources{k},'solutions');
     orbit=z.solutions{1};if isstruct(orbit),orbit=orbit.orbit;end

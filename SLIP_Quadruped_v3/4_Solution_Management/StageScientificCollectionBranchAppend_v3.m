@@ -81,7 +81,7 @@ end
 end
 for k=1:numel(o.CurrentViews),assert(isequal(sort(fieldnames(o.CurrentViews{k})),sort({'source';'file';'kind'})));end
 oldFiles=cellfun(@(v)v.source,o.CurrentViews,'UniformOutput',false);
-for k=1:numel(oldFiles),assert(strcmp(oldFiles{k}.path,fullfile(P,o.CurrentViews{k}.file)));end
+for k=1:numel(oldFiles),assert(strcmp(oldFiles{k}.path,V3Path_v3(fullfile(P,o.CurrentViews{k}.file))));end
 sources=uniqueRefs([base,oldFiles,{carrier.dataset,carrier.scientific_core},methods]);
 assert(equal(uniqueRefs(o.SourceFiles),sources),'BranchAppendStage:Readset','Register every exact current source and method.');verifyAll(sources,c);
 historical=readOne(o.CurrentProof,'publication',16*1024^2);catalog=jsondecode(fileread(o.CatalogSource.path));
@@ -90,9 +90,9 @@ assert(strcmp(o.CurrentViews{1}.kind,'B1graph')&&historical.current_point_count=
  historical.current_ordinary_edge_count==numel(old.edges)&&historical.current_ordinary_component_count==components(old)&& ...
  historical.current_typed_PK_link_count==numel(historical.typed_PK_links_unchanged));
 for k=1:numel(oldFiles)
- q=o.CurrentViews{k};at=find(strcmp({catalog.datasets.file},q.file));assert(isscalar(at));entry=catalog.datasets(at);
+ q=o.CurrentViews{k};at=catalogIndex(catalog,q.file,P);entry=catalog.datasets(at);
  assert(strcmp(entry.dataset_sha256,q.source.sha256)&&strcmp(entry.proof_sidecar.sha256,o.CurrentProof.sha256)&& ...
-  strcmp(canonical(fullfile(P,entry.proof_sidecar.file)),o.CurrentProof.path));
+  strcmp(proofPath(entry,P),o.CurrentProof.path));
 end
 mkdir(o.OutputFolder);native=fullfile(o.OutputFolder,'native');mkdir(native);master=fullfile(native,o.CurrentViews{1}.file);
 appended=AppendEssentialBranchGraph_v3(struct('RunContext',c,'Source',oldFiles{1},'Carrier',carrier.dataset, ...
@@ -146,10 +146,10 @@ publication=struct('schema','partial-P1-audited-scientific-occurrence-append-v1'
 proof=fullfile(o.OutputFolder,'qualification_selected.mat');save(proof,'publication','-v7');assert(id(proof).bytes<=o.MaximumProofBytes);
 for pass=1:2,z=load(proof,'publication');assert(equal(z.publication,publication));end
 for k=1:numel(views)
- at=find(strcmp({catalog.datasets.file},views{k}.file));assert(isscalar(at));entry=catalog.datasets(at);
+ at=catalogIndex(catalog,views{k}.file,P);entry=catalog.datasets(at);
  entry.solution_count=views{k}.point_count;entry.ordinary_edge_count=views{k}.ordinary_edge_count;entry.component_count=views{k}.ordinary_component_count;
  entry.dataset_sha256=views{k}.current_dataset_sha256;entry.note=o.ScopeText;
- entry.proof_sidecar=struct('file',o.ProofRelativePath,'sha256',RoundSHA256_v3(proof),'path_anchor','catalog_directory');catalog.datasets(at)=entry;
+ entry.proof_sidecar=struct('file',strrep(fullfile('P1_Single_Flight_Phase_Continua',o.ProofRelativePath),filesep,'/'),'sha256',RoundSHA256_v3(proof),'path_anchor','v3-root');catalog.datasets(at)=entry;
 end
 catalog.updated_utc=char(datetime('now','TimeZone','UTC','Format',"yyyy-MM-dd'T'HH:mm:ss'Z'"));
 catFile=fullfile(o.OutputFolder,'Branch_Catalog_candidate_v3.json');write(catFile,jsonencode(catalog,PrettyPrint=true));
@@ -209,6 +209,23 @@ function yes=bound(v,s),yes=any(cellfun(@(x)equal(x,s),v.result_sources));end
 function v=reference(s),v=struct('file',s.path,'sha256',s.sha256);end
 function p=canonical(p),p=char(java.io.File(p).getCanonicalPath());end
 function n=fileName(p),[~,n,e]=fileparts(p);n=[n e];end
+function at=catalogIndex(catalog,file,P)
+target=canonical(V3Path_v3(fullfile(P,file)));paths=cell(1,numel(catalog.datasets));
+for k=1:numel(paths)
+ e=catalog.datasets(k);base=P;if isfield(e,'file_scope')&&strcmp(e.file_scope,'v3-root'),base=V3Root_v3();end
+ path=e.file;if ~java.io.File(path).isAbsolute(),path=fullfile(base,path);end;paths{k}=canonical(V3Path_v3(path));
+end
+at=find(strcmp(paths,target));assert(isscalar(at),'BranchAppendStage:CatalogPath','Require one catalog entry for the current physical dataset.');
+end
+function path=proofPath(entry,P)
+q=entry.proof_sidecar;base=P;
+if isfield(q,'path_anchor')
+ if strcmp(q.path_anchor,'v3-root'),base=V3Root_v3();
+ elseif strcmp(q.path_anchor,'catalog_directory'),base=fileparts(V3Path_v3(fullfile(P,'Branch_Catalog_v3.json')));
+ else,error('BranchAppendStage:ProofAnchor','Unknown proof path anchor.');end
+end
+path=q.file;if ~java.io.File(path).isAbsolute(),path=fullfile(base,path);end;path=canonical(V3Path_v3(path));
+end
 function v=id(p),d=dir(p);assert(isscalar(d)&&~d.isdir);v=struct('path',canonical(p),'sha256',RoundSHA256_v3(p),'bytes',d.bytes);end
 function verify(v),assert(equal(id(v.path),v),'BranchAppendStage:Changed','An exact input changed.');end
 function verifyAll(refs,c),for k=1:numel(refs),c.check();verify(refs{k});end,end
@@ -217,4 +234,4 @@ function out=uniqueRefs(refs),refs=reshape(refs,1,[]);[~,order]=sort(cellfun(@(v
 function write(file,text),assert(~isfile(file));f=fopen(file,'w');assert(f>=0);guard=onCleanup(@()fclose(f));fprintf(f,'%s\n',text);end
 function methods=methodEpoch(),names={mfilename,'ExportScientificCollectionCarrier_v3','AppendEssentialBranchGraph_v3','WriteEssentialBranchView_v3', ...
  'EssentialBranchSolutionFile_v3','C1ScientificDigest_v3','RoundSHA256_v3','OrbitContentIdentity_v3', ...
- 'HybridOrbit_v3','RecordedReturnPolicy_v3','QuadrupedSchema_v3','V3Root_v3','V3AddPaths_v3'};methods=cellfun(@(n)id(which(n)),names,'UniformOutput',false);end
+ 'HybridOrbit_v3','RecordedReturnPolicy_v3','QuadrupedSchema_v3','V3Root_v3','V3AddPaths_v3','V3Path_v3'};methods=cellfun(@(n)id(which(n)),names,'UniformOutput',false);end

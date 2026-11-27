@@ -46,7 +46,7 @@ if isfile(checkpoint)
    assert(strcmp(o.RecoveryProfile,'tight-forward'),'PKBoundingCampaign:RecoveryProfile','Unknown recovery profile.');
    retry.recovery_profile=o.RecoveryProfile;
    retry.progress_seed_report=state.records{hit}.file;retry.progress_seed_report_sha256=RoundSHA256_v3(retry.progress_seed_report);
-   previous=load(retry.progress_seed_report,'report');
+   previous=load(V3Path_v3(retry.progress_seed_report),'report');
    assert(~any(previous.report.seed.mode),'PKBoundingCampaign:RecoveryPhase','Forward reflection selection here requires the recorded flight-apex chart.');
    retry.reflect=previous.report.final_candidate(2)<0;
   end
@@ -100,12 +100,12 @@ while ~isempty(state.queue)&&actions<o.MaxActions
   if ~isempty(hit),state.queue=[state.queue(hit),state.queue(1:hit-1),state.queue(hit+1:end)];break;end
  end
  job=state.queue{1};state.queue(1)=[];
- if isfield(job,'source')&&isfile(job.source)
+ if isfield(job,'source')&&isfile(V3Path_v3(job.source))
   sha=RoundSHA256_v3(job.source);
   if isfield(job,'source_sha256'),assert(strcmp(sha,job.source_sha256),'PKBoundingCampaign:SeedChanged','Queued seed bytes changed.');end
   job.source_sha256=sha;
  end
- if isfield(job,'initial_source')&&isfile(job.initial_source)
+ if isfield(job,'initial_source')&&isfile(V3Path_v3(job.initial_source))
   sha=RoundSHA256_v3(job.initial_source);
   if isfield(job,'initial_source_sha256'),assert(strcmp(sha,job.initial_source_sha256),'PKBoundingCampaign:ChordChanged','Queued secant source bytes changed.');end
   job.initial_source_sha256=sha;
@@ -116,8 +116,8 @@ while ~isempty(state.queue)&&actions<o.MaxActions
   [record,followups]=execute(job,state,root,o,ctx);
   record.source_epoch_unchanged=epochUnchanged(epoch);
   for k=1:numel(followups)
-   follow=followups{k};if isfield(follow,'source')&&isfile(follow.source),follow.source_sha256=RoundSHA256_v3(follow.source);end
-   if isfield(follow,'initial_source')&&isfile(follow.initial_source),follow.initial_source_sha256=RoundSHA256_v3(follow.initial_source);end
+   follow=followups{k};if isfield(follow,'source')&&isfile(V3Path_v3(follow.source)),follow.source_sha256=RoundSHA256_v3(follow.source);end
+   if isfield(follow,'initial_source')&&isfile(V3Path_v3(follow.initial_source)),follow.initial_source_sha256=RoundSHA256_v3(follow.initial_source);end
    followups{k}=follow;
   end
   state.records{end+1}=record;state.queue=[followups,state.queue];state.inflight=[];
@@ -172,7 +172,7 @@ for k=1:numel(state.records)
        r.metrics.matched_flight_apex_velocity < -1e-8||r.metrics.amplitude<=.60
   continue
  end
- inputs={r.job.source,r.file};assert(all(cellfun(@isfile,inputs)),'PKBoundingCampaign:AcquisitionSources','The admitted predictor pair must remain available.');
+ inputs={r.job.source,r.file};assert(all(cellfun(@(p)isfile(V3Path_v3(p)),inputs)),'PKBoundingCampaign:AcquisitionSources','The admitted predictor pair must remain available.');
  job=struct('kind','amplitude-acquisition','id','B_shrinking_acquisition','source',inputs{1},'initial_source',inputs{2}, ...
    'targets',[.60 .55 .50 .45 .40 .35 .30 .25 .20 .15 .10 .075 .05 .025 .0125]);
  state.amplitude_acquisition_registration=struct('source_pair',{{identity(inputs{1}),identity(inputs{2})}}, ...
@@ -192,7 +192,7 @@ for k=1:numel(state.records)
   continue
  end
  targets=[.70 .75 .80 .85 .90 1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2];
- inputs={r.job.source,r.file};assert(all(cellfun(@isfile,inputs)));
+ inputs={r.job.source,r.file};assert(all(cellfun(@(p)isfile(V3Path_v3(p)),inputs)));
  job=struct('kind','amplitude-acquisition','id','B_growing_acquisition','source',inputs{1}, ...
   'initial_source',inputs{2},'targets',targets,'output_folder_name','Growing_B_20261106');
  state.growing_amplitude_acquisition_registration=struct('source_pair',{{identity(inputs{1}),identity(inputs{2})}}, ...
@@ -204,7 +204,7 @@ end
 
 function state=initialize(root,o)
 b=fullfile(root,'P1_Single_Flight_Phase_Continua','Bifurcation_Audits','Strict_Contact_Results','Validated_Generic_Principal_Points','B_Amplitude_06505','C1_B_10_20_2.mat');
-pk=fullfile(root,'P1_Single_Flight_Phase_Continua','C1_PK_10_20_2.mat');
+pk=V3Path_v3(fullfile(root,'P1_Single_Flight_Phase_Continua','C1_PK_10_20_2.mat'));
 legacy=AuditLegacyBounding_v3(fileparts(root));
 sources={identity(b),identity(pk),identity(legacy.families.BG.source),identity(legacy.families.BE.source)};
 [~,head]=system('git rev-parse HEAD');[~,delta]=system('git diff --name-status 1ad4e1825fcd3bea467b87eaf6810c95b4b29831 HEAD -- SLIP_Quadruped_v3');
@@ -242,7 +242,7 @@ next={};r=struct('id',job.id,'kind',job.kind,'utc',utc(),'accepted',false,'statu
  'method_epoch',{methodEpoch()});
 file=fullfile(o.OutputFolder,sprintf('%s_attempt_%05d.mat',job.id,numel(state.records)+1));
 attempt=0;while isfile(file),attempt=attempt+1;file=fullfile(o.OutputFolder,sprintf('%s_attempt_%05d_reentry_%03d.mat',job.id,numel(state.records)+1,attempt));end
-if isfield(job,'source')&&isfile(job.source),r.source_identity=identity(job.source);end
+if isfield(job,'source')&&isfile(V3Path_v3(job.source)),r.source_identity=identity(job.source);end
 switch job.kind
  case 'legacy-audit'
   r.audit=AuditLegacyBounding_v3(fileparts(root));r.status='audited_predictors_only';
@@ -254,12 +254,12 @@ switch job.kind
    assert(policyEvidence.complete,'PKBoundingCampaign:CurrentPolicy','A complete actual current-core policy is required.');
    r.source_policy_evidence=policyEvidence;
   else
-   a=load(job.source,'solutions');seed=a.solutions{job.index};if isstruct(seed),seed=seed.orbit;end
+   a=load(V3Path_v3(job.source),'solutions');seed=a.solutions{job.index};if isstruct(seed),seed=seed.orbit;end
   end
   assert(isequal(seed.parameter(:),state.configuration.principal_parameter),'PKBoundingCampaign:Parameter','Exact principal parameter required.');
   if isfield(job,'progress_seed_report')
    assert(strcmp(RoundSHA256_v3(job.progress_seed_report),job.progress_seed_report_sha256),'PKBoundingCampaign:ProgressSeed','Retained finite progress changed.');
-   previous=load(job.progress_seed_report,'report');candidate=previous.report.final_candidate;
+   previous=load(V3Path_v3(job.progress_seed_report),'report');candidate=previous.report.final_candidate;
    assert(isnumeric(candidate)&&numel(candidate)==14&&all(isfinite(candidate)),'PKBoundingCampaign:ProgressSeed','Require a finite stored candidate.');
    r.original_source_state=seed.initial_state;seed.initial_state=candidate;
    r.progress_seed=struct('source',identity(job.progress_seed_report),'state',candidate,'independently_admitted',false, ...
@@ -311,9 +311,9 @@ switch job.kind
    elseif (isfield(job,'component')&&job.component<=3)||(isfield(job,'enqueue_sector')&&job.enqueue_sector)
     next{end+1}=struct('kind','spectrum','id',[job.id,'_spectrum'],'source',file,'symmetry','left-right');
    end
-   if isfield(job,'matching_reference_file')&&isfile(job.matching_reference_file)
+   if isfield(job,'matching_reference_file')&&isfile(V3Path_v3(job.matching_reference_file))
     assert(strcmp(RoundSHA256_v3(job.matching_reference_file),job.matching_reference_sha256),'PKBoundingCampaign:MatchedReference','The registered B reference changed.');
-    b=load(job.matching_reference_file,'orbit','report');difference=orbit.initial_state-b.orbit.initial_state;difference(1)=0;
+    b=load(V3Path_v3(job.matching_reference_file),'orbit','report');difference=orbit.initial_state-b.orbit.initial_state;difference(1)=0;
     r.energy_matched_comparison=struct('reference',identity(job.matching_reference_file),'nongauge_difference',difference(2:end), ...
         'scaled_state_distance',norm(difference(2:end)./max(1,abs(orbit.initial_state(2:end)))), ...
         'energy_error',r.metrics.energy-QuadrupedEnergy_v3.evaluate(b.orbit.initial_state,b.orbit.initial_mode,b.orbit.parameter), ...
@@ -324,7 +324,7 @@ switch job.kind
   save(file,'orbit','report','r','-v7.3');
   if exist('fine','var'),save(file,'fine','-append');end
  case 'amplitude-correction'
-  a=load(job.source,'orbit','report');base=a.orbit;options=service(job.symmetry,ctx);
+  a=load(V3Path_v3(job.source),'orbit','report');base=a.orbit;options=service(job.symmetry,ctx);
   [sourceVelocity,sourcePhase]=FlightApexObservable_v3(base);
   if sourceVelocity < -1e-8
    r.status='outside_registered_forward_domain';r.source_point_admitted=a.report.accepted;r.phase_match=sourcePhase;
@@ -360,11 +360,11 @@ switch job.kind
   else,r.failure=firstFailure(report);end
   save(file,'orbit','report','r','-v7.3');
  case 'continuation'
-  a=load(job.source,'orbit','report');base=a.orbit;options=service(job.symmetry,ctx);map=makeMap(base,options.Integration,ctx);
+  a=load(V3Path_v3(job.source),'orbit','report');base=a.orbit;options=service(job.symmetry,ctx);map=makeMap(base,options.Integration,ctx);
   problem=PeriodicOrbitResidual_v3(map,base.initial_state);
   family=EnergyFamilyResidual_v3(problem,base.initial_state,base.initial_mode,base.parameter,struct('Symmetry',job.symmetry));
   progressFile=fullfile(o.OutputFolder,[job.id,'_progress.mat']);resumePrefix=[];
-  previous=load(job.initial_source,'orbit');prior=previous.orbit;
+  previous=load(V3Path_v3(job.initial_source),'orbit');prior=previous.orbit;
   if isfile(progressFile)
    saved=load(progressFile,'progress');assert(strcmp(saved.progress.source_sha256,RoundSHA256_v3(job.source)), ...
       'PKBoundingCampaign:ProgressSource','An interrupted action must retain its immutable source.');
@@ -423,14 +423,14 @@ switch job.kind
    end
   end
  case 'spectrum'
-  a=load(job.source,'orbit','report');audit=PKBoundingSectorAudit_v3(a.orbit,a.report,ctx);
+  a=load(V3Path_v3(job.source),'orbit','report');audit=PKBoundingSectorAudit_v3(a.orbit,a.report,ctx);
   r.status='paired_sector_directional_evidence_only';r.file=file;r.sector_evidence=audit;
   r.action_execution_completed=~audit.resource_interrupted;
   r.scope='Feasible physical paired perturbations; no common C1/C2, full spectrum, matched parent crossing or attachment inferred.';
   save(file,'audit','r','-v7.3');
   next{end+1}=struct('kind','full-spectrum','id',[job.id,'_full'],'source',job.source,'symmetry',job.symmetry);
  case 'full-spectrum'
-  a=load(job.source,'orbit','report');base=a.orbit;results=cell(2,3);steps=[1e-4 5e-5 2.5e-5];
+  a=load(V3Path_v3(job.source),'orbit','report');base=a.orbit;results=cell(2,3);steps=[1e-4 5e-5 2.5e-5];
   for profile=1:2
    settings=struct('RelTol',1e-11/10^(profile-1),'AbsTol',1e-13/10^(profile-1),'MaxStep',.001/2^(profile-1));
    map=makeMap(base,settings,ctx,a.report);
@@ -585,7 +585,7 @@ function value=utc(),value=char(datetime('now','TimeZone','UTC','Format',"yyyy-M
 function value=exception(err),value=struct('identifier',err.identifier,'message',err.message,'stack',err.stack);end
 function value=signName(sign),if sign<0,value='minus';else,value='plus';end,end
 function out=methodEpoch()
-names={'RunPKBoundingCampaign_v3','AuditLegacyBounding_v3','ForeHindReflection_v3','PeriodicSolutionSolver_v3','RootSolver_v3','PoincareMap_v3','HybridSimulator_v3','EventDetector_v3','GaitIdentification_v3','EnergyFamilyResidual_v3','PseudoArclengthContinuation_v3'};
+names={'RunPKBoundingCampaign_v3','V3Path_v3','AuditLegacyBounding_v3','ForeHindReflection_v3','PeriodicSolutionSolver_v3','RootSolver_v3','PoincareMap_v3','HybridSimulator_v3','EventDetector_v3','GaitIdentification_v3','EnergyFamilyResidual_v3','PseudoArclengthContinuation_v3'};
 out=cell(size(names));for k=1:numel(names),out{k}=struct('name',names{k},'sha256',RoundSHA256_v3(which(names{k})));end
 end
 function epoch=sourceEpoch(root)

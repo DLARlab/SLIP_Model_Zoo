@@ -116,6 +116,14 @@ corrector solves the coupled state and free-energy system, including the
 state arclength equation. Energy remains a solved coordinate. Corrections use
 `root-newton`; optimization is not part of this workflow.
 
+An optional `NumericalProfile` must set both
+`SolverOptions.Algorithm` and `SeedSolverOptions.Algorithm` to the entry's
+explicit `Algorithm='root-newton'`. A mismatch refuses before any map with
+`PeriodicContinuation:ProfileAlgorithm`. The profile validator preserves
+historical `newton` settings as literal records; it does not convert them to
+the current method. Select a new explicit profile and segment when changing
+algorithms. Calls without a numerical profile retain the default path.
+
 The shared `PeriodicSolutionSolver_v3` retains its original nine acceptance
 gates. A corrected point earns a physical edge only after admission, matching
 policy/section/parameters/modes, and directed predictor-capture checks. A
@@ -163,6 +171,16 @@ discards dense trajectories and repeated diagnostic runtime objects only
 after qualification. Loading historical decisions does not perform a fresh
 admission. Replaying a compact solution requires a new, explicitly configured
 integration.
+
+Rejected compact records use `CompactPeriodicFailureReport_v3`. They retain
+the actual Root failure/progress heads, selected steps, partial numerical
+matrix, column availability and unattempted columns, plus up to 128 compact
+probe-cause heads with explicit omission counts. An all-NaN refusal matrix
+does not mean every column was attempted. Dense probe residuals, map tapes
+and full iteration histories remain outside this projection. Its per-node
+limits are not a universal aggregate byte bound; storage quotas remain a
+separate check. Source identities include this projector. Old failure
+records are not retroactively reconstructed or reclassified.
 
 Retire consumed stages and temporary verification output after each closed
 run. Keep current branch files, the active checkpoint, reusable methods and

@@ -107,6 +107,7 @@ classdef TwistedReturnFamilyResidual_v3 < handle
             info.full_twisted_closure_norm=norm(delta(2:end),inf);
             info.physical_residual=r;info.scaled_residual=r;
             info.constraint_residual=constraint;info.augmented_energy=E;
+            info.energy_is_free=true;info.energy_parameter_index=[];
             info.front_swap_energy_difference=energyDifference;
             info.front_spread=norm(x([11,12])-x([13,14]),inf);
             info.physical_two_return_evaluated=false;info.two_return_info=struct();

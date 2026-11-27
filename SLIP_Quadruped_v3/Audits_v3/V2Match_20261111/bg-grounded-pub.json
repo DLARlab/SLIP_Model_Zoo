@@ -1,0 +1,113 @@
+{
+  "schema": "grounded-BG1-two-public-PAL-owner-append-stage-receipt-v1",
+  "passed": true,
+  "native": {
+    "file": "../../P1_Single_Flight_Phase_Continua/C1_BG1_Grounded_10_20_2.mat",
+    "sha256": "71f7d0cf7290cc30e78052bed0fe800fea991a9f0c6d35fe3dd3272157e42e39"
+  },
+  "proof": {
+    "file": "bg-grounded.mat",
+    "sha256": "db5b655c1acc0d007fb9461bdef32b3761e5f1ae0c68fa00d0d59cd1aba73f3b"
+  },
+  "adjacency": {
+    "file": "bg-grounded-adj.mat",
+    "sha256": "cbf977cffc7aa9c62c1cf70930372e7bf71f2dd0d1391e7d9c9c7982e2a9c474"
+  },
+  "point_count": 9,
+  "ordinary_edges": 6,
+  "component_count": 3,
+  "initializers_nonedge": [
+    2,
+    6
+  ],
+  "all9_M6_fine2_sources_verified": true,
+  "old_record_projection_and_whole_proof_exact": true,
+  "old_observations_whole_retained_historically": true,
+  "source03_stable_locator_fields_unchanged": true,
+  "two_native_and_core_readbacks": true,
+  "all9_GUI_IDs_and_saved_contacts_checked": true,
+  "eight_saved_fine_frames": [
+    {
+      "global_index": 2,
+      "fine_source_historical": {
+        "path": "/private/tmp/slip-v2match-20261112/B1-negative-public-PAL01/direction1/point1-fine2.mat",
+        "sha256": "1c3db8bb215245e42384e9b61573fb16fe96bdb77445e5e49a7cd38605556074"
+      },
+      "frame_count": 71,
+      "display_only_not_primary_runtime": true
+    },
+    {
+      "global_index": 3,
+      "fine_source_historical": {
+        "path": "/private/tmp/slip-v2match-20261112/B1-negative-public-PAL01/direction1/point2-fine2.mat",
+        "sha256": "0546176f6d1e436c1884c011947624719e8502634f4865fb18f1926a48a217f1"
+      },
+      "frame_count": 71,
+      "display_only_not_primary_runtime": true
+    },
+    {
+      "global_index": 4,
+      "fine_source_historical": {
+        "path": "/private/tmp/slip-v2match-20261112/B1-negative-public-PAL01/direction1/point3-fine2.mat",
+        "sha256": "de9257c1cc57e26236d0ad96dd271fda62d8d3a8f0f46f7bdcb49e30f5022424"
+      },
+      "frame_count": 71,
+      "display_only_not_primary_runtime": true
+    },
+    {
+      "global_index": 5,
+      "fine_source_historical": {
+        "path": "/private/tmp/slip-v2match-20261112/B1-negative-public-PAL01/direction1/point4-fine2.mat",
+        "sha256": "0bfc9ff3d72e7110df7a7454dfd3bb23655ce6f0eccef127de30266dbfeca7ae"
+      },
+      "frame_count": 71,
+      "display_only_not_primary_runtime": true
+    },
+    {
+      "global_index": 6,
+      "fine_source_historical": {
+        "path": "/private/tmp/slip-v2match-20261112/B1-negative-public-PAL01/direction2/point1-fine2.mat",
+        "sha256": "91a708e06863626fe64e7e96429407bb1f53e63ea2317ae5176503dc90edd188"
+      },
+      "frame_count": 71,
+      "display_only_not_primary_runtime": true
+    },
+    {
+      "global_index": 7,
+      "fine_source_historical": {
+        "path": "/private/tmp/slip-v2match-20261112/B1-negative-public-PAL01/direction2/point2-fine2.mat",
+        "sha256": "ceac01d3e5babbeef0885fac9b02515d81f30042e2f2087f3511667779ffa65c"
+      },
+      "frame_count": 71,
+      "display_only_not_primary_runtime": true
+    },
+    {
+      "global_index": 8,
+      "fine_source_historical": {
+        "path": "/private/tmp/slip-v2match-20261112/B1-negative-public-PAL01/direction2/point3-fine2.mat",
+        "sha256": "f3cb2eb9cb81971f622dd1eb19c97814b78b997b21f0b25149d7f4667b01ed4b"
+      },
+      "frame_count": 71,
+      "display_only_not_primary_runtime": true
+    },
+    {
+      "global_index": 9,
+      "fine_source_historical": {
+        "path": "/private/tmp/slip-v2match-20261112/B1-negative-public-PAL01/direction2/point4-fine2.mat",
+        "sha256": "68f6cc005b350973b09217603f1a92341f38c350a6f8980d8dfa01e3b9e10f48"
+      },
+      "frame_count": 71,
+      "display_only_not_primary_runtime": true
+    }
+  ],
+  "new_physics": {
+    "RHS": 0,
+    "ODE": 0,
+    "Hybrid": 0,
+    "Poincare": 0,
+    "Root": 0,
+    "PSS": 0
+  },
+  "repository_publication_observed_here": false,
+  "no_range_cycle_alias_ancestry_attachment_or_endpoint_claim": true
+}

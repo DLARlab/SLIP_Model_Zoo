@@ -6,9 +6,34 @@ Each compact row stores native and scaled coordinates, fixed parameters and scal
 
 The explicit `root-newton` mode solves square Newton equations directly and records accepted bases after the first physically valid trial. A valid full step may increase the residual; step halving is only a domain safeguard. Its `output.iterationDiagnostics` records actual returned trial validity, fractions, conditioning, linear backward error and refresh reasons. Residual tolerance is the sole success criterion. Damping/trust fields in the common journal are unavailable for this mode. The [direct-root contract](Periodic_Solution_Solver_v3.md#direct-newton-equation-solving) distinguishes it from the retained LM-based `newton` mode.
 
+A trial identified as a budget or deadline refusal stops the direct Newton
+attempt immediately, preserving its original identifier and last accepted
+iterate. Smaller fractions cannot restore exhausted resources. The result
+status remains `budget_refusal` even when final validation also records
+`RootSolver_v3:FullClosure`; both causes remain available in their respective
+fields. Ordinary physical-domain rejections still try all twelve registered
+fractions. `RootProgressRegression_v3` checks this distinction and accepted
+progress using algebraic callbacks, without physical propagation.
+
 Invalid guard, chart, mode, section and integration trials remain invalid. Their residual is never replaced by a fabricated zero or fixed penalty. Finite admissible nonperiodic trials retain their actual nonzero residual. `lastAcceptedIterate`, `lastFiniteEvaluatedBase`, and `originalSeedFallback` are separate diagnostics. Finite-difference probes cannot overwrite the finite evaluated base. If fsolve throws, it retains the last accepted base and its residual, then a finite evaluated base if one exists, then the supplied seed. `fallbackSource` identifies the selected source; `fsolveFailure` retains the offending callback's coordinates, stage, exception and derivative evidence. The `auto` solver may start its subsequent Newton correction at that retained base.
 
 The root status distinguishes `invalid_initial_return`, `invalid_trial_during_correction`, `derivative_failure`, `nonconverged_finite_residual`, `budget_refusal`, `failed_full_closure`, and `converged`. `PeriodicSolutionSolver_v3` propagates root statuses and distinguishes `failed_replay` from accepted admission. It preserves the existing primary/finalization/replay exception records and adds `failure_stage` and `retryable`. Research label qualification remains a separate gate on an admitted orbit; a failed requested gait label must not be rewritten as a numerical root failure.
+
+Compact continuation failures now preserve these causes through
+`CompactPeriodicFailureReport_v3`. In particular, valid-sided FD can return
+an all-NaN refusal sentinel after one column succeeded, another failed and
+later columns were never attempted. Its partial matrix, numerical
+availability, unattempted columns, signed probe steps and failure heads are
+separate evidence. The projection keeps at most 128 compact probe heads
+plus an explicitly identified final head when truncated; it omits dense
+probe coordinates/residual tapes and repeated `diagnostic_info` substructs.
+Top-level progress-row coordinates, scales, residuals and physical-margin
+heads remain. Per-node limits do not promise an aggregate byte cap for
+arbitrary custom reports. `PeriodicFailureCoreRegression_v3` exercises an
+actual algebraic Root refusal with available column 1, failed column 2 and
+unattempted column 3, together with truncation, omission and input-preservation
+controls. It runs no physical map or ODE and creates no admission. Historical
+compact failures without these fields remain causally incomplete.
 
 ## Equation and scaling scope
 

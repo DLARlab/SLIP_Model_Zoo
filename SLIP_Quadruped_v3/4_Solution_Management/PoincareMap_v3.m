@@ -106,6 +106,14 @@ classdef PoincareMap_v3 < handle
             p = obj.System.validateParameter(p(:));
             q0 = obj.System.validateMode(q0);
 
+            anchoredPolicy=isa(obj.ReturnPolicy,'AnchoredApexReturnPolicy_v3');
+            if anchoredPolicy
+                sectionDescriptor=obj.Section.geometryDescriptor();
+                assert(sectionDescriptor.recognized_builtin_apex&& ...
+                    isequaln(sectionDescriptor.geometry,obj.ReturnPolicy.Configuration.SectionGeometry), ...
+                    'AnchoredApexReturnPolicy_v3:Geometry', ...
+                    'Unsupported value/derivative/projection override is refused before invoking the section callbacks.');
+            end
             sectionState = obj.Section.project(x0, p);
             initialSectionAdmissibility = obj.sectionAdmissibility( ...
                 sectionState, q0, p, 'initial-section');
@@ -126,14 +134,36 @@ classdef PoincareMap_v3 < handle
                 context.simulator = obj.Simulator;
                 context.evaluation_options = evaluationOptions;
             end
+            if anchoredPolicy
+                armingTolerance=obj.Simulator.Options.ArmingTolerance;
+                if isfield(simulationOverrides,'ArmingTolerance'),armingTolerance=simulationOverrides.ArmingTolerance;end
+                validateattributes(armingTolerance,{'numeric'},{'scalar','real','finite','positive'});
+                context.section_geometry=sectionDescriptor;
+                context.canonical_initial_state=obj.System.canonicalizeState(sectionState,p);
+                context.map_numerics=struct('schema','anchored-apex-map-numerics-v1', ...
+                    'MaxReturnTime',obj.MaxReturnTime,'MaxSectionCrossings',obj.MaxSectionCrossings, ...
+                    'MaxCycleEvents',obj.MaxCycleEvents,'ArmTolerance',obj.ArmTolerance,'InitialTime',obj.InitialTime, ...
+                    'effective_guard_arming_tolerance',armingTolerance);
+                context.initial_enabled_guard_interior=obj.anchoredGuardInterior(t0,sectionState,q0,p,armingTolerance);
+            end
             policyState = obj.ReturnPolicy.initialize(q0, context);
             deadline = t0 + obj.MaxReturnTime;
+            if anchoredPolicy
+                % No post-window lookahead is needed for a first eligible hit.
+                deadline=min(deadline,t0+obj.ReturnPolicy.Configuration.ReturnTimeWindow(2));
+            end
             currentState = sectionState;
             currentMode = q0;
             currentTime = t0;
             armingContext=[]; % Ephemeral to this evaluate call, including rejected candidates.
             combinedTrajectory = [];
+            if anchoredPolicy
+                anchoredPrototype=PoincareMap_v3.crossingPrototype();
+                anchoredPrototype.enabled_guard_interior=struct();
+                crossings=repmat(anchoredPrototype,0,1);
+            else
             crossings = repmat(PoincareMap_v3.crossingPrototype(), 0, 1);
+            end
             phaseResultBuffer = cell(3 * obj.MaxSectionCrossings, 1);
             phaseResultCount = 0;
             accepted = false;
@@ -179,7 +209,10 @@ classdef PoincareMap_v3 < handle
                 eventClusterReport = obj.eventClusterReport( ...
                     cumulativeHistory, t0, crossing.time);
 
+                if anchoredPolicy,candidate=anchoredPrototype;
+                else
                 candidate = PoincareMap_v3.crossingPrototype();
+                end
                 candidate.index = crossingIndex;
                 candidate.time = crossing.time;
                 candidate.period = crossing.time - t0;
@@ -207,6 +240,11 @@ classdef PoincareMap_v3 < handle
                     PoincareMap_v3.guardMargins(cumulativeHistory);
                 candidate.phase_results = crossing.phase_results;
                 candidate.incremental_trajectory = part;
+
+                if anchoredPolicy
+                    candidate.enabled_guard_interior=obj.anchoredGuardInterior( ...
+                        crossing.time,crossing.state,crossing.mode,p,armingTolerance);
+                end
 
                 [accepted, policyState, policyDiagnostics] = ...
                     obj.ReturnPolicy.assess(candidate, policyState);
@@ -599,6 +637,38 @@ classdef PoincareMap_v3 < handle
                 'phase_results', {phaseResults});
         end
 
+        function summary=anchoredGuardInterior(obj,time,state,mode,p,tolerance)
+            % New-policy-only sufficient canonical enabled-guard evidence.
+            % Indeterminate interiors are DATA (false), not an exception:
+            % an irrelevant earlier time-window candidate can be rejected.
+            descriptors=obj.System.guardFunctions(time,state,mode,p);
+            assert(isstruct(descriptors),'AnchoredApexReturnPolicy_v3:GuardMetadata','Expected native guard descriptors.');
+            ids=cell(0,1);keys=cell(0,1);values=zeros(0,1);signs=zeros(0,1);
+            for j=1:numel(descriptors)
+                d=descriptors(j);
+                assert(isfield(d,'enabled')&&isscalar(d.enabled)&& ...
+                    (islogical(d.enabled)||(isnumeric(d.enabled)&&isreal(d.enabled)&&isfinite(d.enabled)&&ismember(d.enabled,[0,1]))), ...
+                    'AnchoredApexReturnPolicy_v3:GuardMetadata','Guard enabled identity must be explicit.');
+                if ~d.enabled,continue,end
+                assert(all(isfield(d,{'id','value','interior_sign'})), ...
+                    'AnchoredApexReturnPolicy_v3:GuardMetadata','Enabled guards require deterministic ID, value and interior_sign.');
+                validateattributes(d.value,{'numeric'},{'scalar','real','finite'});
+                assert(isnumeric(d.interior_sign)&&isscalar(d.interior_sign)&&isreal(d.interior_sign)&& ...
+                    ismember(d.interior_sign,[-1,1]),'AnchoredApexReturnPolicy_v3:GuardMetadata','Unknown enabled-guard interior orientation.');
+                ids{end+1,1}=d.id;keys{end+1,1}=PoincareMap_v3.anchoredGuardKey(d.id); %#ok<AGROW>
+                values(end+1,1)=d.value;signs(end+1,1)=d.interior_sign; %#ok<AGROW>
+            end
+            [keys,order]=sort(keys);assert(numel(unique(keys))==numel(keys), ...
+                'AnchoredApexReturnPolicy_v3:GuardMetadata','Enabled guard IDs must be unique.');
+            ids=ids(order);values=values(order);signs=signs(order);proper=signs.*values;armed=proper>tolerance;
+            summary=struct('schema','enabled-guard-interior-context-v1','time',time,'mode',mode, ...
+                'enabled_guard_ids',{ids},'enabled_guard_keys',{keys},'guard_values',values,'interior_signs',signs, ...
+                'proper_interior_values',proper,'arming_tolerance',tolerance,'interior_margins',proper-tolerance, ...
+                'canonical_enabled_flags_determined',all(armed),'canonical_enabled_armed_flags',armed, ...
+                'arbitrary_live_memory_equivalence_claimed',false, ...
+                'scope','Sufficient strict enabled-guard interior under this actual integration profile; empty enabled set is allowed. Separate primary/fine M6 remains required.');
+        end
+
         function applyOptions(obj, options)
             if isempty(options)
                 return
@@ -937,6 +1007,20 @@ classdef PoincareMap_v3 < handle
             names = fieldnames(right);
             for i = 1:numel(names)
                 output.(names{i}) = right.(names{i});
+            end
+        end
+
+        function key=anchoredGuardKey(id)
+            if isnumeric(id)&&isreal(id)&&isscalar(id)&&isfinite(id)&&~issparse(id)
+                bytes=typecast(id,'uint8');key=[class(id) ':' lower(reshape(dec2hex(bytes,2).',1,[]))];
+            elseif islogical(id)&&isscalar(id)
+                key=sprintf('logical:%d',id);
+            elseif ischar(id)&&isrow(id)&&~isempty(id)
+                key=['char:' lower(reshape(dec2hex(uint16(id),4).',1,[]))];
+            elseif isstring(id)&&isscalar(id)&&~ismissing(id)&&strlength(id)>0
+                key=['string:' lower(reshape(dec2hex(uint16(char(id)),4).',1,[]))];
+            else
+                error('AnchoredApexReturnPolicy_v3:GuardMetadata','Unsupported or nondeterministic guard ID.');
             end
         end
 

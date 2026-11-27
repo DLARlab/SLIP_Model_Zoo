@@ -18,6 +18,9 @@ classdef PoincareSection_v3
     properties (Access = private)
         RestartBuiltinValueFunction = []
         RestartBuiltinStateDependencies = []
+        ApexBuiltinDerivativeFunction = []
+        ApexBuiltinProjectionFunction = []
+        ApexBuiltinStateCoordinate = []
     end
 
     methods
@@ -119,6 +122,31 @@ classdef PoincareSection_v3
             end
         end
 
+        function descriptor = geometryDescriptor(obj)
+            %GEOMETRYDESCRIPTOR Pin actual built-in handles, not an Apex name.
+            k=obj.ApexBuiltinStateCoordinate;
+            recognized=strcmp(class(obj),'PoincareSection_v3')&&~isempty(obj.RestartBuiltinValueFunction)&& ...
+                isequaln(obj.ValueFunction,obj.RestartBuiltinValueFunction)&& ...
+                ~isempty(obj.ApexBuiltinDerivativeFunction)&& ...
+                isequaln(obj.DerivativeFunction,obj.ApexBuiltinDerivativeFunction)&& ...
+                ~isempty(obj.ApexBuiltinProjectionFunction)&& ...
+                isequaln(obj.ProjectionFunction,obj.ApexBuiltinProjectionFunction)&& ...
+                isnumeric(k)&&isscalar(k)&&isfinite(k)&&k==fix(k)&&k>0&&obj.Direction==-1;
+            geometry=struct('schema','unverified-custom-section-geometry-v1','kind','unsupported', ...
+                'state_coordinate',[],'direction',obj.Direction,'value_definition','unverified', ...
+                'derivative_definition','unverified','projection_definition','unverified');
+            if recognized
+                geometry=struct('schema','poincare-builtin-apex-geometry-v1','kind','coordinate-downward-apex', ...
+                    'state_coordinate',k,'direction',-1,'value_definition','state-coordinate', ...
+                    'derivative_definition','active-system-flow-coordinate','projection_definition','set-coordinate-zero');
+            end
+            numerical=struct('Name',obj.Name,'ValueTolerance',obj.ValueTolerance, ...
+                'DerivativeTolerance',obj.DerivativeTolerance,'MaxProjectionIterations',obj.MaxProjectionIterations);
+            descriptor=struct('schema','poincare-section-geometry-descriptor-v1', ...
+                'recognized_builtin_apex',recognized,'geometry',geometry,'numerical',numerical, ...
+                'scope','Actual value/derivative/projection handle identity and coordinate/direction only; not a flow-regularity or inverse-rephase certificate.');
+        end
+
         function stop = stopCondition(obj, level, direction)
             %STOPCONDITION Build a simulator-neutral scalar stopping event.
             if nargin < 3 || isempty(direction)
@@ -152,6 +180,9 @@ classdef PoincareSection_v3
             options = PoincareSection_v3.mergeStructs(defaults, options);
             builtinValue=@(x,p)x(verticalVelocityIndex);
             obj = PoincareSection_v3(builtinValue, options);
+            obj.ApexBuiltinDerivativeFunction=defaults.DerivativeFunction;
+            obj.ApexBuiltinProjectionFunction=defaults.ProjectionFunction;
+            obj.ApexBuiltinStateCoordinate=verticalVelocityIndex;
             if isequaln(obj.ValueFunction,builtinValue)
                 obj.RestartBuiltinValueFunction=builtinValue;
                 obj.RestartBuiltinStateDependencies=verticalVelocityIndex;
@@ -184,7 +215,9 @@ classdef PoincareSection_v3
             fields = fieldnames(options);
             for i = 1:numel(fields)
                 name = fields{i};
-                if ~isprop(obj, name)
+                privateMarkers={'RestartBuiltinValueFunction','RestartBuiltinStateDependencies', ...
+                    'ApexBuiltinDerivativeFunction','ApexBuiltinProjectionFunction','ApexBuiltinStateCoordinate'};
+                if ~isprop(obj, name)||any(strcmp(name,privateMarkers))
                     error('PoincareSection_v3:UnknownOption', ...
                         'Unknown section option "%s".', name);
                 end

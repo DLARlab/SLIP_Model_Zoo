@@ -22,14 +22,14 @@ assert(isequal(sort(fieldnames(o)),sort(required))&&iscell(o.Segments)&&numel(o.
  o.MaximumDatasetBytes>0&&o.MaximumDatasetBytes<=90*1024^2&&o.MaximumMetadataBytes==16*1024^2&&o.MaximumDecodedBytes==512*1024^2);
 P=fullfile(r,'P1_Single_Flight_Phase_Continua');
 assert(startsWith(canonical(o.OutputFolder),[canonical(fullfile(r,'Research_v3','PKBounding','Campaign_36h_20261108','Publication')) filesep])&& ...
- strcmp(o.CurrentCatalog.path,fullfile(P,'Branch_Catalog_v3.json'))&&strcmp(o.CurrentREADME.path,fullfile(P,'README.md')));
+ strcmp(o.CurrentCatalog.path,V3Path_v3(fullfile(P,'Branch_Catalog_v3.json')))&&strcmp(o.CurrentREADME.path,V3Path_v3(fullfile(P,'README.md'))));
 proofTarget=canonical(fullfile(P,o.ProofRelativePath));
 assert(startsWith(proofTarget,[fullfile(P,'Bifurcation_Audits') filesep])&&strcmp(fileName(proofTarget),'qualification_selected.mat')&&~isfolder(fileparts(proofTarget)));
 base=[{o.CurrentCatalog,o.CurrentREADME},cellfun(@(v)v.source,o.CurrentViews,'UniformOutput',false)];
 expected=base;owners=cell(1,2);
 for k=1:2
  s=o.Segments{k};assert(isequal(sort(fieldnames(s)),sort({'BranchSource';'CheckpointSource';'OutcomeSource';'OwnerClosed';'ProducerSource';'TargetFile';'StableID';'Abbreviation';'DisplayName';'LabelPolicy'})));
- assert(strcmp(fileName(s.TargetFile),s.TargetFile)&&endsWith(s.TargetFile,'.mat')&&~isfile(fullfile(P,s.TargetFile))&& ...
+ assert(strcmp(fileName(s.TargetFile),s.TargetFile)&&endsWith(s.TargetFile,'.mat')&&~isfile(V3Path_v3(fullfile(P,s.TargetFile)))&& ...
   ismember(s.LabelPolicy,{'generic-origin','all-BE1'})&&~isempty(s.StableID));
  owners{k}=readOne(s.OwnerClosed,'closed',16*1024^2);owner=owners{k};
  assert(owner.result_manifest_complete&&owner.helper_source_unchanged&&owner.shared_core_epoch_unchanged&& ...
@@ -115,6 +115,8 @@ for k=1:2
   'selected_checkpoint_facts',partial,'records',{rows},'index_edges',{snapshot.index.edges},'initializers_are_nonedge',true, ...
   'raw_payload_or_private_runtime_coverage_claimed',false,'source_retirement_authorized',false);
  entry=blankEntry(originalEntries(1));entry.file=s.TargetFile;entry.id='C1';entry.continuum_id='C1';entry.continuum_number=1;
+ if isfield(entry,'file_scope'),entry.file_scope='v3-root';entry.file=strrep(fullfile('P1_Single_Flight_Phase_Continua',s.TargetFile),filesep,'/');end
+ if isfield(entry,'aliases'),entry.aliases={s.TargetFile};end
  entry.dataset_key=s.StableID;entry.stable_dataset_id=s.StableID;entry.abbreviation=s.Abbreviation;entry.display_name=s.DisplayName;
  entry.solution_count=numel(rows);entry.component_count=numel(unique(conncomp(graph(cellfun(@(v)v.from,snapshot.index.edges),cellfun(@(v)v.to,snapshot.index.edges),[],numel(rows)))));
  entry.dataset_type='closed_public_native_continuation_segment';entry.dataset_role='source_qualified_partial_native_stream';
@@ -127,11 +129,11 @@ end
 ledger=struct('schema','closed-public-continuation-source-time-qualification-ledger-v1','segments',{facts},'raw_sources_HOLD',true, ...
  'new_qualification_or_admission_performed',false,'old_datasets_or_graphs_modified',false,'run_context',c.snapshot());
 ledgerFile=fullfile(o.OutputFolder,'qualification_selected.mat');savePlain(ledgerFile,'ledger',ledger);proof=id(ledgerFile);
-for k=1:2,newEntries{k}.proof_sidecar=struct('file',o.ProofRelativePath,'sha256',proof.sha256);catalog.datasets(end+1)=newEntries{k};end
+for k=1:2,newEntries{k}.proof_sidecar=struct('file',strrep(fullfile('P1_Single_Flight_Phase_Continua',o.ProofRelativePath),filesep,'/'),'sha256',proof.sha256,'path_anchor','v3-root');catalog.datasets(end+1)=newEntries{k};end
 catalogPrefixGuard(struct('datasets',originalEntries),catalog);
 catalogFile=fullfile(nativeFolder,'Branch_Catalog_v3.json');writeJSON(catalogFile,catalog);
 readme=fileread(o.CurrentREADME.path);appendix=sprintf('\n\n## Closed reusable native continuation segments\n\nTwo exact closed public artifacts are available separately from the existing master graph. Their catalog-bound ledger retains original owner status, fine2/label flags, independent9 coordinates, nonedge initializers and explicit earned edges. Existing master/induced datasets are unchanged; complete scientific range and private-runtime restoration are not claimed.\n');
-for k=1:2,appendix=[appendix,sprintf('\n- [%s](%s): %d indexed occurrences, %d explicit ordinary edges; source-time final-fine2 population flag %d.\n',segments{k}.target_file,segments{k}.target_file,segments{k}.point_count,segments{k}.ordinary_edge_count,segments{k}.all_indexed_records_final_fine2_qualified)];end
+for k=1:2,appendix=[appendix,sprintf('\n- [%s](%s): %d indexed occurrences, %d explicit ordinary edges; source-time final-fine2 population flag %d.\n',segments{k}.target_file,readmeLink(P,segments{k}.target_file),segments{k}.point_count,segments{k}.ordinary_edge_count,segments{k}.all_indexed_records_final_fine2_qualified)];end
 readmeFile=fullfile(o.OutputFolder,'README_candidate.md');writeText(readmeFile,[readme appendix]);
 output=struct('schema','closed-public-continuation-byte-candidate-v1','passed',true,'published_to_P1',false, ...
  'helper_source',id(which(mfilename)),'segments',{segments},'source_displays',{displays},'current_catalog',o.CurrentCatalog, ...
@@ -229,7 +231,7 @@ for k=1:2
 end
 candidateRefs=[fresh,{stageAudit.catalog_candidate,stageAudit.README_candidate,stageAudit.qualification_source}];
 for k=1:numel(candidateRefs),verify(candidateRefs{k});assert(bound(stageOwner,candidateRefs{k}));end
-oldCatalog=id(fullfile(P,'Branch_Catalog_v3.json'));oldReadme=id(fullfile(P,'README.md'));
+oldCatalog=id(V3Path_v3(fullfile(P,'Branch_Catalog_v3.json')));oldReadme=id(V3Path_v3(fullfile(P,'README.md')));
 assert(same(oldCatalog,stageAudit.current_catalog)&&same(oldReadme,stageAudit.current_README));
 proof=canonical(fullfile(P,stageAudit.proof_relative_path));sidecar=fileparts(proof);
 assert(startsWith(sidecar,[fullfile(P,'Bifurcation_Audits') filesep])&&isfolder(fileparts(sidecar))&& ...
@@ -240,9 +242,9 @@ targets=cell(1,2);
 for k=1:2
  s=stageAudit.segments{k};targets{k}=fullfile(P,s.target_file);assert(strcmp(fileName(targets{k}),s.target_file)&&~isfile(targets{k})&&~isfolder(targets{k}));
  [entry,resolution]=ResolveNamedCatalog_v3(candidateCatalog,s.stable_id);assert(resolution.is_unique&&isscalar(entry)&& ...
- strcmp(entry.file,s.target_file)&&strcmp(entry.dataset_sha256,s.dataset_stage.sha256)&& ...
+ strcmp(datasetPath(entry,P),canonical(fullfile(P,s.target_file)))&&strcmp(entry.dataset_sha256,s.dataset_stage.sha256)&& ...
  entry.solution_count==s.point_count&&entry.ordinary_edge_count==s.ordinary_edge_count&& ...
- strcmp(entry.proof_sidecar.file,stageAudit.proof_relative_path)&&strcmp(entry.proof_sidecar.sha256,stageAudit.qualification_source.sha256));
+ strcmp(proofPath(entry,P),proof)&&strcmp(entry.proof_sidecar.sha256,stageAudit.qualification_source.sha256));
 end
 assert(~strcmp(targets{1},targets{2}));
 inputs=uniqueRefs([base,{oldCatalog,oldReadme},old,candidateRefs,images, ...
@@ -344,7 +346,24 @@ function verify(ref),assert(isequal(id(ref.path),ref),'DirectBranch:Changed','An
 function name=fileName(path),[~,name,extension]=fileparts(path);name=[name extension];end
 function path=canonical(path),path=char(java.io.File(path).getCanonicalPath());end
 function out=uniqueRefs(refs),refs=reshape(refs,1,[]);[~,order]=sort(cellfun(@(v)v.path,refs,'UniformOutput',false));out={};for k=1:numel(order),ref=refs{order(k)};if ~isempty(out)&&strcmp(out{end}.path,ref.path),assert(isequal(out{end},ref));else,out{end+1}=ref;end,end;end
-function methods=methodEpoch(),names={mfilename,'V3Root_v3','BranchSolutionFile_v3','HybridOrbit_v3','Trajectory_v3','OrbitContentIdentity_v3','QuadrupedSchema_v3','C1ScientificDigest_v3','RoundSHA256_v3','ResolveNamedCatalog_v3','CatalogPhysicalParameter_v3'};methods=cellfun(@(n)id(which(n)),names,'UniformOutput',false);end
+function methods=methodEpoch(),names={mfilename,'V3Root_v3','V3Path_v3','BranchSolutionFile_v3','HybridOrbit_v3','Trajectory_v3','OrbitContentIdentity_v3','QuadrupedSchema_v3','C1ScientificDigest_v3','RoundSHA256_v3','ResolveNamedCatalog_v3','CatalogPhysicalParameter_v3'};methods=cellfun(@(n)id(which(n)),names,'UniformOutput',false);end
+function path=datasetPath(entry,P)
+base=P;if isfield(entry,'file_scope')&&strcmp(entry.file_scope,'v3-root'),base=V3Root_v3();end
+path=entry.file;if ~java.io.File(path).isAbsolute(),path=fullfile(base,path);end;path=canonical(V3Path_v3(path));
+end
+function path=proofPath(entry,P)
+q=entry.proof_sidecar;base=P;
+if isfield(q,'path_anchor')
+ if strcmp(q.path_anchor,'v3-root'),base=V3Root_v3();
+ elseif strcmp(q.path_anchor,'catalog_directory'),base=fileparts(V3Path_v3(fullfile(P,'Branch_Catalog_v3.json')));
+ else,error('DirectBranch:ProofAnchor','Unknown proof path anchor.');end
+end
+path=q.file;if ~java.io.File(path).isAbsolute(),path=fullfile(base,path);end;path=canonical(V3Path_v3(path));
+end
+function link=readmeLink(P,file)
+from=java.io.File(fileparts(V3Path_v3(fullfile(P,'README.md')))).toPath();to=java.io.File(fullfile(P,file)).toPath();
+relative=from.relativize(to);link=strrep(char(relative.toString()),filesep,'/');
+end
 function out=treeIdentity(root,excluded,c)
 assert(isfolder(root)&&~java.nio.file.Files.isSymbolicLink(java.io.File(root).toPath()));stack={root};files={};links={};directories={};
 while ~isempty(stack)

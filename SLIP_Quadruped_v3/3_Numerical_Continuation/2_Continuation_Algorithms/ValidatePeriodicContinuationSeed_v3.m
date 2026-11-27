@@ -1,7 +1,8 @@
 function [freshOrbit,freshReport,evidence]=ValidatePeriodicContinuationSeed_v3(orbit,report,symmetry,limit,PointCheck,runContext)
 %VALIDATEPERIODICCONTINUATIONSEED_V3 Fresh fixed-state continuation intake.
-% This NEW problem uses E0=energy(literal state,q,p), coupled [u;E], and the
-% selector E-E0=0. It does not reconstruct historical solved coordinates.
+% Default: E0=energy(literal state,q,p), coupled [u;E], selector E-E0=0.
+% Explicit literal-stored-independent9-v1 mode reuses the bound stored E9
+% exactly as selector, never reconstructs it from H; defaults are unchanged.
 % The shared PSS uses root-newton with at most one Newton iteration. A step
 % that changes even one raw state/mode/parameter bit refuses the intake.
 % Fresh T/stride are compared separately; no old P edge or exact identity is
@@ -63,6 +64,31 @@ function [freshOrbit,freshReport,evidence]=ValidatePeriodicContinuationSeed_v3(o
         if isfield(limit,'NumericalProfile')&&~isempty(limit.NumericalProfile)
             [profileContract,replayOverrides]=PeriodicContinuationNumericalProfile_v3(limit.NumericalProfile);
         end
+        energyAuthority='fresh-derived-H0-v1';stored9=[];
+        if isfield(limit,'SourceIntakeEnergyAuthority'),energyAuthority=limit.SourceIntakeEnergyAuthority;end
+        assert(ischar(energyAuthority)&&isrow(energyAuthority)&&any(strcmp(energyAuthority, ...
+            {'fresh-derived-H0-v1','literal-stored-independent9-v1'})), ...
+            'ContinuationSeed:EnergyAuthority','Unknown source intake energy authority.');
+        literalStored9=strcmp(energyAuthority,'literal-stored-independent9-v1');
+        if literalStored9
+            assert(~isempty(profileContract)&&numel(profileContract.MetricScale)==9&&strcmp(char(symmetry),'left-right')&& ...
+                isfield(limit,'StoredIndependentCoordinates9')&&isfield(report,'continuation_coordinates'), ...
+                'ContinuationSeed:Stored9Evidence','Require the explicit LR profile and actual literal source report9, never an inferred energy.');
+            stored9=limit.StoredIndependentCoordinates9;
+            validateattributes(stored9,{'double'},{'real','column','finite','numel',9});
+            assert(exact(stored9,report.continuation_coordinates)&& ...
+                isequal(stored9(1:8),orbit.initial_state([2,3,5,6,7,8,11,12])), ...
+                'ContinuationSeed:Stored9Identity','Supplied coordinates and literal stored report/native state must agree exactly.');
+            if isfield(report,'final_coordinates'),assert(exact(stored9,report.final_coordinates), ...
+                'ContinuationSeed:Stored9FinalCoordinates','Preserve any retained literal final9, not a substituted energy.');end
+            evidence.source_intake_energy_authority=energyAuthority;evidence.literal_source_coordinates9=stored9;
+            evidence.literal_E9_used_as_selector=true;evidence.derived_H_used_as_selector=false;
+            evidence.literal_returned_coordinates9_preserved=false;
+            evidence.scope='Fresh fixed-state literal stored9 intake only; same stored E9 selector, exact state/q/p/independent9 required. New PSS and fine2, distinct new owner; no old edge or clock promotion.';
+        else
+            assert(~isfield(limit,'StoredIndependentCoordinates9'),'ContinuationSeed:MixedEnergyAuthority', ...
+                'Stored9 must not be silently ignored under the default H0 selector.');
+        end
         sourceBefore=literalRecord(orbit);evidence.source_record=sourceBefore;
         validateattributes(orbit.period,{'double'},{'real','scalar','finite','positive'});
         validateattributes(orbit.stride_displacement,{'double'},{'real','vector','numel',14,'finite'});
@@ -82,7 +108,8 @@ function [freshOrbit,freshReport,evidence]=ValidatePeriodicContinuationSeed_v3(o
         profile=struct('RelTol',1e-12,'AbsTol',1e-14,'MaxStep',maxStep, ...
             'ODEOptions',odeset('OutputFcn',@(~,~,~)double(secondsLeft(limit)<=0)));
         if ~isempty(profileContract)
-            profile=profileContract.Integration;profile.ODEOptions=odeset('OutputFcn',@(~,~,~)double(secondsLeft(limit)<=0));
+            hookLimit=struct('deadline_unix_seconds',limit.deadline_unix_seconds,'deadline_monotonic_ns',limit.deadline_monotonic_ns);
+            profile=profileContract.Integration;profile.ODEOptions=odeset('OutputFcn',NumericalRunContext_v3.absoluteBudgetOutputHook(runContext,hookLimit));
         end
         map=PoincareMap_v3(Quadrupedal_Dynamics_v3(), ...
             PoincareSection_v3.apex(schema.PhaseIndex),HybridSimulator_v3(profile),policy, ...
@@ -92,8 +119,14 @@ function [freshOrbit,freshReport,evidence]=ValidatePeriodicContinuationSeed_v3(o
         u=family.packState(orbit.initial_state);
         evidence.chart_roundtrip_exact=exact(family.fullState(u),orbit.initial_state);
         assert(evidence.chart_roundtrip_exact,'ContinuationSeed:Chart','The selected chart must roundtrip the literal raw state exactly.');
-        E0=QuadrupedEnergy_v3.evaluate(orbit.initial_state,orbit.initial_mode,orbit.parameter);
-        reference=[u;E0];normal=[zeros(numel(u),1);1];
+        if literalStored9
+            assert(isequal(stored9(1:end-1),u),'ContinuationSeed:Stored9Chart','Literal independent source coordinates must match this exact public chart.');
+            E0=stored9(end);reference=stored9;
+        else
+            E0=QuadrupedEnergy_v3.evaluate(orbit.initial_state,orbit.initial_mode,orbit.parameter);
+            reference=[u;E0];
+        end
+        normal=[zeros(numel(u),1);1];
         constraint=struct('reference',reference,'normal',normal,'target',0);
         residual=ConstrainedEnergyResidual_v3(family,1:numel(u),constraint,ones(numel(u)+1,1));
         evidence.new_target_energy=E0;evidence.constraint=constraint;
@@ -102,6 +135,7 @@ function [freshOrbit,freshReport,evidence]=ValidatePeriodicContinuationSeed_v3(o
         seed=struct('state',orbit.initial_state,'mode',orbit.initial_mode, ...
             'parameter',orbit.parameter,'return_policy',policy, ...
             'provenance',struct('kind','new fixed-state continuation intake; historical E not reconstructed'));
+        if literalStored9,seed.provenance.kind='new fixed-state intake; literal stored independent9 E selector';end
         solver=struct('Algorithm','root-newton','MaxIterations',1, ...
             'MaxFunctionEvaluations',3000,'FunctionTolerance',1e-11, ...
             'ResidualAcceptanceTolerance',1e-10,'StepTolerance',1e-13, ...
@@ -110,7 +144,7 @@ function [freshOrbit,freshReport,evidence]=ValidatePeriodicContinuationSeed_v3(o
             'Jacobian',FiniteDifferenceJacobian_v3(struct('Method','forward','RelativeStep',1e-5)),'RunContext',runContext);
         if ~isempty(profileContract)
             assert(numel(reference)==numel(profileContract.MetricScale),'ContinuationSeed:CoordinateDimension','The registered continuation invariant was refused.');
-            solver=overlay(solver,profileContract.SeedSolverOptions);
+            solver=overlay(solver,profileContract.SeedSolverOptions);solver.EnableMapCache=false;
             solver.MaxWallSeconds=min(profileContract.MaximumRootSeconds,max(.001,secondsLeft(limit)));
             solver.Jacobian=ValidSidedFiniteDifferenceJacobian_v3(struct('RelativeStep',1e-8, ...
                 'DeadlineUnixSeconds',limit.deadline_unix_seconds,'DeadlineMonotonicNs',limit.deadline_monotonic_ns));
@@ -139,6 +173,11 @@ function [freshOrbit,freshReport,evidence]=ValidatePeriodicContinuationSeed_v3(o
                 'ContinuationSeed:IndependentCoordinates','Retain literal returned independent E, never derived H.');
             freshReport.continuation_coordinates=actual;
             evidence.literal_returned_coordinates=actual;evidence.derived_H_substituted_for_solved_energy=false;
+            if literalStored9
+                evidence.literal_returned_coordinates9_preserved=exact(actual,stored9);
+                assert(evidence.literal_returned_coordinates9_preserved,'ContinuationSeed:Stored9Changed', ...
+                    'The literal PSS return was retained but changed a stored independent coordinate; no handoff or H fallback.');
+            end
         end
         timing=value(freshReport,'phase_timing',struct());
         evidence.root_solver_called=value(timing,'root_solver_call_attempted',false);

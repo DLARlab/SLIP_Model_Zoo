@@ -1,0 +1,74 @@
+{
+  "schema": "actual-repository-git-cold-native-exit-observation-v1",
+  "utc": "2026-11-11T05:30:21.749580+00:00",
+  "observed_session_id": 47906,
+  "observed_exit_code": 0,
+  "matlab_executable": "/Applications/MATLAB_R2025b.app/bin/matlab",
+  "native_worker_count": 1,
+  "native_proof": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/git-final.mat",
+    "bytes": 131942,
+    "sha256": "5ecd5fbf493745b221528c69a8c9ed33c7c54edc2cf6f56d6cb84b7fab77c403"
+  },
+  "actual_repository_manifest_source": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/manifest.json",
+    "bytes": 136140,
+    "sha256": "be96067ee08aef6192d16eb3534df8d8aa37d19df5586ad77a3fa1f2e5aae3f9"
+  },
+  "storage_descriptor": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/git-parts.json",
+    "bytes": 3222,
+    "sha256": "671fed2afd11b082ca5cfc6da23ea340534a6540568b2fae06b577e54fc458cf"
+  },
+  "working_part_move_receipt": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/parts-moved.json",
+    "bytes": 4516,
+    "sha256": "97c6315fa6c62fb435cd77cbc63509a937064bb9714a76c69b2e75a99763975b"
+  },
+  "actual_repository_manifest_used_directly": true,
+  "external_manifest_copy_used": false,
+  "original_working_parts_absent_before_and_after": 10,
+  "native_restored_member_count": 617,
+  "native_restored_original_bytes": 636310092,
+  "fresh_all617_lengths_and_SHA256_equal": true,
+  "warm_public_read_passed": true,
+  "original_manifest_unchanged": true,
+  "git_mutation_commands_executed": false,
+  "fetch_commands_executed": false,
+  "additional_source_moves_or_deletions_by_this_audit": 0,
+  "Windows_native_execution_claimed": false,
+  "effective_driver_utf8": "r='/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3';addpath(r);V3AddPaths_v3(r);\nc=NumericalRunContext_v3('d01-actual-repository-cold30h',1800);\nbank=fullfile(r,'Audits_v3','Store','d01');manifest=ref(fullfile(bank,'manifest.json'));storage=ref(fullfile(bank,'git-parts.json'));m=jsondecode(fileread(manifest.path));parts=num2cell(m.archive.parts);files=num2cell(m.files);\nfor k=1:numel(parts),assert(~isfile(fullfile(bank,parts{k}.file)));end\ncache='/private/tmp/sg31/cold';assert(~isfolder(cache));\nalias=[m.original_relative_root '/' files{1}.relative_path];\n[file,cold]=ResolveRetainedTreeArtifact_v3(alias,files{1}.sha256,manifest,cache,c);\nassert(cold.restored_now&&cold.original_container_bytes_verified&&strcmp(cold.manifest_source.path,manifest.path)&&strcmp(cold.archive_source_preparation.manifest_source.path,manifest.path)&&cold.archive_source_preparation.all_original_bytes_and_SHA256_verified&&cold.archive_source_preparation.owned_prepared_folder_removed_after_native_postguards&&cold.restoration.file_count==617);\ncomparisons=cell(numel(files),1);\nfor k=1:numel(files),c.check();f=files{k};a=ref(fullfile(cache,strrep(f.relative_path,'/',filesep)));assert(a.bytes==f.bytes&&strcmp(a.sha256,f.sha256));comparisons{k}=struct('relative_path',f.relative_path,'bytes',a.bytes,'sha256',a.sha256,'equal',true);end\n[same,warm]=ResolveRetainedTreeArtifact_v3(alias,files{1}.sha256,manifest,cache,c);assert(strcmp(same,file)&&~warm.restored_now&&warm.original_container_bytes_verified);\nfor k=1:numel(parts),assert(~isfile(fullfile(bank,parts{k}.file)));end\nassert(isequal(ref(manifest.path),manifest)&&isequal(ref(storage.path),storage));\nresult=struct('schema','actual-repository-missing-parts-native-cold-byte-audit-v1','passed',true,'repository_manifest_used_directly',true,'external_manifest_copy_used',false,'manifest_source',manifest,'storage_source',storage,'cold_public_read',cold,'warm_public_read',warm,'fresh_member_comparisons',{comparisons},'file_count',numel(files),'original_bytes',sum(cellfun(@(f)f.bytes,files)),'all617_fresh_byte_lengths_and_SHA256_equal',true,'all_ten_original_working_parts_absent_before_and_after',true,'git_writes',0,'fetches',0,'source_retirements',0,'Windows_native_execution_claimed',false,'owned_cold_cache_removed_after_proof',true,'driver_source',ref('/private/tmp/sg31/run.m'),'run_context',c.snapshot());\noutput=fullfile(bank,'git-final.mat');assert(~isfile(output));save(output,'result','-v7');for k=1:2,z=load(output,'result');assert(isequaln(z.result,result));end\nrmdir(cache,'s');fprintf('ACTUAL_REPOSITORY_GIT_COLD_GREEN members%d bytes%.0f originalManifest1 originalPartsAbsent10 freshSHAs617 maps0\\n',result.file_count,result.original_bytes);\nfunction v=ref(p),d=dir(p);v=struct('path',char(java.io.File(p).getCanonicalPath()),'bytes',d.bytes,'sha256',RoundSHA256_v3(p));end\n",
+  "successful_console_utf8": "\n\tStudent License -- for use by students to meet course requirements\n\tand perform academic research at degree granting institutions only.\n\nRETAINED_TREE_RESTORE_WORK /private/tmp/sg31/tpb583774e_b027_40d7_8be3_e1e3e732c0e0\nRETAINED_TREE_EXACT_BYTE_RESTORE_GREEN files617 originalBytes636310092 payloadLoads0 retirements0\nACTUAL_REPOSITORY_GIT_COLD_GREEN members617 bytes636310092 originalManifest1 originalPartsAbsent10 freshSHAs617 maps0\n",
+  "final_storage_snapshot": {
+    "utc": "2026-11-11T05:31:04.444506+00:00",
+    "HEAD": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+    "repository": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo",
+    "apparent_total_bytes_including_git": 2140433022,
+    "git_apparent_bytes": 1613030416,
+    "working_tree_apparent_bytes": 527402606,
+    "inode_unique_apparent_bytes": 2140433022,
+    "inode_unique_allocated_bytes": 2144235520,
+    "filesystem_file_count": 1663,
+    "cap_bytes": 2200000000,
+    "remaining_bytes": 59566978,
+    "within_2_2_decimal_GB": true,
+    "new_git_visible_file_count": 14,
+    "git_visible_present_file_count": 1265,
+    "windows_clone_root": "D:\\SLIP_Model_Zoo",
+    "max_clone_path": {
+      "repo_path": "SLIP_Quadruped_v3/P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Round3_Full_Physical_Spectra/opposed_spectral_scan/post_3e4d311_research_20261008T074257897/attempt_001_revision_000/point_00001/full_physical_energy_leaf_spectrum.png",
+      "windows_path_utf16_units": 254
+    },
+    "max_v3_path": {
+      "repo_path": "SLIP_Quadruped_v3/P2_Double_Flight_Phase_Continua/Bifurcation_Audits/Round3_Full_Physical_Spectra/opposed_spectral_scan/post_3e4d311_research_20261008T074257897/attempt_001_revision_000/point_00001/full_physical_energy_leaf_spectrum.png",
+      "windows_path_utf16_units": 254
+    },
+    "max_untouched_v2_path": {
+      "repo_path": "SLIP_Quadruped/3_Numerical_Continuation/2_Floquet_Analysis_v2/reference_experiments/BG_half_bounding_bifurcation/artifacts/05_validation/roadmap_bifurcation_robustness_summary.csv",
+      "windows_path_utf16_units": 197
+    },
+    "clone_paths_above259_utf16_units": 0,
+    "Windows_native_clone_execution_claimed": false,
+    "v3_path_count_above220": 4
+  }
+}

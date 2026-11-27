@@ -3,7 +3,7 @@
 **Current status (10 November 2026):** the inventory below is historical.
 Current partial results, live reusable conformance scope and retained audit
 banks are indexed in [Core_Audits](../Research_v3/PKBounding/Core_Audits/README.md)
-and the [P1 catalog](../P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json).
+and the [P1 catalog](../P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Index/Branch_Catalog_v3.json).
 The updated model/theory audit separates conditional propositions from
 numerical evidence and unresolved full-range coverage.
 

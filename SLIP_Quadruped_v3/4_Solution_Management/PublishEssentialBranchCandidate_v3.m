@@ -36,17 +36,17 @@ old=cell(1,numel(stage.views));staged=old;
 for k=1:numel(stage.views)
  view=stage.views{k};staged{k}=view.dataset_stage;verify(staged{k});assert(bound(stageOwner,staged{k}));
  assert(strcmp(fileName(staged{k}.path),view.file)&&strcmp(view.file,fileName(view.file)));
- old{k}=id(fullfile(P,view.file));assert(any(cellfun(@(v)isequal(v,old{k}),stage.source_manifest)));
- at=find(strcmp({catalog.datasets.file},view.file));assert(isscalar(at));entry=catalog.datasets(at);
+ old{k}=id(V3Path_v3(fullfile(P,view.file)));assert(any(cellfun(@(v)isequal(v,old{k}),stage.source_manifest)));
+ at=catalogIndex(catalog,view.file,P);entry=catalog.datasets(at);
  assert(strcmp(entry.dataset_sha256,staged{k}.sha256)&&entry.solution_count==view.point_count&& ...
   entry.ordinary_edge_count==view.ordinary_edge_count&&entry.component_count==view.ordinary_component_count&& ...
-  strcmp(canonical(fullfile(P,entry.proof_sidecar.file)),proof)&& ...
+  strcmp(proofPath(entry,P),proof)&& ...
   strcmp(entry.proof_sidecar.sha256,stage.qualification_source.sha256));
 end
-oldCatalog=id(fullfile(P,'Branch_Catalog_v3.json'));oldReadme=id(fullfile(P,'README.md'));
+oldCatalog=id(V3Path_v3(fullfile(P,'Branch_Catalog_v3.json')));oldReadme=id(V3Path_v3(fullfile(P,'README.md')));
 replaced=[old,{oldReadme,oldCatalog}];candidates=[staged,{stage.README_candidate,stage.catalog_candidate}];
 replacedPaths=cellfun(@(v)v.path,replaced,'UniformOutput',false);
-methods=cellfun(@(n)id(which(n)),{mfilename,'V3Root_v3','EssentialBranchSolutionFile_v3', ...
+methods=cellfun(@(n)id(which(n)),{mfilename,'V3Root_v3','V3Path_v3','EssentialBranchSolutionFile_v3', ...
  'ResolveNamedCatalog_v3','C1ScientificDigest_v3','RoundSHA256_v3'},'UniformOutput',false);
 inputs=uniqueRefs([base,replaced,candidates,{stage.qualification_source},images, ...
  reshape(stage.source_manifest,1,[]),reshape(stage.methods,1,[]),reshape(gui.source_files,1,[]),methods]);
@@ -92,8 +92,8 @@ try
  for k=1:numel(stage.views)
   [resolved,resolution]=ResolveNamedCatalog_v3(installed,['P1PartialNative' stage.views{k}.kind]);
   assert(resolution.is_unique&&numel(resolved)==1);
-  at=find(strcmp({installed.datasets.file},stage.views{k}.file));assert(isscalar(at));q=installed.datasets(at).proof_sidecar;
-  assert(strcmp(RoundSHA256_v3(fullfile(P,q.file)),q.sha256));
+  at=catalogIndex(installed,stage.views{k}.file,P);entry=installed.datasets(at);
+  assert(strcmp(RoundSHA256_v3(proofPath(entry,P)),entry.proof_sidecar.sha256));
  end
  afterV2=treeIdentity(v2,{},c);afterP2=treeIdentity(p2,{},c);
  % The new sidecar is the only newly created protected-directory member.
@@ -170,4 +170,21 @@ function p=canonical(p),p=char(java.io.File(p).getCanonicalPath());end
 function v=id(p),d=dir(p);assert(isscalar(d)&&~d.isdir);v=struct('path',canonical(p),'sha256',RoundSHA256_v3(p),'bytes',d.bytes);end
 function verify(v),assert(isequal(id(v.path),v),'BranchPublish:Changed','An exact publication source or method changed.');end
 function n=fileName(p),[~,a,b]=fileparts(p);n=[a b];end
+function at=catalogIndex(catalog,file,P)
+target=canonical(V3Path_v3(fullfile(P,file)));paths=cell(1,numel(catalog.datasets));
+for k=1:numel(paths)
+ e=catalog.datasets(k);base=P;if isfield(e,'file_scope')&&strcmp(e.file_scope,'v3-root'),base=V3Root_v3();end
+ p=e.file;if ~java.io.File(p).isAbsolute(),p=fullfile(base,p);end;paths{k}=canonical(V3Path_v3(p));
+end
+at=find(strcmp(paths,target));assert(isscalar(at),'BranchPublish:CatalogPath','Require one catalog entry for the current physical dataset.');
+end
+function path=proofPath(entry,P)
+q=entry.proof_sidecar;base=P;
+if isfield(q,'path_anchor')
+ if strcmp(q.path_anchor,'v3-root'),base=V3Root_v3();
+ elseif strcmp(q.path_anchor,'catalog_directory'),base=fileparts(V3Path_v3(fullfile(P,'Branch_Catalog_v3.json')));
+ else,error('BranchPublish:ProofAnchor','Unknown proof path anchor.');end
+end
+path=q.file;if ~java.io.File(path).isAbsolute(),path=fullfile(base,path);end;path=canonical(V3Path_v3(path));
+end
 function out=uniqueRefs(refs),refs=reshape(refs,1,[]);[~,order]=sort(cellfun(@(v)v.path,refs,'UniformOutput',false));refs=refs(order);out={};for k=1:numel(refs),if k>1&&strcmp(refs{k}.path,refs{k-1}.path),assert(isequal(refs{k},refs{k-1}));else,out{end+1}=refs{k};end,end;end

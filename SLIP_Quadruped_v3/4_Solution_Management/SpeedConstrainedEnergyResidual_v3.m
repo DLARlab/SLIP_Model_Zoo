@@ -44,6 +44,7 @@ classdef SpeedConstrainedEnergyResidual_v3 < handle
             physical=[raw(:);constraint];
             info.physical_residual=physical;info.constraint_residual=constraint;
             info.requested_energy=E;info.augmented_energy=E;
+            info.energy_is_free=true;info.energy_parameter_index=[];
             info.mean_signed_velocity=signed;info.speed=abs(signed);
             info.target_signed_velocity=obj.SignedTarget;info.target_speed=abs(obj.SignedTarget);
             info.speed_error=abs(signed)-abs(obj.SignedTarget);

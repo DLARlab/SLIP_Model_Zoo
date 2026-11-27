@@ -1,0 +1,585 @@
+{
+  "schema": "P1-layout-and-identity-audit-v1",
+  "performed_utc": "2026-11-15T14:38:02.908112+00:00",
+  "operation": "Reversible relocation; no scientific MAT/standalone sample JSON contents modified; no simulations or contact-model changes",
+  "top_level_policy": "Verified v2 replication branch MAT files only. None of the current whole PK/BE1/BG1 native collections has that certificate; all are retained under Pieces.",
+  "root_directories": [
+    "Bifurcation_Audits",
+    "Pieces"
+  ],
+  "moved": [
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/Branch_Catalog_v3.json",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Index/Branch_Catalog_v3.json",
+      "role": "catalog",
+      "original_bytes": 63789,
+      "original_sha256": "d070d21eb6ee0b8a30e8dfe96c9d2fcfdc823500eac2e46ffbb7815b7f517f66",
+      "metadata_paths_and_navigation_updated_after_move": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_B1graph_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/B1/C1_B1graph_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 549703,
+      "original_sha256": "44f73503aac7d8e5cc07adcdca0a1e401f4852019262c5b1fd068802a62d90db",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 242175,
+      "original_sha256": "c8d043bce627a3963f7fecd0286d0afe82a3e7e384c0ecd3af199b849afd5428",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_ApexContinue_Partial_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_ApexContinue_Partial_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 86354,
+      "original_sha256": "c377c858b3bff3e66ae1173f81d294a3523c19565b96abd7a1231d330fcb6adf",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_Clr_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_Clr_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 42182,
+      "original_sha256": "deb4850684fc1aff03417302ac2fb399f77de6ec0dd673bdbcb9f1c22562ddcd",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_Literal9Continue_Partial_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_Literal9Continue_Partial_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 87100,
+      "original_sha256": "8c1f68d8a202c88664f79beb4fc308aff5b124021aa846c5b14078e63b5ebac9",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_OutwardPartial_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_OutwardPartial_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 32723,
+      "original_sha256": "6eb2654d1071b6cd82fcdb4de42a5bb9c0f35f6fd88b04e39965e06037b47799",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_PAL30h_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_PAL30h_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 1143844,
+      "original_sha256": "4f7be85dfa339524c209af55892afcb7c617250192c1718a71c7bb4715e086f1",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_PAL_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_PAL_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 235571,
+      "original_sha256": "895704de9cbc1096929055823914f0e231c1f8c8cdcf38dfa75f5ad963099e64",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_PK73_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_PK73_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 115563,
+      "original_sha256": "2eae15be935659358771ce91bcd811966bf65c1876eb4110aeb5bd482cb6d695",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BE1_V2Seed_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_V2Seed_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 22920,
+      "original_sha256": "e15b87abf9a4ee22005738a02e9d6121b2e071d0c4e3101ac6995e1c410a523e",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 280393,
+      "original_sha256": "3621d77c52ea5b09302b709141b38abeab79488b7c1f0a9059fd8af6b2b254a1",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_ApexContinue_Partial_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_ApexContinue_Partial_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 86999,
+      "original_sha256": "7770102d50f792c6992cb2b518907d47790503ac4c450ed1cb5beec7125a939d",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_Bridge_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_Bridge_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 45428,
+      "original_sha256": "ead34fa910069c810ab6e8059ec3dd9030171e942690dde2fad059281ecfeeb7",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_Clr30h_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_Clr30h_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 73039,
+      "original_sha256": "674da12e4ad15e78ebd5ef0828ab931db07dc0f8162098dd93f2abd9b3b56938",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_EnergyPAL_Partial_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_EnergyPAL_Partial_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 32700,
+      "original_sha256": "c9e2a2b01f0a12b3b4eb8a1b6ef8d25472f69c68df6a62d5800beb93a068952e",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_Grounded_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_Grounded_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 60802,
+      "original_sha256": "71f7d0cf7290cc30e78052bed0fe800fea991a9f0c6d35fe3dd3272157e42e39",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_Literal9Continue_Partial_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_Literal9Continue_Partial_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 87317,
+      "original_sha256": "25e7f2ec08a5cb7cd206ac285c4a5bf344d9ac61f8a50a2b5f498f6a878f7a55",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_SectionVx_Local07_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_SectionVx_Local07_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 30650,
+      "original_sha256": "3f0c646fb3398d28742cc6e9501124df82af0d04e0fb17b012cd76f23b025b00",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_SectionVx_Partial_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_SectionVx_Partial_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 33140,
+      "original_sha256": "9b1a9d1309705828d03f8674141e9ca8d564f95e70f3707c3d7a3c3a16cf77bf",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BG1_V2Seed_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_V2Seed_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 22948,
+      "original_sha256": "1008567d1ce42fa85ac752356290c818b2364c8a9298bb3959ef8ea592ff9be5",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BM1_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BM1/C1_BM1_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 106896,
+      "original_sha256": "27487f9da698c35b707f9d1b062cc73b14c2027d5d2df52f0b71ebe9844a991d",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_BM1_PK164_30h_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/BM1/C1_BM1_PK164_30h_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 266914,
+      "original_sha256": "231698edd5c15acca34b0a10d00a95d0b6bd6b1e50f3e4f7b8924c1679e48033",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_B_from_BG_PAL_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/B1/C1_B_from_BG_PAL_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 104601,
+      "original_sha256": "8e57f265451fce7ebe45c4c4bb18ed52f2bf973723b09cb7116e8217a0c6a947",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_PIP_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/Other/C1_PIP_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 1764063,
+      "original_sha256": "50711111a30719fa1318e247ffd7d604558575c3b4433ae89a0e6beae32fd79b",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_PK_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/PK/C1_PK_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 4675227,
+      "original_sha256": "99be2e6543757cd93c21a0e5121459999e1cd61f0f7e492341792a511f9f6641",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_PK_Clr_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/PK/C1_PK_Clr_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 49664,
+      "original_sha256": "79e7fc8b035543561413f6e4d5688b9a25cbeebad944a0148a82480f8a8d2979",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_PKorigin_B1_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/PK/C1_PKorigin_B1_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 41821,
+      "original_sha256": "5eb45c312bd8342378c03c7beac48129c199255241808be006cd85e7fd4c8248",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_PKorigin_BE1_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/PK/C1_PKorigin_BE1_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 31158,
+      "original_sha256": "a93804d468002336e80149ec1fc403e13fc9aa963f62a1834102a0fa013cb42b",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_PKorigin_BG1_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/PK/C1_PKorigin_BG1_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 31130,
+      "original_sha256": "5596f0ffc572fb93b0b541dff763a32c732677d6dc323972c79c685088ad6541",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/C1_USBL1_10_20_2.mat",
+      "new_path": "P1_Single_Flight_Phase_Continua/Pieces/Other/C1_USBL1_10_20_2.mat",
+      "role": "solution_piece",
+      "original_bytes": 623118,
+      "original_sha256": "606196a9ffa3145f40a3aa2c9569eda1592cecd8c2d5f109080cfac13cd5dafd",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/Imported_PK_Low_Energy_Local_Bridge.json",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Samples/Imported_PK_Low_Energy_Local_Bridge.json",
+      "role": "historical_sample_sidecar",
+      "original_bytes": 7305,
+      "original_sha256": "b8d7e2675a4c1c1e0dfa4350bfc6c7b47164fd6b4b4cd6293af8defc8d8e4408",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/PIP_Low_Energy_PK_Signed_Samples.json",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Samples/PIP_Low_Energy_PK_Signed_Samples.json",
+      "role": "historical_sample_sidecar",
+      "original_bytes": 11237,
+      "original_sha256": "53bc04e0e351f61d4aee25d9c288b8c7a6185be7d13de34119c0ebe6b47f8ab4",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/PIP_candidate_2_PK_Signed_Samples.json",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Samples/PIP_candidate_2_PK_Signed_Samples.json",
+      "role": "historical_sample_sidecar",
+      "original_bytes": 2491,
+      "original_sha256": "4fc9f5a8d9a76883afb102f99039068a05d4bfbe5c9a720a95b749bb542c367a",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/PIP_candidate_3_PK_Signed_Samples.json",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Samples/PIP_candidate_3_PK_Signed_Samples.json",
+      "role": "historical_sample_sidecar",
+      "original_bytes": 2490,
+      "original_sha256": "bd549ac5a778359921f908d2a39f2e1397c2d85ca1b235b8c3caaa8c087f0b18",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/PIP_n0_PK_Signed_Samples.json",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Samples/PIP_n0_PK_Signed_Samples.json",
+      "role": "historical_sample_sidecar",
+      "original_bytes": 10602,
+      "original_sha256": "5c06ec0b492177290dce9f45a955714693ac5b6a7298db895f30861f91f88d7b",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/README.md",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Index/README.md",
+      "role": "documentation",
+      "original_bytes": 29725,
+      "original_sha256": "209b7c85454ec282fa41a4dd47879a88ca15731f5c59387c5c62805b6ac23bac",
+      "metadata_paths_and_navigation_updated_after_move": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/Restricted_Daughter_1_Signed_Samples.json",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Samples/Restricted_Daughter_1_Signed_Samples.json",
+      "role": "historical_sample_sidecar",
+      "original_bytes": 10019,
+      "original_sha256": "5a3ce5d2bc210fb00248c949befa4bcb8a0b1398fc72790f77c9de3054ccdd7f",
+      "current_contents_byte_identical_to_original": true
+    },
+    {
+      "old_path": "P1_Single_Flight_Phase_Continua/Restricted_Daughter_2_Signed_Samples.json",
+      "new_path": "P1_Single_Flight_Phase_Continua/Bifurcation_Audits/Samples/Restricted_Daughter_2_Signed_Samples.json",
+      "role": "historical_sample_sidecar",
+      "original_bytes": 10016,
+      "original_sha256": "d08a458ae08a344c49a90727b8bba1ffdf1a847c0231a60e3aae392a42ac2ba6",
+      "current_contents_byte_identical_to_original": true
+    }
+  ],
+  "scientific_MAT_files_byte_exact": 30,
+  "sample_JSON_files_byte_exact": 7,
+  "catalog_entries_preserved": 29,
+  "unregistered_BG_saved_partial_explicit": true,
+  "existing_bifurcation_audits_preserved": true,
+  "alias_map": "Audits_v3/Folder_Organization/locations.json",
+  "future_canonical_main_names_prefer_existing": true,
+  "new_results_or_replication_claims": false,
+  "v2_or_P2_writes": false,
+  "Native_verification": {
+    "schema": "P1-native-layout-check-v1",
+    "measured_at_utc": "15-Nov-2026 15:00:47",
+    "MATLAB_version": "25.2.0.3177638 (R2025b) Update 5",
+    "status": "PASS",
+    "parsed_existing_framework_files": [
+      {
+        "file": "SLIP_Quadruped_v3/V3Path_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 0
+      },
+      {
+        "file": "SLIP_Quadruped_v3/2_Graphic_ToolBox/GUI_v3/QuadrupedGUIController_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 11
+      },
+      {
+        "file": "SLIP_Quadruped_v3/4_Solution_Management/Examples_v3/QuadrupedalExample_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 2
+      },
+      {
+        "file": "SLIP_Quadruped_v3/4_Solution_Management/PublishEssentialBranchCandidate_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 8
+      },
+      {
+        "file": "SLIP_Quadruped_v3/4_Solution_Management/ClosedPeriodicBranchPublication_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 13
+      },
+      {
+        "file": "SLIP_Quadruped_v3/4_Solution_Management/StageScientificCollectionBranchAppend_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 3
+      },
+      {
+        "file": "SLIP_Quadruped_v3/4_Solution_Management/AuditClosedPeriodicBranchGUI_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 1
+      },
+      {
+        "file": "SLIP_Quadruped_v3/4_Solution_Management/AuditEssentialBranchCandidateGUI_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 3
+      },
+      {
+        "file": "SLIP_Quadruped_v3/Tests_v3/ContactAndFlightObservableRegression_v3.m",
+        "parsed": true,
+        "code_analyzer_message_count": 0
+      }
+    ],
+    "P1_picker_solution_file_count": 30,
+    "P1_picker_audit_subtrees_excluded": true,
+    "representative_datasets": [
+      {
+        "file": "P1_Single_Flight_Phase_Continua/Pieces/PK/C1_PK_10_20_2.mat",
+        "record_count": 177,
+        "selected_records": [
+          {
+            "index": 1,
+            "full_parameter_count": 10
+          },
+          {
+            "index": 177,
+            "full_parameter_count": 10
+          }
+        ],
+        "old_alias_and_physical_path_reuse_one_dataset": true,
+        "catalog_query": "C1_PK_10_20_2.mat",
+        "catalog_checked": true,
+        "GUI_component_identity_group_count": 39,
+        "GUI_declared_line_segment_count": 15
+      },
+      {
+        "file": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_10_20_2.mat",
+        "record_count": 90,
+        "selected_records": [
+          {
+            "index": 1,
+            "full_parameter_count": 10
+          },
+          {
+            "index": 90,
+            "full_parameter_count": 10
+          }
+        ],
+        "old_alias_and_physical_path_reuse_one_dataset": true,
+        "catalog_query": "P1PartialNativeBE1",
+        "catalog_checked": true,
+        "GUI_component_identity_group_count": 7,
+        "GUI_declared_line_segment_count": 83
+      },
+      {
+        "file": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_10_20_2.mat",
+        "record_count": 112,
+        "selected_records": [
+          {
+            "index": 1,
+            "full_parameter_count": 10
+          },
+          {
+            "index": 112,
+            "full_parameter_count": 10
+          }
+        ],
+        "old_alias_and_physical_path_reuse_one_dataset": true,
+        "catalog_query": "P1PartialNativeBG1",
+        "catalog_checked": true,
+        "GUI_component_identity_group_count": 8,
+        "GUI_declared_line_segment_count": 104
+      },
+      {
+        "file": "P1_Single_Flight_Phase_Continua/Pieces/BE1/C1_BE1_Literal9Continue_Partial_10_20_2.mat",
+        "record_count": 14,
+        "selected_records": [
+          {
+            "index": 1,
+            "full_parameter_count": 10
+          },
+          {
+            "index": 14,
+            "full_parameter_count": 10
+          }
+        ],
+        "old_alias_and_physical_path_reuse_one_dataset": true,
+        "catalog_query": "BE1Literal9ContinuePrefix20261114",
+        "catalog_checked": true,
+        "GUI_component_identity_group_count": 1,
+        "GUI_declared_line_segment_count": 12
+      },
+      {
+        "file": "P1_Single_Flight_Phase_Continua/Pieces/BG1/C1_BG1_Literal9Continue_Partial_10_20_2.mat",
+        "record_count": 14,
+        "selected_records": [
+          {
+            "index": 1,
+            "full_parameter_count": 10
+          },
+          {
+            "index": 14,
+            "full_parameter_count": 10
+          }
+        ],
+        "old_alias_and_physical_path_reuse_one_dataset": true,
+        "catalog_query": "",
+        "catalog_checked": false,
+        "GUI_component_identity_group_count": 1,
+        "GUI_declared_line_segment_count": 12
+      }
+    ],
+    "profile_forbidden_numerical_calls": [],
+    "no_new_admission_or_v2_equivalence_claim": true,
+    "synthetic_path_tests": {
+      "cache_reload_after_map_change": true,
+      "only_if_missing_prefers_existing_canonical": true,
+      "legacy_backslash_relative_paths": true,
+      "absolute_current_root_paths": true,
+      "string_arrays_cells_and_numeric_passthrough": true,
+      "outside_paths_unchanged": true,
+      "directory_alias": true,
+      "Windows_runtime_executed": false
+    },
+    "GUI_count_scope": "Counts come from controller.Datasets component-identity groups and declared line segments; they are not graph weak-component counts. In schema4 the GUI draws one segment per earned edge. An isolated occurrence may share a component identity with a connected segment."
+  },
+  "finalized_utc": "2026-11-15T15:02:45.119103+00:00",
+  "additional_Native_framework_parse": {
+    "file": "RunPKBoundingCampaign_v3.m",
+    "status": "PASS",
+    "legacy_schema_or_campaign_runtime_checked": false,
+    "limitation": "The older campaign still requires branch/solutions payloads; path compatibility is checked without a campaign launch."
+  },
+  "independent_scientific_review": {
+    "status": "PASS",
+    "catalog_rows_scientific_fields_unchanged": 29,
+    "proof_sidecar_nonpath_fields_and_hashes_unchanged": 26,
+    "historical_README_body_preserved_except_navigation_links": true
+  },
+  "final_path_checks": {
+    "all_catalog_datasets_and_proofs_resolve": true,
+    "legacy_current_and_old_directory_prefix_file_aliases": 39,
+    "rebased_live_documentation_links": 7,
+    "root_contains_loose_files": false,
+    "future_verified_replica_names": [
+      "C1_PK_10_20_2.mat",
+      "C1_BE1_10_20_2.mat",
+      "C1_BG1_10_20_2.mat"
+    ]
+  },
+  "storage_snapshot_before_final_audit_write": {
+    "measured_at_utc": "15-Nov-2026 15:01:18",
+    "baseline_HEAD": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+    "HEAD": "e9634d4f433127fc038b0dd3e39652cb51d5e7ce",
+    "v3_regular_file_count": 889,
+    "v3_regular_file_logical_bytes": 626128399.0,
+    "v3_allocated_bytes_rounded_KiB": 627994624.0,
+    "new_Git_visible_count": 194,
+    "new_file_limit": 300,
+    "v3_limit_decimal_bytes": 2200000000.0,
+    "max_windows_UTF16_path_length": 220,
+    "max_windows_path": "D:\\SLIP_Model_Zoo\\SLIP_Quadruped_v3\\P2_Double_Flight_Phase_Continua\\Bifurcation_Audits\\Raw_Dataset_Archive\\20261009T074910391_f9805acd-a2f4-453d-87ee-3e9523658531\\Round3_Measured_Constraint_Known_Standing_BL2_Samples.mat",
+    "new_audit_file_count_this_cleanup": 1,
+    "moved_preexisting_paths_are_counted_by_original_baseline": true
+  },
+  "protected_v2_source_hashes": {
+    "PK_20_2.mat": "45835bb5024b1dc9b875c7b8f7b205769f537a4ff4144c763058537f44dbf401",
+    "BD1_20_2_BG.mat": "ccff690f6a6b468ee623259f68dfe71dc077dcf552e35869324bc39c132b2be0",
+    "BD1_20_2_BE.mat": "3ab8e1f47ea788a95faa541bed9bf02ad53b5e4107f5601a19f96f5464b87d0c"
+  },
+  "protected_v2_source_directory": "SLIP_Quadruped/P1_Breaking_Symmetries_Leads_to_Diverse_Qudrupedal_Gaits/1_Roadmap",
+  "framework_file_fingerprints": [
+    {
+      "file": "V3Path_v3.m",
+      "sha256": "c30743e81f73a3d698d67812d795a86352d9adcf93516116889097caff46387a"
+    },
+    {
+      "file": "2_Graphic_ToolBox/GUI_v3/QuadrupedGUIController_v3.m",
+      "sha256": "2accfb3d76c248d0cc9a2b6836c138fabded110561ffffd38cf9d08fce8f204d"
+    },
+    {
+      "file": "4_Solution_Management/Examples_v3/QuadrupedalExample_v3.m",
+      "sha256": "9fbbe48ce94541468ed50a89e84032f85261aa5e5009a998abcf6548880822ec"
+    },
+    {
+      "file": "4_Solution_Management/PublishEssentialBranchCandidate_v3.m",
+      "sha256": "31cfc695512c2f03d2b1abafd976619ef6c770aeb0cfc0b4384c395a1034c5b3"
+    },
+    {
+      "file": "4_Solution_Management/ClosedPeriodicBranchPublication_v3.m",
+      "sha256": "d9a552499692d2ed5ebde56199329944805d539ed32a22552bed56d89749134e"
+    },
+    {
+      "file": "4_Solution_Management/StageScientificCollectionBranchAppend_v3.m",
+      "sha256": "de492775f5dad56853d8ee16d19b9e86883ffacfd5986ef07897da72ccdb8fe5"
+    },
+    {
+      "file": "4_Solution_Management/AuditClosedPeriodicBranchGUI_v3.m",
+      "sha256": "f60afdaea8251b5ba5100353fe4639123f52fee0cd132108adf585001f38014a"
+    },
+    {
+      "file": "4_Solution_Management/AuditEssentialBranchCandidateGUI_v3.m",
+      "sha256": "b6726c56273232c28c4971531fcb1c65551f8fbd7ee4edc68d731de96ea92f2c"
+    },
+    {
+      "file": "Tests_v3/ContactAndFlightObservableRegression_v3.m",
+      "sha256": "151a254b3fd0fdb0a74fcca70242c2e4fb6f11c4f51a3566eff44a4ab2367108"
+    },
+    {
+      "file": "RunPKBoundingCampaign_v3.m",
+      "sha256": "e1fddc2404cfa0395ba2d4fdba0f01c0a873acea4050c9d585f406a5817212cd"
+    }
+  ]
+}

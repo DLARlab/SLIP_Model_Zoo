@@ -142,10 +142,12 @@ P1; old 202/208-point figure epochs remain immutable snapshots.
 
 The [updated mathematical audit](../../../Docs_v3/Periodic_Orbit_and_Bifurcation_Theory_v3.md),
 [reusable LaTeX](../../../Docs_v3/Periodic_Orbit_and_Bifurcation_Theory_v3.tex)
-and [verified 33-page PDF](../../../Docs_v3/Periodic_Orbit_and_Bifurcation_Theory_v3.pdf)
+and [current PDF](../../../Docs_v3/Periodic_Orbit_and_Bifurcation_Theory_v3.pdf)
 separate conditional propositions, assumptions, numerical evidence and open
-hypotheses. All final PDF pages were rendered and actually inspected; the
-[visual audit](../../../Audits_v3/Store/theory-final-qa.json) binds exact bytes.
+hypotheses. The historical
+[33-page visual audit](../../../Audits_v3/Store/theory-final-qa.json) binds
+the earlier PDF bytes it records. It does not certify subsequent PDF
+revisions; inspect each revision's own verification record.
 The saved graph, standing-arm and full-spectrum figures retain their own
 epochs and all recorded multiplier multiplicities.
 
@@ -157,18 +159,25 @@ explains public source selection, invocation ownership and resume limits.
 Known-root reuse is not geometric novelty. Ordinary floating-point admission
 and sampled edges are numerical evidence, not computer-assisted proof.
 
-Final storage verification retains **295 new Git-visible files**, counting
-the final receipt and excluding modified/deleted files. The current whole
-repository is about **2.04 GB including Git data**, below the 2.2 GB limit.
-All 528 protected v2 files match their original byte hashes. Exact counts,
+The earlier cleanup verification recorded **295 new Git-visible files**,
+counting its receipt and excluding modified/deleted files, and about
+**2.04 GB including Git data** at that checkpoint. Its protected inventory
+check found all 528 v2 files matched their original byte hashes. These are
+historical observations, not current repository measurements. Exact counts,
 byte totals, path checks and source locations are in the
 [final cleanup receipt](../../../Audits_v3/Store/final-cleanup.json).
 No files have been staged, committed or pushed by this cleanup.
 
 Cleanup receipts and external locations are indexed in
-[`Audits_v3/Store`](../../../Audits_v3/Store). The entire-repository cap is
-2,200,000,000 decimal bytes, including Git data. Working-tree path checks and
-an actual Windows clone are different checks. No staging, commit or push is
-part of this cleanup, and all 528 v2 files remain protected by their original
-inventory. External holding is byte-preserving relocation, not raw deletion
-or proof that an unresolved scientific source was covered.
+[`Audits_v3/Store`](../../../Audits_v3/Store). The user's later amendment
+applies the **2,200,000,000 decimal byte limit to v3 itself**, including
+logical size, allocated size and conservative atomic publication peaks.
+Whole-repository and Git sizes are descriptive. The limit of 300 new
+Git-visible paths still uses the original `e9634d4f433127fc038b0dd3e39652cb51d5e7ce`
+baseline; modified and deleted paths are excluded. The effective campaign
+terms are in [extension-20261112c.json](../../../Audits_v3/V2Match_20261111/extension-20261112c.json).
+Working-tree path checks and an actual Windows clone are different checks.
+No staging, commit or push is part of this cleanup, and v2 remains read-only
+under its original protected inventory. External holding is byte-preserving
+relocation, not raw deletion or proof that an unresolved scientific source
+was covered.

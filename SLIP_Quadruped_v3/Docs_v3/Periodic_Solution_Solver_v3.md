@@ -76,18 +76,24 @@ original user output hook rather than the temporary deadline wrapper.
 
 The November BG/BE campaigns use the public fixed-parameter and
 pseudo-arclength services with independent PeriodicSolutionSolver admission.
-Their bilateral flight chart has eight raw physical section coordinates;
-energy remains a coupled ninth unknown when a fixed-energy or arclength
-selector is appended. Autonomous guard detection supplies contact and return
+Their bilateral flight chart has eight raw physical section coordinates.
+A fixed-energy correction solves those eight coordinates at a known energy.
+An arclength, amplitude or other independent selector frees energy and gives
+nine coupled unknowns and equations. Autonomous guard detection supplies contact and return
 times as outputs. Those times are not imported from the v2 schedule or added
 as prescribed event-time unknowns. The executed solver algorithm and Broyden/
 finite-difference settings are recorded per invocation; the campaign's
-`Algorithm='newton'` setting is distinct from the explicit `root-newton`
-algorithm described below and from selecting MATLAB `fsolve`.
+historical `Algorithm='newton'` setting is distinct from the explicit
+`root-newton` algorithm described below and from selecting MATLAB `fsolve`.
+The current strict-model round explicitly registers `root-newton` in both
+the seed and corrector profiles; the public preparation regression checks
+that the actual algorithm agrees with that configuration.
 
-An exact-source qualification with at most one iteration is a current-service
-replay of that literal initializer. It does not establish a new geometric
-root or requalify an old ordinary edge. Continuation increments solve their
+An at-most-one-iteration qualification is a literal-source replay only when
+the returned full state, mode and physical parameters remain exactly equal
+to the input. A changed admitted state is a corrected candidate, even when
+the change is small. Preserve its actual Root progress and qualify that state
+separately. Neither operation requalifies an old ordinary edge. Continuation increments solve their
 declared hyperplane/locality problem and earn adjacency separately. Every
 accepted physical result remains recorded even if an additional gait, phase,
 word or saved-feature check prevents credit for the requested BG1/BE1 label.
@@ -100,6 +106,39 @@ disconnected components are not joined by file order. The master graph also
 retains other actual posture labels and separate typed attachment evidence.
 Thin native storage requires fresh trajectory replay for propagation and
 does not certify a continuous mathematical branch or the full legacy range.
+
+The measured primitive flight count and the BL touchdown multiplicity are
+separate. `ContinuePeriodicBranch_v3` currently requires its recorded BL1
+policy; `AllowedFlightCounts=[1 2]` changes the permitted measured count,
+without changing that policy. BL2 predictors can instead use the generic
+public pseudo-arclength service with their complete recorded BL2 policy and
+the same independent PSS admission. No period halving or leg permutation is
+implied.
+
+### Reading the energy coordinate from saved evidence
+
+| Formulation | Solved coordinates | Energy authority |
+|---|---|---|
+| Built-in fixed-energy bilateral correction | `u8` | The known scalar `options.Energy`. |
+| Generic PAL fixed-energy initializer | `u8` | The actual source point's known `p(11)`; delegated reports can have an empty `options.Energy`. |
+| Augmented bilateral PAL or amplitude corrector | `[u8; E]` | The literal solved coordinate 9, bound to the actual residual and report. |
+| Flight-stationarity corrector | `[u8; E; tCritical]` | Solved coordinate 9; parameter 11 is the clearance target. |
+
+`family_conditions.requested_energy` records all target declarations and their
+origins. It can contain two equal entries for one known target. It is not an
+unknown vector and must not be appended as a scalar coordinate. Check the
+declared scalar authority against every recorded target. Retain solved E
+separately from derived `H(raw_state)`; their numerical agreement is a check,
+not permission to replace one with the other.
+
+Some retained Root journal formats derive `energy_is_free` only from the
+outer wrapper's `Augmented` property. An outer wrapper can add no unknown
+while its inner constrained residual already owns solved E. In that format,
+a literal `false` does not override the actual nine-coordinate equations,
+`final_coordinates`, inner residual or recorded `free_energy`. Keep old
+flags unchanged and state their scope. The v2 timing coordinate `E(9)=tAPEX`
+is a different quantity; its per-call input role and outer-solve role must
+also be distinguished.
 
 ### Direct Newton equation solving
 
@@ -123,6 +162,45 @@ do not establish a periodic orbit or gait bifurcation.
 `SolverOptions.ReuseJacobian=true` with `InitialJacobian` now uses a finite matrix of the correct equation/unknown dimensions on the first Newton iteration. Previously the refresh test at zero accepted iterations always rebuilt it immediately. Caller provenance must establish matching physical parameters, mode, chart, equations, energy/constraint and scaling; dimensional checks alone do not establish that compatibility. Later refreshes, including the default five accepted-update interval, non-Broyden operation and invalidation after changed raw topology, remain active. `report.solver.output.initialJacobianUsed` records actual use; an already closed initial state does not count as using a derivative.
 
 Default acceptance requires full non-gauge closure <=1e-8, energy variation <=1e-8, physical stance constraints <=1e-8, constraint residual <=1e-8, discrete closure, model-owned compression/nonpenetration inequalities, and no multiple cover detected within the declared bound. The exact correction policy and its BL occurrence are preserved when constructing the new replay map; orbit names alone do not reconstruct policy configuration. Positive-duration flight counts are reported separately from section-return multiplicity. `PrimitiveCycleCheck_v3` compares full state/contact histories without leg permutations for integer covers through MaxCover=8 and exposes inconclusive cover witnesses. In addition, every proper event-located apex of the fresh return is checked for full state/mode recurrence; a close witness is independently replayed with its declared apex occurrence. A shorter closed return rejects a repeated cycle even if uniform interpolation misses the cover. This is numerical primitive-period evidence within the declared return chart and bound, not proof of global primitivity. Failure produces an empty accepted solution with its candidate, residuals, partial trace where available, primary/finalization/replay failures, chart, event signatures and effective settings.
+
+Residual evaluation metadata declares `energy_is_free` as a scalar logical, or `[]` when unknown. Root journals copy this declaration rather than infer it from an outer wrapper's `Augmented` property or from parameter index11. Invalid evaluations that throw before returning metadata remain unknown. A finite `free_energy` column alone does not establish a free unknown: fixed-energy residuals may also report their known energy as `augmented_energy`. Historical journal flags remain literal.
+
+`energy_parameter_index` declares the residual's input parameter carrying known energy, or `[]` when energy is owned internally or eliminated. `EnergyFamilyResidual_v3` declares known energy at11; a fixed `ConstrainedEnergyResidual_v3` preserves that declaration, while its augmented form owns E. Flight-guard, speed, twisted and opposed families own their energy coordinate; sphere correction eliminates E as H(u). A continuation wrapper marks E free and records its actual unpacked value only when it frees the declared energy parameter. It preserves an already-owned inner E and clears the parameter declaration after capturing its own reference parameters. Nonphysical clearance at11 is never reinterpreted as energy. These fields affect diagnostics only; residuals, requested-energy origins and admission gates are unchanged.
+
+## Interior flight-guard continuation
+
+`FlightGuardConstrainedEnergyResidual_v3` composes the existing physical
+energy family and native autonomous map with an interior stationary-guard
+selector. For `d` section coordinates, its unknowns are
+`[u; energy; tCritical]`; the parameters are the unchanged physical ten-entry
+vector followed by a nonphysical clearance target. Its `d+2` rows are the
+original `d` energy-family rows, `g(tCritical)-clearance`, and
+`Dg F(tCritical)`. Energy and critical time remain coupled solve variables;
+touchdown/liftoff times remain outputs of native first-root execution.
+
+The additional short flow inherits the same invocation context.
+`FlightSelection='last-post-event'` preserves the default final positive
+post-event flight, with its actual entry state and optional entry-event
+identity. The explicit `FlightSelection='initial-all-swing'` chart starts at
+the literal native section state and uses the first actual touchdown as its
+upper bound. It requires an all-swing initial mode and an empty
+`ExpectedEntryGuardID`; a section is not a fabricated physical event. Critical
+time remains measured from the section. No modulo-period substitution,
+rephasing, contact suppression or prescribed touchdown is used.
+Stationarity alone does not establish a minimum;
+`FlightGuardStationaryAudit_v3` can independently classify detected extrema
+and keep ordinary endpoint guard zeros separate. Its finite derivative scan
+does not certify that every stationary point was found.
+
+Positive-clearance points use the existing PSS contract, including its
+unscaled equations and all nine gates; the wrapper supplies its solved
+energy explicitly so parameter 11 is never treated as physical or as that
+energy. The ordinary parameter-continuation module can vary clearance at
+index 11. A zero-clearance result deliberately refuses `createOrbit` and
+remains an unadmitted boundary diagnostic. Neither stationarity nor such a
+diagnostic establishes a physical branch endpoint. An EventCycle acquisition
+requires separately recorded BL-marked qualification for that chart's credit;
+an invertible phase transport is not assumed.
 
 ## MATLAB interface
 
@@ -164,11 +242,11 @@ qualified campaign PAL points retain their recorded final adjacency and
 physical admission evidence; their old trial-locality provenance is not
 retroactively upgraded.
 
-[PublicPALLocalityForwardingRegression_v3](../Tests_v3/PublicPALLocalityForwardingRegression_v3.m)
+[PublicPALLocalityForwardingRegression_v3](Retained_Evidence_v3.md#f38)
 exercises the actual public PAL route. It observes the nonempty forwarded
 frame and verifies that an out-of-frame probe is refused before entering
 any physical map. The known B source separately passes fresh shared
 admission and both plain fine returns; the deliberately invalid test matrix
 is never a derivative certificate or a newly admitted candidate. The
-[native result](../Tests_v3/Evidence/PublicPALLocalityForwarding_20261107.mat)
+[native result](Retained_Evidence_v3.md#f39)
 and its exact executed source archives retain the 24 completed map entries.

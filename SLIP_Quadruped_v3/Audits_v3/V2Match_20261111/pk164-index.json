@@ -1,0 +1,261 @@
+{
+  "schema": "P1-native-PK164-BM1-partial-PAL-index-v1",
+  "dataset_file": "C1_BM1_PK164_30h_10_20_2.mat",
+  "dataset_sha256": "231698edd5c15acca34b0a10d00a95d0b6bd6b1e50f3e4f7b8924c1679e48033",
+  "proof_file": "pk164.mat",
+  "proof_sha256": "51304fe9b90b3cde196ad333911306d69e624091f19255957e10bc3045ed0562",
+  "point_count": 13,
+  "ordinary_edges": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      12,
+      13
+    ]
+  ],
+  "component_owner_count": 4,
+  "graph_component_count": 6,
+  "native_ids": [
+    "native-orbit-record:sha256:c504ed114a2589649d9892a047571a9f0bd2e3e368450614882d07f4a248979d",
+    "native-orbit-record:sha256:61b0eb7dcf3a3e1c4a3b0d1fd0d3ac3f1928e7a58d767c8cbfe3e4be1f3be99e",
+    "native-orbit-record:sha256:a45f04e0693a22a0bb1f40a9586927b69b51a29af704ac32ddef118a03e2cbf8",
+    "native-orbit-record:sha256:7970b3d26fc57910b83aa654310f6ab99ee21e18e5b9869949dc31259142ffcf",
+    "native-orbit-record:sha256:403177f36770dee2f25ec5107de58025b3f3699b742be9594cee6a4e31bcf32a",
+    "native-orbit-record:sha256:4ad5935866868869da4f947d8d4ccf0377f046a58c0a30adb3a0fe7f6a51114d",
+    "native-orbit-record:sha256:687b31ec3b9c1b2c95db31a0609ef5a03e03a622078816ea27efe896920bf979",
+    "native-orbit-record:sha256:2f19dee10dddd3ca4b078df43715b8aaf1ad1833694612154feaf2cd04b4fac1",
+    "native-orbit-record:sha256:7bc857f2862cfb3a06213dd40c30315bd5c8ed7ef79dcc9a771d2573acf1bc8b",
+    "native-orbit-record:sha256:bd01cd00c799f7e9e18efe447c907b393db5dc3b92f14cf3b0d466983c2def20",
+    "native-orbit-record:sha256:7bc857f2862cfb3a06213dd40c30315bd5c8ed7ef79dcc9a771d2573acf1bc8b",
+    "native-orbit-record:sha256:bd01cd00c799f7e9e18efe447c907b393db5dc3b92f14cf3b0d466983c2def20",
+    "native-orbit-record:sha256:1f73584e3c886b59782ee0ff48a9c5e439d6a657115687ab9e41333ae6059681"
+  ],
+  "actual_labels": [
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1",
+    "BM1"
+  ],
+  "physical_parameter10": [
+    10,
+    10,
+    20,
+    20,
+    1,
+    1,
+    0,
+    0,
+    2,
+    0.5
+  ],
+  "energy_range": [
+    25.801427851098744,
+    25.969936899593758
+  ],
+  "period_range": [
+    3.8966549811521642,
+    3.9170303404483815
+  ],
+  "mean_signed_velocity_range": [
+    6.8359270762029105,
+    6.8631759895170914
+  ],
+  "partial": true,
+  "canonical_branch_name_established": false,
+  "PK_attachment_claimed": false,
+  "historical_v2_identity_claimed": false,
+  "scientific_endpoint_claimed": false,
+  "all_nine_and_fine2": true,
+  "requires_fresh_replay_for_trajectory_operations": true,
+  "centered_parent_numerical_evidence": {
+    "requested_energies": [
+      25.810018227463441,
+      25.810518227463444,
+      25.811518227463441,
+      25.812018227463444
+    ],
+    "actual_H_minus_requested_E": [
+      3.5527136788005009E-15,
+      3.5527136788005009E-15,
+      7.1054273576010019E-15,
+      0
+    ],
+    "tracked_candidate_real_values": [
+      0.995803365868529,
+      0.99791487937978407,
+      1.0020458221925559,
+      1.0040682323219325
+    ],
+    "tracked_candidate_imaginary_values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "profile_value_spreads": [
+      5.9629001736283271E-9,
+      5.7205464809584328E-9,
+      5.4782647307405341E-9,
+      5.5052200576000132E-9
+    ],
+    "matrix_profile_variations": [
+      4.98165968625089E-7,
+      4.9913947646813972E-7,
+      4.9993042471728476E-7,
+      4.99346660301854E-7
+    ],
+    "numeric_profile_sign_brackets": [
+      true,
+      true
+    ],
+    "centered_derivative_steps": [
+      0.001,
+      0.0005
+    ],
+    "centered_candidate_derivative_real": [
+      4.1324332267017594,
+      4.1309428127718206
+    ],
+    "not_an_error_bound_or_bifurcation_theorem": true
+  },
+  "actual_primary_M6": {
+    "point_count": 30,
+    "all_complete_original_blocks_retained": true,
+    "all_initial_and_returned_flags_determined": true,
+    "new_guard_computation": false,
+    "new_admission": false
+  },
+  "frontier": {
+    "newly_corrected_point_count": 2,
+    "fresh_nonedge_intake_count": 2,
+    "new_native_edges": [
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "prefix_count": 6,
+    "prefix_exact": true,
+    "no_seam_or_attachment": true,
+    "producer_method": {
+      "file": "3_Numerical_Continuation/2_Continuation_Algorithms/ContinuePeriodicBranch_v3.m",
+      "sha256": "4861f5a6c29d0b29804752b212fdfeea8d420e0ce31468f58a939b6afc01b95f"
+    },
+    "new_propagation": false
+  },
+  "single_flight_apex_velocity_observation": {
+    "phase": "Raw directed apex section in the sole measured primitive all-swing flight; dy0 and all-swing mode verified per record.",
+    "source_state_index": 2,
+    "values": [
+      6.8927907008286624,
+      6.8930346206122817,
+      6.8933388277789787,
+      6.8908290310118439,
+      6.8905824534757327,
+      6.890273480138176,
+      6.9175499780716425,
+      6.9175556814663226,
+      6.9175585331459377,
+      6.9175592033962641,
+      6.9175585331459377,
+      6.9175592033962641,
+      6.9175595385212709
+    ],
+    "range": [
+      6.890273480138176,
+      6.9175595385212709
+    ],
+    "signed_mean_velocity_is_separate": true,
+    "historical_v2_family_correspondence_established": false
+  },
+  "base_recovery": {
+    "newly_corrected_point_count": 1,
+    "fresh_nonedge_intake_count": 2,
+    "new_native_edges": [
+      12,
+      13
+    ],
+    "prefix_count": 10,
+    "prefix_exact": true,
+    "no_seam_or_attachment": true,
+    "producer_method": {
+      "file": "3_Numerical_Continuation/2_Continuation_Algorithms/ContinuePeriodicBranch_v3.m",
+      "sha256": "a43f498b61badf009d80062d91b5a05b653a51952208a36a111fa510262d6d6b"
+    },
+    "new_propagation": false
+  },
+  "solved_energy_coordinate_scope": {
+    "schema": "inner-solved-energy-versus-outer-augmentation-metadata-interpretation-v1",
+    "scope": "Current explicit9 corrector and refused-corrector records in base_initializer_recovery and old_frontier_continuation; known-energy controls elsewhere remain separately described.",
+    "actual_unknown_coordinates": "[u8; independent solved mechanical energy E]",
+    "actual_energy_coordinate_index": 9,
+    "physical_parameter_count": 10,
+    "outer_wrapper_augmentation_is_a_separate_property": true,
+    "literal_Root_journal_energy_is_free_definition": "RootSolver_v3 ca7 journalRow reads residual.Augmented. ContinuationAdmissionResidual intentionally reports no additional outer augmentation, while the delegated ConstrainedEnergyResidual still owns the inner solved energy coordinate9.",
+    "literal_call_parameter11_scope": "The outer Root call parameter11 may stay at its initial value; the delegated residual copies its actual coordinate9 into the inner energy-family target per evaluation. Constant call parameters are not evidence that the solved coordinate is fixed.",
+    "actual_evidence": "The instantiated explicit profile has9 unknowns and9 equations; raw final_coordinates9, literal current-coordinate captures, constraint and actual augmented_energy/free_energy provide the scientific authority.",
+    "historical_journal_booleans_rewritten": false,
+    "accepted_or_refused_rows_requalified": false,
+    "math_or_solver_changed": false,
+    "semantic_source_fix_status": "Queued until active producers close; no Root/PSS/residual provider edit is made by this metadata clarification.",
+    "Root_source": {
+      "file": "3_Numerical_Continuation/1_Root_Solving/RootSolver_v3.m",
+      "sha256": "ca7d3595d72f762c314881cc1a3dfc3b1bddf68870c1139ebc9c0a7d20870731"
+    }
+  },
+  "receipt_reference_portability": {
+    "schema": "PK164-four-edge-core-backed-receipt-portability-v1",
+    "core_file": "pk164.mat",
+    "core_sha256": "51304fe9b90b3cde196ad333911306d69e624091f19255957e10bc3045ed0562",
+    "mat_variable": "core",
+    "byte_selectors": [
+      "core.portable_pending_receipts{1}.exact_file_bytes",
+      "core.portable_pending_receipts{2}.exact_file_bytes"
+    ],
+    "original_receipt_SHA256s": [
+      "070cb9b8cc13ae18d73a9e065b62406716e807ab7b1ef7dceb1ce818badba676",
+      "54e854dc679a1bd7fac6a2f758fe399c83192a11009cb2c0eeb92ec626515ef1"
+    ],
+    "native_logical_reference_sites_repaired": 8,
+    "native_scientific_IDs_states_coords_Root_oldflags_edges_unchanged": true,
+    "current_native_container_hash_authority": "dataset_sha256 in this index plus current catalog/publication; core explicitly retains only the prior container identity.",
+    "new_maps": 0,
+    "new_ODE": 0,
+    "new_Root": 0
+  }
+}

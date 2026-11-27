@@ -1,0 +1,39 @@
+{
+  "schema": "git-retained-archive-native-exit-observation-v1",
+  "utc": "2026-11-11T05:26:20.152574+00:00",
+  "observed_session_id": 88183,
+  "observed_exit_code": 0,
+  "matlab_executable": "/Applications/MATLAB_R2025b.app/bin/matlab",
+  "native_worker_count": 1,
+  "git_archive_native_proof": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/git-audit.mat",
+    "bytes": 135723,
+    "sha256": "5c75526ce19b56c598fe68277dd6ec40960b5a843294e2b559076c7db7401f9b"
+  },
+  "existing_filesystem_native_proof": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/fs-conformance.mat",
+    "bytes": 2400,
+    "sha256": "5cec6015a884fa3ef9d3fdb95f427bb6dfdc6372f30d1379d83d7193261fa0b5"
+  },
+  "effective_driver_utf8": "r='/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3';addpath(r);V3AddPaths_v3(r);addpath(fullfile(r,'Tests_v3'));\ncheckcode(which('PrepareRetainedArchiveSource_v3'));checkcode(which('ResolveRetainedTreeArtifact_v3'));checkcode(which('GitRetainedArchiveSourceRegression_v3'));\nc=NumericalRunContext_v3('d01-git-native-cold30h',1800);\np=fullfile(r,'Audits_v3','Store','d01');\na=ref(fullfile(p,'manifest.json'));b=ref(fullfile(p,'git-parts.json'));\nresult=GitRetainedArchiveSourceRegression_v3(struct('RunContext',c,'ManifestSource',a,'StorageSource',b,'OutputFile','/private/tmp/sg30/git-native.mat','ScratchParent','/private/tmp/sg30'));\nlegacy=RetainedTreeArchiveRegression_v3(struct('RunContext',c,'OutputFile','/private/tmp/sg30/filesystem-native.mat','ScratchParent','/private/tmp/sg30'));\nassert(result.passed&&legacy.passed&&result.file_count==617);fprintf('ALL_STORAGE_NATIVE_GREEN\\n');\nfunction v=ref(p),d=dir(p);v=struct('path',char(java.io.File(p).getCanonicalPath()),'bytes',d.bytes,'sha256',RoundSHA256_v3(p));end\n",
+  "successful_console_utf8": "\n\tStudent License -- for use by students to meet course requirements\n\tand perform academic research at degree granting institutions only.\n\nL 55 (C 35): { A{I} } can usually be replaced by A(I) or A(I)', which can be much faster.\nL 93 (C 45-50): Use STRCMPI(str1,str2) instead of using UPPER/LOWER in a call to STRCMP.\nL 103 (C 4): Extra comma is unnecessary.\n\nL 61 (C 14): Extra comma is unnecessary.\n\nRETAINED_TREE_RESTORE_WORK /private/tmp/sg30/tpd35c7e7c_1114_4762_9121_66e2625466fa/tpc583d08f_4cf4_455b_8999_ed37dc75469f\nRETAINED_TREE_EXACT_BYTE_RESTORE_GREEN files617 originalBytes636310092 payloadLoads0 retirements0\nGIT_RETAINED_ARCHIVE_CONFORMANCE_GREEN members617 negatives8 gitWrites0 fetches0 retirements0\nRETAINED_TREE_RESTORE_WORK /private/tmp/sg30/tpd4616707_5156_4c34_8602_a4581e9b9689/tp478b8477_5f96_4cdb_a6cc_5436ef2a23f8\nRETAINED_TREE_EXACT_BYTE_RESTORE_GREEN files3 originalBytes2560007 payloadLoads0 retirements0\nRETAINED_TREE_RESTORE_WORK /private/tmp/sg30/tpd4616707_5156_4c34_8602_a4581e9b9689/tp42df969a_5adf_439c_bade_d98ff31447f9\nRETAINED_TREE_RESTORE_WORK /private/tmp/sg30/tpd4616707_5156_4c34_8602_a4581e9b9689/tpc488f1b0_2aba_49cd_bc92_a00407ffa9f3\nRETAINED_TREE_RESTORE_WORK /private/tmp/sg30/tpd4616707_5156_4c34_8602_a4581e9b9689/tpbde28d9d_3c73_4234_856a_b44e88197dbd\nRETAINED_TREE_RESTORE_WORK /private/tmp/sg30/tpd4616707_5156_4c34_8602_a4581e9b9689/tpe654e718_ce9e_4418_aa09_550469458c51\nRETAINED_TREE_RESTORE_WORK /private/tmp/sg30/tpd4616707_5156_4c34_8602_a4581e9b9689/tpfb2d4e5e_4b6e_475b_8557_973e7f38a1e5\nRETAINED_TREE_CONFORMANCE_GREEN exact3 hostile10 external0 payloadLoads0 sourceRetirements0\nALL_STORAGE_NATIVE_GREEN\n",
+  "native_restored_member_count": 617,
+  "native_restored_original_bytes": 636310092,
+  "fresh_all_member_byte_length_and_SHA256_comparisons": true,
+  "git_negative_controls_passed": 8,
+  "existing_filesystem_hostile_controls_passed": 10,
+  "git_mutation_commands_executed": false,
+  "fetch_commands_executed": false,
+  "working_archive_parts_deleted": 0,
+  "Windows_execution_claimed": false,
+  "manifest_unchanged": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/manifest.json",
+    "bytes": 136140,
+    "sha256": "be96067ee08aef6192d16eb3534df8d8aa37d19df5586ad77a3fa1f2e5aae3f9"
+  },
+  "descriptor": {
+    "path": "/Users/nanyoujiayu/Documents/GitHub/SLIP_Model_Zoo/SLIP_Quadruped_v3/Audits_v3/Store/d01/git-parts.json",
+    "bytes": 3222,
+    "sha256": "671fed2afd11b082ca5cfc6da23ea340534a6540568b2fae06b577e54fc458cf"
+  }
+}

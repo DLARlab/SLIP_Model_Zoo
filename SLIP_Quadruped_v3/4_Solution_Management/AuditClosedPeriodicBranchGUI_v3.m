@@ -28,11 +28,17 @@ guardAll(inputs,c);P=fullfile(r,'P1_Single_Flight_Phase_Continua');
 oldCatalog=jsondecode(fileread(stage.current_catalog.path));oldCatalog.folder=P;
 newFolder=fileparts(stage.segments{1}.dataset_stage.path);
 newCatalog=jsondecode(fileread(stage.catalog_candidate.path));newCatalog.folder=newFolder;
+% Published entries name their final physical files. The staged GUI must
+% inspect the exact candidate bytes without changing the catalog artifact.
+for k=1:numel(stage.segments)
+ s=stage.segments{k};[entry,resolution]=ResolveNamedCatalog_v3(newCatalog,s.stable_id);assert(resolution.is_unique);
+ at=find(strcmp({newCatalog.datasets.file},entry.file));assert(isscalar(at));newCatalog.datasets(at).file=s.dataset_stage.path;
+end
 oldController=QuadrupedGUIController_v3(r,P);newController=QuadrupedGUIController_v3(r,newFolder);
 % Direct catalog resolution avoids enumerating unrelated MATs in P1.
 allViews=cell(1,6);
 for k=1:4
- q=stage.current_views{k};assert(strcmp(q.source.path,fullfile(P,q.file)));
+ q=stage.current_views{k};assert(strcmp(q.source.path,V3Path_v3(fullfile(P,q.file))));
  allViews{k}=struct('source',q.source,'stable_id',q.stable_id,'label',q.kind,'old',true,'segment_index',0);
 end
 for k=1:2
