@@ -1,9 +1,38 @@
-function SLIP_Quadruped_GUI()
-    clc
+function varargout = SLIP_Quadruped_GUI(varargin)
+%SLIP_QUADRUPED_GUI Branch explorer for the quadruped SLIP model.
+%   SLIP_Quadruped_GUI opens the GUI.
+%   [FIG, API] = SLIP_Quadruped_GUI('Visible', 'off') also returns the
+%   figure and a struct of function handles that drive it without clicks
+%   (used by 5_Validation/Test_FloquetTab_v2.m): LoadDataset(folder, name),
+%   SelectDataset(name), SelectIndex(k), ClearCurrentSolution(),
+%   DeleteSelectedDataset(), Play(), Pause(), Reset(), GetState(),
+%   AnalyzeBranch(), StopFloquet(), RefineRows(rows), SelectCritical(k),
+%   FindRays(radius), ContinueRays(rows, steps, radius, baseName).
+    guiVisible = 'on';
+    for iArgument = 1:2:numel(varargin)
+        switch lower(char(string(varargin{iArgument})))
+            case 'visible'
+                guiVisible = char(string(varargin{iArgument + 1}));
+            otherwise
+                error('SLIP_Quadruped_GUI:UnknownOption', 'Unknown option ''%s''.', ...
+                    char(string(varargin{iArgument})));
+        end
+    end
+    if strcmp(guiVisible, 'on')
+        clc
+    end
 
     rootFolder = fileparts(mfilename('fullpath'));
     if ~isempty(rootFolder) && isfolder(rootFolder)
         addpath(genpath(rootFolder));
+        % the legacy Floquet GUI/analysis and scratch folders stay off the path
+        pathEntries = strsplit(path, pathsep);
+        legacyFloquet = fullfile(rootFolder, '3_Numerical_Continuation', '2_Floquet_Analysis_v2');
+        offPath = startsWith(pathEntries, legacyFloquet) | ...
+            (startsWith(pathEntries, rootFolder) & contains(pathEntries, [filesep '_scratch']));
+        if any(offPath)
+            rmpath(pathEntries{offPath});
+        end
     end
 
     screenSize = get(groot, 'ScreenSize');
@@ -100,6 +129,7 @@ function SLIP_Quadruped_GUI()
         'residualNorm', [], 'residualVector', [], 'gaitType', '', 'gaitAbbr', '', ...
         'seedInfo', struct(), 'predictedInfo', struct(), 'solverSettings', struct(), ...
         'solverOutput', struct(), 'exitflag', [], 'guessMode', '', ...
+        'sectionInfo', struct(), 'sectionText', '', ...
         'handle', gobjects(0), 'textHandle', gobjects(0));
     manualAspectRatioValue = [4/3, 1, 1];
     aspectRatioDraftDirty = false;
@@ -179,6 +209,9 @@ function SLIP_Quadruped_GUI()
     oscillatorGifFilename = 'OscillatorAnimation.gif';
     oscillatorGifPath = '';
     oscillatorGifFirstFrame = true;
+    oscillatorResetButton = gobjects(0);
+
+    floquetPanel = [];               % Floquet tab (SLIP_FloquetTab_Quad)
 
     numOPTS = optimset('Algorithm', 'levenberg-marquardt', ...
         'ScaleProblem', 'jacobian', ...
@@ -198,6 +231,7 @@ function SLIP_Quadruped_GUI()
         'TolX', 1e-12);
 
     fig = uifigure('Name', 'SLIP Quadruped GUI', ...
+        'Visible', guiVisible, ...
         'Position', [figPosX, figPosY, figWidth, figHeight], ...
         'Scrollable', 'on', ...
         'AutoResizeChildren', 'off');
@@ -415,6 +449,7 @@ function SLIP_Quadruped_GUI()
     visualizationTab = uitab(sidebarTabs, 'Title', 'Visualization');
     seedTab = uitab(sidebarTabs, 'Title', 'Solve');
     continuationRootTab = uitab(sidebarTabs, 'Title', 'Continuation');
+    floquetTab = uitab(sidebarTabs, 'Title', 'Floquet');
     oscillatorTab = uitab(sidebarTabs, 'Title', 'Oscillator Plot');
 
     oscillatorMainGrid = uigridlayout(oscillatorTab, [2, 1]);
@@ -473,7 +508,8 @@ function SLIP_Quadruped_GUI()
     uilabel(oscillatorPlaybackGrid, 'Text', 'Playing Speed');
     uilabel(oscillatorPlaybackGrid, 'Text', 'Slow', 'FontSize', 10);
     oscillatorSpeedSlider = uislider(oscillatorPlaybackGrid, 'Limits', [1 3], ...
-        'Value', 2, 'MajorTicks', [], 'MinorTicks', []);
+        'Value', 2, 'MajorTicks', [], 'MinorTicks', [], ...
+        'ValueChangedFcn', @(s, ~) SetPlayerSpeed(s.Value));
     uilabel(oscillatorPlaybackGrid, 'Text', 'Fast', 'FontSize', 10);
 
     oscillatorButtonRowGrid = uigridlayout(oscillatorControlGrid, [3, 1]);
@@ -482,15 +518,18 @@ function SLIP_Quadruped_GUI()
     oscillatorButtonRowGrid.ColumnWidth = {'1x'};
     oscillatorButtonRowGrid.Padding = [0 0 0 0];
     oscillatorButtonRowGrid.RowSpacing = 0;
-    oscillatorButtonGrid = uigridlayout(oscillatorButtonRowGrid, [1, 3]);
+    oscillatorButtonGrid = uigridlayout(oscillatorButtonRowGrid, [1, 4]);
     oscillatorButtonGrid.Layout.Row = 2;
-    oscillatorButtonGrid.ColumnWidth = {'1x', '1x', 42};
+    oscillatorButtonGrid.ColumnWidth = {'1x', '1x', '1x', 42};
     oscillatorButtonGrid.Padding = [0 0 0 0];
     oscillatorButtonGrid.ColumnSpacing = 5;
     oscillatorPlayButton = uibutton(oscillatorButtonGrid, 'Text', 'Play', ...
         'ButtonPushedFcn', @(~, ~) StartOscillatorPlayback());
     oscillatorPauseButton = uibutton(oscillatorButtonGrid, 'Text', 'Pause', ...
         'ButtonPushedFcn', @(~, ~) StopOscillatorPlayback(false));
+    oscillatorResetButton = uibutton(oscillatorButtonGrid, 'Text', 'Reset', ...
+        'Tooltip', 'Stop and return to the first solution of the branch', ...
+        'ButtonPushedFcn', @(~, ~) ResetPlayer());
     oscillatorSettingsButton = uibutton(oscillatorButtonGrid, 'Text', char(9881), ...
         'Tooltip', 'GIF recording settings', ...
         'ButtonPushedFcn', @(~, ~) OpenOscillatorSettings());
@@ -514,6 +553,9 @@ function SLIP_Quadruped_GUI()
     hold(oscillatorAx, 'on');
     DisableVisualizationAxesToolbar(oscillatorAx);
     ClearOscillatorState();
+
+    % Floquet tab: Spectrum | Bifurcations | Branch Switching (SLIP_FloquetTab_Quad)
+    floquetPanel = SLIP_FloquetTab_Quad(floquetTab, FloquetHost(), oscillatorSpeedSlider.Value);
 
     visualizationGrid = uigridlayout(visualizationTab, [2, 1]);
     visualizationGrid.RowHeight = {130, '1x'};
@@ -1582,6 +1624,29 @@ function SLIP_Quadruped_GUI()
     UpdateAxisLimits();
     UpdateAspectRatioInputs();
 
+    if nargout > 0
+        varargout{1} = fig;
+    end
+    if nargout > 1
+        varargout{2} = struct( ...
+            'LoadDataset', @(folder, name) ApiLoadDataset(folder, name), ...
+            'SelectDataset', @(name) ActivateDatasetSelection(name), ...
+            'SelectIndex', @(index) SelectOscillatorSolution(index), ...
+            'ClearCurrentSolution', @() ClearCurrentSolutionInfo(), ...
+            'DeleteSelectedDataset', @() DeleteSelectedDataset(), ...
+            'Play', @() StartOscillatorPlayback(), ...
+            'Pause', @() StopOscillatorPlayback(false), ...
+            'Reset', @() ResetPlayer(), ...
+            'GetState', @() ApiState(), ...
+            'AnalyzeBranch', @() floquetPanel.analyze(), ...
+            'StopFloquet', @() floquetPanel.requestStop(), ...
+            'RefineRows', @(rows) floquetPanel.refine(rows), ...
+            'SelectCritical', @(k) floquetPanel.selectCritical(k), ...
+            'FindRays', @(radius) floquetPanel.findRays(radius), ...
+            'ContinueRays', @(rows, steps, radius, baseName) ...
+                floquetPanel.continueRays(rows, steps, radius, baseName));
+    end
+
     function ApplyLatexDropdownStyle(dropdownHandle)
         try
             addStyle(dropdownHandle, uistyle('Interpreter', 'latex'));
@@ -2542,7 +2607,11 @@ function SLIP_Quadruped_GUI()
         if isequal(folder, 0)
             return;
         end
-        currentfolder = folder;
+        SetDataFolder(folder);
+    end
+
+    function SetDataFolder(folder)
+        currentfolder = char(string(folder));
         datasetDropdown.Items = GetMatFiles();
         if isempty(datasetDropdown.Items)
             datasetDropdown.Items = {'<none>'};
@@ -2632,7 +2701,7 @@ function SLIP_Quadruped_GUI()
         results = branchResults;
         plotHandle = PlotBranchInGUI(ax, branchResults, false);
         plottedDatasets{end + 1} = struct('filename', filename, 'results', branchResults, ...
-            'handle', plotHandle, 'origin', 'file'); %#ok<AGROW>
+            'handle', plotHandle, 'origin', 'file', 'folder', currentfolder); %#ok<AGROW>
 
         updateDatasetListBox();
         ActivateDatasetSelection(filename);
@@ -2876,6 +2945,9 @@ function SLIP_Quadruped_GUI()
     end
 
     function ClearCursorSelection()
+        if oscillatorPlaying
+            StopOscillatorPlayback(false);   % the player follows the current solution
+        end
         ClearActiveDataTip();
         cursorSelection = MakeEmptyCursorSelection();
         ClearSolutionVisualization();
@@ -2924,6 +2996,7 @@ function SLIP_Quadruped_GUI()
         ApplyDatasetSelection(datasetName);
         if strcmp(seedSourceMode, 'Index input')
             ApplyManualSeedIndexToCurrentSolution(false, false);
+            SyncOscillatorFromMainSelection();    % the player follows the new current solution
         end
         RefreshSeedContextLabel();
         UpdateContinuationSeedSourceControls();
@@ -3451,6 +3524,7 @@ function SLIP_Quadruped_GUI()
             'residualNorm', [], 'residualVector', [], 'gaitType', '', 'gaitAbbr', '', ...
             'seedInfo', struct(), 'predictedInfo', struct(), 'solverSettings', struct(), ...
             'solverOutput', struct(), 'exitflag', [], 'guessMode', '', ...
+            'sectionInfo', struct(), 'sectionText', '', ...
             'handle', gobjects(0), 'textHandle', gobjects(0));
         if strcmp(continuationSeedSourceMode, 'Solver')
             ClearContinuationSecondSeed(false);
@@ -3526,8 +3600,41 @@ function SLIP_Quadruped_GUI()
                 end
             end
             solvedText = sprintf('Solved Solution Info:\nResidual: %s\nGait type: %s', residualText, gaitText);
+            if isfield(solvedSeedCandidate, 'sectionText') && ~isempty(solvedSeedCandidate.sectionText)
+                solvedText = sprintf('%s\nSection: %s', solvedText, solvedSeedCandidate.sectionText);
+            end
         end
         SetTextLikeControl(solvedSolutionInfoLabel, solvedText);
+    end
+
+    function [xCanonical, sectionInfo, sectionText] = CanonicalApexSolutionGUI(xSolved, paraSolved)
+        % Write a solved orbit at its canonical apex (BUILD_PLAN 1.3):
+        % BD2 gaits at the apex of largest pitch rate, others at the highest apex.
+        xCanonical = xSolved(:);
+        sectionInfo = struct();
+        try
+            [canonicalResults, sectionInfo] = PoincareSectionRegulation([xSolved(:); paraSolved(:)]);
+        catch ME
+            sectionText = ['not checked (' ME.message ')'];
+            return;
+        end
+        apexRule = 'highest apex';
+        if strcmp(sectionInfo.regime, 'BD2')
+            apexRule = 'apex of largest pitch rate';
+        end
+        switch sectionInfo.status
+            case 'canonical'
+                sectionText = sprintf('canonical (%s)', apexRule);
+            case 'shifted'
+                xCanonical = canonicalResults(1:22);
+                sectionText = sprintf('moved %.3f of a stride to the canonical apex (%s)', ...
+                    sectionInfo.theta / xSolved(22), apexRule);
+            otherwise
+                sectionText = sprintf('kept as solved (%s)', sectionInfo.status);
+        end
+        if ~sectionInfo.regular
+            sectionText = [sectionText ', irregular apex'];
+        end
     end
 
     function tf = ResidualFiniteAtSeed(Xguess, ParaGuess)
@@ -3609,6 +3716,12 @@ function SLIP_Quadruped_GUI()
             if exitflag <= 0 || ~SolutionAcceptedGUI(fSolved, xSolved)
                 error('The predicted seed did not converge to a valid periodic solution.');
             end
+            % One representative per orbit: store the solution at its canonical apex.
+            [xCanonical, sectionInfo, sectionText] = CanonicalApexSolutionGUI(xSolved, ParaGuess);
+            if isfield(sectionInfo, 'shifted') && sectionInfo.shifted
+                xSolved = xCanonical;
+                fSolved = Quadrupedal_ZeroFun_v2(xSolved, ParaGuess, 'skipSolve');
+            end
 
             try
                 [gaitType, gaitAbbr, ~, ~] = Gait_Identification(xSolved);
@@ -3649,6 +3762,8 @@ function SLIP_Quadruped_GUI()
                 'solverOutput', output, ...
                 'exitflag', exitflag, ...
                 'guessMode', char(string(guessMode)), ...
+                'sectionInfo', sectionInfo, ...
+                'sectionText', sectionText, ...
                 'handle', gobjects(0), 'textHandle', gobjects(0));
             if strcmp(continuationSeedSourceMode, 'Solver')
                 ClearContinuationSecondSeed(false);
@@ -3713,7 +3828,8 @@ function SLIP_Quadruped_GUI()
             'exitflag', solvedSeedCandidate.exitflag, ...
             'guessMode', solvedSeedCandidate.guessMode, ...
             'savedAt', datestr(now, 31)); %#ok<NASGU>
-        save(fullPath, 'results', 'solvedSolutionInfo');
+        section_info = solvedSeedCandidate.sectionInfo; %#ok<NASGU>
+        save(fullPath, 'results', 'solvedSolutionInfo', 'section_info');
         SetStatus(['Saved solved solution to ' fullPath]);
     end
 
@@ -3756,6 +3872,9 @@ function SLIP_Quadruped_GUI()
         RefreshContinuationSeedPairPlot();
         RefreshSelectedSolutionVisualization();
         UpdatePredictionDistanceDisplay();
+        if ~isempty(floquetPanel)
+            floquetPanel.refreshMarkers();      % critical orbits of the Floquet tab
+        end
 
         ax.XLabel.String = axisOptions{xIndex};
         ax.YLabel.String = axisOptions{yIndex};
@@ -5033,6 +5152,9 @@ function SLIP_Quadruped_GUI()
         if isgraphics(stop2DButton)
             stop2DButton.Enable = OnOffState(isBusy && strcmp(continuationControlOwner, '2D'));
         end
+        if ~isempty(floquetPanel)
+            floquetPanel.refreshControls();
+        end
         drawnow limitrate;
     end
 
@@ -5241,10 +5363,14 @@ function SLIP_Quadruped_GUI()
             animateIdx = unique(round(linspace(1, numel(xVals), min(numel(xVals), 60))));
             for k = 1:numel(animateIdx)
                 for i = 1:numel(movingPoints)
+                    % one set call: a playback tick may redraw the preview
+                    % (and delete these points) during drawnow
                     if isgraphics(movingPoints(i))
-                        movingPoints(i).XData = xVals(animateIdx(k));
-                        movingPoints(i).YData = yVals(animateIdx(k));
-                        movingPoints(i).ZData = zVals(animateIdx(k));
+                        try
+                            set(movingPoints(i), 'XData', xVals(animateIdx(k)), ...
+                                'YData', yVals(animateIdx(k)), 'ZData', zVals(animateIdx(k)));
+                        catch
+                        end
                     end
                 end
                 drawnow limitrate;
@@ -5713,6 +5839,17 @@ function SLIP_Quadruped_GUI()
         end
     end
 
+    function textValue = ContinuationSectionSummary(continuationInfo)
+        textValue = 'not tracked';
+        if ~isstruct(continuationInfo) || ~isfield(continuationInfo, 'section_chart_changes')
+            return;
+        end
+        textValue = sprintf('%d chart change(s)', numel(continuationInfo.section_chart_changes));
+        if isfield(continuationInfo, 'canonicalized') && continuationInfo.canonicalized
+            textValue = [textValue ', saved at canonical apex'];
+        end
+    end
+
     function SaveContinuationResult(resultFile, branchResults, flags, continuationInfo, ...
             seedPair, radiusValue, numericalOptions)
         seedInformation = seedPair;
@@ -5757,8 +5894,9 @@ function SLIP_Quadruped_GUI()
                 seedPair, radiusValue, continuationSolverOptions);
             SetStatus(sprintf([ ...
                 '1D Continuation finished and saved\nFile: %s\nPoints found: %d\n' ...
-                'Termination: %s | %s\nTemporary file removed: %s\nLog: %s'], ...
+                'Termination: %s | %s\nSection: %s\nTemporary file removed: %s\nLog: %s'], ...
                 resultFile, size(branchResults, 2), char(flags(1)), char(flags(2)), ...
+                ContinuationSectionSummary(continuationInfo), ...
                 YesNoState(~isfile(temporaryFile)), continuationInfo.log_file));
         catch ME
             uialert(fig, ME.message, 'Continuation Error');
@@ -6195,7 +6333,7 @@ function SLIP_Quadruped_GUI()
         end
         plotHandle = PlotBranchInGUI(ax, branchResults, false);
         plottedDatasets{end + 1} = struct('filename', branchName, 'results', branchResults, ...
-            'handle', plotHandle, 'origin', 'gui'); %#ok<AGROW>
+            'handle', plotHandle, 'origin', 'gui', 'folder', ''); %#ok<AGROW>
         updateDatasetListBox();
         ActivateDatasetSelection(branchName);
         UpdateAxisData();
@@ -6925,9 +7063,14 @@ function SLIP_Quadruped_GUI()
     end
 
     function SyncOscillatorFromMainSelection()
+        % The branch player (Oscillator Plot and Floquet tabs) follows the
+        % current solution: its index when it lies on the selected branch,
+        % otherwise the first solution of the branch (no current solution,
+        % or it was removed).
         dataset = ResolveActiveOscillatorDataset();
         if isempty(dataset)
             ClearOscillatorState();
+            ClearFloquetPanel();
             return;
         end
         if oscillatorPlaying && ~strcmp(oscillatorDatasetName, dataset.filename)
@@ -6937,12 +7080,39 @@ function SLIP_Quadruped_GUI()
         if strcmp(cursorSelection.datasetName, dataset.filename) && ...
                 ~isempty(cursorSelection.index)
             index = cursorSelection.index;
-        elseif strcmp(oscillatorDatasetName, dataset.filename)
-            index = oscillatorIndex;
+        elseif oscillatorPlaying
+            StopOscillatorPlayback(false);
         end
         index = min(max(round(index), 1), size(dataset.results, 2));
         oscillatorDatasetName = dataset.filename;
+        ShowPlayerIndex(dataset, index);
+    end
+
+    function ShowPlayerIndex(dataset, index)
         UpdateOscillatorCycles(dataset.results, index);
+        if ~isempty(floquetPanel)
+            floquetPanel.showIndex(dataset, index);
+        end
+    end
+
+    function ResetPlayer()
+        StopOscillatorPlayback(false);
+        dataset = ResolveActiveOscillatorDataset();
+        if isempty(dataset)
+            ClearOscillatorState();
+            ClearFloquetPanel();
+            return;
+        end
+        SelectOscillatorSolution(1);
+    end
+
+    function SetPlayerSpeed(value)
+        if HasGraphicsHandle(oscillatorSpeedSlider) && oscillatorSpeedSlider.Value ~= value
+            oscillatorSpeedSlider.Value = value;
+        end
+        if ~isempty(floquetPanel)
+            floquetPanel.setSpeed(value);
+        end
     end
 
     function ClearOscillatorState()
@@ -7102,7 +7272,8 @@ function SLIP_Quadruped_GUI()
         position = [xCoord yCoord zCoord];
         cursorSelection = BuildCursorSelection(dataset.filename, dataset.results, index, position, dataset.handle);
         seedManualIndex = index;
-        UpdateOscillatorCycles(dataset.results, index);
+        oscillatorDatasetName = dataset.filename;
+        ShowPlayerIndex(dataset, index);
         RefreshSelectedSolutionVisualization();
         hoverSelection = MakeEmptyCursorSelection();
         RefreshCursorInfoDisplay();
@@ -7112,7 +7283,7 @@ function SLIP_Quadruped_GUI()
     end
 
     function StartOscillatorPlayback()
-        if oscillatorPlaying, return; end
+        if oscillatorPlaying || FloquetBusy(), return; end
         dataset = ResolveActiveOscillatorDataset();
         if isempty(dataset), ClearOscillatorState(); return; end
         oscillatorPlaying = true;
@@ -7175,12 +7346,21 @@ function SLIP_Quadruped_GUI()
     end
 
     function RefreshOscillatorControls(hasData)
+        % one player drives the Oscillator Plot and Floquet tabs
         state = VisualizationOnOff(hasData && ~oscillatorPlaying);
+        playState = VisualizationOnOff(hasData && ~oscillatorPlaying && ~FloquetBusy());
+        pauseState = VisualizationOnOff(hasData && oscillatorPlaying);
         oscillatorIndexSlider.Enable = state;
         oscillatorIndexInput.Enable = state;
-        oscillatorPlayButton.Enable = state;
-        oscillatorPauseButton.Enable = VisualizationOnOff(hasData && oscillatorPlaying);
+        oscillatorPlayButton.Enable = playState;
+        oscillatorPauseButton.Enable = pauseState;
         oscillatorSettingsButton.Enable = VisualizationOnOff(~oscillatorPlaying);
+        if isgraphics(oscillatorResetButton)
+            oscillatorResetButton.Enable = VisualizationOnOff(hasData);
+        end
+        if ~isempty(floquetPanel)
+            floquetPanel.setPlayerControls(state, playState, pauseState, VisualizationOnOff(hasData));
+        end
     end
 
     function AppendOscillatorGifFrame()
@@ -7227,6 +7407,169 @@ function SLIP_Quadruped_GUI()
         delete(settingsDialog);
     end
 
+    %% Floquet tab (SLIP_FloquetTab_Quad) glue and programmatic access
+    function host = FloquetHost()
+        % GUI functions the Floquet tab calls. Values that change are read
+        % through nested functions: an anonymous function would freeze them.
+        host = struct('Figure', fig, 'StateAxes', ax, ...
+            'GetDataset', @() ResolveActiveOscillatorDataset(), ...
+            'IndexChanged', @(value) OscillatorIndexChanged(value), ...
+            'PlayerIndex', @() CurrentPlayerIndex(), ...
+            'SelectIndex', @(index) SelectOscillatorSolution(index), ...
+            'Play', @() StartOscillatorPlayback(), ...
+            'Pause', @() StopOscillatorPlayback(false), ...
+            'Reset', @() ResetPlayer(), ...
+            'SetSpeed', @(value) SetPlayerSpeed(value), ...
+            'IsPlaying', @() IsOscillatorPlaying(), ...
+            'SetStatus', @(message) SetStatus(message), ...
+            'SetBusy', @(busy) SetFloquetBusy(busy), ...
+            'IsComputing', @() IsContinuationBusy(), ...
+            'Coordinates', @(solution) SolutionPoint3(solution), ...
+            'DataFolder', @() CurrentDataFolder(), ...
+            'ContinuationOptions', @(titleText, temporaryFile) ...
+                BuildGUIContinuationOptions(titleText, temporaryFile), ...
+            'SolverOptions', @() optimset(numOPTS, 'Display', 'off'), ...
+            'SaveContinuation', @(file, branchResults, flags, info, seedPair, radius, solver) ...
+                SaveContinuationResult(file, branchResults, flags, info, seedPair, radius, solver), ...
+            'StopContinuation', @() FlagContinuationStop(), ...
+            'ContinuationStopRequested', @() IsContinuationStopRequested(), ...
+            'ShowSavedBranches', @(names, parentName) ShowSavedBranches(names, parentName), ...
+            'SafeName', @(textIn, fallbackText) SafeFilenameComponent(textIn, fallbackText));
+    end
+
+    function tf = IsOscillatorPlaying()
+        tf = oscillatorPlaying;
+    end
+
+    function index = CurrentPlayerIndex()
+        index = oscillatorIndex;
+    end
+
+    function tf = IsContinuationBusy()
+        tf = continuationBusy;
+    end
+
+    function tf = IsContinuationStopRequested()
+        tf = continuationStopRequested;
+    end
+
+    function FlagContinuationStop()
+        continuationStopRequested = true;
+    end
+
+    function folder = CurrentDataFolder()
+        folder = currentfolder;
+    end
+
+    function point = SolutionPoint3(solution)
+        [xCoord, yCoord, zCoord] = GetSolutionCoordinates(solution);
+        point = [xCoord yCoord zCoord];
+    end
+
+    function tf = FloquetBusy()
+        tf = ~isempty(floquetPanel) && floquetPanel.Busy;
+    end
+
+    function ClearFloquetPanel()
+        if ~isempty(floquetPanel)
+            floquetPanel.clearBranch();
+        end
+    end
+
+    function SetFloquetBusy(busy)
+        if busy
+            StopOscillatorPlayback(false);
+            setContinuationBusy(true, 'Floquet');
+        else
+            setContinuationBusy(false);
+        end
+        RefreshOscillatorControls(~isempty(ResolveActiveOscillatorDataset()));
+    end
+
+    function ShowSavedBranches(names, parentName)
+        % plot branches saved by the Floquet tab; the parent stays selected
+        if isempty(names)
+            return;
+        end
+        previous = datasetDropdown.Value;
+        datasetDropdown.Items = GetMatFiles();
+        if any(strcmp(datasetDropdown.Items, previous))
+            datasetDropdown.Value = previous;
+        end
+        for iName = 1:numel(names)
+            ReplotDatasetFile(names{iName});
+        end
+        if ~isempty(FindPlottedDatasetByName(parentName))
+            ActivateDatasetSelection(parentName);
+        end
+    end
+
+    function ReplotDatasetFile(name)
+        index = FindPlottedDatasetByName(name);
+        if ~isempty(index)
+            if isgraphics(plottedDatasets{index}.handle)
+                delete(plottedDatasets{index}.handle);
+            end
+            plottedDatasets(index) = [];
+            if strcmp(cursorSelection.datasetName, name)
+                ClearCursorSelection();
+            end
+        end
+        PlotDatasetByName(name);
+    end
+
+    function ApiLoadDataset(folder, name)
+        SetDataFolder(folder);
+        PlotDatasetByName(name);
+    end
+
+    function state = ApiState()
+        f = floquetPanel.snapshot();
+        state = struct();
+        state.selectedDataset = char(string(selectedDatasetHandle));
+        state.plotted = cellfun(@(d) d.filename, plottedDatasets, 'UniformOutput', false);
+        state.cursorDataset = cursorSelection.datasetName;
+        state.cursorIndex = cursorSelection.index;
+        state.playerIndex = oscillatorIndex;
+        state.playerDataset = oscillatorDatasetName;
+        state.playing = oscillatorPlaying;
+        state.oscillatorSlider = oscillatorIndexSlider.Value;
+        state.oscillatorInput = oscillatorIndexInput.Value;
+        state.oscillatorTotal = oscillatorTotalLabel.Text;
+        state.floquetSlider = f.slider;
+        state.floquetInput = f.input;
+        state.floquetTotal = f.total;
+        state.speed = [oscillatorSpeedSlider.Value f.speed];
+        state.view = f.view;
+        state.floquetStatus = f.status;
+        state.floquetStatusText = f.statusText;
+        state.floquetFiles = f.files;
+        state.floquetBusy = f.busy;
+        state.crossings = f.crossings;
+        state.critical = f.critical;
+        state.selectedCritical = f.selectedCritical;
+        state.switching = f.switching;
+        state.rays = f.rays;
+        state.markerCount = f.markerCount;
+        state.switchText = f.switchText;
+        state.status = sharedStatusLabel.Text;
+        state.enable = struct('play', {{char(oscillatorPlayButton.Enable), f.enable.play}}, ...
+            'pause', {{char(oscillatorPauseButton.Enable), f.enable.pause}}, ...
+            'floquetIndex', {{f.enable.index, f.enable.input}}, ...
+            'analyze', f.enable.analyze, 'analyzeText', f.enable.analyzeText);
+        state.handles = struct('oscillatorPlay', oscillatorPlayButton, ...
+            'oscillatorPause', oscillatorPauseButton, 'oscillatorReset', oscillatorResetButton, ...
+            'oscillatorSlider', oscillatorIndexSlider, 'oscillatorInput', oscillatorIndexInput, ...
+            'oscillatorSpeed', oscillatorSpeedSlider, 'floquetPlay', f.handles.play, ...
+            'floquetPause', f.handles.pause, 'floquetReset', f.handles.reset, ...
+            'floquetSlider', f.handles.slider, 'floquetInput', f.handles.input, ...
+            'floquetSpeed', f.handles.speed, 'analyze', f.handles.analyze, ...
+            'crossingTable', f.handles.crossingTable, 'rayTable', f.handles.rayTable, ...
+            'unitAxes', f.handles.unitAxes, 'traceAxes', f.handles.traceAxes, ...
+            'removeSelected', clearSelectedCursorButton, 'deleteDataset', deleteButton, ...
+            'stateAxes', ax, 'figure', fig);
+    end
+
     function options = VisualizationDefaultOptions(options)
         defaults = struct('ShowAnimation','On','ShowTrajectories','On','ShowPeriodicOrbit','On', ...
             'ShowGRF','On','ShowPhaseDiagram','Off','SaveAnimation','Off','SaveTrajectories','Off', ...
@@ -7241,6 +7584,10 @@ function SLIP_Quadruped_GUI()
 
     function CloseMainGUI()
         StopOscillatorPlayback(false);
+        if ~isempty(floquetPanel)
+            floquetPanel.requestStop();
+        end
+        continuationStopRequested = true;
         visualizationStopRequested = true; visualizationPlaying = false;
         CloseVisualizationRecording();
         if isgraphics(fig), delete(fig); end

@@ -1,0 +1,166 @@
+function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
+%REGULATEBRANCHFOLDER Write every branch of a folder at its canonical apex, each orbit once.
+%   REPORT = RegulateBranchFolder(SRC, DST) reads every .mat file in SRC that
+%   holds a numeric 29xN `results`, removes columns whose orbit already
+%   appears (on a branch kept earlier, or earlier in the same file when the
+%   continuation turned back and retraced itself), writes the remaining
+%   columns at their canonical apex (PoincareSectionRegulation) and saves
+%   them in DST. Orbits that differ only by relabelling left and right legs
+%   are distinct solutions and are kept.
+%   Files are visited in priority order BD1* > *_G > others, so BD1 and
+%   G branches are kept and only the extra coverage of the other files
+%   survives. A column repeats its own file when it lies on the file's
+%   earlier path while moving the opposite way, or lies on a part of the
+%   path more than RetraceGap behind it. A file split by the removal is
+%   saved as one file per run (<name>_seg01.mat, ...) so plots never bridge
+%   a gap; removals shorter than five median steps do not split a file.
+%   SRC is never modified.
+%
+%   RegulateBranchFolder(SRC, DST, REGOPTS) passes options to
+%   PoincareSectionRegulation. One extra field is read here:
+%       DuplicateTolerance  3e-3  (distance in OrbitSignature space; same-orbit
+%                                  columns of the P2 road map lie within 5e-4,
+%                                  different orbits >= 9e-3)
+%       RetraceGap          0.06  (path length in OrbitSignature space)
+%
+%   Each output file holds results, section_info, source_file and
+%   source_columns. REPORT is a table, also written to
+%   DST/regulation_report.csv; progress goes to DST/regulation_progress.txt.
+
+    if nargin < 3 || isempty(regOPTS), regOPTS = struct(); end
+    dupTol = 3e-3; retraceGap = 0.06;
+    if isfield(regOPTS, 'DuplicateTolerance')
+        dupTol = regOPTS.DuplicateTolerance;
+        regOPTS = rmfield(regOPTS, 'DuplicateTolerance');
+    end
+    if isfield(regOPTS, 'RetraceGap')
+        retraceGap = regOPTS.RetraceGap;
+        regOPTS = rmfield(regOPTS, 'RetraceGap');
+    end
+    if strcmp(CanonicalPath(srcFolder), CanonicalPath(dstFolder))
+        error('RegulateBranchFolder:SameFolder', 'DST must differ from SRC.');
+    end
+    if ~isfolder(dstFolder), mkdir(dstFolder); end
+    progress = fullfile(dstFolder, 'regulation_progress.txt');
+    WriteLine(progress, sprintf('start %s | src %s', datestr(now), srcFolder), 'w');
+
+    files = PriorityOrder(dir(fullfile(srcFolder, '*.mat')));
+    kept = struct('Para', {}, 'sig', {});              % registry of kept branches
+    rows = cell(0, 11);
+    t0 = tic;
+    for f = 1:numel(files)
+        name = files(f).name;
+        S = load(fullfile(srcFolder, name));
+        if ~isfield(S, 'results') || ~isnumeric(S.results) || size(S.results,1) ~= 29
+            continue;
+        end
+        R = S.results; N = size(R,2);
+
+        %% Duplicate screening (phase-invariant)
+        sig = OrbitSignature(R);
+        duplicate = false(1, N);
+        for b = 1:numel(kept)
+            same = all(abs(R(23:29,:) - kept(b).Para) <= 1e-12*max(1, abs(kept(b).Para)), 1);
+            if ~any(same), continue; end
+            d = PolylineDistance(sig(:, same), kept(b).sig);
+            idx = find(same); duplicate(idx(d <= dupTol)) = true;
+        end
+        repeat = SelfRepeats(sig, dupTol, retraceGap);
+        keepCols = find(~duplicate & ~repeat & all(isfinite(sig), 1));
+        steps = vecnorm(diff(sig, 1, 2)); joinTol = 5*median(steps(isfinite(steps) & steps > 0));
+
+        %% Canonical apex
+        nShift = 0; nFail = 0; nIrr = 0; worstRes = NaN; runs = 0;
+        if ~isempty(keepCols)
+            [Rc, info] = PoincareSectionRegulation(R(:, keepCols), regOPTS);
+            nShift = nnz(strcmp({info.status}, 'shifted'));
+            nFail = nnz(~ismember({info.status}, {'canonical','shifted'}));
+            nIrr = nnz(~[info.regular]);
+            worstRes = max([info.residual_after]);
+
+            %% Save contiguous runs
+            jump = vecnorm(diff(sig(:, keepCols), 1, 2));
+            breaks = [0, find(diff(keepCols) > 1 & ~(jump <= joinTol)), numel(keepCols)];
+            runs = numel(breaks) - 1;
+            [~, base] = fileparts(name);
+            for r = 1:runs
+                idx = breaks(r)+1:breaks(r+1);
+                out = struct();
+                out.results = Rc(:, idx);
+                out.section_info = info(idx);
+                out.source_file = fullfile(srcFolder, name);
+                out.source_columns = keepCols(idx);
+                if runs == 1
+                    outName = [base '.mat'];
+                else
+                    outName = sprintf('%s_seg%02d.mat', base, r);
+                end
+                save(fullfile(dstFolder, outName), '-struct', 'out');
+                kept(end+1) = struct('Para', R(23:29, keepCols(idx(1))), ...
+                    'sig', sig(:, keepCols(idx))); %#ok<AGROW>
+            end
+        end
+        rows(end+1,:) = {name, N, nnz(duplicate), nnz(repeat & ~duplicate), numel(keepCols), nShift, nFail, ...
+            nIrr, runs, worstRes, toc(t0)}; %#ok<AGROW>
+        WriteLine(progress, sprintf('%2d/%d %-26s in=%5d dup=%5d retrace=%5d kept=%5d shifted=%5d failed=%3d irregular=%3d runs=%d maxres=%.1e  %.0fs', ...
+            f, numel(files), name, N, nnz(duplicate), nnz(repeat & ~duplicate), numel(keepCols), nShift, nFail, nIrr, runs, worstRes, toc(t0)), 'a');
+    end
+    report = cell2table(rows, 'VariableNames', {'file','n_in','n_duplicate','n_retrace','n_kept', ...
+        'n_shifted','n_failed','n_irregular','n_runs','max_residual','elapsed_s'});
+    writetable(report, fullfile(dstFolder, 'regulation_report.csv'));
+    WriteLine(progress, sprintf('done %s', datestr(now)), 'a');
+end
+
+%% Duplicate Helpers
+function repeat = SelfRepeats(sig, tol, gap)
+    % Column j repeats its file if it lies within tol of an earlier segment
+    % of the file's own path that runs the opposite way (the continuation
+    % turned back) or that is more than gap behind along the path.
+    n = size(sig, 2); repeat = false(1, n);
+    if n < 3, return; end
+    A = sig(:, 1:end-1); V = diff(sig, 1, 2);
+    VV = max(sum(V.^2, 1), realmin);
+    arc = [0, cumsum(vecnorm(V))];
+    for j = 3:n
+        t = sig(:, j) - sig(:, j-1);
+        if ~all(isfinite(t)) || ~any(t), continue; end
+        m = j - 2;                                    % segments ending at or before column j-1
+        W = sig(:, j) - A(:, 1:m);
+        s = min(max(sum(W.*V(:, 1:m), 1)./VV(1:m), 0), 1);
+        d = vecnorm(W - V(:, 1:m).*s);
+        near = find(d <= tol);
+        if isempty(near), continue; end
+        repeat(j) = any((t.' * V(:, near)) < 0 | (arc(j) - arc(near + 1)) > gap);
+    end
+end
+
+%% Helpers
+function files = PriorityOrder(files)
+    names = {files.name};
+    rank = 3*ones(1, numel(names));
+    rank(endsWith(names, '_G.mat')) = 2;
+    rank(startsWith(names, 'BD1')) = 1;
+    [~, order] = sortrows([rank(:), (1:numel(names)).']);
+    files = files(order);
+end
+
+function d = PolylineDistance(P, B)
+    if size(B,2) == 1
+        d = vecnorm(P - B); return;
+    end
+    A = B(:,1:end-1); V = diff(B, 1, 2); VV = max(sum(V.^2, 1), realmin);
+    d = inf(1, size(P,2));
+    for i = 1:size(P,2)
+        W = P(:,i) - A;
+        s = min(max(sum(W.*V, 1)./VV, 0), 1);
+        d(i) = min(vecnorm(W - V.*s));
+    end
+end
+
+function p = CanonicalPath(p)
+    p = char(java.io.File(char(p)).getCanonicalPath());
+end
+
+function WriteLine(file, txt, mode)
+    fid = fopen(file, mode); fprintf(fid, '%s\n', txt); fclose(fid);
+end

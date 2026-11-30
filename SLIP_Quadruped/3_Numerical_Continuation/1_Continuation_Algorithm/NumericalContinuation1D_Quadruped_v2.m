@@ -6,6 +6,35 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
 % PreserveSeedOrder=true keeps X1 -> X2 as the initial oriented secant.
 % DirectionCount=1 searches only that orientation. Defaults (false and 2)
 % retain descending-speed seed ordering and the two-direction search.
+% CoupletChangeGraceSteps=n skips the leg-pairing (bifurcation signature)
+% stop for the first n steps, for seeds that leave a multi-gait point.
+%
+% Poincare section (BUILD_PLAN_Poincare_Floquet_v2.md, 1.6 and 4.5):
+% every column is a periodic orbit written at a point with dy = 0. The
+% corrector keeps one such point of the orbits (a "chart"): an apex, or a
+% height minimum where no apex is usable. SectionGuard=true (default)
+% puts both seeds on one apex, and after each accepted point checks, now
+% and one predictor step ahead,
+%   R1  |ddy| >= SectionTolerance(1) at the tracked point; when it fails
+%       the point is about to merge with its neighbouring zero of dy and
+%       disappear. Without the guard the stored start then slides from an
+%       apex to a height minimum and the search silently runs back over
+%       orbits it has already found; a corrector result that slid through
+%       ddy = 0, or jumped to another zero of dy, is rejected;
+%   R2  no event within SectionTolerance(2)*T of the tracked point; at an
+%       event the stored state of that leg jumps and the corrector cannot
+%       step across reliably.
+% Before either fails, the last accepted points (up to three) are
+% rewritten at another point with dy = 0 of the same orbits (canonical
+% apex if usable, else the nearest usable apex, else a height minimum)
+% and the search continues there. This is the only place where the
+% tracked coordinates jump; info.section_chart_changes lists every change.
+% If no point clear of events exists, the event crosses in place (the
+% predictor applies the leg reset, or reflects the event if the family
+% turns back there); see info.section_event_crossings.
+% CanonicalizeOnSave=true (default) returns every column at its canonical
+% apex (PoincareSectionRegulation, Option 2); the columns as tracked are
+% kept in info.results_tracked with their chart ids in info.section_chart.
 
     if nargin < 6 || isempty(runOptions)
         runOptions = struct();
@@ -33,15 +62,17 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
 
     % Historical callers search descending velocity first. Branch switching
     % can instead supply an already oriented pair, including equal-dx seeds.
-    results(:,1) = [X1;Para]; 
+    results(:,1) = [X1;Para];
     results(:,2) = [X2;Para];
+    log_path = CreateContinuationLogPath();
+    % Both seeds must lie on one apex sheet (R1) before the secant is built.
+    [results, section] = SectionGuardSeeds(results, runtime, log_path);
     if ~runtime.PreserveSeedOrder
         results = flip(sortrows(results.',1).',2); % historical descending-speed seed order
     end
     lifted_results = ReliftSequence(results(1:22,:));
     flags = strings(1,runtime.DirectionCount);
     InitializeTemporarySolution(runtime, results, lifted_results);
-    log_path = CreateContinuationLogPath();
     direction_labels = ["Descending Velocity","Ascending Velocity"];
     if runtime.PreserveSeedOrder
         direction_labels = ["Seed secant","Opposite secant"];
@@ -70,8 +101,8 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
                 results, lifted_results, Para, Radius, direction_name, direction_idx, 0, ...
                 results(1:22,end), [], [], struct('logFile', log_path, 'solutionSolved', false)));
             % Searching for solutions along 1 direction
-            [results,lifted_results,flag,last_iteration] = UniDirectionSearch( ...
-                results,lifted_results,Radius,numOPTS,runtime,BranchPlot,log_path,direction_name,direction_idx);
+            [results,lifted_results,flag,last_iteration,section] = UniDirectionSearch( ...
+                results,lifted_results,Radius,numOPTS,runtime,BranchPlot,log_path,direction_name,direction_idx,section);
 
             % Finish searching for one direction, if the algorithm stops because of meeting the setup criteria
             if runtime.DirectionPauseSeconds > 0
@@ -111,6 +142,7 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
             if direction_idx < runtime.DirectionCount
                 results = flip(results,2);
                 lifted_results = ReliftSequence(results(1:22,:));
+                section = FlipSectionCharts(section);
                 AppendContinuationLog(log_path, sprintf( ...
                     'Direction flip | newEndSpeed=%.6g | newEndT=%.6g | minTimingGap=%.6g', ...
                     results(1,end), results(22,end), MinimumTimingGap(results(1:22,end))));
@@ -139,7 +171,22 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
             'Temporary solution preserved | criteriaDriven=0 | file=%s', temporary_file));
     end
 
+    % Save-time canonicalization: one representative point per orbit.
+    results_tracked = results;
+    section_info = struct([]);
+    if runtime.CanonicalizeOnSave
+        [results, section_info] = CanonicalizeBranch(results_tracked, runtime, log_path, ...
+            lifted_results, Para, Radius);
+    end
+
     info = BuildContinuationInfo(lifted_results, Para, log_path, direction_labels, Radius, numOPTS);
+    info.results_tracked = results_tracked;
+    info.section_chart = section.chart;
+    info.section_chart_changes = section.changes;
+    info.section_event_crossings = section.event_crossings;
+    info.section_guard = rmfield(section, {'chart', 'changes', 'cache', 'event_crossings', 'lift_offset'});
+    info.section_info = section_info;
+    info.canonicalized = runtime.CanonicalizeOnSave;
     info.flags = flags;
     info.termination_reasons = cellstr(flags);
     info.total_points = size(results,2);
@@ -160,7 +207,7 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
         finish_extra));
 end
 %% UniDirection search algorithm
-function [results,lifted_results,flag,last_iteration] = UniDirectionSearch(results,lifted_results,Radius,numOPTS,runtime,BranchPlot,log_path,direction_name,direction_idx)
+function [results,lifted_results,flag,last_iteration,section] = UniDirectionSearch(results,lifted_results,Radius,numOPTS,runtime,BranchPlot,log_path,direction_name,direction_idx,section)
     Para = results(23:end,1);
     direction_label = char(direction_name);
     search_config = SearchSetting(Radius, runtime);
@@ -205,8 +252,10 @@ for k = 1:search_config.max_iterations
             break;
        end
        tangent = secant / secant_norm;
+       % Turning angles are measured only inside the current section chart.
+       chart_cols = CurrentChartColumns(section);
        [direction_radius, theta_turn] = DirectionRadiusScaling( ...
-           lifted_results, search_config.radius_floor, search_config.radius_ceiling);
+           lifted_results(:,chart_cols), search_config.radius_floor, search_config.radius_ceiling);
        predictor_radius = min(numerical_radius, direction_radius);
        AppendContinuationLog(log_path, sprintf([ ...
            '%s | iter %d | predict | speed=%.6g | T=%.6g | theta=%.6g | ' ...
@@ -219,7 +268,7 @@ for k = 1:search_config.max_iterations
        % Prediction of the k th solution
        % Time check funtion: ensure timing events are in between [0, T]
        X_anchor_lifted = lifted_results(:,end) + predictor_radius * tangent;
-       X_anchor_chart = EventTimingRegulation(X_anchor_lifted);
+       [X_anchor_chart, X_anchor_alt] = AnchorToChart(X_anchor_lifted, results(1:22,end), section, Para, runtime);
        X0 = X_anchor_chart;
        RunContinuationCallback(runtime.Callbacks.onStatus, ContinuationCallbackState( ...
            'corrector-start', sprintf('%s | iter %d | solving predicted solution.', direction_label, k), ...
@@ -243,8 +292,8 @@ for k = 1:search_config.max_iterations
        tangent_state_scaled = tangent ./ state_scale;
        accepted_predictor_radius = predictor_radius;
        accepted_backtrack_attempt = 0;
-       [xFINAL,fval,exitflag,output,solver_error] = SafeCorrectorSolve( ...
-           X_anchor_chart,Para,X_anchor_chart,state_scale,tangent_state_scaled,numOPTS, ...
+       [xFINAL,fval,exitflag,output,solver_error] = SafeCorrectorSolveAnchors( ...
+           X_anchor_chart,X_anchor_alt,Para,state_scale,tangent_state_scaled,numOPTS, ...
            runtime.Callbacks.onControl);
        user_stop_requested = WaitForContinuationControl(runtime.Callbacks.onControl);
        if user_stop_requested
@@ -277,7 +326,7 @@ for k = 1:search_config.max_iterations
                end
                radius_try = predictor_radius / (2^attempt);
                X_anchor_try_lifted = lifted_results(:,end) + radius_try * tangent;
-               X_anchor_try_chart = EventTimingRegulation(X_anchor_try_lifted);
+               [X_anchor_try_chart, X_anchor_try_alt] = AnchorToChart(X_anchor_try_lifted, results(1:22,end), section, Para, runtime);
                RunContinuationCallback(runtime.Callbacks.onStatus, ContinuationCallbackState( ...
                    'backtrack', sprintf('%s | iter %d | backtrack %d | solving at radius %.4g.', ...
                    direction_label, k, attempt, radius_try), results, lifted_results, Para, Radius, ...
@@ -291,8 +340,8 @@ for k = 1:search_config.max_iterations
                    'thetaTurn', theta_turn, ...
                    'exitflag', exitflag, ...
                    'logFile', log_path)));
-               [xTRY,fTRY,exitflag_try,output_try,solver_error_try] = SafeCorrectorSolve( ...
-                   X_anchor_try_chart,Para,X_anchor_try_chart,state_scale,tangent_state_scaled,numOPTS, ...
+               [xTRY,fTRY,exitflag_try,output_try,solver_error_try] = SafeCorrectorSolveAnchors( ...
+                   X_anchor_try_chart,X_anchor_try_alt,Para,state_scale,tangent_state_scaled,numOPTS, ...
                    runtime.Callbacks.onControl);
                user_stop_requested = WaitForContinuationControl(runtime.Callbacks.onControl);
                if user_stop_requested
@@ -343,6 +392,8 @@ for k = 1:search_config.max_iterations
           previous_X_wrapped = results(1:22,end);
           X_wrapped = EventTimingRegulation(xFINAL);
           X_lifted = LiftTimingStateToReference(X_wrapped, lifted_results(:,end));
+          % Lifted states stay continuous when an event crosses the stored start.
+          [X_lifted, lift_offset_new] = LiftAcrossEvents(X_lifted, results(1:22,end), section, Para, runtime);
           new_step_scaled = norm((X_lifted - lifted_results(:,end)) ./ state_scale);
           state_distance = norm(X_wrapped(1:13) - previous_X_wrapped(1:13));
           if ~CandidateIsNew(X_lifted, lifted_results, state_scale, accepted_predictor_radius)
@@ -352,24 +403,63 @@ for k = 1:search_config.max_iterations
                   '%s | iter %d | duplicate candidate | scaledStep=%.6g | residual=%.6g', ...
                   direction_label, k, new_step_scaled, SafeResidualNorm(fval)));
           end
+          % The corrector must stay on the tracked apex sheet: the stored
+          % start moves continuously along the stride, by at most
+          % 0.25*T*step per step (timing scale), so a larger jump in its
+          % BL-relative phase means it converged at another point of dy = 0.
+          if accepted && runtime.SectionGuard
+              sheet_jump = CircularPhaseDistance(SectionPhase(X_wrapped), SectionPhase(previous_X_wrapped));
+              if sheet_jump > max(section.phase_tolerance, 0.5 * accepted_predictor_radius)
+                  accepted = false;
+                  failure_reason = 'Algorithm stopped: the corrector left the tracked apex.';
+                  AppendContinuationLog(log_path, sprintf( ...
+                      '%s | iter %d | corrector left the tracked apex | phaseBL jump=%.4g | rejected', ...
+                      direction_label, k, sheet_jump));
+              end
+          end
+          % Nor may its stored start slide through ddy = 0 (apex <-> height
+          % minimum): that slide reverses the order of the orbits.
+          if accepted && runtime.SectionGuard
+              [slide_ok, section, slide_message] = SectionCandidateCheck(X_wrapped, results, section, Para);
+              if ~slide_ok
+                  accepted = false;
+                  failure_reason = 'Algorithm stopped: the tracked point slid through ddy = 0.';
+                  AppendContinuationLog(log_path, sprintf('%s | iter %d | %s | rejected', ...
+                      direction_label, k, slide_message));
+              end
+          end
        end
 
        if accepted % && xFINAL(1)<18) || (norm(fval) < 5e-7 && xFINAL(1)>18)
           lifted_results(:,end+1) = X_lifted;
           results(:,end+1) = [X_wrapped;Para];
+          section.chart(end+1) = section.chart(end);
+          section.lift_offset = lift_offset_new;
           failed_step_count = 0;
-
-          if runtime.IlluSols
-              AppendRealSolutionMarker(BranchPlot, X_wrapped);
-          end
 
           iter_count = SafeIterationCount(output);
           numerical_radius = NumericalRadiusScaling( ...
               accepted_predictor_radius, iter_count, search_config.numerical_target_iterations, ...
               search_config.radius_floor, search_config.radius_ceiling);
+          chart_cols = CurrentChartColumns(section);
           [next_direction_radius, theta_next] = DirectionRadiusScaling( ...
-              [lifted_results, X_lifted], search_config.radius_floor, search_config.radius_ceiling);
+              lifted_results(:,chart_cols), search_config.radius_floor, search_config.radius_ceiling);
           next_predictor_radius = min(numerical_radius, next_direction_radius);
+
+          % Poincare section guard: keep the stored start an apex that exists
+          % (R1) now and one predictor step ahead (BUILD_PLAN 1.6).
+          guard_flag = '';
+          if runtime.SectionGuard
+              [results, lifted_results, section, guard_flag] = SectionGuardStep( ...
+                  results, lifted_results, section, next_predictor_radius / max(new_step_scaled, eps), ...
+                  runtime, log_path, direction_label, direction_idx, k, Para, Radius);
+              X_wrapped = results(1:22,end);
+              X_lifted = lifted_results(:,end);
+          end
+
+          if runtime.IlluSols
+              AppendRealSolutionMarker(BranchPlot, X_wrapped);
+          end
 
           % Save the solution and continue searching
           if runtime.SaveTempSol
@@ -414,6 +504,12 @@ for k = 1:search_config.max_iterations
           end
           if stop_for_zero_crossing
               flag = zero_crossing_flag;
+              AppendContinuationLog(log_path, sprintf('%s | iter %d | stop | %s', direction_label, k, flag));
+              disp(flag)
+              break;
+          end
+          if ~isempty(guard_flag)
+              flag = guard_flag;
               AppendContinuationLog(log_path, sprintf('%s | iter %d | stop | %s', direction_label, k, flag));
               disp(flag)
               break;
@@ -479,15 +575,16 @@ for k = 1:search_config.max_iterations
             disp(flag)
             break;
        end
+       chart_cols = CurrentChartColumns(section);
        if PersistentSharpTurnDetected( ...
-               lifted_results, search_config.sharp_turn_threshold, search_config.sharp_turn_persistence)
+               lifted_results(:,chart_cols), search_config.sharp_turn_threshold, search_config.sharp_turn_persistence)
             flag = 'Algorithm stopped: persistent irregular branch direction detected.';
             AppendContinuationLog(log_path, sprintf('%s | iter %d | stop | %s', direction_label, k, flag));
             disp(flag)
             break;
        end
        [revisit_found, revisit_info] = HistoricalSolutionRevisit( ...
-           results(1:22,:), search_config);
+           results(1:22,:), search_config, section);
        if revisit_found
             if revisit_info.match_index == 1
                 revisit_count = search_config.revisit_persistence;
@@ -523,7 +620,8 @@ for k = 1:search_config.max_iterations
             disp(flag)
             break;
        end
-       if PersistentCoupletChangeDetected(results, search_config.bifurcation_persistence)
+       if k > runtime.CoupletChangeGraceSteps ...
+               && PersistentCoupletChangeDetected(results, search_config.bifurcation_persistence)
             flag = 'Algorithm stopped: persistent bifurcation signature detected.';
             AppendContinuationLog(log_path, sprintf('%s | iter %d | stop | %s', direction_label, k, flag));
             disp(flag)
@@ -579,6 +677,10 @@ function runtime = ContinuationRuntimeSettings(runOptions)
     runtime.BranchTitle = '1D Continuation';
     runtime.MaxIterationsPerDirection = [];
     runtime.MinimumTimingBoundaryMargin = [];
+    runtime.CoupletChangeGraceSteps = 0;      % ignore leg-pairing changes for the first steps (branch switching)
+    runtime.SectionGuard = true;              % keep the stored start an existing apex (R1)
+    runtime.CanonicalizeOnSave = true;        % return columns at the canonical apex
+    runtime.SectionTolerance = [1e-2 2e-3];   % [R1 |ddy| at the tracked point, event clearance / T]
     runtime.Callbacks = DefaultContinuationCallbacks();
 
     if nargin < 1 || isempty(runOptions)
@@ -598,6 +700,13 @@ function runtime = ContinuationRuntimeSettings(runOptions)
             'DirectionCount must be 1 or 2.');
     end
     runtime.PreserveSeedOrder = logical(runtime.PreserveSeedOrder);
+    runtime.SectionGuard = logical(runtime.SectionGuard);
+    runtime.CanonicalizeOnSave = logical(runtime.CanonicalizeOnSave);
+    if ~(isnumeric(runtime.SectionTolerance) && numel(runtime.SectionTolerance) == 2 ...
+            && all(isfinite(runtime.SectionTolerance)) && all(runtime.SectionTolerance > 0))
+        error('NumericalContinuation1D:InvalidSectionTolerance', ...
+            'SectionTolerance must be [TransversalityTol EventClearance], both positive.');
+    end
     runtime.Callbacks = NormalizeContinuationCallbacks(runtime.Callbacks);
 end
 
@@ -1337,7 +1446,7 @@ function closed = ClosedSolutionComponentDetected(flag)
         || contains(reason, 'solution circle found');
 end
 
-function [found, info] = HistoricalSolutionRevisit(states, search_config)
+function [found, info] = HistoricalSolutionRevisit(states, search_config, section)
 %HISTORICALSOLUTIONREVISIT Detect a return to an older branch segment.
 % Event timings are compared modulo the stride period. Recent points are
 % excluded by accumulated scaled arc length so ordinary neighboring points
@@ -1345,7 +1454,13 @@ function [found, info] = HistoricalSolutionRevisit(states, search_config)
 % compared with historical segments, rather than only with stored endpoints,
 % so a loop closure between two adaptive samples is not missed. Tangent
 % agreement distinguishes a smooth recurrence from a transverse crossing.
+% Segments written in another section chart are compared after the newest
+% two orbits are rewritten at the apex of that chart (same BL-relative
+% phase), so a return is found whichever apex each part was stored at.
 
+    if nargin < 3
+        section = [];
+    end
     info = struct( ...
         'match_index', NaN, ...
         'distance', Inf, ...
@@ -1359,11 +1474,20 @@ function [found, info] = HistoricalSolutionRevisit(states, search_config)
         return;
     end
 
+    chart = ones(1, point_count);
+    current_apex = {};
+    if ~isempty(section)
+        chart = section.chart;
+        current_apex = CachedApexPair(section, point_count);
+    end
+
     guard_arclength = 0;
     eligible_last = 0;
     for idx = (point_count - 1):-1:1
-        guard_arclength = guard_arclength + ScaledChartDistance( ...
-            states(:,idx + 1), states(:,idx));
+        if chart(idx) == chart(idx + 1)   % a chart change is not motion along the branch
+            guard_arclength = guard_arclength + ScaledChartDistance( ...
+                states(:,idx + 1), states(:,idx));
+        end
         if guard_arclength >= search_config.revisit_guard_arclength
             eligible_last = idx;
             break;
@@ -1374,8 +1498,21 @@ function [found, info] = HistoricalSolutionRevisit(states, search_config)
     end
 
     for idx = 1:eligible_last
+        if chart(idx) ~= chart(idx + 1)
+            continue;
+        end
+        current_start = states(:,end - 1);
+        current_end = states(:,end);
+        if chart(idx) ~= chart(end)
+            [current_start, current_end] = ApexPairInChart(current_apex, ...
+                SectionPhase(states(:,idx)), section.phase_tolerance);
+            if isempty(current_start)
+                continue;
+            end
+        end
         [distance, tangent_alignment, current_fraction, historical_fraction] = ...
-            HistoricalSegmentComparison(states, idx);
+            HistoricalSegmentComparison(states(:,idx), states(:,idx + 1), ...
+            current_start, current_end);
         if distance > search_config.revisit_tolerance
             continue;
         end
@@ -1395,19 +1532,18 @@ function [found, info] = HistoricalSolutionRevisit(states, search_config)
 end
 
 function [distance, alignment, current_fraction, historical_fraction] = ...
-        HistoricalSegmentComparison(states, historical_index)
-    historical_reference = states(:,historical_index);
-    scale = LocalScaleVector(states(:,end), historical_reference);
+        HistoricalSegmentComparison(historical_reference, historical_next, current_previous, current_last)
+    scale = LocalScaleVector(current_last, historical_reference);
 
     current_end = StateDifferenceToReferenceChart( ...
-        states(:,end), historical_reference) ./ scale;
+        current_last, historical_reference) ./ scale;
     current_step = StateDifferenceToReferenceChart( ...
-        states(:,end), states(:,end - 1)) ./ scale;
+        current_last, current_previous) ./ scale;
     current_start = current_end - current_step;
 
     historical_start = zeros(22,1);
     historical_step = StateDifferenceToReferenceChart( ...
-        states(:,historical_index + 1), historical_reference) ./ scale;
+        historical_next, historical_reference) ./ scale;
     historical_end = historical_step;
 
     [distance, current_fraction, historical_fraction] = ...
@@ -1501,6 +1637,597 @@ function noc = Couplet(X)
             && abs(WrappedTimeDifference(X(14), X(17), X(22)))<0.01*X(22)
          noc = noc + 1;
     end
+end
+
+%% Poincare Section Guard Helpers
+% A chart is one sheet of dy = 0 points of neighbouring orbits: an apex
+% (ddy < 0) whenever one is usable, a height minimum (ddy > 0) otherwise.
+% section.chart(j) is the chart id of column j; section.cache keeps the
+% dy = 0 lists of the newest columns. Stored results are always written at
+% the canonical apex at the end (CanonicalizeOnSave).
+function section = EmptySection(runtime)
+    section = struct();
+    section.enabled = runtime.SectionGuard;
+    section.tolerance = runtime.SectionTolerance(:).';
+    section.phase_tolerance = 0.05;           % same sheet: BL-relative phase within 5% of a stride
+    section.chart = [1 1];
+    section.next_chart = 2;
+    section.seed_shift = [false false];
+    section.event_crossings = zeros(1,0);     % k: an event crosses the tracked point between columns k and k+1
+    section.lift_offset = zeros(13,1);        % lifted state = stored state - lift_offset (event resets removed)
+    section.changes = struct('column', {}, 'columns', {}, 'direction', {}, ...
+        'iteration', {}, 'reason', {}, 'phase_from', {}, 'phase_to', {}, ...
+        'kind', {}, 'ddy', {}, 'event_gap', {}, 'theta', {});
+    section.cache = struct('col', {}, 'apex', {}, 'start', {});
+end
+
+function [results, section] = SectionGuardSeeds(results, runtime, log_path)
+    section = EmptySection(runtime);
+    if ~runtime.SectionGuard
+        return;
+    end
+    tol = section.tolerance;
+    [A1, s1, ok1] = ApexAndStart(results(:,1), tol);
+    if ~ok1
+        error('NumericalContinuation1D:SeedIntegrationFailed', ...
+            'Seed 1 could not be integrated over one stride.');
+    end
+    phase1 = SectionPhase(results(1:22,1));
+    target = phase1;
+    kind = sign(s1.ddy);
+    if ~(s1.ddy <= -tol(1) && s1.R2)          % start on an apex clear of events
+        k = ChooseRegularApex(results(:,1), A1, phase1, [], 1, section, false, false);
+        if isempty(k)
+            error('NumericalContinuation1D:NoRegularSeedSection', ...
+                'Seed 1 has no point with dy = 0 and |ddy| >= %.3g. Pick another seed.', tol(1));
+        end
+        target = A1(k).phase_to_BL_TD;
+        kind = sign(A1(k).ddy);
+    end
+    [moved, ok, rinfo] = RephaseToSheet(results(:,1:2), target, kind, section);
+    if ~all(ok)
+        error('NumericalContinuation1D:SeedSectionMismatch', ...
+            ['The two seeds could not be written at one point with dy = 0 ' ...
+            '(BL-relative phase %.4f). Pick seeds closer together.'], target);
+    end
+    results(:,1:2) = moved;
+    section.seed_shift = [rinfo.shifted];
+    AppendContinuationLog(log_path, sprintf( ...
+        'Section guard | seeds | %s at phaseBL=%.6f | seed1 %s (ddy=%.4g, gap=%.3g T) | seed2 %s | shifts/T=[%.6f %.6f]', ...
+        KindName(kind), target, rinfo(1).status, s1.ddy, s1.event_gap, rinfo(2).status, ...
+        rinfo(1).theta/results(22,1), rinfo(2).theta/results(22,2)));
+end
+
+function [ok, section, message] = SectionCandidateCheck(X_candidate, results, section, Para)
+%SECTIONCANDIDATECHECK A corrector result must stay on the tracked sheet:
+% its stored start may not slide through ddy = 0 (from an apex to a height
+% minimum or back). That slide reverses the orbit order and is rejected.
+    ok = true; message = '';
+    n = size(results,2);
+    tol = section.tolerance;
+    prev = CachedApex(section, n);
+    if isempty(prev)
+        [A_p, s_p, ok_p] = ApexAndStart(results(:,n), tol);
+        if ~ok_p
+            return;
+        end
+        prev = struct('col', n, 'apex', A_p, 'start', s_p);
+    end
+    [A_c, s_c, ok_c] = ApexAndStart([X_candidate(:); Para(:)], tol);
+    if ~ok_c
+        section.cache = prev;
+        return;
+    end
+    if sign(s_c.ddy) ~= sign(prev.start.ddy)
+        ok = false;
+        message = sprintf('tracked point slid through ddy = 0 (%.4g -> %.4g)', prev.start.ddy, s_c.ddy);
+        section.cache = prev;
+        return;
+    end
+    section.cache = [prev, struct('col', n + 1, 'apex', A_c, 'start', s_c)];
+end
+
+function [results, lifted_results, section, stop_flag] = SectionGuardStep( ...
+        results, lifted_results, section, step_ratio, runtime, log_path, ...
+        direction_label, direction_idx, iteration, Para, Radius)
+    stop_flag = '';
+    n = size(results,2);
+    tol = section.tolerance;
+    step_ratio = min(max(step_ratio, 0), 4);
+    entry_now = CachedApex(section, n);
+    if isempty(entry_now)
+        [A_n, s_n, ok] = ApexAndStart(results(:,n), tol);
+        if ~ok
+            section.cache = section.cache([]);
+            AppendContinuationLog(log_path, sprintf( ...
+                '%s | iter %d | section guard skipped | stride integration failed', direction_label, iteration));
+            return;
+        end
+        entry_now = struct('col', n, 'apex', A_n, 'start', s_n);
+    end
+    A_n = entry_now.apex; s_n = entry_now.start;
+    entry_prev = CachedApex(section, n - 1);
+    if isempty(entry_prev) && n >= 2 && section.chart(n-1) == section.chart(n)
+        [A_p, s_p, ok_p] = ApexAndStart(results(:,n-1), tol);
+        if ok_p
+            entry_prev = struct('col', n - 1, 'apex', A_p, 'start', s_p);
+        end
+    end
+    section.cache = [entry_prev, entry_now];
+
+    s_prev = [];
+    if ~isempty(entry_prev) && section.chart(n-1) == section.chart(n)
+        s_prev = entry_prev.start;
+    end
+    % An event that crossed the tracked point in place (logged only).
+    if ~isempty(s_prev)
+        near = abs(s_n.offset) < 0.25 & abs(s_prev.offset) < 0.25;
+        crossed = find(near & sign(s_n.offset) ~= sign(s_prev.offset));
+        if ~isempty(crossed)
+            section.event_crossings(end+1) = n - 1;
+            AppendContinuationLog(log_path, sprintf( ...
+                '%s | iter %d | event %s crossed the tracked point between columns %d and %d (chart kept)', ...
+                direction_label, iteration, mat2str(crossed(:).'), n - 1, n));
+        end
+    end
+    % R1 failing (the tracked point is about to merge with its neighbouring
+    % zero of dy): a change is required. An event about to reach the
+    % tracked point: change if another point clear of events exists.
+    reason = SectionFailure(s_n, s_prev, step_ratio, tol);
+    required = ~isempty(reason);
+    if ~required && EventCrossingAhead(s_n, s_prev, step_ratio, tol)
+        reason = 'R2 ahead (an event is about to reach the tracked point)';
+    end
+    if isempty(reason)
+        return;
+    end
+
+    % Change chart: write the trailing points of this chart at another
+    % point with dy = 0 of the same orbits (BUILD_PLAN 1.6).
+    run_cols = CurrentChartColumns(section);
+    cols = run_cols(max(1, numel(run_cols) - 2):end);
+    phase_now = SectionPhase(results(1:22,n));
+    A_prev = [];
+    if ~isempty(entry_prev)
+        A_prev = entry_prev.apex;
+    end
+    k = ChooseRegularApex(results(:,n), A_n, phase_now, A_prev, step_ratio, section, true, ~required);
+    if isempty(k)
+        if required
+            stop_flag = 'Algorithm stopped: no other transversal point with dy = 0 to continue on.';
+        end
+        AppendContinuationLog(log_path, sprintf( ...
+            '%s | iter %d | section guard | %s | ddy=%.4g | eventGap=%.3g T | %s', ...
+            direction_label, iteration, reason, s_n.ddy, s_n.event_gap, ...
+            ContinuationTextIfEmpty(stop_flag, 'no other point clear of events, chart kept')));
+        return;
+    end
+    target = A_n(k).phase_to_BL_TD;
+    kind = sign(A_n(k).ddy);
+    [moved, ok, rinfo] = RephaseToSheet(results(:,cols), target, kind, section);
+    last_bad = find(~ok, 1, 'last');
+    if isempty(last_bad)
+        keep = 1:numel(cols);
+    else
+        keep = (last_bad + 1):numel(cols);
+    end
+    if numel(keep) < 2
+        if required
+            stop_flag = 'Algorithm stopped: the next section chart could not be reached.';
+        end
+        AppendContinuationLog(log_path, sprintf( ...
+            '%s | iter %d | section guard | %s | target %s phaseBL=%.4f | %s', ...
+            direction_label, iteration, reason, KindName(kind), target, ...
+            ContinuationTextIfEmpty(stop_flag, 'rewrite failed, chart kept')));
+        return;
+    end
+    cols = cols(keep);
+    results(1:22,cols) = moved(1:22,keep);
+    lifted_results(:,cols) = ReliftSequence(results(1:22,cols));
+    section.lift_offset = zeros(13,1);
+    section.chart(cols) = section.next_chart;
+    section.next_chart = section.next_chart + 1;
+
+    change = struct('column', cols(1), 'columns', cols, 'direction', direction_idx, ...
+        'iteration', iteration, 'reason', reason, 'phase_from', phase_now, ...
+        'phase_to', target, 'kind', KindName(kind), 'ddy', s_n.ddy, 'event_gap', s_n.event_gap, ...
+        'theta', [rinfo(keep).theta] ./ results(22,cols));
+    section.changes(end+1) = change;
+
+    % Refresh the look-ahead history in the new chart.
+    section.cache = section.cache([]);
+    for c = [n-1, n]
+        [A_c, s_c, ok_c] = ApexAndStart(results(:,c), tol);
+        if ok_c
+            section.cache(end+1) = struct('col', c, 'apex', A_c, 'start', s_c);
+        end
+    end
+
+    message = sprintf(['%s | iter %d | section chart change %d | %s | ddy=%.4g | ' ...
+        'eventGap=%.3g T | phaseBL %.4f -> %.4f (%s) | columns %d-%d rewritten'], ...
+        direction_label, iteration, numel(section.changes), reason, s_n.ddy, ...
+        s_n.event_gap, phase_now, target, KindName(kind), cols(1), cols(end));
+    AppendContinuationLog(log_path, message);
+    RunContinuationCallback(runtime.Callbacks.onStatus, ContinuationCallbackState( ...
+        'section-chart', message, results, lifted_results, Para, Radius, ...
+        direction_label, direction_idx, iteration, results(1:22,end), [], [], ...
+        struct('logFile', log_path, 'solutionSolved', false, 'sectionChange', change)));
+end
+
+function reason = SectionFailure(s_now, s_prev, step_ratio, tol)
+%SECTIONFAILURE R1 (|ddy| >= TransversalityTol, sign kept) at the newest
+% point, then one predictor step ahead by linear extrapolation from the
+% previous point of the same chart.
+    reason = '';
+    if ~s_now.R1
+        reason = 'R1 (tracked point not transversal)';
+        return;
+    end
+    if isempty(s_prev)
+        return;
+    end
+    ddy_next = s_now.ddy + step_ratio * (s_now.ddy - s_prev.ddy);
+    if sign(ddy_next) ~= sign(s_now.ddy) || abs(ddy_next) < tol(1)
+        reason = 'R1 ahead (tracked point about to merge with its neighbouring zero of dy)';
+    end
+end
+
+function crossing = EventCrossingAhead(s_now, s_prev, step_ratio, tol)
+%EVENTCROSSINGAHEAD An event is within the clearance now or within one step.
+    crossing = ~s_now.R2;
+    if crossing || isempty(s_prev)
+        return;
+    end
+    near = abs(s_now.offset) < 0.25 & abs(s_prev.offset) < 0.25;
+    offset_next = s_now.offset + step_ratio * (s_now.offset - s_prev.offset);
+    crossing = any(near & (sign(offset_next) ~= sign(s_now.offset) | abs(offset_next) < tol(2)));
+end
+
+function k = ChooseRegularApex(column, A, phase_now, A_prev, step_ratio, section, exclude_current, require_clear)
+%CHOOSEREGULARAPEX Pick the next chart among the points with dy = 0 of the
+% newest orbit. Usable = R1 now and one step ahead. Order of preference:
+% apexes clear of events (canonical apex first, else nearest in BL-relative
+% phase), height minima clear of events, then (unless REQUIRE_CLEAR) usable
+% apexes and usable height minima.
+    if nargin < 8
+        require_clear = false;
+    end
+    k = [];
+    if isempty(A)
+        return;
+    end
+    tol = section.tolerance;
+    T = column(22);
+    usable = false(1, numel(A));
+    clear_of_events = false(1, numel(A));
+    is_apex = [A.ddy] < 0;
+    for i = 1:numel(A)
+        s_i = ApexRegularity(A(i).ddy, A(i).Z(14:21), T, tol);
+        if ~s_i.R1
+            continue;
+        end
+        if exclude_current && CircularPhaseDistance(A(i).phase_to_BL_TD, phase_now) <= section.phase_tolerance
+            continue;
+        end
+        s_p = [];
+        if ~isempty(A_prev)
+            same_kind = find(sign([A_prev.ddy]) == sign(A(i).ddy));
+            if ~isempty(same_kind)
+                [d_p, j] = min(CircularPhaseDistance([A_prev(same_kind).phase_to_BL_TD], A(i).phase_to_BL_TD));
+                if d_p <= section.phase_tolerance
+                    j = same_kind(j);
+                    s_p = ApexRegularity(A_prev(j).ddy, A_prev(j).Z(14:21), A_prev(j).Z(22), tol);
+                end
+            end
+        end
+        usable(i) = isempty(SectionFailure(s_i, s_p, step_ratio, tol));
+        clear_of_events(i) = usable(i) && ~EventCrossingAhead(s_i, s_p, step_ratio, tol);
+    end
+    tiers = {clear_of_events & is_apex, clear_of_events & ~is_apex};
+    if ~require_clear
+        tiers = [tiers, {usable & is_apex, usable & ~is_apex}];
+    end
+    canonical = [];
+    for t = 1:numel(tiers)
+        candidates = find(tiers{t});
+        if isempty(candidates)
+            continue;
+        end
+        if all(is_apex(candidates))
+            if isempty(canonical)
+                canonical = CanonicalApexIndex(column, tol);
+            end
+            if ismember(canonical, candidates)
+                k = canonical;
+                return;
+            end
+        end
+        [~, i] = min(CircularPhaseDistance([A(candidates).phase_to_BL_TD], phase_now));
+        k = candidates(i);
+        return;
+    end
+end
+
+function k = CanonicalApexIndex(column, tol)
+    k = 0;
+    try
+        [~, canonical_info] = PoincareSectionRegulation(column, ...
+            struct('Polish', false, 'AcceptResidual', Inf, ...
+            'TransversalityTol', tol(1), 'EventGapTol', tol(2)));
+        k = canonical_info.chosen;
+    catch
+        % no canonical preference
+    end
+end
+
+function [moved, ok, rinfo] = RephaseToSheet(columns, target, kind, section)
+%REPHASETOSHEET Write each column at its point with dy = 0 of the given kind
+% (apex -1, height minimum +1) nearest to TARGET (BL-relative phase) and
+% polish. A column is usable if that point satisfies R1, is of the right
+% kind, lies on the target sheet and meets the continuation acceptance rule.
+    tol = section.tolerance;
+    [moved, rinfo] = PoincareSectionRegulation(columns, struct( ...
+        'Rule', 'target', 'TargetPhaseBL', target, 'IncludeHeightMinima', true, ...
+        'TransversalityTol', tol(1), 'EventGapTol', 0, 'AcceptResidual', 1e-6));
+    ok = false(1, size(columns,2));
+    for j = 1:size(columns,2)
+        r = rinfo(j);
+        if ~(r.R1 && sign(r.ddy) == kind && any(strcmp(r.status, {'canonical', 'shifted'})))
+            continue;
+        end
+        on_sheet = CircularPhaseDistance(SectionPhase(moved(1:22,j)), target) <= section.phase_tolerance;
+        residual_ok = ~r.shifted || ResidualMeetsAcceptance(r.residual_after, moved(1,j));
+        ok(j) = on_sheet && residual_ok;
+    end
+end
+
+function [A, s, ok] = ApexAndStart(column, tol)
+%APEXANDSTART Apexes and height minima of the orbit (apexes first, in the
+% order of ApexStructure) and the regularity of the stored start.
+    A = []; s = []; ok = false;
+    try
+        [A, stride, minima] = ApexStructure(column(1:22), column(23:29), [], tol);
+        A = [A, minima];
+    catch
+        return;
+    end
+    ddy0 = sum(stride.GRFs(1,9:12)) - 1;
+    s = ApexRegularity(ddy0, column(14:21), column(22), tol);
+    ok = all(isfinite([ddy0; column(1:22)]));
+end
+
+function s = ApexRegularity(ddy, E, T, tol)
+%APEXREGULARITY R1/R2 of a point written as the stride start: E are the
+% event times relative to it; offset is the signed event distance in strides.
+%   R1  |ddy| >= TransversalityTol (apex or height minimum)
+%   R2  no event within EventGapTol*T (event clearance)
+    offset = WrappedTimeDifference(E(:), 0, T) / T;
+    s = struct('ddy', ddy, 'offset', offset, 'event_gap', min(abs(offset)), ...
+        'R1', abs(ddy) >= tol(1), 'R2', min(abs(offset)) >= tol(2));
+    s.regular = s.R1 && s.R2;
+end
+
+function name = KindName(kind)
+    if kind < 0
+        name = 'apex';
+    else
+        name = 'height minimum';
+    end
+end
+
+function [X_chart, X_alt] = AnchorToChart(X_anchor_lifted, X_last, section, Para, runtime)
+%ANCHORTOCHART Predicted point in stored coordinates. With the section guard
+% the lifted state offset is added back. When the prediction carries an
+% event across the stored start there are two possible continuations:
+%   X_chart  the event crosses: its reset is applied (the leg's stored rate
+%            switches between its swing and stance value);
+%   X_alt    the event touches the apex and turns back (the family has a
+%            kink there): the event time is reflected to the side it came
+%            from and no reset is applied.
+% The corrector tries X_chart first, then X_alt. X_alt is empty when no
+% event crosses.
+    X_chart = EventTimingRegulation(X_anchor_lifted);
+    X_alt = [];
+    if ~runtime.SectionGuard
+        return;
+    end
+    X_chart(1:13) = X_chart(1:13) + section.lift_offset;
+    [events, direction] = EventCrossingsBetween(X_last, X_chart);
+    if isempty(events)
+        return;
+    end
+    X_alt = X_chart;
+    T = X_alt(22);
+    for e = events(:).'
+        X_alt(13+e) = mod(-WrappedTimeDifference(X_alt(13+e), 0, T), T);
+    end
+    X_chart(1:13) = X_chart(1:13) + EventJumps(X_last, Para, events) * direction;
+end
+
+function [xFINAL,fval,exitflag,output,solver_error] = SafeCorrectorSolveAnchors( ...
+        X_main,X_alt,Para,state_scale,tangent_state_scaled,numOPTS,control_callback)
+%SAFECORRECTORSOLVEANCHORS Corrector from the main anchor, then from the
+% alternative anchor (event reflected) if the first does not converge.
+    [xFINAL,fval,exitflag,output,solver_error] = SafeCorrectorSolve( ...
+        X_main,Para,X_main,state_scale,tangent_state_scaled,numOPTS,control_callback);
+    if isempty(X_alt) || (exitflag > 0 && SolutionAccepted(fval, xFINAL))
+        return;
+    end
+    [x2,f2,e2,o2,s2] = SafeCorrectorSolve( ...
+        X_alt,Para,X_alt,state_scale,tangent_state_scaled,numOPTS,control_callback);
+    if e2 > 0 && SolutionAccepted(f2, x2)
+        xFINAL = x2; fval = f2; exitflag = e2; output = o2; solver_error = s2;
+    end
+end
+
+function [X_lifted, offset] = LiftAcrossEvents(X_lifted, X_last, section, Para, runtime)
+%LIFTACROSSEVENTS Remove event resets from the lifted state so the lifted
+% branch stays continuous when an event crosses the stored start.
+    offset = section.lift_offset;
+    if ~runtime.SectionGuard
+        return;
+    end
+    [events, direction] = EventCrossingsBetween(X_last, X_lifted);
+    if ~isempty(events)
+        offset = offset + EventJumps(X_last, Para, events) * direction;
+    end
+    X_lifted(1:13) = X_lifted(1:13) - offset;
+end
+
+function [events, direction] = EventCrossingsBetween(Xa, Xb)
+%EVENTCROSSINGSBETWEEN Events that change side of the stored start between
+% two neighbouring points. direction = +1 when the event moves from after
+% the start to before it (the start then holds the post-event state).
+    offset_a = WrappedTimeDifference(Xa(14:21), 0, Xa(22)) / Xa(22);
+    offset_b = WrappedTimeDifference(Xb(14:21), 0, Xb(22)) / Xb(22);
+    near = abs(offset_a) < 0.25 & abs(offset_b) < 0.25;
+    events = find(near & sign(offset_a) ~= sign(offset_b));
+    direction = sign(offset_a(events));
+end
+
+function D = EventJumps(Z, Para, events)
+%EVENTJUMPS State jump (after - before) of each event along the stride of Z.
+    D = zeros(13, numel(events));
+    try
+        [~, T, Y] = Quadrupedal_ZeroFun_v2(Z(:).', Para(:).', 'skipSolve');
+    catch
+        return;
+    end
+    T = T(:);
+    duplicated = find(diff(T) == 0);              % rows written before/after an event
+    if isempty(duplicated)
+        return;
+    end
+    Tp = Z(22);
+    for i = 1:numel(events)
+        tau = mod(Z(13 + events(i)), Tp);
+        [~, j] = min(abs(mod(T(duplicated) - tau + 0.5*Tp, Tp) - 0.5*Tp));
+        r = duplicated(j);
+        D(:,i) = (Y(r+1, 2:14) - Y(r, 2:14)).';
+    end
+end
+
+function text = ContinuationTextIfEmpty(text, fallback)
+    if isempty(text)
+        text = fallback;
+    end
+end
+
+function ok = ResidualMeetsAcceptance(residual, dx)
+    % Same thresholds as SolutionAccepted.
+    if dx < 15
+        ok = residual < 1e-9;
+    else
+        ok = residual < 1e-6;
+    end
+end
+
+function entry = CachedApex(section, col)
+    entry = [];
+    if col < 1 || isempty(section.cache)
+        return;
+    end
+    hit = find([section.cache.col] == col, 1);
+    if ~isempty(hit)
+        entry = section.cache(hit);
+    end
+end
+
+function pair = CachedApexPair(section, n)
+    pair = {};
+    e1 = CachedApex(section, n - 1);
+    e2 = CachedApex(section, n);
+    if ~isempty(e1) && ~isempty(e2) && ~isempty(e1.apex) && ~isempty(e2.apex)
+        pair = {e1.apex, e2.apex};
+    end
+end
+
+function [X_previous, X_last] = ApexPairInChart(apex_pair, phase, phase_tolerance)
+%APEXPAIRINCHART The newest two orbits written at their apex of the given
+% BL-relative phase (empty if either orbit has no apex on that sheet).
+    X_previous = []; X_last = [];
+    if isempty(apex_pair)
+        return;
+    end
+    X = zeros(22, 2);
+    for i = 1:2
+        A = apex_pair{i};
+        [d, j] = min(CircularPhaseDistance([A.phase_to_BL_TD], phase));
+        if d > phase_tolerance
+            return;
+        end
+        X(:,i) = EventTimingRegulation(A(j).Z);
+    end
+    X_previous = X(:,1);
+    X_last = X(:,2);
+end
+
+function cols = CurrentChartColumns(section)
+    n = numel(section.chart);
+    first = find(section.chart ~= section.chart(n), 1, 'last') + 1;
+    if isempty(first)
+        first = 1;
+    end
+    cols = first:n;
+end
+
+function section = FlipSectionCharts(section)
+    % Column indices refer to the branch after the direction flip.
+    N = numel(section.chart);
+    section.chart = flip(section.chart);
+    section.cache = section.cache([]);
+    section.lift_offset = zeros(13,1);         % ReliftSequence keeps stored states
+    section.event_crossings = sort(N - section.event_crossings);
+    for i = 1:numel(section.changes)
+        section.changes(i).columns = flip(N + 1 - section.changes(i).columns);
+        section.changes(i).theta = flip(section.changes(i).theta);
+        section.changes(i).column = section.changes(i).columns(1);
+    end
+end
+
+function phase = SectionPhase(X)
+    % BL-relative phase of the stored start: ((tBL_TD - 0) mod T) / T.
+    phase = mod(X(14), X(22)) / X(22);
+end
+
+function d = CircularPhaseDistance(a, b)
+    d = abs(mod(a - b + 0.5, 1) - 0.5);
+end
+
+function [results, section_info] = CanonicalizeBranch(results, runtime, log_path, lifted_results, Para, Radius)
+%CANONICALIZEBRANCH Write every column at its canonical apex (Option 2).
+% Columns are polished to the continuation acceptance rule of their speed.
+    N = size(results,2);
+    RunContinuationCallback(runtime.Callbacks.onStatus, ContinuationCallbackState( ...
+        'canonicalize', sprintf('Writing %d solutions at their canonical apex.', N), ...
+        results, lifted_results, Para, Radius, '', [], [], [], [], [], ...
+        struct('logFile', log_path, 'solutionSolved', false)));
+    t0 = tic;
+    fast = results(1,:) >= 15;
+    section_info = struct([]);
+    groups = {find(~fast), find(fast)};
+    accept = [1e-9, 1e-6];
+    for g = 1:2
+        idx = groups{g};
+        if isempty(idx)
+            continue;
+        end
+        [results(:,idx), rinfo] = PoincareSectionRegulation(results(:,idx), ...
+            struct('AcceptResidual', accept(g)));
+        if isempty(section_info)
+            section_info = repmat(rinfo(1), 1, N);
+        end
+        section_info(idx) = rinfo;
+    end
+    if isempty(section_info)
+        return;
+    end
+    status = {section_info.status};
+    AppendContinuationLog(log_path, sprintf([ ...
+        'Canonicalize | cols=%d | canonical=%d | shifted=%d | notMoved=%d | irregular=%d | ' ...
+        'maxResidual=%.3g | seconds=%.3g'], N, nnz(strcmp(status, 'canonical')), ...
+        nnz([section_info.shifted]), nnz(~ismember(status, {'canonical', 'shifted'})), ...
+        nnz(~[section_info.regular]), max([section_info.residual_after]), toc(t0)));
 end
 
 %% Logging, Diagnostics, and Reporting Helpers

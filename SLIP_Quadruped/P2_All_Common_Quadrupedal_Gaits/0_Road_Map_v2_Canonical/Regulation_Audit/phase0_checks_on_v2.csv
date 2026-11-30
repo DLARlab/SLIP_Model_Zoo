@@ -1,0 +1,9 @@
+ID,Pass,Value,Limit,Note
+V0.1 timing early exit,1,9.82536534771539e-14,1e-08,"before solve: max|r(1:8)|=1.9e-12, |r(9)|=1.0e-04"
+V0.2 energy drift / stride,1,2.87485590888537e-11,1e-09,"25 strides, 5 files"
+V0.3 apex counts vs audit,1,0,0,"444 sampled columns"
+V0.4 rephase round trip,1,8.38050906448728e-10,1e-06,"max residual 2.9e-13 (limit 1e-11)"
+V0.5 G/E same orbit,1,8.43326741772898e-10,1e-08,"B2 4.6e-13, F2_H 8.4e-10, F2_L 5.2e-13, G2 1.4e-11, H2_H 4.2e-13, H2_L 1.0e-13"
+V0.6 Option 2 = stored apex,1,1,1,"F2_H_G (report only) 0.988, G2_G (report only) 0.879"
+V0.7 canonical E on G branch,1,0.000218638432202343,0.002,"B2 3.6e-05, F2_L 3.5e-05, H2_H 2.2e-04, H2_L 5.0e-05"
+V0.8 each orbit once,1,0,0,"24 files, no repeats"
