@@ -2,7 +2,7 @@ function [xCanonical, sectionInfo, sectionText] = CanonicalApexSolution_Quadrupe
 %CANONICALAPEXSOLUTION_QUADRUPED_V2 A solved orbit written at its canonical apex.
 %   [XCANONICAL, SECTIONINFO, SECTIONTEXT] = CanonicalApexSolution_Quadruped_v2(X, PARA)
 %   applies PoincareSectionRegulation to the solution X (22x1) with PARA, so
-%   that one orbit has one stored representative (BUILD_PLAN 1.3): BD2 gaits
+%   that one orbit has one stored representative: BD2 gaits
 %   at the apex of largest pitch rate, all others at the highest apex.
 %   XCANONICAL is the moved solution when SECTIONINFO.status is 'shifted',
 %   else X. SECTIONTEXT describes the outcome in one line (shown in the GUI's

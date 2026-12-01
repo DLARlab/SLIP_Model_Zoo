@@ -21,8 +21,6 @@ function [q_return, info] = PoincareMap_Quadruped_v2(X, E, Para, mapOPTS)
 %   INFO fields: accepted, reasons, E (9x1, wrapped), timing_residual,
 %   timing_iterations, X_return (13x1), closure (X_return - X), ddy_start,
 %   ddy_return, event_times (1x8, mod T), timing_jacobian.
-%
-%   See BUILD_PLAN_Poincare_Floquet_v2.md, section 4.6.
 
     if nargin < 4 || isempty(mapOPTS), mapOPTS = struct(); end
     opts = MapSettings(mapOPTS);

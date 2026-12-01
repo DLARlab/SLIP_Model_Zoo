@@ -8,14 +8,14 @@ function varargout = AnimateSolution(source, second)
 %   periodic orbit) and Trajectories (torso, legs, ground reaction force)
 %   tabs. AnimateSolution(RESULTS, INDEX) uses a branch matrix and
 %   AnimateSolution(X, PARA) one solution (X 22x1, PARA 7x1).
-%   Recordings are written to GIF/, Video/ and Keyframes/ next to FILE (or
-%   in the current folder).
+%   Recordings are written to _Media/GIF, _Media/Video and _Media/Keyframes
+%   next to FILE (or in the current folder; ResultFolder).
 %
 %   APP = AnimateSolution(...) returns a struct with Figure and Tab;
 %   APP.Tab.run() plays one stride.
 %
 %   Example:
-%       AnimateSolution('P2_All_Common_Quadrupedal_Gaits/0_Road_Map_v2_Canonical/BD1_10_20_2_BE.mat', 120);
+%       AnimateSolution('P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1/C1_BE2_10_20_2.mat', 120);
 
     if nargin < 2, second = 1; end
     [name, index, X, Para, column, folder] = LoadSolution(source, second);

@@ -80,8 +80,8 @@ classdef SLIP_OscillatorTab_Quad < handle
         function beginRecording(obj, folder)
             obj.Gif.FirstFrame = true;
             obj.Gif.Path = '';
-            if obj.Gif.Enabled
-                obj.Gif.Path = fullfile(folder, obj.Gif.Filename);
+            if obj.Gif.Enabled                  % into the _Media subfolder of FOLDER
+                obj.Gif.Path = fullfile(ResultFolder(folder, 'Media'), obj.Gif.Filename);
             end
         end
 

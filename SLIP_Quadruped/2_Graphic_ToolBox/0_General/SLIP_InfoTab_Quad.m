@@ -9,7 +9,7 @@ classdef SLIP_InfoTab_Quad < handle
 %       Axis, View         the State Plot's limits, ratio and view angles
 %                          (STATEPLOTCONTROLS.buildLimits / buildView)
 %       Save Plot          the State Plot with its axis and Data Info
-%                          selections, as .png or .pdf in the data folder
+%                          selections, as .png or .pdf in the data folder's _Media
 %
 %   HOST fields (values, and function handles into the manager that read live state):
 %       Session                       SLIP_Session_Quad (solutions, data folder, colorbar)
@@ -232,7 +232,7 @@ classdef SLIP_InfoTab_Quad < handle
                 return;
             end
 
-            fullPath = fullfile(obj.Session.DataFolder, [fname, ext]);
+            fullPath = fullfile(ResultFolder(obj.Session.DataFolder, 'Media'), [fname, ext]);
             exportFigure = obj.exportFigure();
             cleanupExportFigure = onCleanup(@() SLIP_InfoTab_Quad.DeleteValid(exportFigure));
             if strcmp(ext, '.pdf')

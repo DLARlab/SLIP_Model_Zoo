@@ -29,8 +29,6 @@ function [Z_c, info] = CriticalOrbitRefinement_Quadruped_v2(results, bifurcation
 %   'evaluation-failed'), type, s, g, dx, lambda (8x1), V (12x8), M (8x8),
 %   M12, fdm (FDM info), residual, history (table: s, g, dx, multiplier),
 %   bracket_columns, test_ends.
-%
-%   See BUILD_PLAN_Poincare_Floquet_v2.md, Phase 4.
 
     if nargin < 3 || isempty(fdmOPTS), fdmOPTS = struct(); end
     if nargin < 4 || isempty(numOPTS)

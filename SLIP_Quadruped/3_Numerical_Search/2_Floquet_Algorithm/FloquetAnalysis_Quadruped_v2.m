@@ -26,7 +26,9 @@ function [floquet_results, flags, info] = FloquetAnalysis_Quadruped_v2(results, 
 %       SaveEvery        10
 %       Resume           false; true reuses matching points in TemporaryFile
 %       OutputFile       '' (none); saves results, floquet_results, flags, info
-%       LogFile          '' -> floquet_debug_<time>.log in the current folder
+%       LogFile          '' -> next to OutputFile (<name>.log, as the GUI's
+%                        <branch>_floquet.log), else floquet_debug_<time>.log
+%                        in the current folder
 %       Verbose          true
 %
 %   FLOQUET_RESULTS fields:
@@ -41,8 +43,6 @@ function [floquet_results, flags, info] = FloquetAnalysis_Quadruped_v2(results, 
 %                                  columns [a b], coordinate, mode, multiplier
 %                                  [a b], direction (12x1 at the nearer side)
 %       n_stance, rank_gap, seconds  per column diagnostics
-%
-%   See BUILD_PLAN_Poincare_Floquet_v2.md, sections 1.4 and 3.
 
     if nargin < 2 || isempty(indices), indices = 1:size(results,2); end
     if nargin < 3 || isempty(fdmOPTS), fdmOPTS = struct(); end
@@ -54,6 +54,10 @@ function [floquet_results, flags, info] = FloquetAnalysis_Quadruped_v2(results, 
     indices = indices(:).';
     n = numel(indices);
     log_path = runtime.LogFile;
+    if isempty(log_path) && ~isempty(runtime.OutputFile)
+        log_path = regexprep(char(string(runtime.OutputFile)), '\.mat$', '', 'ignorecase');
+        log_path = [log_path '.log'];
+    end
     if isempty(log_path), log_path = CreateFloquetLogPath(); end
     AppendFloquetLog(log_path, sprintf('Run start | columns=%d | spectra=%d', n, ~isempty(runtime.Spectra)));
     RunCallback(runtime.Callbacks.onStatus, State('start', 'Floquet analysis started.', 0, n, NaN, []));

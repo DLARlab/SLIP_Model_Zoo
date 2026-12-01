@@ -11,7 +11,9 @@ classdef SLIP_ContinuationTab_Quad < handle
 %   (Cursor | Index input | Percentage input | Solver, shared by the three),
 %   Seed Solving (second seed at a state radius, SeedAtRadius_Quadruped_v2;
 %   seed pair markers on the State Plot) and its Run / Pause / Stop panel.
-%   Results are saved in the data folder (HOST.Session.DataFolder).
+%   Results are saved in subfolders of the data folder (HOST.Session.DataFolder,
+%   ResultFolder): 1D and Para in _Continuation (with their temporary file
+%   and debug log), 2D scans in _Scans/<run>.
 %   FIG is the window (dialogs); AX the State Plot axes (seed pair markers).
 %
 %   HOST fields (values, and function handles into the manager that read live state):
@@ -157,8 +159,9 @@ classdef SLIP_ContinuationTab_Quad < handle
             continuationFileLabel.Layout.Column = 1;
 
             obj.UI.File1D = uieditfield(continuationFileGrid, 'text', ...
-                'Value', 'Continuation1D_Solution', ...
-                'Tooltip', 'Final branch filename without the .mat extension. Temporary progress is stored in solution_temp.mat.');
+                'Value', '', 'Placeholder', 'automatic: <gait>_<kl>_<ks>_<J>', ...
+                'Tooltip', ['Final branch filename without the .mat extension. Empty: named after the ' ...
+                'branch found, <gait>_<kl>_<ks>_<J>.mat (BranchFileName). Saved in the _Continuation subfolder; temporary progress in solution_temp.mat there.']);
             obj.UI.File1D.Layout.Row = 1;
             obj.UI.File1D.Layout.Column = 2;
 
@@ -480,7 +483,7 @@ classdef SLIP_ContinuationTab_Quad < handle
                 obj.UI.ScanCurrentLabel.Text = 'Current value: n/a';
                 obj.ScanValuesSignature = '';
             end
-            obj.suggestFileName(parameterContextName);
+            obj.suggestFileName(parameterSeed);
         end
 
         function clearSecondSeed(obj, showStatus)
@@ -831,21 +834,36 @@ classdef SLIP_ContinuationTab_Quad < handle
             end
         end
 
-        function suggestFileName(obj, datasetName)
+        function suggestFileName(obj, seed)
+            % [C<k>_]<family>_<kl>_<ks>_<J>[_<key><value>] at the target
+            % value (BranchFileName): continuum prefix and family of the
+            % seed's branch file when it is named by the convention, else
+            % the seed's gait (same name as a 2D scan)
             if ~isgraphics(obj.UI.FilePara)
                 return;
             end
 
-            if isempty(strtrim(char(string(datasetName))))
-                datasetBase = 'ParameterVarying';
-            else
-                [~, datasetBase] = fileparts(char(string(datasetName)));
+            suggestedName = 'ParameterVarying';
+            paramIdx = obj.Host.ParameterIndex(obj.UI.ParameterDropdown.Value);
+            targetValue = obj.UI.TargetInput.Value;
+            if ~isempty(seed) && ~isempty(paramIdx) && isnumeric(targetValue) && ...
+                    isscalar(targetValue) && isfinite(targetValue)
+                try
+                    parts = BranchNameParts(seed.datasetName);
+                    if parts.valid
+                        family = [parts.prefix parts.family];
+                    else
+                        gait = SeedGait_Quadruped_v2(seed.X);
+                        family = gait.abbr;
+                    end
+                    Para = seed.Para(:);
+                    Para(paramIdx) = targetValue;
+                    name = BranchFileName([seed.X(:); Para], family);
+                    suggestedName = name(1:end - 4);
+                catch
+                    % a suggestion must never stop the seed update
+                end
             end
-            parameterKey = obj.Host.ParameterKey(obj.UI.ParameterDropdown.Value);
-            targetToken = SLIP_ContinuationTab_Quad.FilenameValueToken(obj.UI.TargetInput.Value);
-            suggestedName = SLIP_GUIStyle_Quad.SafeFilename( ...
-                sprintf('%s_%s_%s', datasetBase, parameterKey, targetToken), ...
-                'ParameterVarying');
 
             currentName = strtrim(char(string(obj.UI.FilePara.Value)));
             if ~obj.FileNameTyped || isempty(currentName) || ...
@@ -1361,32 +1379,37 @@ classdef SLIP_ContinuationTab_Quad < handle
             obj.Preview.clearPredictor();
         end
 
+        function showSaved(obj, resultFile, parentName)
+            % plot a saved branch from its result subfolder (_Continuation)
+            [folder, stem, extension] = fileparts(resultFile);
+            try
+                obj.Host.ShowSavedBranches({[stem extension]}, parentName, folder);
+            catch ME
+                obj.Host.SetStatus(['Saved, but not plotted: ' ME.message]);
+            end
+        end
+
         function [resultFile, temporaryFile, fileName] = outputFiles1D(obj)
             resultFile = '';
             temporaryFile = '';
             fileName = '';
             rawName = strtrim(char(string(obj.UI.File1D.Value)));
-            [folderPart, baseName, extension] = fileparts(rawName);
-            if ~isempty(folderPart)
-                uialert(obj.Figure, 'Enter a filename only. The selected Data Info folder is used automatically.', ...
-                    '1D Continuation File');
+            folder = ResultFolder(obj.Session.DataFolder, 'Continuation');
+            if isempty(rawName)
+                % named after the branch once it is found (run1D)
+                resultFile = SLIP_ContinuationTab_Quad.AutomaticName;
+                temporaryFile = fullfile(folder, 'solution_temp.mat');
                 return;
             end
+            [baseName, message] = SLIP_ContinuationTab_Quad.TypedBaseName(rawName, 'Continuation1D_Solution');
             if isempty(baseName)
-                uialert(obj.Figure, 'Enter a name for the continuation solution file.', '1D Continuation File');
+                uialert(obj.Figure, message, '1D Continuation File');
                 return;
             end
-            if ~isempty(extension) && ~strcmpi(extension, '.mat')
-                uialert(obj.Figure, 'The continuation solution filename must use the .mat extension.', ...
-                    '1D Continuation File');
-                return;
-            end
-
-            baseName = SLIP_GUIStyle_Quad.SafeFilename(baseName, 'Continuation1D_Solution');
             fileName = [baseName '.mat'];
             obj.UI.File1D.Value = baseName;
-            resultFile = fullfile(obj.Session.DataFolder, fileName);
-            temporaryFile = fullfile(obj.Session.DataFolder, 'solution_temp.mat');
+            resultFile = fullfile(folder, fileName);
+            temporaryFile = fullfile(folder, 'solution_temp.mat');
 
             if isfile(resultFile)
                 choice = uiconfirm(obj.Figure, sprintf('Overwrite the existing file "%s"?', fileName), ...
@@ -1407,28 +1430,16 @@ classdef SLIP_ContinuationTab_Quad < handle
             temporaryFile = '';
             fileName = '';
             rawName = strtrim(char(string(obj.UI.FilePara.Value)));
-            [folderPart, baseName, extension] = fileparts(rawName);
-            if ~isempty(folderPart)
-                uialert(obj.Figure, 'Enter a filename only. The selected Data Info folder is used automatically.', ...
-                    'Parameter Varying File');
-                return;
-            end
+            [baseName, message] = SLIP_ContinuationTab_Quad.TypedBaseName(rawName, 'ParameterVarying');
             if isempty(baseName)
-                uialert(obj.Figure, 'Enter a name for the parameter-varying solution file.', ...
-                    'Parameter Varying File');
+                uialert(obj.Figure, message, 'Parameter Varying File');
                 return;
             end
-            if ~isempty(extension) && ~strcmpi(extension, '.mat')
-                uialert(obj.Figure, 'The parameter-varying filename must use the .mat extension.', ...
-                    'Parameter Varying File');
-                return;
-            end
-
-            baseName = SLIP_GUIStyle_Quad.SafeFilename(baseName, 'ParameterVarying');
             fileName = [baseName '.mat'];
             obj.UI.FilePara.Value = baseName;
-            resultFile = fullfile(obj.Session.DataFolder, fileName);
-            temporaryFile = fullfile(obj.Session.DataFolder, 'solution_temp.mat');
+            folder = ResultFolder(obj.Session.DataFolder, 'Continuation');
+            resultFile = fullfile(folder, fileName);
+            temporaryFile = fullfile(folder, 'solution_temp.mat');
 
             if isfile(resultFile)
                 choice = uiconfirm(obj.Figure, sprintf('Overwrite the existing file "%s"?', fileName), ...
@@ -1467,8 +1478,13 @@ classdef SLIP_ContinuationTab_Quad < handle
                 [branchResults, flags, continuationInfo] = NumericalContinuation1D_Quadruped_v2( ...
                     seedPair.X1, seedPair.X2, seedPair.Para, radiusValue, ...
                     continuationSolverOptions, continuationOptions);
+                if strcmp(resultFile, SLIP_ContinuationTab_Quad.AutomaticName)
+                    folder = fileparts(temporaryFile);
+                    resultFile = fullfile(folder, BranchFileName(branchResults, '', folder));
+                end
                 SLIP_ContinuationTab_Quad.SaveResult(resultFile, branchResults, flags, continuationInfo, ...
                     seedPair, radiusValue, continuationSolverOptions);
+                obj.showSaved(resultFile, seedPair.datasetName);
                 obj.Host.SetStatus(sprintf([ ...
                     '1D Continuation finished and saved\nFile: %s\nPoints found: %d\n' ...
                     'Termination: %s | %s\nSection: %s\nTemporary file removed: %s\nLog: %s'], ...
@@ -1551,6 +1567,7 @@ classdef SLIP_ContinuationTab_Quad < handle
                     'final_seed_gait', finalSeedInfo.seed1GaitAbbr);
                 SLIP_ContinuationTab_Quad.SaveResult(resultFile, branchResults, flags, continuationInfo, ...
                     variedSeedPair, radiusValue, parameterSolverOptions);
+                obj.showSaved(resultFile, seedPair.datasetName);
                 obj.updateParameterLabels();
                 obj.Host.SetStatus(sprintf([ ...
                     'Parameter Varying finished and saved\nFile: %s\nDataset: %s\n' ...
@@ -1601,13 +1618,14 @@ classdef SLIP_ContinuationTab_Quad < handle
             source = SLIP_ContinuationTab_Quad.ScanSource(seedPair, sourceFolder);
             scanSolverOptions = obj.controlledOptions(optimset( ...
                 obj.SolverOptions, 'Display', 'off', 'TolFun', 1e-12, 'TolX', 1e-12));
+            scansFolder = ResultFolder(sourceFolder, 'Scans');
             continuationOptions = obj.options( ...
-                '2D Scan', fullfile(sourceFolder, 'solution_tempo.mat'));
+                '2D Scan', fullfile(scansFolder, 'solution_tempo.mat'));
             continuationOptions.MaxIterationsPerDirection = 5000;
             continuationOptions.MinimumTimingBoundaryMargin = max(1e-6, ...
                 1e-5 * max([abs(seedPair.X1(22)), abs(seedPair.X2(22)), 1]));
             scanOptions = struct( ...
-                'OutputRoot', sourceFolder, ...
+                'OutputRoot', scansFolder, ...
                 'RunName', '', ...
                 'ResumeExisting', true, ...
                 'CopySourceBranch', true, ...
@@ -1819,15 +1837,27 @@ classdef SLIP_ContinuationTab_Quad < handle
     end
 
     methods (Static, Access = private)
-        function token = FilenameValueToken(value)
-            if ~(isnumeric(value) && isscalar(value) && isfinite(value))
-                token = 'target';
+        function [baseName, message] = TypedBaseName(rawName, fallbackName)
+            % a typed file name: no folder, '.mat' optional; a value typed
+            % with a decimal point is written as in BranchFileName (2.5 -> 2p5)
+            baseName = '';
+            message = '';
+            rawName = strtrim(char(string(rawName)));
+            if any(rawName == '/' | rawName == '\')
+                message = 'Enter a filename only. The selected Data Info folder is used automatically.';
                 return;
             end
-            token = sprintf('%.12g', value);
-            token = strrep(token, '+', '');
-            token = strrep(token, '-', 'm');
-            token = strrep(token, '.', 'p');
+            rawName = regexprep(rawName, '\.mat$', '', 'ignorecase');
+            if isempty(rawName)
+                message = 'Enter a name for the solution file.';
+                return;
+            end
+            baseName = SLIP_GUIStyle_Quad.SafeFilename(rawName, fallbackName);
+        end
+
+        function name = AutomaticName()
+            % marker for "name the result after the branch found"
+            name = '<automatic>';
         end
 
         function idx = PercentageToIndex(percentValue, pointCount)

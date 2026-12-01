@@ -1,163 +1,294 @@
-# SLIP Quadruped GUI
+# SLIP Quadruped
 
-`SLIP_Quadruped_GUI` is the interactive interface for exploring periodic quadrupedal SLIP solutions, inspecting individual gaits, visualizing motion, refining seeds, and running numerical continuation.
+A quadrupedal spring-loaded inverted pendulum (SLIP) model with a toolchain
+to find its periodic gaits: solve single orbits, continue them into
+branches (over speed and over a model parameter), classify their gaits,
+compute their Floquet stability, locate bifurcations and switch onto the
+branches that leave them. Everything can be driven from one GUI
+(`SLIP_Quadruped_GUI`), from stand-alone windows, or from scripts.
 
 ## Requirements
 
-- MATLAB with support for `uifigure` and UI components
+- MATLAB with `uifigure` support (developed on R2025b)
 - Optimization Toolbox (`fsolve`)
-- A display session (the GUI is not intended for headless use)
-- Optional: Parallel Computing Toolbox when **UseParallel** is enabled in the solver settings
+- Optional: Parallel Computing Toolbox for **UseParallel** in the solver settings
 
-The GUI adds the entire `SLIP_Quadruped` folder tree to the MATLAB path when it starts.
-
-## Start the GUI
-
-In MATLAB, change to the `SLIP_Quadruped` directory (or add that directory to the MATLAB path), then run:
+## Getting started
 
 ```matlab
+cd SLIP_Quadruped
 SLIP_Quadruped_GUI
 ```
 
-Alternatively, open and run `SLIP_Quadruped/SLIP_Quadruped_GUI.m` from the MATLAB editor.
+The GUI puts the whole folder tree on the MATLAB path (except folders whose
+names start with `_scratch`). Scripts that call the functions directly need
+the same: `addpath(genpath('SLIP_Quadruped'))`.
 
-## Input data
+In the GUI: **Select Folder** → for example
+`P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1` → **Plot All**.
+Hover over a branch to read a solution, click to select it, then use the
+tabs on the right.
 
-The GUI lists `.mat` files in the current data folder. Each loadable file must contain a numeric variable named `results`:
+## Repository layout
 
-```matlab
-load('branch.mat', 'results')
+```
+SLIP_Quadruped/
+├── SLIP_Quadruped_GUI.m        the GUI: window, Data Info bar, State Plot, tabs
+├── 1_Dynamic_Frameworks/       the model; v2/Quadrupedal_ZeroFun_v2 is the periodic-orbit
+│                               residual every solver uses
+├── 2_Graphic_ToolBox/          GUI tabs as classes, plus stand-alone windows
+│   ├── 0_General/              session, State Plot, branch player, Info tab, style   → StatePlot
+│   ├── 1_Animation/            Visualization tab (animation, trajectories, GRFs)     → AnimateSolution
+│   ├── 2_Continuation/         Solve and Continuation tabs, previews                 → RootSolver, ContinuationMonitor
+│   ├── 3_Floquet/              Floquet tab, unit circle, multiplier trace            → FloquetPlot, FloquetMonitor
+│   └── 4_Oscillator/           Oscillator Plot tab (leg phase cycles)                → OscillatorPlot
+├── 3_Numerical_Search/
+│   ├── 0_Root_Solving/         solve one orbit; seeds, noise, second seed, gait of a seed
+│   ├── 1_Continuation_Algorithm/  1D continuation, parameter transport, 2D scans
+│   └── 2_Floquet_Algorithm/    Poincaré map, Floquet matrix, analysis along a branch,
+│                               critical-orbit refinement, branch switching
+├── 4_Solution_Management/      gait identification, canonical apex, duplicate removal,
+│                               file names and result folders
+├── P1_Breaking_Symmetries_Leads_to_Diverse_Qudrupedal_Gaits/   project 1 data
+└── P2_All_Common_Quadrupedal_Gaits/                           project 2 data (sorted by gait)
 ```
 
-Each column of `results` is one periodic solution. Rows are arranged as follows:
+## Branch files
+
+A branch file is a `.mat` file with a numeric variable `results`; each
+column is one periodic solution:
 
 | Rows | Contents |
 | --- | --- |
-| 1-13 | States: `dx`, `y`, `dy`, `phi`, `dphi`, `alphaBL`, `dalphaBL`, `alphaFL`, `dalphaFL`, `alphaBR`, `dalphaBR`, `alphaFR`, `dalphaFR` |
-| 14-22 | Event timing: `tBL_TD`, `tBL_LO`, `tFL_TD`, `tFL_LO`, `tBR_TD`, `tBR_LO`, `tFR_TD`, `tFR_LO`, `tAPEX` |
-| 23-29 | Parameters: `k_leg`, `k_swing`, `J_pitch`, `l_leg`, `phi_neutral`, `l_b`, `k_r_leg` |
+| 1–13 | states `dx`, `y`, `dy`, `phi`, `dphi`, `alphaBL`, `dalphaBL`, `alphaFL`, `dalphaFL`, `alphaBR`, `dalphaBR`, `alphaFR`, `dalphaFR` |
+| 14–22 | event times from the stored apex: `tBL_TD`, `tBL_LO`, `tFL_TD`, `tFL_LO`, `tBR_TD`, `tBR_LO`, `tFR_TD`, `tFR_LO`, period `T` |
+| 23–29 | parameters `kl` (k_leg), `ks` (k_swing), `J` (J_pitch), `ll` (l_leg), `osa` (phi_neutral), `lb` (l_b), `krl` (k_r_leg) |
 
-The supplied roadmap data under `P1_Breaking_Symmetries_Leads_to_Diverse_Qudrupedal_Gaits/1_Roadmap` can be selected as an example data folder.
+Every stored solution is written at its **canonical apex**
+(`PoincareSectionRegulation`): the highest apex of the stride, or the apex
+with the largest pitch rate for orbits whose hind and fore mid-stances are
+0.3–0.5 of a stride apart. The continuation saves its columns this way;
+`section_info` (1×N) records the apex choice. Other variables a file may
+hold: `flags`, `info` / `continuationInfo` (continuation log path,
+settings), `scanInfo` (2D scans), `source_file` / `source_columns`
+(provenance of sorted files).
 
-## Quick-start workflow
+## Gaits
 
-1. Click **Select Folder** and choose a folder containing compatible `.mat` files.
-2. Select a file and click **Plot**, or use **Plot All** to load every compatible branch in the folder.
-3. Move the pointer over a branch point to preview its values. Click a point to lock it as the selected solution.
-4. Use the **Info**, **Visualization**, **Solve**, **Continuation**, or **Oscillator Plot** tabs for the desired operation.
-5. Watch the **Status** panel at the bottom for progress, output paths, and errors.
+`Gait_Identification` labels a solution from its event timings (equal
+when within 1e-8 of a stride):
 
-## Data and state plots
+```matlab
+[name, abbr, color, linestyle, info] = Gait_Identification(results(:, k));   % one solution
+[name, abbr] = Gait_Identification(results);                                % a branch
+```
 
-The **Data Info** area controls which branches are displayed:
+- **Symmetrical** (Hildebrand: in the hind and the fore pair the right leg
+  follows the left by exactly half a stride): `PC`, `TR`, `TL`, with `-W`
+  (walk) / `-A` (amble).
+- **Asymmetrical**: pattern + suspension + number of flight phases, e.g.
+  `BE2`, `FG1`, `FN2`, `PK1`, `APC1`.
 
-- **Plot** adds the selected dataset and makes it active.
-- **Plot All** adds all `.mat` datasets in the selected folder.
-- **Delete All** clears the plot without deleting files from disk.
-- **Fixed Parameter** and **Varying Parameter** filter/select branches using their parameter values.
+| Pattern | Gait | Legs together |
+|---|---|---|
+| `PK` | pronking | all four |
+| `B` | bounding | hind pair, fore pair |
+| `APC` / `ATR` | asymmetrical pace / trot | left, right pairs / diagonal pairs |
+| `F` | half-bound, fore legs spread | hind pair only |
+| `H` | half-bound, hind legs spread | fore pair only |
+| `G` | gallop | none |
 
-In **State Plot**, choose the state used for each axis. The initial view is two-dimensional, but choosing a third coordinate and changing the view angles enables a 3-D view.
+Suspension at the stored apex: `G` gathered (feet closer together than the
+hips), `E` extended (farther apart), `N` neutral (spacings differ by less
+than 0.05 leg lengths); none for `PK`, `APC`, `ATR`. A branch gets the most
+common label of 10 columns spread along it. In plots a branch is coloured
+by its pattern, drawn **dashed** when most of those columns have more than
+one apex per stride, dotted when extended, solid otherwise. Two seeds have
+"the same gait" (continuation seed pairs) when pattern and suspension agree;
+the flight count may differ.
+Left/right relabellings of an orbit (e.g. BL and BR swapped) are distinct
+solutions: they are kept and never removed as duplicates.
 
-The **Info** tab provides:
+## Names
 
-- **Plotted Datasets**: select the active branch or remove one branch from the plot.
-- **Solution Info**: hover information and the locked point selected by clicking a branch.
-- **Axis > Limit**: enter axis limits; **Roadmap** applies the standard roadmap limits.
-- **Axis > Ratio**: use automatic scaling or apply a manual X:Y:Z aspect ratio.
-- **View**: select a preset view or enter view angles.
-- **Save Plot**: export the current branch plot as PNG or vector PDF. The file is written to the selected data folder.
+```
+[C<k>_]<abbr>[_<tag>]_<kl>_<ks>_<J>[_<key><value>][_dup<n>].mat
+e.g. C1_BE2_10_20_2.mat   C2_HG2_H_10_20_2.mat   FG1_10_20_2p5_lb0p6.mat
+```
 
-Deleting a plotted dataset only removes it from the GUI; it does not delete the source `.mat` file.
+- `<kl>_<ks>_<J>`: the branch's own parameters, always. `ll`, `osa`, `lb`,
+  `krl` follow as `_<key><value>` only when not at their defaults (1, 0, 0.5, 1).
+- No decimal point or minus sign: `2.5` → `2p5`, `-0.5` → `n0p5`
+  (`FileValueToken`; `FileTokenValue` reads a value back).
+- `C<k>_`: the continuum (below). A 2D scan or a parameter-varying run
+  keeps the name of the branch it started from, prefix included
+  (`C2_HG2_H_10_20_2` scanned to J = 2.5 → `C2_HG2_H_10_20_2p5`). Other new
+  branches (1D continuation, rays) are named after their own label without
+  a prefix; `C<k>_` is added when a branch is sorted.
+- `<tag>`: `_L` / `_H` (low / high speed) when two branches of one continuum
+  get the same name; `_M`, or numbers, when there are more.
+- `_dup2`, `_dup3`, … when a name is taken.
 
-## Visualize a selected solution
+`BranchFileName(results)` builds a name, `BranchNameParts(name)` reads one
+back. Typed names in the GUI are cleaned the same way (`2.5` → `2p5`).
 
-First click a branch point, then open **Visualization**.
+## Data folders
 
-- Drag **Normalized stride** or enter a value from 0 to 1 to inspect a single instant.
-- Click **Run** to play one stride and **Stop** to interrupt playback.
-- **Animation** shows the quadruped and its periodic orbit.
-- **Trajectories** shows torso, back-leg, front-leg, and ground-reaction-force plots.
+The GUI works on one **data folder** at a time: the branch files directly in
+it are the datasets. Everything derived from them goes into subfolders whose
+names start with `_` (`ResultFolder`); each subfolder is a data folder of its
+own, so its branches can be opened and analysed the same way.
 
-Use the gear button to enable frame-by-frame trajectory updates or recording:
+| Subfolder | Contents | Written by |
+|---|---|---|
+| `_Floquet/` | `<branch>_floquet.mat`/`.log`, `_partial.mat`, `_critical.mat`, `_switching.mat` | Floquet tab, `BranchFloquetFiles` |
+| `_Continuation/` | 1D-continuation and parameter-varying branches, their temporary file and debug log | Continuation tab (1D, Para) |
+| `_Rays/` | branches continued from Floquet rays (and their debug logs) | Floquet tab, Branch Switching |
+| `_Scans/<run>/` | one 2D-scan run: branches, `scan_manifest.mat`, `scan_source.mat`, logs | Continuation tab (2D), `NumericalContinuation2D_Quadruped_v2` |
+| `_Solved/` | single solved solutions (`Solved_<branch>_<index>_<gait>.mat`) | Solve tab |
+| `_Media/` | saved State Plots, oscillator GIFs, `GIF/`, `Video/`, `Keyframes/` | Info, Oscillator Plot, Visualization tabs |
 
-- **GIF** and **Video (.mp4)** record playback in the selected data folder.
-- **Animation keyframes (.pdf)** creates a `Keyframes` subfolder.
-- Recording temporarily locks the direct time controls until playback ends or is stopped.
+A Floquet spectrum is found by the branch's file name and checked against
+its `results`: a renamed branch needs its `_Floquet` files renamed too, a
+changed branch is reported stale.
 
-## Oscillator plot
+### Project 2
 
-The **Oscillator Plot** tab displays touchdown and liftoff phase relationships for all four legs of the active branch.
+```
+P2_All_Common_Quadrupedal_Gaits/
+├── 0_Road_Map/                 original road map (not modified)
+├── 1_Symmetrical_Gaits/        none found yet (README)
+└── 2_Asymmetrical_Gaits/       README with the full conventions, name_map.csv (earlier names)
+    ├── C1/                     continuum 1: pronking and the gaits branching from it
+    │   └── _Floquet/           spectra of the nine branches, Bifurcation_Audit/
+    ├── C2/                     continuum 2: gaits with an additional flight phase
+    └── Audit/Regulation_Audit/ how the branches were regulated from 0_Road_Map
+```
 
-- Use **Current Index** to select a solution in the branch.
-- Adjust **Playing Speed**, then click **Play** to step through the branch.
-- **Pause** stops playback.
-- The gear button optionally records playback to a GIF in the selected data folder.
+To add a branch to a continuum: check it (gait label, Floquet tab), move it
+into `C1/` or `C2/` with the prefix, add `_L`/`_H` if the name is taken, and
+move or recompute its `_Floquet` files. Raw branches from elsewhere can be
+brought to the canonical apex and cleared of repeated orbits with
+`RegulateBranchFolder(src, dst)`.
 
-Changing the oscillator index also changes the selected solution used by the other GUI tabs.
+## The GUI
 
-## Refine or create a solution
+**Data Info** (top): **Select Folder**, choose a file, **Plot** / **Plot All**,
+**Delete All** (removes lines, never files); **Fixed** / **Varying
+Parameter** colour and filter branches by a parameter. **State Plot**:
+choose the state for each axis (a third coordinate gives a 3-D view);
+hover to read a solution, click to select it. **Status** (bottom): progress,
+output paths, errors.
 
-The **Solve** tab uses a selected branch solution as a seed for `fsolve`.
+| Tab | What it does |
+|---|---|
+| **Info** | Plotted datasets (select / remove), solution info, axis limits (**Roadmap** limits), aspect ratio, view, **Save Plot** (PNG/PDF to `_Media`). |
+| **Visualization** | The selected solution in motion: animation with its periodic orbit, torso and leg trajectories, ground-reaction forces; stride slider, **Run** / **Stop**; GIF, MP4 and PDF keyframes to `_Media`. |
+| **Solve** | Seed from the cursor or a branch index; edit states, timings, parameters (Tune); solver settings; noise (Percent / Absolute, **Apply Noise**); **Plot Predicted**, **Solve For Solution** (residual, gait, apex), **Plot Solved**, **Save Solved Solution** (`_Solved`). |
+| **Continuation** | First seed (cursor, index, percentage or the Solve tab's solution), state **Radius**, **Solve Second Seed** (same gait required), **Plot Sol Pair**. **1D**: continue the branch through the pair (name field empty = named after the branch found). **Para**: move the pair to a target parameter value, then continue there (suggested name: the source's name at the target). **2D**: one branch per target value; resumes earlier runs. **Pause** / **Stop** act after the current step. |
+| **Floquet** | **Spectrum**: Analyze / Resume / Recompute the selected branch, multipliers on the unit circle and along the branch, shared player with the Oscillator Plot. **Bifurcations**: detected crossings, **Refine** to the critical orbit (marked in the State Plot). **Branch Switching**: **Find Rays** at a refined +1 orbit, **Continue Selected** (saved in `_Rays`, plotted). |
+| **Oscillator Plot** | Touchdown / liftoff phases of the four legs along the branch; index, speed, **Play** / **Pause** / **Reset**; GIF to `_Media`. Moving the index moves the selected solution in every tab. |
 
-1. Select a branch and choose the seed source:
-   - **Cursor** uses the point clicked in the state plot.
-   - **Index input** uses a manually entered branch column.
-2. Edit values in the state, timing, or parameter tables if needed.
-3. Optionally configure the algorithm, tolerances, iteration limits, scaling, and parallel evaluation.
-4. Optionally add state and/or parameter noise. **Percent** scales noise relative to each value; **Absolute** uses the entered magnitude directly. Click **Apply Noise** to create a new randomized prediction.
-5. Click **Plot Predicted** to inspect the guess.
-6. Click **Solve For Solution** and check the reported residual and gait type.
-7. Use **Plot Solved** to compare the corrected solution, or **Save Solved Solution** to save it.
+Scripted control (for tests): `[fig, api] = SLIP_Quadruped_GUI('Visible', 'off')`
+returns handles such as `api.LoadDataset(folder, name)`, `api.SelectIndex(k)`,
+`api.GetState()`, `api.AnalyzeBranch()`, `api.RefineRows(rows)`,
+`api.FindRays(radius)`, `api.ContinueRays(rows, steps, radius, name)`.
 
-Saved solutions contain `results` plus a `solvedSolutionInfo` structure describing the source seed, solver settings, residual, exit flag, and identified gait.
+## Stand-alone windows
 
-## Numerical continuation
+Each opens one part of the GUI for a file (paths relative to `SLIP_Quadruped`):
 
-All continuation modes begin with the same seed-pair workflow:
+```matlab
+f = 'P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1/C1_BE2_10_20_2.mat';
+StatePlot('P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1')   % branches of a folder
+AnimateSolution(f, 120)        % column 120 in motion (recordings to _Media)
+OscillatorPlot(f, 120)         % leg cycles along the branch
+RootSolver(f, 120)             % Solve controls with this seed; app.Solve(), app.Result()
+FloquetPlot(f)                 % stored spectrum (from _Floquet) with its player
+```
 
-1. Open **Continuation** and select **1D**, **Para**, or **2D**.
-2. Choose the first-seed source. Available sources include a clicked cursor point, branch index, branch percentage, and a solution produced in the **Solve** tab.
-3. Set the state-space **Radius**.
-4. Click **Solve Second Seed**. Continuation will not start until this second seed is valid for the current source and radius.
-5. Optionally click **Plot Sol Pair** to inspect the two seeds.
+`ContinuationMonitor('Title', name)` and `FloquetMonitor('Title', name)`
+return callbacks / run options that show a scripted continuation or Floquet
+analysis live, with Pause / Stop.
 
-### 1D
+## Scripts
 
-Enter a solution filename and click **Run**. The continuation follows the branch in both directions while updating the preview. The final `.mat` file is saved in the selected data folder; temporary progress uses `solution_temp.mat`.
+```matlab
+file = 'P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1/C1_FE1_10_20_2.mat';
+S = load(file);
+X1 = S.results(1:22, 100);  X2 = S.results(1:22, 101);  Para = S.results(23:29, 100);
+[~, abbr] = Gait_Identification(S.results)                   % "FE1"
 
-### Para
+% Solve one orbit from a perturbed seed, written at its canonical apex
+guess = EventTimingRegulation(PerturbSeed_Quadruped_v2(X1, 1, 'Percent'));
+[X, info] = SolvePeriodicOrbit_Quadruped_v2(guess, Para);    % check info.accepted
+X = CanonicalApexSolution_Quadruped_v2(X, Para);
 
-Select a parameter, enter a positive target value and output filename, then click **Run**. This mode varies the selected model parameter from its current value toward the target and stores the resulting branch in the selected data folder.
+% Continue the branch from two neighbouring solutions; save it by the convention
+folder = ResultFolder(fileparts(file), 'Continuation');      % C1/_Continuation
+opts = struct('DirectionCount', 1, 'PreserveSeedOrder', true, 'MaxIterationsPerDirection', 20, ...
+    'ResetFigureOnStart', false, 'ClearCommandWindow', false, 'IlluSols', false, ...
+    'TemporarySolutionFile', fullfile(folder, 'solution_temp.mat'), ... % its debug log goes there too
+    'DeleteTempSolOnFinish', true);
+[results, flags, cinfo] = NumericalContinuation1D_Quadruped_v2(X1, X2, Para, 0.05, [], opts);
+name = BranchFileName(results, '', folder);                  % e.g. FE1_10_20_2.mat
+save(fullfile(folder, name), 'results', 'flags', 'cinfo');
 
-### 2D
+% Floquet multipliers along it, stored where the GUI's Floquet tab finds them
+files = BranchFloquetFiles(folder, name);
+if ~isfolder(files.folder), mkdir(files.folder); end
+[F, fflags] = FloquetAnalysis_Quadruped_v2(results, [], [], ...
+    struct('OutputFile', files.analysis, 'Verbose', false));   % log: <branch>_floquet.log
+```
 
-Select a parameter and enter one or more positive target values separated by spaces, commas, semicolons, or line breaks. Click **Run** to generate parameter-indexed continuation branches. The default list is based on 0.8, 0.9, 1.0, 1.1, and 1.2 times the loaded parameter value.
+| Task | Function |
+|---|---|
+| gait of a solution or branch | `Gait_Identification`, `SeedGait_Quadruped_v2`, `SeedGaitsMatch_Quadruped_v2` |
+| solve one orbit | `SolvePeriodicOrbit_Quadruped_v2`, `RootSolverOptions_Quadruped_v2`, `CanonicalApexSolution_Quadruped_v2` |
+| second seed at a radius | `SeedAtRadius_Quadruped_v2` |
+| continue a branch | `NumericalContinuation1D_Quadruped_v2(X1, X2, Para, radius, numOPTS, runOptions)` |
+| move a seed pair in a parameter | `ParameterInterimSearch_Quadruped_v2`, `ReconditionSeedPair_Quadruped_v2` |
+| scan a parameter | `NumericalContinuation2D_Quadruped_v2(source, targets, key, radius, [], numOPTS, scanOptions)` with `source = struct('BranchFile', file, 'SeedIndices', [i i+1])`; runs go to `_Scans` |
+| move every branch of the current folder to a new parameter value | `ParameterVarying2D_Quadruped_v2(value, key, radius, numOPTS)` (saves in the current folder) |
+| Floquet multipliers along a branch | `FloquetAnalysis_Quadruped_v2(results, [], [], runOptions)`; one orbit: `FiniteDifferenceMethod_Quadruped_v2` |
+| refine a crossing, switch branches | `CriticalOrbitRefinement_Quadruped_v2`, `BranchSwitching_Quadruped_v2` |
+| apexes, canonical apex, duplicates | `ApexStructure`, `PoincareSectionRegulation`, `OrbitSignature`, `RegulateBranchFolder` |
+| names and folders | `BranchFileName`, `BranchNameParts`, `FileValueToken`, `FileTokenValue`, `ResultFolder`, `BranchFloquetFiles` |
 
-The 2-D scan resumes compatible existing output when possible and reports completed, skipped, failed, and blocked targets in **Status**.
+Each function's help (`help <name>`) gives its inputs, outputs and options.
 
-For every continuation mode:
+## Open items
 
-- **Pause** pauses after the currently active numerical step; click again to resume.
-- **Stop** requests a controlled stop and preserves completed final output where applicable.
-- Do not close MATLAB while a continuation result is being written.
-
-## Output locations
-
-Unless a save dialog explicitly asks for another location, GUI outputs are written relative to the folder selected in **Data Info**:
-
-| Output | Location |
-| --- | --- |
-| Saved state plot | Selected data folder |
-| Visualization GIF/MP4 | Selected data folder |
-| Animation keyframes | `Keyframes/` under the selected data folder |
-| Oscillator GIF | Selected data folder |
-| 1-D and parameter continuation results | Selected data folder |
-| 2-D scan branches and reports | Scan output folder created under the selected data folder |
+- Ten high-speed critical orbits of the C1 branches (PK at dx 17.42 and
+  19.74; BE 17.62, 17.99, 19.78; BG 12.94, 17.45, 17.81, 19.39, 19.67) are
+  refined but not switched (`MaxSwitchDx` 7: corrections there are slow).
+- The trot/pace family through PK (`APC` / `ATR`, found by branch
+  switching) is continued 15 steps only and is not in the project data.
+- Symmetrical gaits are not in the project-2 data; the canonical-apex
+  tie-break (apex followed soonest by BL touchdown) is covered by a
+  synthetic test only.
+- Branches whose canonical apex switches along the way (road map `G2`,
+  `F2_H`: 1–7 switches) are drawn in pieces.
+- Polishing moves a point along its family by about 1e-6
+  (`section_info.polish_drift`).
+- The continuation stop at dx > 25 prints "Torso speed faster than 15"
+  (old text).
+- There is no automated test suite (the validation and GUI parity tests were
+  removed), so later changes are checked by hand.
+- GUI: the Solve tab lives in `2_Continuation`, the Visualization tab in
+  `1_Animation`; the tabs reach the GUI through structs of function handles
+  (`Host`), not session events.
 
 ## Troubleshooting
 
-- **A file does not plot:** confirm it contains a numeric variable named `results` with one solution per column and all 29 rows described above.
-- **Visualization is disabled:** click a valid point on a plotted branch first.
-- **Continuation will not run:** solve a fresh second seed after changing the first-seed source or radius.
-- **The solver returns an invalid solution:** reduce the applied noise, restore the original seed values, or try a closer branch point. Check the residual shown in the **Solve** panel.
-- **Controls are clipped:** enlarge the GUI window and use the scroll bars inside the sidebar panels.
+- **A file does not plot:** it needs a numeric `results` with 29 rows.
+- **Floquet tab says "Not analysed" for a branch that has a spectrum:** the
+  spectrum must be in the data folder's `_Floquet` under the branch's file
+  name; "stale" means the branch changed since the analysis.
+- **Continuation will not start:** solve a new second seed after changing
+  the first seed or the radius; both seeds must have the same gait
+  (pattern and suspension).
+- **The solver returns an invalid solution:** reduce the noise, restore the
+  seed, or start from a closer branch point; check the residual in the
+  Solve tab.
+- **Controls are clipped:** enlarge the window; the side panels scroll.

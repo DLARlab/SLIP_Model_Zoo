@@ -8,11 +8,11 @@ function varargout = OscillatorPlot(source, index)
 %   OscillatorPlot(..., INDEX) starts at column INDEX (default 1).
 %   APP = OscillatorPlot(...) returns a struct with Figure, Tab
 %   (SLIP_OscillatorTab_Quad), Player (SLIP_BranchPlayer_Quad) and
-%   Show(INDEX). A GIF recorded with the settings button is written next to
-%   FILE (or to the current folder).
+%   Show(INDEX). A GIF recorded with the settings button is written to the
+%   _Media subfolder next to FILE (or of the current folder; ResultFolder).
 %
 %   Example:
-%       OscillatorPlot('P2_All_Common_Quadrupedal_Gaits/0_Road_Map_v2_Canonical/BD1_10_20_2_BE.mat', 120);
+%       OscillatorPlot('P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1/C1_BE2_10_20_2.mat', 120);
 
     if nargin < 2 || isempty(index), index = 1; end
     [results, name, folder] = LoadBranch(source);

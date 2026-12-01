@@ -19,8 +19,8 @@ function varargout = StatePlot(source, files)
 %       Selection()          struct with name, index, X (22x1) of the marked solution
 %
 %   Example:
-%       StatePlot('P2_All_Common_Quadrupedal_Gaits/0_Road_Map_v2_Canonical', ...
-%           {'BD1_10_20_2_BE.mat', 'BD1_10_20_2_FE.mat'});
+%       StatePlot('P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1', ...
+%           {'C1_BE2_10_20_2.mat', 'C1_FE1_10_20_2.mat'});
 
     if nargin < 2, files = []; end
     branches = LoadBranches(source, files);

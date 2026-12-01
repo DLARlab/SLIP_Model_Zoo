@@ -23,8 +23,7 @@ classdef SLIP_Floquet_Quad < OutputCLASS
 %   Outside, Plus, Unit, Crossings, Cursor, TraceMessage).
 %
 %   Columns that were not analysed or were rejected show a note instead of
-%   multipliers. See BUILD_PLAN_Poincare_Floquet_v2.md, Phase 5; FloquetPlot
-%   opens a stored spectrum in a window of its own.
+%   multipliers. FloquetPlot opens a stored spectrum in a window of its own.
 
     properties
         UnitAxes

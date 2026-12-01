@@ -10,7 +10,7 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
 %       NumericalContinuation1D_Quadruped_v2(X1(:,r), X2(:,r), PARA, ...
 %           Radius, numOPTS, struct('PreserveSeedOrder', true, 'DirectionCount', 1))
 %
-%   Method (BUILD_PLAN Phase 4). On the apex section, with q = X([1 2 4:13]):
+%   Method. On the apex section, with q = X([1 2 4:13]):
 %   1. Floquet matrix M (8x8, image of the return map) at Z_C. The kernel
 %      of M - I (singular values below KernelTolerance) holds the parent
 %      tangent and the critical directions; the parent tangent (from the

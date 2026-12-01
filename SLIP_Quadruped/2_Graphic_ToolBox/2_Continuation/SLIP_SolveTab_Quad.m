@@ -881,11 +881,12 @@ classdef SLIP_SolveTab_Quad < handle
                 return;
             end
 
-            datasetText = SLIP_GUIStyle_Quad.SafeFilename(obj.Solved.datasetName, 'seed');
+            datasetText = SLIP_GUIStyle_Quad.SafeFilename(regexprep(char(string(obj.Solved.datasetName)), ...
+                '\.mat$', '', 'ignorecase'), 'seed');
             gaitText = SLIP_GUIStyle_Quad.SafeFilename(obj.Solved.gaitAbbr, 'NA');
             defaultFileName = sprintf('Solved_%s_%d_%s.mat', datasetText, obj.Solved.index, gaitText);
             [fileName, filePath] = uiputfile({'*.mat', 'MAT-files (*.mat)'}, ...
-                'Save Solved Solution', fullfile(obj.Session.DataFolder, defaultFileName));
+                'Save Solved Solution', fullfile(ResultFolder(obj.Session.DataFolder, 'Solved'), defaultFileName));
             if isequal(fileName, 0) || isequal(filePath, 0)
                 obj.Host.SetStatus('Save solved solution cancelled.');
                 return;

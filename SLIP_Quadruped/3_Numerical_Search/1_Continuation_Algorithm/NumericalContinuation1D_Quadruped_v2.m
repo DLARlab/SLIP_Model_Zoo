@@ -8,8 +8,12 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
 % retain descending-speed seed ordering and the two-direction search.
 % CoupletChangeGraceSteps=n skips the leg-pairing (bifurcation signature)
 % stop for the first n steps, for seeds that leave a multi-gait point.
+% The debug log continuation_debug_<time>.log is written to LogFolder, or
+% next to TemporarySolutionFile when that names a folder (the GUI's
+% _Continuation subfolder, a 2D scan's run folder), else to the current
+% folder; info.log_file gives its path.
 %
-% Poincare section (BUILD_PLAN_Poincare_Floquet_v2.md, 1.6 and 4.5):
+% Poincare section:
 % every column is a periodic orbit written at a point with dy = 0. The
 % corrector keeps one such point of the orbits (a "chart"): an apex, or a
 % height minimum where no apex is usable. SectionGuard=true (default)
@@ -64,7 +68,7 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
     % can instead supply an already oriented pair, including equal-dx seeds.
     results(:,1) = [X1;Para];
     results(:,2) = [X2;Para];
-    log_path = CreateContinuationLogPath();
+    log_path = CreateContinuationLogPath(runtime);
     % Both seeds must lie on one apex sheet (R1) before the secant is built.
     [results, section] = SectionGuardSeeds(results, runtime, log_path);
     if ~runtime.PreserveSeedOrder
@@ -447,7 +451,7 @@ for k = 1:search_config.max_iterations
           next_predictor_radius = min(numerical_radius, next_direction_radius);
 
           % Poincare section guard: keep the stored start an apex that exists
-          % (R1) now and one predictor step ahead (BUILD_PLAN 1.6).
+          % (R1) now and one predictor step ahead.
           guard_flag = '';
           if runtime.SectionGuard
               [results, lifted_results, section, guard_flag] = SectionGuardStep( ...
@@ -664,6 +668,7 @@ function runtime = ContinuationRuntimeSettings(runOptions)
     runtime.ClearCommandWindow = true;
     runtime.SaveTempSol = 1;
     runtime.TemporarySolutionFile = 'solution_tempo.mat';
+    runtime.LogFolder = '';                   % '' = folder of TemporarySolutionFile, else pwd
     runtime.DeleteTempSolOnFinish = false;
     runtime.RequireTemporarySave = false;
     runtime.IlluSols = 1;
@@ -1783,7 +1788,7 @@ function [results, lifted_results, section, stop_flag] = SectionGuardStep( ...
     end
 
     % Change chart: write the trailing points of this chart at another
-    % point with dy = 0 of the same orbits (BUILD_PLAN 1.6).
+    % point with dy = 0 of the same orbits.
     run_cols = CurrentChartColumns(section);
     cols = run_cols(max(1, numel(run_cols) - 2):end);
     phase_now = SectionPhase(results(1:22,n));
@@ -2231,10 +2236,19 @@ function [results, section_info] = CanonicalizeBranch(results, runtime, log_path
 end
 
 %% Logging, Diagnostics, and Reporting Helpers
-function log_path = CreateContinuationLogPath()
+function log_path = CreateContinuationLogPath(runtime)
+    % next to the run's results: LogFolder, else the folder of the
+    % temporary solution file, else the current folder
+    folder = char(string(runtime.LogFolder));
+    if isempty(folder)
+        folder = fileparts(TemporarySolutionPath(runtime));
+    end
+    if isempty(folder) || ~isfolder(folder)
+        folder = pwd;
+    end
     ms = floor(mod(now * 24 * 60 * 60 * 1000, 1000));
     log_name = sprintf('continuation_debug_%s_%03d.log', datestr(now, 30), ms);
-    log_path = fullfile(pwd, log_name);
+    log_path = fullfile(folder, log_name);
     AppendContinuationLog(log_path, 'Continuation debug log created.');
 end
 

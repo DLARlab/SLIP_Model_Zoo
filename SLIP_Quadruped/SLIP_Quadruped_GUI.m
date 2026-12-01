@@ -492,7 +492,12 @@ function varargout = SLIP_Quadruped_GUI(varargin)
         end
     end
 
-    function plotted = PlotDatasetByName(filename)
+    function plotted = PlotDatasetByName(filename, folder)
+        % FOLDER: where the file is (default the Data Info folder; results
+        % saved in its _Continuation, _Rays, ... subfolders pass theirs)
+        if nargin < 2 || isempty(folder)
+            folder = session.DataFolder;
+        end
         plotted = false;
         if ~isgraphics(fig) || ~isgraphics(ax)
             return;
@@ -508,7 +513,7 @@ function varargout = SLIP_Quadruped_GUI(varargin)
             return;
         end
 
-        dataPath = fullfile(session.DataFolder, filename);
+        dataPath = fullfile(folder, filename);
         if ~isfile(dataPath)
             uialert(fig, ['Cannot find file: ' filename], 'Missing File');
             return;
@@ -523,7 +528,7 @@ function varargout = SLIP_Quadruped_GUI(varargin)
         branchResults = data.results;
         plotHandle = PlotBranchInGUI(branchResults, false);
         statePlot.Branches{end + 1} = struct('filename', filename, 'results', branchResults, ...
-            'handle', plotHandle, 'origin', 'file', 'folder', session.DataFolder); %#ok<AGROW>
+            'handle', plotHandle, 'origin', 'file', 'folder', folder); %#ok<AGROW>
 
         infoPanel.refreshList();
         ActivateDatasetSelection(filename);
@@ -1553,7 +1558,8 @@ function varargout = SLIP_Quadruped_GUI(varargin)
             'LayoutChanged', @() RefreshContinuationActionLayout(), ...
             'BusyChanged', @() RefreshFloquetControls(), ...
             'SolvedSeed', @() SolveTabSolvedSeed(), ...
-            'SolveSourceChanged', @() SolveTabSourceChanged());
+            'SolveSourceChanged', @() SolveTabSourceChanged(), ...
+            'ShowSavedBranches', @(names, parentName, folder) ShowSavedBranches(names, parentName, folder));
     end
 
     function RefreshFloquetControls()
@@ -1619,7 +1625,7 @@ function varargout = SLIP_Quadruped_GUI(varargin)
                 SLIP_ContinuationTab_Quad.SaveResult(file, branchResults, flags, info, seedPair, radius, solver), ...
             'StopContinuation', @() FlagContinuationStop(), ...
             'ContinuationStopRequested', @() IsContinuationStopRequested(), ...
-            'ShowSavedBranches', @(names, parentName) ShowSavedBranches(names, parentName), ...
+            'ShowSavedBranches', @(names, parentName, folder) ShowSavedBranches(names, parentName, folder), ...
             'SafeName', @(textIn, fallbackText) SLIP_GUIStyle_Quad.SafeFilename(textIn, fallbackText));
     end
 
@@ -1672,10 +1678,14 @@ function varargout = SLIP_Quadruped_GUI(varargin)
         RefreshOscillatorControls(~isempty(ResolveActiveOscillatorDataset()));
     end
 
-    function ShowSavedBranches(names, parentName)
-        % plot branches saved by the Floquet tab; the parent stays selected
+    function ShowSavedBranches(names, parentName, folder)
+        % plot branches saved by the Floquet or Continuation tab in FOLDER
+        % (a result subfolder of the Data Info folder); the parent stays selected
         if isempty(names)
             return;
+        end
+        if nargin < 3 || isempty(folder)
+            folder = session.DataFolder;
         end
         previous = datasetDropdown.Value;
         datasetDropdown.Items = GetMatFiles();
@@ -1683,14 +1693,14 @@ function varargout = SLIP_Quadruped_GUI(varargin)
             datasetDropdown.Value = previous;
         end
         for iName = 1:numel(names)
-            ReplotDatasetFile(names{iName});
+            ReplotDatasetFile(names{iName}, folder);
         end
         if ~isempty(FindPlottedDatasetByName(parentName))
             ActivateDatasetSelection(parentName);
         end
     end
 
-    function ReplotDatasetFile(name)
+    function ReplotDatasetFile(name, folder)
         index = FindPlottedDatasetByName(name);
         if ~isempty(index)
             if isgraphics(statePlot.Branches{index}.handle)
@@ -1701,7 +1711,7 @@ function varargout = SLIP_Quadruped_GUI(varargin)
                 ClearCursorSelection();
             end
         end
-        PlotDatasetByName(name);
+        PlotDatasetByName(name, folder);
     end
 
     function ApiLoadDataset(folder, name)

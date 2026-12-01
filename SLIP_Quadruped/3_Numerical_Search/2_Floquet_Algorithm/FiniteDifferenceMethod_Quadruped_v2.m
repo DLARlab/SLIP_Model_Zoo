@@ -41,8 +41,6 @@ function [M, lambda, V, info] = FiniteDifferenceMethod_Quadruped_v2(Z, Para, fdm
 %   INFO fields: accepted, status, reasons, M12, singular_values, rank_gap,
 %   stance (1x4), perturbed_index, steps, base (map info), convergence,
 %   forward_backward.
-%
-%   See BUILD_PLAN_Poincare_Floquet_v2.md, sections 1.4 and 4.6.
 
     if nargin < 3 || isempty(fdmOPTS), fdmOPTS = struct(); end
     opts = FDMSettings(fdmOPTS);

@@ -8,7 +8,7 @@ classdef SLIP_VisualizationTab_Quad < handle
 %       Trajectories   torso and leg trajectories (SLIP_Trajectories_Quad)
 %                      and ground reaction forces (SLIP_GRF_Quad)
 %   HOST fields: Figure (the window, for recording and dialogs),
-%   DataFolder (function handle: where GIF/, Video/ and Keyframes/ go).
+%   DataFolder (function handle: its _Media subfolder gets GIF/, Video/ and Keyframes/).
 %
 %   TAB.show(NAME, INDEX, X, PARA, COLUMN)  solution X (22x1) with PARA, column
 %                         INDEX of branch NAME (COLUMN = its results column, for
@@ -378,13 +378,13 @@ classdef SLIP_VisualizationTab_Quad < handle
             if ~anyCapture, return; end
             stem = regexprep(sprintf('%s_sol%d', obj.Solution.datasetName, obj.Solution.index), '[^a-zA-Z0-9_-]', '_');
             if obj.RecordSettings.GIF
-                outDir = fullfile(obj.Host.DataFolder(), 'GIF'); if ~isfolder(outDir), mkdir(outDir); end
+                outDir = fullfile(ResultFolder(obj.Host.DataFolder(), 'Media'), 'GIF'); if ~isfolder(outDir), mkdir(outDir); end
                 obj.Recording.gifPath = fullfile(outDir, [stem '_visualization.gif']);
                 if isfile(obj.Recording.gifPath), delete(obj.Recording.gifPath); end
                 obj.Recording.gifFirst = true;
             end
             if obj.RecordSettings.Video
-                outDir = fullfile(obj.Host.DataFolder(), 'Video'); if ~isfolder(outDir), mkdir(outDir); end
+                outDir = fullfile(ResultFolder(obj.Host.DataFolder(), 'Media'), 'Video'); if ~isfolder(outDir), mkdir(outDir); end
                 obj.Recording.video = VideoWriter(fullfile(outDir, [stem '_visualization.mp4']), 'MPEG-4');
                 obj.Recording.video.FrameRate = obj.FPS; open(obj.Recording.video);
                 obj.Recording.videoOpen = true;
@@ -408,7 +408,7 @@ classdef SLIP_VisualizationTab_Quad < handle
         end
 
         function recordKeyframes(obj)
-            outDir = fullfile(obj.Host.DataFolder(), 'Keyframes'); if ~isfolder(outDir), mkdir(outDir); end
+            outDir = fullfile(ResultFolder(obj.Host.DataFolder(), 'Media'), 'Keyframes'); if ~isfolder(outDir), mkdir(outDir); end
             stem = regexprep(sprintf('%s_sol%d', obj.Solution.datasetName, obj.Solution.index), '[^a-zA-Z0-9_-]', '_');
             times = unique(sort([obj.P(1:min(9,numel(obj.P))); obj.T(round(end/2))]));
             for iFrame = 1:numel(times)

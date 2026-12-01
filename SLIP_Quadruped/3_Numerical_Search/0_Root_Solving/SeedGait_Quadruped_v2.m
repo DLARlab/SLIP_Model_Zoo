@@ -6,16 +6,27 @@ function gait = SeedGait_Quadruped_v2(X)
 %               (neither is '', 'unknown', 'n/a' or 'na', in any case)
 %       type    gait name ('Unknown' if the classifier throws)
 %       abbr    gait abbreviation
+%       pattern, suspension, flights   parts of the abbreviation
+%       key     what has to agree for two seeds to have the same gait:
+%               footfall pattern + suspension letter of an asymmetrical
+%               gait (FG1 and FG2 have key FG), the abbreviation of a
+%               symmetrical one
 %       reason  '' for a valid gait, else why it is not valid
 %       text    'abbr (type)', as used in messages
 %   See SeedGaitsMatch_Quadruped_v2 to compare two seeds.
 
-    gait = struct('valid', false, 'type', 'Unknown', 'abbr', 'Unknown', 'reason', 'unknown gait');
+    gait = struct('valid', false, 'type', 'Unknown', 'abbr', 'Unknown', ...
+        'pattern', '', 'suspension', '', 'flights', NaN, 'key', 'Unknown', ...
+        'reason', 'unknown gait');
     try
         regulatedX = EventTimingRegulation(X(:));
-        [gaitType, gaitAbbr, ~, ~] = Gait_Identification(regulatedX);
+        [gaitType, gaitAbbr, ~, ~, info] = Gait_Identification(regulatedX);
         gait.type = strtrim(char(string(gaitType)));
         gait.abbr = strtrim(char(string(gaitAbbr)));
+        gait.pattern = info.pattern;
+        gait.suspension = info.suspension;
+        gait.flights = info.flights;
+        gait.key = info.key;
         invalidValues = {'', 'unknown', 'n/a', 'na'};
         gait.valid = ~any(strcmpi(gait.type, invalidValues)) && ...
             ~any(strcmpi(gait.abbr, invalidValues));

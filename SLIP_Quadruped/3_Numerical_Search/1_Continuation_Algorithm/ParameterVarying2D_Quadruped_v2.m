@@ -1,4 +1,26 @@
 function ParameterVarying2D_Quadruped_v2(para_new,ParaScan,radius,numOPTS)
+%PARAMETERVARYING2D_QUADRUPED_V2 Move every branch of the current folder to a new parameter value.
+%   ParameterVarying2D_Quadruped_v2(PARA_NEW, PARASCAN, RADIUS, NUMOPTS) runs
+%   without the GUI on every .mat file of the current folder (each must hold
+%   a branch RESULTS, 29xN): it takes the two neighbouring solutions at 30 %
+%   of the branch, moves them in ten equal steps from the branch's value
+%   of parameter PARASCAN ('kl', 'ks', 'j', 'll', 'lb' or 'krl') to
+%   PARA_NEW (fsolve with NUMOPTS at each step), separates them to at
+%   least RADIUS, continues the branch there
+%   (NumericalContinuation1D_Quadruped_v2 with RADIUS, NUMOPTS) and saves
+%   it in the current folder. The file keeps the name of the branch it
+%   started from, with its continuum prefix when that has one, at the new
+%   parameters (BranchFileName, BranchNameParts):
+%       C2_HG2_H_10_20_2.mat, PARASCAN 'j', PARA_NEW 2.5 -> C2_HG2_H_10_20_2p5.mat
+%   a file not named by the convention gives a name from the gait label of
+%   the new branch. The GUI's Continuation tab (Para, 2D) does the same
+%   for one branch with seed and radius control;
+%   NumericalContinuation2D_Quadruped_v2 scans several values.
+%
+%   Example (in a folder of branch files):
+%       numOPTS = optimset('Algorithm', 'levenberg-marquardt', 'Display', 'off', ...
+%           'TolFun', 1e-12, 'TolX', 1e-12);
+%       ParameterVarying2D_Quadruped_v2(2.5, 'j', 0.05, numOPTS)
 
 switch ParaScan
     case 'kl'
@@ -53,12 +75,12 @@ for i = 1:size(fnames,2)
     pause(1)
     results = NumericalContinuation1D_Quadruped_v2(xFINAL1,xFINAL2,Para,radius,numOPTS);
 
-    SaveSolutionBranch(results,ParaScan)
+    SaveSolutionBranch(results,filename)
 
     pause(1)
     disp('Solution saved:')
     disp(filename)
-    delete('solution_staging.mat')
+    if isfile('solution_staging.mat'), delete('solution_staging.mat'); end
 
     
 end
@@ -86,37 +108,18 @@ function [xFINAL1, xFINAL2, Para] = InterimSearch(para_current,para_last,pindex,
     end
 
 end
-%% Save Solution Branch: Depending on the parameter scanned, and the gait of the branch
-function SaveSolutionBranch(result,ParaScan)
+%% Save Solution Branch: named like the branch it started from, at the new parameters
+function SaveSolutionBranch(result,sourceFile)
     results = result;
-    switch ParaScan
-        case 'kl'
-            pindex = 1;
-        case 'ks'
-            pindex = 2;
-        case 'j'
-            pindex = 3;
-        case 'll'
-            pindex = 4;
-        case 'lb'
-            pindex = 6;
-        case 'krl'
-            pindex = 7;
+    % [C<k>_]<family>_<kl>_<ks>_<J>[_<key><value>].mat (BranchFileName),
+    % as the Continuation tab names a parameter-varying run; a source not
+    % named by the convention gives the gait label of the new branch.
+    parts = BranchNameParts(sourceFile);
+    family = '';
+    if parts.valid
+        family = [parts.prefix parts.family];
     end
-    Para = results(23:end,1);
-    
-    [gait, abbr, color_plot, linetype] = Gait_Identification(results);
-    abbr = char(abbr);
-    if abbr(2) == '2'
-        title = "BD2_";
-    else
-        title = "BD1_";
-    end
-    if string(ParaScan)=='kl' || string(ParaScan)=='ks' || string(ParaScan)=='j'
-        filename = title + string(Para(1)) + '_' + string(Para(2)) + '_' + string(Para(3)) + '_' + string(abbr) + '.mat';
-    else
-        filename = title + string(Para(1)) + '_' + string(Para(2)) + '_' + string(Para(3)) + '_' + string(abbr) + '_' + string(Para(pindex)) + '.mat';
-    end
+    filename = BranchFileName(results, family, pwd);
     save(filename,'results')
     
 end

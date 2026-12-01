@@ -112,7 +112,11 @@ classdef SLIP_GUIStyle_Quad
             if nargin < 2 || isempty(fallbackText)
                 fallbackText = 'solution';
             end
-            textOut = regexprep(char(string(textIn)), '[^\w\-]+', '_');
+            % numbers take the file-name form of FileValueToken (2.5 -> 2p5,
+            % -0.5 -> n0p5); no other dots; '-' stays (TR-W)
+            textOut = regexprep(char(string(textIn)), '(?<=\d)\.(?=\d)', 'p');
+            textOut = regexprep(textOut, '(^|_)-(?=\d)', '$1n');
+            textOut = regexprep(textOut, '[^\w\-]+', '_');
             textOut = regexprep(textOut, '_+', '_');
             textOut = strtrim(textOut);
             textOut = regexprep(textOut, '^_+|_+$', '');

@@ -1,285 +1,284 @@
-% From MATLAB 2023a
-%    orderedcolors('gem12');
-%    [         0    0.4470    0.7410     % Pronking
-%         0.8500    0.3250    0.0980     % Bounding
-%         0.9290    0.6940    0.1250     % Half-Bounding-Hind-Spread
-%         0.4940    0.1840    0.5560     % Galloping
-%         0.4660    0.6740    0.1880     % Half-Bounding-Fore-Spread
-%         0.3010    0.7450    0.9330
-%         0.6350    0.0780    0.1840     % Tolting
-%         1.0000    0.8390    0.0390
-%         0.3960    0.5090    0.9920
-%         1.0000    0.2700    0.2270   
-%              0    0.6390    0.6390     % Trotting
-%         0.7960    0.5170    0.3640];   % Pacing
+%% Gait_Identification  Gait of a periodic solution or of a solution branch
+%   [GAIT, ABBR, COLOR, LINETYPE] = Gait_Identification(X) classifies one
+%   solution X (22x1, or 29x1 with the parameters; rows 1:22 are used) from
+%   its event timings. GAIT is the name and ABBR the abbreviation (strings),
+%   COLOR the plot colour and LINETYPE the plot line style.
+%   [...] = Gait_Identification(RESULTS) for a branch (22xN or 29xN,
+%   N > 1) classifies the 10 columns round(linspace(1, N, 10)) and returns
+%   the most common abbreviation; a tie goes to the abbreviation that is
+%   most common over all columns. The other outputs are those of the first
+%   sampled column with that abbreviation, except LINETYPE (below).
+%   [..., INFO] = Gait_Identification(...) also returns a struct:
+%       valid             false when the state cannot be classified
+%       symmetric         true for a symmetrical gait (Hildebrand)
+%       pattern           footfall pattern (PK, B, APC, ATR, F, H, G; PC, TR, TL)
+%       suspension        'G' gathered, 'E' extended, 'N' neutral, '' none
+%       flights           number of flight phases in the stride
+%       abbr              abbreviation (char)
+%       key               pattern + suspension (asymmetrical) or abbr
+%                         (symmetrical): what "same gait" means for seeds
+%       name              gait name (char)
+%       maxStance         largest number of legs on the ground at once
+%       sampleColumns     the classified columns (1 for one solution)
+%       sampleAbbr        their abbreviations (cell array)
+%       apexCount         apexes per stride of the sampled columns (NaN
+%                         where not counted: one solution, no parameters)
+%       multiApex         most sampled columns have more than one apex
+%
+%   Definitions. Timings are
+%   taken modulo the period T and compared on the circle; two events are
+%   equal when they are within Tol = 1e-8 of a stride (the stored solutions
+%   agree to 4.2e-9 where the gait makes events coincide).
+%     Symmetrical: in the hind pair and in the fore pair, touchdown and
+%       liftoff of the right leg are half a stride after the left leg's.
+%       PC (ipsilateral legs together), TR (diagonal legs together), TL
+%       otherwise; '-W' / '-A' (walk, amble) as before.
+%     Asymmetrical footfall pattern, from pairs with equal touchdown and
+%       liftoff: PK all four, B hind and fore pairs, APC left legs and right
+%       legs, ATR diagonal legs, F hind pair only (fore legs spread), H fore
+%       pair only (hind legs spread), G none.
+%     Suspension at the stored apex, feet vs hips: a foot sits sin(alpha)
+%       leg lengths ahead of its hip along the torso, so the feet are
+%       sB - sF leg lengths closer together than the hips (sF, sB: mean
+%       sin(alpha) of the fore and of the hind legs). Gathered (G)
+%       when sF - sB < -SuspensionBand, extended (E) when > SuspensionBand,
+%       neutral (N, feet about under the hips) in between; SuspensionBand =
+%       0.05 leg lengths. Dropped for PK, APC and ATR. The stored apex is
+%       the canonical one (PoincareSectionRegulation), so the letter
+%       describes the orbit at that apex.
+%     Flight phases: gaps longer than Tol*T in the union of the four
+%       stance intervals on the circle.
+%     ABBR = pattern + suspension + flights, e.g. BE2, FG1, FN2, PK1, APC1.
+%   LINETYPE: '--' for a branch of orbits with more than one apex per stride
+%   (most of the sampled columns; counted with ApexStructure, so RESULTS
+%   needs the parameter rows 23:29), ':' extended, '-' otherwise.
+%
+%   Colours (orderedcolors('gem12'), MATLAB 2023a):
+%       Pronking     [0      0.4470 0.7410]
+%       Bounding     [0.8500 0.3270 0.0980]
+%       F (fore spread) [0.4660 0.6740 0.1880]
+%       H (hind spread) [0.9290 0.6940 0.1270]
+%       Galloping    [0.4940 0.1840 0.5560]
+%       Pacing, APC  [0.7960 0.5170 0.3640]
+%       Trotting, ATR [0     0.6390 0.6390]
+%       Tolting      [0.6350 0.0780 0.1840]
+%
+%   See also EventTimingRegulation, SeedGait_Quadruped_v2, ApexStructure.
 
-%% Identifying the type of gaits for a given solution or solution branch, return the name of gait and the color for visualization
-function [gait,abbr, color_plot, linetype] = Gait_Identification(results)
-    if size(results,2)<15
-        [gait,abbr, color_plot, linetype] = Type_of_Gait(results(:,1));
-    else
-        downsample_rate = fix(size(results,2)/15);
-        indices = downsample(1:size(results,2),downsample_rate);
-        count = 1;
-        
-        [gait_last,abbr_current, color_current, linetype_current] = Type_of_Gait(results(:,indices(1)));
-
-        for i = 2:length(indices)
-
-            X = EventTimingRegulation(results(1:22,indices(i)));
-
-            [gait_current,abbr_current, color_current, linetype_current] = Type_of_Gait(X);
-
-            if string(gait_current)==string(gait_last)
-                count = count +1;
-                if count>6
-                    gait = gait_current;
-                    abbr = abbr_current;
-                    color_plot = color_current;
-                    linetype = linetype_current;
-                    return
-                end
-            end
-
-            if i == length(indices)
-                    disp('Gait identification error for current branch.')
-                    disp('Using gait of current solution for representative.')
-                    [gait,abbr, color_plot, linetype] = Type_of_Gait(X);
-            end
-
-            gait_last = gait_current;
-        end
-
+function [gait, abbr, color_plot, linetype, info] = Gait_Identification(results)
+    if size(results, 1) == 1 && numel(results) >= 22
+        results = results(:);
     end
+    if size(results, 2) <= 1
+        info = TypeOfGait(results);
+        info.sampleColumns = 1;
+        info.sampleAbbr = {info.abbr};
+        info.apexCount = NaN;
+        info.multiApex = false;
+    else
+        info = BranchGait(results);
+        if info.multiApex
+            info.linetype = '--';
+        end
+    end
+    gait = string(info.name);
+    abbr = string(info.abbr);
+    color_plot = info.color;
+    linetype = info.linetype;
+    info = rmfield(info, {'color', 'linetype'});
 end
 
-%% Gait identifying function
-function [gait,abbr, color_plot, linetype] = Type_of_Gait(X)
-    
-    gait = [];
-    abbr = [];
-    color_plot = [];
-    linetype = [];
-
-
-    threshold = 1e-6; % threshold for identifying 'equal'
-
-    if abs(abs(X(14)-X(18))/X(22) - 0.5)<threshold && abs(abs(X(15)-X(19))/X(22) - 0.5)<threshold...
-       && abs(abs(X(16)-X(20))/X(22) - 0.5)<threshold && abs(abs(X(17)-X(21))/X(22) - 0.5)<threshold
-        % Symmetrical Gaits
-         [nof, maxstance] = FlightStancePhaseCheck(X);
-
-        if abs(X(14)-X(16))<threshold && abs(X(15)-X(17))<threshold && abs(X(18)-X(20))<threshold && abs(X(19)-X(21))<threshold
-            type1 = 'Pacing';
-            abbr1 = 'PC';
-            color_plot = [0.7960  0.5170  0.3640];
-            if ~(nof == 2)
-                type2 = '-Walk';
-                abbr2 = '-W';
-                linetype = '-.';
-            else
-                type2 = '';
-                abbr2 = '';
-                linetype = '-';
+%% Branch: most common gait of 10 columns
+function info = BranchGait(results)
+    N = size(results, 2);
+    columns = unique(round(linspace(1, N, 10)));
+    for k = numel(columns):-1:1
+        samples(k) = TypeOfGait(results(:, columns(k)));
+    end
+    labels = {samples.abbr};
+    validLabels = labels([samples.valid]);
+    if isempty(validLabels)
+        info = samples(1);
+    else
+        [names, ~, which] = unique(validLabels, 'stable');
+        counts = accumarray(which(:), 1).';
+        best = find(counts == max(counts));
+        if numel(best) > 1
+            allLabels = cell(1, N);
+            for j = 1:N
+                column = TypeOfGait(results(:, j));
+                allLabels{j} = column.abbr;
             end
-        elseif abs(X(14)-X(20))<threshold && abs(X(15)-X(21))<threshold && abs(X(16)-X(18))<threshold && abs(X(17)-X(19))<threshold
-            type1 = 'Trotting';
-            abbr1 = 'TR';
-            color_plot = [0  0.6390  0.6390] ;
-            if ~(nof == 2)
-                type2 = '-Walk';
-                abbr2 = '-W';
-                linetype = '-.';
-            else
-                type2 = '';
-                abbr2 = '';
-                linetype = '-';
+            allCounts = cellfun(@(name) sum(strcmp(allLabels, name)), names(best));
+            [~, i] = max(allCounts);
+            best = best(i);
+        end
+        info = samples(find(strcmp(labels, names{best}), 1));
+    end
+    info.sampleColumns = columns;
+    info.sampleAbbr = labels;
+
+    % Apexes per stride of the sampled columns (needs the parameters)
+    info.apexCount = NaN(1, numel(columns));
+    if size(results, 1) >= 29
+        for k = 1:numel(columns)
+            try
+                apex = ApexStructure(results(1:22, columns(k)), results(23:29, columns(k)));
+                info.apexCount(k) = numel(apex);
+            catch
+                % an orbit that does not integrate is not counted
             end
+        end
+    end
+    counted = isfinite(info.apexCount);
+    info.multiApex = any(counted) && nnz(info.apexCount(counted) > 1) > nnz(counted) / 2;
+end
+
+%% One solution
+function info = TypeOfGait(X)
+    Tol = 1e-8;
+    info = struct('valid', false, 'symmetric', false, 'pattern', '', ...
+        'suspension', '', 'flights', NaN, 'abbr', 'n/a', 'key', 'n/a', ...
+        'name', 'Unknown', 'maxStance', NaN, ...
+        'color', [0.5 0.5 0.5], 'linetype', '-');
+    X = double(X(:));
+    if numel(X) < 22 || ~all(isfinite(X(1:22))) || X(22) <= 0
+        return;
+    end
+    T = X(22);
+    t = mod(X(14:21), T);
+    td = t([1 3 5 7]);      % touchdown BL FL BR FR
+    lo = t([2 4 6 8]);      % liftoff   BL FL BR FR
+    BL = 1; FL = 2; BR = 3; FR = 4;
+    phase = @(a, b) min(mod(a - b, T), T - mod(a - b, T)) / T;   % in [0, 0.5]
+    together = @(i, j) phase(td(i), td(j)) <= Tol && phase(lo(i), lo(j)) <= Tol;
+    halfApart = @(i, j) abs(phase(td(i), td(j)) - 0.5) <= Tol && ...
+        abs(phase(lo(i), lo(j)) - 0.5) <= Tol;
+    [flights, maxStance] = StanceStructure(td, lo, T, Tol);
+    info.flights = flights;
+    info.maxStance = maxStance;
+    info.valid = true;
+
+    if halfApart(BL, BR) && halfApart(FL, FR)
+        % Symmetrical gaits
+        info.symmetric = true;
+        if together(BL, FL) && together(BR, FR)
+            pattern = 'PC'; name = 'Pacing'; info.color = [0.7960 0.5170 0.3640];
+            [suffix, nameSuffix, info.linetype] = WalkByFlights(flights);
+        elseif together(BL, FR) && together(FL, BR)
+            pattern = 'TR'; name = 'Trotting'; info.color = [0 0.6390 0.6390];
+            [suffix, nameSuffix, info.linetype] = WalkByFlights(flights);
         else
-            type1 = 'Tolting';   % lateral sequence walking, ambling, tolting
-            abbr1 = 'TL';
-            color_plot = [0.6350  0.0780  0.1840];
-            if maxstance>2
-                type2 = '-Walk';
-                abbr2 = '-W';
-                linetype = '-.';
-            elseif maxstance>1
-                type2 = '-Amble';
-                abbr2 = '-A';
-                linetype = '-';
+            pattern = 'TL'; name = 'Tolting'; info.color = [0.6350 0.0780 0.1840];
+            if maxStance > 2
+                suffix = '-W'; nameSuffix = '-Walk'; info.linetype = '-.';
+            elseif maxStance > 1
+                suffix = '-A'; nameSuffix = '-Amble'; info.linetype = '-';
             else
-                type2 = '';
-                abbr2 = '';
-                linetype = '--';
+                suffix = ''; nameSuffix = ''; info.linetype = '--';
             end
         end
-    
-        gait = string(type1) + string(type2);
-        abbr = string(abbr1) + string(abbr2);
-        
+        info.pattern = pattern;
+        info.abbr = [pattern suffix];
+        info.key = info.abbr;
+        info.name = [name nameSuffix];
+        return;
+    end
+
+    % Asymmetrical gaits
+    if together(BL, BR) && together(FL, FR) && together(BL, FL)
+        pattern = 'PK'; name = 'Pronking'; info.color = [0 0.4470 0.7410];
+    elseif together(BL, BR) && together(FL, FR)
+        pattern = 'B'; name = 'Bounding'; info.color = [0.8500 0.3270 0.0980];
+    elseif together(BL, FL) && together(BR, FR)
+        pattern = 'APC'; name = 'Asymmetrical Pacing'; info.color = [0.7960 0.5170 0.3640];
+    elseif together(BL, FR) && together(FL, BR)
+        pattern = 'ATR'; name = 'Asymmetrical Trotting'; info.color = [0 0.6390 0.6390];
+    elseif together(BL, BR)
+        pattern = 'F'; name = 'Half-Bounding with Front Legs Spread'; info.color = [0.4660 0.6740 0.1880];
+    elseif together(FL, FR)
+        pattern = 'H'; name = 'Half-Bounding with Hind Legs Spread'; info.color = [0.9290 0.6940 0.1270];
     else
-        % Asymmetical Gaits
-        if abs(X(14)-X(18))<threshold && abs(X(16)-X(20))<threshold && abs(X(14)-X(16))<threshold && abs(X(16)-X(20))<threshold
-            type1 = 'Pronking';
-            abbr1 = 'PF';
-            color_plot = [0 0.4470 0.7410];
-        elseif abs(X(14)-X(18))<threshold && abs(X(16)-X(20))<threshold
-            type1 = 'Bounding';
-            abbr1 = 'B';
-            color_plot = [0.8500 0.3270 0.0980];
-        elseif abs(X(14)-X(18))<threshold 
-            type1 = 'Half-Bounding with Front Legs Spread';
-            abbr1 = 'F';
-            color_plot = [0.4660 0.6740 0.1880];
-        elseif abs(X(16)-X(20))<threshold 
-            type1 = 'Half-Bounding with Hind Legs Spread';
-            abbr1 = 'H';
-            color_plot = [0.9290 0.6940 0.1270];
+        pattern = 'G'; name = 'Galloping'; info.color = [0.4940 0.1840 0.5560];
+    end
+
+    suspension = '';
+    if ~any(strcmp(pattern, {'PK', 'APC', 'ATR'}))
+        % Feet vs hips: a foot sits sin(alpha) ahead of its hip along the
+        % torso (unit leg), so the feet are closer together than the hips
+        % when the fore feet are further back than the hind feet.
+        SuspensionBand = 0.05;                 % leg lengths
+        sB = (sin(X(6)) + sin(X(10))) / 2;    % hind legs BL, BR
+        sF = (sin(X(8)) + sin(X(12))) / 2;    % fore legs FL, FR
+        if sF < sB - SuspensionBand
+            suspension = 'G'; name = [name ' with Gathered Suspension'];
+        elseif sF > sB + SuspensionBand
+            suspension = 'E'; name = [name ' with Extended Suspension'];
         else
-            type1 = 'Galloping';
-            abbr1 = 'G';
-            color_plot = [0.4940 0.1840 0.5560];
+            suspension = 'N'; name = [name ' with Neutral Suspension'];
         end
-        
-        [nof, maxstance] = FlightStancePhaseCheck(X);
-        MidstanceDiff = CalMidstance(X);
-        % if ~(nof==1) && ( MidstanceDiff>0.3 && MidstanceDiff<0.70)
-        if  MidstanceDiff>0.3 && MidstanceDiff<0.70
-            type2 = '_with Additional Flight Phases';
-            abbr2 = '2';
-            linetype = '--';
-        elseif abs(X(5))<1e-9
-            type2 = '';
-            abbr2 = '';
-            linetype = '-';
-        elseif X(5)>0
-            type2 = '_with Gathered Suspension';
-            abbr2 = 'G';
-            linetype = '-';
-        elseif  X(5)<0
-            type2 = '_with Extended Suspension';
-            abbr2 = 'E';
-            linetype = ':';
-        end
-        
-        gait = string(type1) + string(type2);
-        abbr = string(abbr1) + string(abbr2);
+    end
+    info.pattern = pattern;
+    info.suspension = suspension;
+    info.abbr = sprintf('%s%s%d', pattern, suspension, flights);
+    info.key = [pattern suspension];
+    if flights == 1
+        info.name = sprintf('%s, 1 Flight Phase', name);
+    else
+        info.name = sprintf('%s, %d Flight Phases', name, flights);
     end
 
-
+    if strcmp(suspension, 'E')
+        info.linetype = ':';
+    else
+        info.linetype = '-';
+    end
 end
 
-%% Flight phase check
-function [nof, maxstance] = FlightStancePhaseCheck(X)
-   X(14:22) = round(X(14:22),4);
-   % draw time line
-   dt = 1e-4;
-   timeline = 0:dt:X(22);
-
-   % extract the stance time of each leg
-   if X(14)<X(15)
-      bls = X(14):dt:X(15);
-   else
-      bls = [0:dt:X(15)  X(14):dt:X(22)];
-   end 
-   if X(16)<X(17)
-      fls = X(16):dt:X(17);
-   else
-      fls = [0:dt:X(17)  X(16):dt:X(22)];
-   end  
-   if X(18)<X(19)
-      brs = X(18):dt:X(19);
-   else
-      brs = [0:dt:X(19)  X(18):dt:X(22)];
-   end 
-   if X(20)<X(21)
-      frs = X(20):dt:X(21);
-   else
-      frs = [0:dt:X(21)  X(20):dt:X(22)];
-   end
-
-   % extract total stance time
-   stance = unique(sort(round([bls fls brs frs],4)));
-
-   diffstance = round(diff(stance)/dt);
-   nof = length(find(~(diffstance==1)));
-
-   if X(14)<X(15) && X(16)<X(17) && X(18)<X(19) && X(20)<X(21)
-       nof = nof +1;
-   end
-
-   % bounding gait exception
-   if abs(X(14)-X(18))<1e-6 && abs(X(16)-X(20))<1e-6 
-       if sign(X(5))==1 && X(16)-X(15)<0.2*X(22)
-           nof = 1;
-       end
-       if sign(X(5))==-1 && X(14)-X(17)<0.2*X(22)
-           nof = 1;
-       end
-   end
-
-   %  Compute max number of legs in stance at any time 
-   bls_mask = ismember(round(timeline,4), round(bls,4));
-   fls_mask = ismember(round(timeline,4), round(fls,4));
-   brs_mask = ismember(round(timeline,4), round(brs,4));
-   frs_mask = ismember(round(timeline,4), round(frs,4));
-   total_stance_mask = bls_mask + fls_mask + brs_mask + frs_mask;
-   maxstance = max(total_stance_mask);
-
+function [suffix, nameSuffix, linetype] = WalkByFlights(flights)
+    if flights ~= 2
+        suffix = '-W'; nameSuffix = '-Walk'; linetype = '-.';
+    else
+        suffix = ''; nameSuffix = ''; linetype = '-';
+    end
 end
-%% Midstance Diff Check
-function MidstanceDiff = CalMidstance(X)
-    % calculate mid stance of left hind
-    if X(14)<X(15)
-        lh_ms = (X(14)+X(15))/2/X(22);
-    elseif X(14)>X(15)
-        lh_ms = (X(14)+X(15)+X(22))/2/X(22);
-    end
-    
-    % calculate mid stance of right hind
-    if X(18)<X(19)
-        rh_ms = (X(18)+X(19))/2/X(22);
-    elseif X(18)>X(19)
-        rh_ms = (X(18)+X(19)+X(22))/2/X(22);
-    end
 
-    % calculate midstance of hind leg pair
-    if norm(lh_ms-rh_ms)<0.5
-        hms = (lh_ms+rh_ms)/2;
-    else
-        hms = (lh_ms + rh_ms + 1)/2;
+%% Flight phases and legs in stance, exact on the circle
+function [flights, maxStance] = StanceStructure(td, lo, T, Tol)
+    intervals = zeros(0, 2);
+    for i = 1:4
+        if td(i) <= lo(i)
+            intervals(end + 1, :) = [td(i) lo(i)]; %#ok<AGROW>
+        else
+            intervals(end + 1, :) = [td(i) T]; %#ok<AGROW>
+            intervals(end + 1, :) = [0 lo(i)]; %#ok<AGROW>
+        end
     end
-        
-    if hms>1
-        hms = hms-1;
+    intervals = sortrows(intervals);
+    merged = intervals(1, :);
+    for i = 2:size(intervals, 1)
+        if intervals(i, 1) <= merged(end, 2) + Tol*T
+            merged(end, 2) = max(merged(end, 2), intervals(i, 2));
+        else
+            merged(end + 1, :) = intervals(i, :); %#ok<AGROW>
+        end
     end
+    gaps = [merged(2:end, 1) - merged(1:end-1, 2); T - merged(end, 2) + merged(1, 1)];
+    flights = sum(gaps > Tol*T);
 
-    % calculate mid stance of left front
-    if X(16)<X(17)
-        lf_ms = (X(16)+X(17))/2/X(22);
-    elseif X(16)>X(17)
-        lf_ms = (X(16)+X(17)+X(22))/2/X(22);
+    % Legs on the ground between consecutive events
+    points = unique([0; td(:); lo(:); T]);
+    points = points([true; diff(points) > Tol*T]);
+    mids = (points(1:end-1) + points(2:end)) / 2;
+    if isempty(mids), mids = T/2; end
+    count = zeros(size(mids));
+    for i = 1:4
+        if td(i) <= lo(i)
+            inStance = mids > td(i) & mids < lo(i);
+        else
+            inStance = mids > td(i) | mids < lo(i);
+        end
+        count = count + inStance;
     end
-
-    % calculate mid stance of right front
-    if X(20)<X(21)
-        rf_ms = (X(20)+X(21))/2/X(22);
-    elseif X(20)>X(21)
-        rf_ms = (X(20)+X(21)+X(22))/2/X(22);
-    end
-
-    % calculate midstance of hind leg pair
-    if norm(lf_ms-rf_ms)<0.5
-        fms = (lf_ms+rf_ms)/2;
-    else
-        fms = (lf_ms+rf_ms+1)/2;
-    end
-
-    if fms>1
-        fms = fms-1;
-    end
-
-    MidstanceDiff = norm(fms-hms);
-
-
+    maxStance = max(count);
 end

@@ -21,7 +21,7 @@ function varargout = RootSolver(source, second)
 %   residualNorm, gait, sectionText, guessMode, info) or [] .
 %
 %   Example:
-%       app = RootSolver('P2_All_Common_Quadrupedal_Gaits/0_Road_Map_v2_Canonical/BD1_10_20_2_BE.mat', 120);
+%       app = RootSolver('P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1/C1_BE2_10_20_2.mat', 120);
 
     if nargin < 2, second = 1; end
     [seed, name] = LoadSeed(source, second);

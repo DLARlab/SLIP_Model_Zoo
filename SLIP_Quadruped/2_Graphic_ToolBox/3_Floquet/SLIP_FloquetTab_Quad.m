@@ -12,20 +12,19 @@ classdef SLIP_FloquetTab_Quad < handle
 %     Branch Switching  rays through a refined '+1' critical orbit
 %                       (BranchSwitching_Quadruped_v2), continued with
 %                       NumericalContinuation1D_Quadruped_v2 and saved
+%                       in the data folder's _Rays (named by BranchFileName
+%                       unless a name is typed)
 %   The tab follows the GUI's selected branch and shares its one player
 %   (SLIP_PlayerPanel_Quad controls) with the Oscillator Plot tab while the
 %   branch has a spectrum; without one its index and player controls are
 %   greyed and it stays at column 1. Spectrum, critical orbits and rays
-%   are stored next to the branch file, in <data folder>_Floquet
-%   (BranchFloquetFiles).
+%   are stored in the data folder's _Floquet (BranchFloquetFiles).
 %
 %   HOST is a struct of GUI function handles: Figure, StateAxes,
 %   GetDataset, IndexChanged, PlayerIndex, Play, Pause, Reset, SetSpeed, IsPlaying,
 %   SelectIndex, SetStatus, SetBusy, IsComputing, Coordinates, DataFolder,
 %   ContinuationOptions, SolverOptions, SaveContinuation, StopContinuation,
 %   ContinuationStopRequested, ShowSavedBranches, SafeName.
-%
-%   See BUILD_PLAN_Poincare_Floquet_v2.md, Phase 5.
 
     properties
         Host                     % GUI function handles
@@ -342,14 +341,20 @@ classdef SLIP_FloquetTab_Quad < handle
             end
             parentName = obj.State.datasetName;
             [~, stem] = fileparts(parentName);
-            baseName = obj.Host.SafeName(char(string(baseName)), [stem '_ray']);
-            folder = obj.Host.DataFolder();
-            names = arrayfun(@(r) sprintf('%s%d.mat', baseName, r), rows, 'UniformOutput', false);
-            existing = names(cellfun(@(name) isfile(fullfile(folder, name)), names));
-            if ~isempty(existing)
-                choice = obj.confirm(sprintf('Overwrite %s in the Data Info folder?', strjoin(existing, ', ')), ...
-                    'Continue Rays', {'Overwrite', 'Cancel'}, 'Cancel');
-                if ~strcmp(choice, 'Overwrite'), return; end
+            baseName = strtrim(char(string(baseName)));
+            folder = ResultFolder(obj.Host.DataFolder(), 'Rays');
+            if isempty(baseName)
+                % each ray is named after the branch it finds (BranchFileName)
+                names = repmat({''}, 1, numel(rows));
+            else
+                baseName = obj.Host.SafeName(baseName, [stem '_ray']);
+                names = arrayfun(@(r) sprintf('%s%d.mat', baseName, r), rows, 'UniformOutput', false);
+                existing = names(cellfun(@(name) isfile(fullfile(folder, name)), names));
+                if ~isempty(existing)
+                    choice = obj.confirm(sprintf('Overwrite %s in %s?', strjoin(existing, ', '), folder), ...
+                        'Continue Rays', {'Overwrite', 'Cancel'}, 'Cancel');
+                    if ~strcmp(choice, 'Overwrite'), return; end
+                end
             end
             criticalKey = record.key;
             criticalDx = NaN;
@@ -370,6 +375,7 @@ classdef SLIP_FloquetTab_Quad < handle
                     fullfile(tempdir, sprintf('slip_floquet_ray_%d.mat', r)));
                 options.PreserveSeedOrder = true;
                 options.DirectionCount = 1;
+                options.LogFolder = folder;          % the debug log goes with the ray (_Rays)
                 options.MaxIterationsPerDirection = steps;
                 options.CoupletChangeGraceSteps = min(steps, 15);
                 try
@@ -383,6 +389,9 @@ classdef SLIP_FloquetTab_Quad < handle
                     'source', 'Floquet branch switching', 'parent', parentName, ...
                     'critical_dx', criticalDx, 'switch_radius', record.radius, 'ray', r, ...
                     'gait', {record.info.rays(r).gait});
+                if isempty(names{i})
+                    names{i} = BranchFileName(branchResults, '', folder);
+                end
                 obj.Host.SaveContinuation(fullfile(folder, names{i}), branchResults, flags, ...
                     continuationInfo, seedPair, radius, solverOptions);
                 saved{end + 1} = names{i}; %#ok<AGROW>
@@ -392,7 +401,7 @@ classdef SLIP_FloquetTab_Quad < handle
             if ~obj.endWork()
                 return;
             end
-            obj.Host.ShowSavedBranches(saved, parentName);
+            obj.Host.ShowSavedBranches(saved, parentName, folder);
             c = find(arrayfun(@(e) isequal(e.key, criticalKey), obj.State.critical), 1);
             if strcmp(obj.State.datasetName, parentName) && ~isempty(c)
                 obj.selectCritical(c);
@@ -653,8 +662,9 @@ classdef SLIP_FloquetTab_Quad < handle
             ui.RayRadiusInput = uieditfield(g, 'numeric', 'Value', 0.05, 'Limits', [1e-6 10], ...
                 'LowerLimitInclusive', 'off');
             l = uilabel(g, 'Text', 'File name'); l.Layout.Row = 2; l.Layout.Column = 1;
-            ui.RayNameInput = uieditfield(g, 'text', 'Value', 'Ray', ...
-                'Tooltip', 'Saved as <name><ray>.mat in the Data Info folder');
+            ui.RayNameInput = uieditfield(g, 'text', 'Value', '', 'Placeholder', 'automatic', ...
+                'Tooltip', ['Empty: each ray is saved as <gait>_<kl>_<ks>_<J>.mat (BranchFileName) in the ' ...
+                '_Rays subfolder of the Data Info folder; a name gives <name><ray>.mat']);
             ui.RayNameInput.Layout.Row = 2; ui.RayNameInput.Layout.Column = [2 4];
             ui.ContinueButton = uibutton(g, 'Text', 'Continue Selected', ...
                 'ButtonPushedFcn', @(~, ~) obj.continueRays(obj.selectedRays()));
@@ -719,8 +729,7 @@ classdef SLIP_FloquetTab_Quad < handle
             if ~isempty(message)
                 obj.View.Graphics.Message.String = message;
             end
-            [~, stem] = fileparts(dataset.filename);
-            obj.UI.RayNameInput.Value = [stem '_ray'];
+            obj.UI.RayNameInput.Value = '';      % rays named after their branches
             obj.refreshPanels();
         end
 

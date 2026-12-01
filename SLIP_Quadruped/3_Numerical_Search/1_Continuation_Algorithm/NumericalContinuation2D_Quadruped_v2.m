@@ -282,10 +282,11 @@ end
 function options = ConfigureLineageRun(options, source, targets, parameterKey, radius)
     if isempty(options.OutputFolder)
         if isempty(options.OutputRoot)
+            % runs go to the _Scans subfolder of the source's data folder
             if isempty(source.branchFile)
-                outputRoot = pwd;
+                outputRoot = ResultFolder(pwd, 'Scans');
             else
-                outputRoot = fileparts(source.branchFile);
+                outputRoot = ResultFolder(fileparts(source.branchFile), 'Scans');
             end
         else
             outputRoot = char(string(options.OutputRoot));
@@ -566,7 +567,11 @@ function catalog = BuildLineageCatalog(folder, parameterIndex, lineageId)
             entry.pointCount = resultVariable(1).size(2);
             entry.gait = struct('valid', true, ...
                 'type', scanInfo.expected_gait_type, ...
-                'abbr', scanInfo.expected_gait_abbr);
+                'abbr', scanInfo.expected_gait_abbr, ...
+                'key', KeyFromAbbr(scanInfo.expected_gait_abbr));
+            if isfield(scanInfo, 'expected_gait_key')
+                entry.gait.key = scanInfo.expected_gait_key;
+            end
             entry.lineageId = lineageId;
             entry.seedPair = scanInfo.seed_pair;
             if numel(scanInfo.seed_pair.Para) < parameterIndex
@@ -701,6 +706,7 @@ function UpdateLineageManifest(source, targets, parameterKey, radius, report, op
 end
 
 function name = BuildLineageRunName(sourceName, parameterKey, targets)
+    sourceName = regexprep(char(string(sourceName)), '\.mat$', '', 'ignorecase');
     name = sprintf('%s_scan_%s_%s', SanitizeFileToken(sourceName), ...
         parameterKey, ParameterListToken(targets));
     name = SanitizeFileToken(name);
@@ -730,10 +736,8 @@ function values = UniqueNumericHistory(previousValues, currentValues)
 end
 
 function token = NumericFileToken(value)
-    token = sprintf('%.8g', value);
-    token = strrep(token, '-', 'm');
-    token = strrep(token, '.', 'p');
-    token = strrep(token, '+', '');
+    % run-folder names write values as branch names do (2p5, n0p5)
+    token = FileValueToken(round(value, 8, 'significant'));
 end
 
 function lineageId = BuildLineageId(source, parameterKey)
@@ -1346,6 +1350,7 @@ function [savedFile, scanInfo] = SaveScannedBranch(results, flags, continuationI
     scanInfo.source_seed_indices = targetRun.sourceSeedIndices;
     scanInfo.expected_gait_type = targetRun.expectedGait.type;
     scanInfo.expected_gait_abbr = targetRun.expectedGait.abbr;
+    scanInfo.expected_gait_key = GaitKey(targetRun.expectedGait);
     scanInfo.radius = radius;
     scanInfo.radius_uses_states_only = true;
     scanInfo.transport = targetRun.transportInfo;
@@ -1357,13 +1362,14 @@ function [savedFile, scanInfo] = SaveScannedBranch(results, flags, continuationI
             targetRun.Para, targetRun.sourceSeedIndices, targetRun.sourceFile);
     end
     scanInfo.created_at = datetime('now');
+    [baseName, scanInfo.gait_label, scanInfo.branch_family] = ...
+        BranchFilename(results, targetRun.sourceFile);
 
     if ~options.SaveBranches
         savedFile = '';
         return;
     end
 
-    baseName = BranchFilename(results, parameterKey, parameterIndex);
     savedFile = fullfile(char(string(options.BranchFolder)), baseName);
     if isfile(savedFile) && ~options.OverwriteExisting
         savedFile = UniqueFilePath(savedFile);
@@ -1396,24 +1402,30 @@ function value = RemoveTransientFunctionHandles(value)
     end
 end
 
-function filename = BranchFilename(results, parameterKey, parameterIndex)
-    Para = results(23:end, 1);
-    gait = SafeGaitInfo(results(1:22, max(1, round(size(results, 2) / 2))));
-    abbr = SanitizeFileToken(gait.abbr);
-    if numel(abbr) >= 2 && abbr(2) == '2'
-        prefix = 'BD2';
-    else
-        prefix = 'BD1';
+function [filename, label, family] = BranchFilename(results, sourceFile)
+%   [C<k>_]<family>_<kl>_<ks>_<J>[_<key><value>].mat (BranchFileName), as
+%   a parameter-varying run of the Continuation tab names its result. A
+%   scan keeps the name of the branch it started from: continuum prefix,
+%   abbreviation and _L/_H tag of a source file named by the convention
+%   (BranchNameParts). Otherwise the family is LABEL, the gait label of the
+%   new branch (Gait_Identification, 10 columns), without a prefix. LABEL is
+%   stored in scanInfo.gait_label, FAMILY in scanInfo.branch_family.
+    label = 'Unknown';
+    try
+        [~, gaitAbbr, ~, ~, info] = Gait_Identification(results(1:22, :));
+        if info.valid
+            label = char(gaitAbbr);
+        end
+    catch
+        % An unidentified branch is still saved, as Unknown_...
     end
-
-    if any(strcmp(parameterKey, {'kl', 'ks', 'j'}))
-        filename = sprintf('%s_%.12g_%.12g_%.12g_%s.mat', ...
-            prefix, Para(1), Para(2), Para(3), abbr);
+    parts = BranchNameParts(sourceFile);
+    if parts.valid
+        family = [parts.prefix parts.family];
     else
-        filename = sprintf('%s_%.12g_%.12g_%.12g_%s_%.12g.mat', ...
-            prefix, Para(1), Para(2), Para(3), abbr, Para(parameterIndex));
+        family = label;
     end
-    filename = strrep(filename, '+', '');
+    filename = BranchFileName(results, family);
 end
 
 function catalog = BuildBranchCatalog(folder, parameterIndex, options)
@@ -1779,12 +1791,13 @@ function options = DefaultSolverOptions()
 end
 
 function gait = SafeGaitInfo(X)
-    gait = struct('valid', false, 'type', 'Unknown', 'abbr', 'Unknown');
+    gait = struct('valid', false, 'type', 'Unknown', 'abbr', 'Unknown', 'key', 'Unknown');
     try
         X = SafeRegulateState(X);
-        [gaitType, gaitAbbr, ~, ~] = Gait_Identification(X);
+        [gaitType, gaitAbbr, ~, ~, info] = Gait_Identification(X);
         gait.type = strtrim(char(string(gaitType)));
         gait.abbr = strtrim(char(string(gaitAbbr)));
+        gait.key = info.key;
         invalid = {'', 'unknown', 'n/a', 'na'};
         gait.valid = ~any(strcmpi(gait.type, invalid)) && ...
             ~any(strcmpi(gait.abbr, invalid));
@@ -1794,8 +1807,23 @@ function gait = SafeGaitInfo(X)
 end
 
 function matches = GaitsMatch(gait1, gait2)
+%   Same gait = same footfall pattern and suspension letter (the key; the
+%   flight count may change along a branch), SeedGaitsMatch_Quadruped_v2.
     matches = gait1.valid && gait2.valid && ...
-        strcmpi(gait1.type, gait2.type) && strcmpi(gait1.abbr, gait2.abbr);
+        strcmpi(GaitKey(gait1), GaitKey(gait2));
+end
+
+function key = GaitKey(gait)
+    if isfield(gait, 'key') && ~isempty(gait.key)
+        key = char(string(gait.key));
+    else
+        key = KeyFromAbbr(gait.abbr);
+    end
+end
+
+function key = KeyFromAbbr(abbr)
+    % Asymmetrical abbreviations end in the flight count (FG1 -> FG).
+    key = regexprep(strtrim(char(string(abbr))), '\d+$', '');
 end
 
 function matches = GaitMatchesFilter(gait, gaitFilter)
@@ -1805,7 +1833,7 @@ function matches = GaitMatchesFilter(gait, gaitFilter)
         return;
     end
     matches = gait.valid && (strcmpi(gait.abbr, filterText) || ...
-        strcmpi(gait.type, filterText));
+        strcmpi(gait.type, filterText) || strcmpi(GaitKey(gait), filterText));
 end
 
 function X = SafeRegulateState(X)
@@ -1887,13 +1915,13 @@ end
 
 function entry = EmptyCatalogEntry()
     entry = struct('file', '', 'parameter', NaN, 'pointCount', 0, ...
-        'gait', struct('valid', false, 'type', 'Unknown', 'abbr', 'Unknown'), ...
+        'gait', struct('valid', false, 'type', 'Unknown', 'abbr', 'Unknown', 'key', 'Unknown'), ...
         'results', [], 'lineageId', '', 'seedPair', struct());
 end
 
 function pair = EmptySeedPair()
     pair = struct('X1', [], 'X2', [], 'Para', [], 'indices', [], ...
-        'gait', struct('valid', false, 'type', 'Unknown', 'abbr', 'Unknown'), ...
+        'gait', struct('valid', false, 'type', 'Unknown', 'abbr', 'Unknown', 'key', 'Unknown'), ...
         'sourceResiduals', []);
 end
 
@@ -1926,11 +1954,12 @@ function supported = IsVersion73MatFile(filePath)
 end
 
 function path = UniqueFilePath(path)
+    % _dup2, _dup3, ...: a plain _2 would read as a parameter value
     [folder, name, extension] = fileparts(path);
     suffix = 2;
     candidate = path;
     while isfile(candidate)
-        candidate = fullfile(folder, sprintf('%s_%d%s', name, suffix, extension));
+        candidate = fullfile(folder, sprintf('%s_dup%d%s', name, suffix, extension));
         suffix = suffix + 1;
     end
     path = candidate;

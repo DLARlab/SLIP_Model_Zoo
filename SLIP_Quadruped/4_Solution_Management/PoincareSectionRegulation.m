@@ -2,8 +2,9 @@ function [results, info] = PoincareSectionRegulation(results, regOPTS)
 %POINCARESECTIONREGULATION Write each periodic solution at its canonical apex.
 %   [RESULTS, INFO] = PoincareSectionRegulation(RESULTS) takes a 29xN branch
 %   (one solution per column: X(1:13), E(1:9), Para(1:7)) and returns the
-%   same orbits written at their canonical apex (Option 2, BUILD_PLAN 1.3):
-%       BD2-type orbit (Gait_Identification abbr contains '2'):
+%   same orbits written at their canonical apex (Rule 'option2', the default):
+%       BD2-type orbit (hind and fore mid-stances 0.3-0.7 of a stride
+%       apart, the criterion of the original gait classifier, see Regime):
 %           apex with the largest pitch rate dphi;
 %       any other orbit: highest apex;
 %       values within TieTolerance: apex followed soonest by BL touchdown.
@@ -159,16 +160,81 @@ end
 
 %% Apex Selection Helpers
 function [regime, abbr] = Regime(Z)
-    regime = 'other'; abbr = '';
+%   The apex rule keeps the criterion of the original Gait_Identification
+%   (BD2 = its abbreviation contained '2'), so the canonical apex of every
+%   stored orbit stays where it was: an orbit is BD2-type when it is not
+%   symmetrical by the original test and the mid-stances of its hind and
+%   fore pairs are 0.3-0.7 of a stride apart. Both tests are copied below
+%   unchanged from the original classifier; any error there means 'other',
+%   as before. ABBR is the current gait label (Gait_Identification).
+    regime = 'other'; abbr = '?';
     try
         [~, abbr] = Gait_Identification(Z(:));
         abbr = char(abbr);
-        if contains(abbr, '2')
-            regime = 'BD2';
+    catch
+        % keep '?'
+    end
+    try
+        if ~LegacySymmetric(Z)
+            d = LegacyMidstanceDiff(Z);
+            if d > 0.3 && d < 0.70
+                regime = 'BD2';
+            end
         end
     catch
-        abbr = '?';
     end
+end
+
+function symmetric = LegacySymmetric(X)
+    threshold = 1e-6;
+    symmetric = abs(abs(X(14)-X(18))/X(22) - 0.5)<threshold && abs(abs(X(15)-X(19))/X(22) - 0.5)<threshold ...
+        && abs(abs(X(16)-X(20))/X(22) - 0.5)<threshold && abs(abs(X(17)-X(21))/X(22) - 0.5)<threshold;
+end
+
+function MidstanceDiff = LegacyMidstanceDiff(X)
+    % calculate mid stance of left hind
+    if X(14)<X(15)
+        lh_ms = (X(14)+X(15))/2/X(22);
+    elseif X(14)>X(15)
+        lh_ms = (X(14)+X(15)+X(22))/2/X(22);
+    end
+    % calculate mid stance of right hind
+    if X(18)<X(19)
+        rh_ms = (X(18)+X(19))/2/X(22);
+    elseif X(18)>X(19)
+        rh_ms = (X(18)+X(19)+X(22))/2/X(22);
+    end
+    % calculate midstance of hind leg pair
+    if norm(lh_ms-rh_ms)<0.5
+        hms = (lh_ms+rh_ms)/2;
+    else
+        hms = (lh_ms + rh_ms + 1)/2;
+    end
+    if hms>1
+        hms = hms-1;
+    end
+    % calculate mid stance of left front
+    if X(16)<X(17)
+        lf_ms = (X(16)+X(17))/2/X(22);
+    elseif X(16)>X(17)
+        lf_ms = (X(16)+X(17)+X(22))/2/X(22);
+    end
+    % calculate mid stance of right front
+    if X(20)<X(21)
+        rf_ms = (X(20)+X(21))/2/X(22);
+    elseif X(20)>X(21)
+        rf_ms = (X(20)+X(21)+X(22))/2/X(22);
+    end
+    % calculate midstance of fore leg pair
+    if norm(lf_ms-rf_ms)<0.5
+        fms = (lf_ms+rf_ms)/2;
+    else
+        fms = (lf_ms+rf_ms+1)/2;
+    end
+    if fms>1
+        fms = fms-1;
+    end
+    MidstanceDiff = norm(fms-hms);
 end
 
 function k = SelectApex(apex, regime, opts, target)

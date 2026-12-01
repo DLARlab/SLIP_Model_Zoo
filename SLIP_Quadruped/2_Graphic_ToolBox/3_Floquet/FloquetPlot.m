@@ -2,7 +2,7 @@ function varargout = FloquetPlot(source, varargin)
 %FLOQUETPLOT Stored Floquet spectrum of a branch, in a window of its own.
 %   FloquetPlot(FILE) opens the branch file FILE (RESULTS, 29xN) with its
 %   Floquet analysis, stored by the GUI's Floquet tab or by
-%   FloquetAnalysis_Quadruped_v2 in <data folder>_Floquet
+%   FloquetAnalysis_Quadruped_v2 in <data folder>/_Floquet
 %   (BranchFloquetFiles): the multipliers of the current column on the unit
 %   circle and, along the branch, their distance to +1 and to the circle
 %   with the detected crossings (SLIP_Floquet_Quad). The Play and Control
@@ -16,7 +16,7 @@ function varargout = FloquetPlot(source, varargin)
 %   and Show(K).
 %
 %   Example:
-%       FloquetPlot('P2_All_Common_Quadrupedal_Gaits/0_Road_Map_v2_Canonical/BD1_10_20_2_BE.mat');
+%       FloquetPlot('P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/C1/C1_BE2_10_20_2.mat');
 
     index = 1;
     floquetResults = [];

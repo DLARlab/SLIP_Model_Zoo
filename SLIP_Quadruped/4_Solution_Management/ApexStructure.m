@@ -30,8 +30,6 @@ function [apex, stride, nadir] = ApexStructure(Z, Para, stride, tol)
 %       R1, R2, regular   regularity flags (regular = R1 && R2)
 %       is_start          true for the stored start point
 %   STRIDE fields: T, Y, P, GRFs, residual, energy, energy_drift.
-%
-%   See BUILD_PLAN_Poincare_Floquet_v2.md, section 1.2 and 4.1.
 
     Z = Z(:); Para = Para(:);
     if numel(Z) ~= 22 || numel(Para) ~= 7

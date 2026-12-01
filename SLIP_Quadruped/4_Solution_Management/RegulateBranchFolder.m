@@ -7,14 +7,22 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
 %   columns at their canonical apex (PoincareSectionRegulation) and saves
 %   them in DST. Orbits that differ only by relabelling left and right legs
 %   are distinct solutions and are kept.
-%   Files are visited in priority order BD1* > *_G > others, so BD1 and
-%   G branches are kept and only the extra coverage of the other files
-%   survives. A column repeats its own file when it lies on the file's
+%   Files are visited in priority order C1_* (or earlier BD1*) > C2_* (or
+%   the earlier road map's gathered-apex views *_G) > others, and within a
+%   group a branch named by the convention (BranchNameParts) with more
+%   columns first, so the most complete coverage of a family is kept and
+%   only the extra coverage of later files survives (files with earlier
+%   names keep their alphabetical order, so 0_Road_Map is regulated as
+%   before). A column repeats its own file when it lies on the file's
 %   earlier path while moving the opposite way, or lies on a part of the
 %   path more than RetraceGap behind it. A file split by the removal is
-%   saved as one file per run (<name>_seg01.mat, ...) so plots never bridge
-%   a gap; removals shorter than five median steps do not split a file.
-%   SRC is never modified.
+%   saved as one file per run so plots never bridge a gap; removals shorter
+%   than five median steps do not split a file. The runs of a file named by
+%   the convention get a speed tag after the abbreviation, in order of
+%   their mean speed: _L, _H for two runs, _L, _M, _H for three, _L, _M1,
+%   _M2, ..., _H for more (HG2_10_20_2 -> HG2_L_10_20_2, HG2_H_10_20_2); a
+%   file that has a tag already numbers it (HG2_H -> HG2_H1, HG2_H2). Files
+%   with earlier names get <name>_seg01.mat, ... SRC is never modified.
 %
 %   RegulateBranchFolder(SRC, DST, REGOPTS) passes options to
 %   PoincareSectionRegulation. One extra field is read here:
@@ -82,7 +90,7 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
             jump = vecnorm(diff(sig(:, keepCols), 1, 2));
             breaks = [0, find(diff(keepCols) > 1 & ~(jump <= joinTol)), numel(keepCols)];
             runs = numel(breaks) - 1;
-            [~, base] = fileparts(name);
+            runNames = RunNames(name, Rc, breaks);
             for r = 1:runs
                 idx = breaks(r)+1:breaks(r+1);
                 out = struct();
@@ -90,12 +98,7 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
                 out.section_info = info(idx);
                 out.source_file = fullfile(srcFolder, name);
                 out.source_columns = keepCols(idx);
-                if runs == 1
-                    outName = [base '.mat'];
-                else
-                    outName = sprintf('%s_seg%02d.mat', base, r);
-                end
-                save(fullfile(dstFolder, outName), '-struct', 'out');
+                save(fullfile(dstFolder, runNames{r}), '-struct', 'out');
                 kept(end+1) = struct('Para', R(23:29, keepCols(idx(1))), ...
                     'sig', sig(:, keepCols(idx))); %#ok<AGROW>
             end
@@ -138,10 +141,62 @@ end
 function files = PriorityOrder(files)
     names = {files.name};
     rank = 3*ones(1, numel(names));
-    rank(endsWith(names, '_G.mat')) = 2;
-    rank(startsWith(names, 'BD1')) = 1;
-    [~, order] = sortrows([rank(:), (1:numel(names)).']);
+    rank(startsWith(names, 'C2_') | endsWith(names, '_G.mat')) = 2;
+    rank(startsWith(names, 'BD1') | startsWith(names, 'C1_')) = 1;
+    columns = zeros(1, numel(names));              % longer convention branches first
+    for i = 1:numel(names)
+        parts = BranchNameParts(names{i});
+        if parts.valid
+            columns(i) = ResultColumns(fullfile(files(i).folder, names{i}));
+        end
+    end
+    [~, order] = sortrows([rank(:), -columns(:), (1:numel(names)).']);
     files = files(order);
+end
+
+function n = ResultColumns(file)
+    n = 0;
+    try
+        variables = whos('-file', file);
+        v = variables(strcmp({variables.name}, 'results'));
+        if ~isempty(v) && numel(v.size) == 2
+            n = v.size(2);
+        end
+    catch
+    end
+end
+
+function names = RunNames(name, Rc, breaks)
+    % one file name per run: the name itself for one run; a speed tag
+    % after the abbreviation for a name of the convention; _seg01, ...
+    % for earlier names
+    runs = numel(breaks) - 1;
+    [~, base] = fileparts(name);
+    if runs == 1
+        names = {[base '.mat']};
+        return;
+    end
+    parts = BranchNameParts(name);
+    if ~parts.valid
+        names = arrayfun(@(r) sprintf('%s_seg%02d.mat', base, r), 1:runs, 'UniformOutput', false);
+        return;
+    end
+    speed = arrayfun(@(r) mean(Rc(1, breaks(r)+1:breaks(r+1))), 1:runs);
+    [~, order] = sort(speed);
+    if ~isempty(parts.tag)
+        tags = arrayfun(@(k) sprintf('%s%d', parts.tag, k), 1:runs, 'UniformOutput', false);
+    elseif runs == 2
+        tags = {'L', 'H'};
+    else
+        tags = [{'L'}, arrayfun(@(k) sprintf('M%d', k), 1:runs-2, 'UniformOutput', false), {'H'}];
+        if runs == 3, tags{2} = 'M'; end
+    end
+    head = [parts.prefix parts.family];          % [C<k>_]<abbr>[_<tag>]
+    tail = base(numel(head)+1:end);              % _<kl>_<ks>_<J>[_...]
+    names = cell(1, runs);
+    for k = 1:runs
+        names{order(k)} = sprintf('%s%s_%s%s.mat', parts.prefix, parts.abbr, tags{k}, tail);
+    end
 end
 
 function d = PolylineDistance(P, B)

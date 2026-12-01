@@ -2,9 +2,10 @@ function files = BranchFloquetFiles(dataFolder, datasetName)
 %BRANCHFLOQUETFILES Where the Floquet work on a branch file is kept.
 %   FILES = BranchFloquetFiles(DATAFOLDER, DATASETNAME) for the branch file
 %   DATAFOLDER/DATASETNAME (a .mat file holding RESULTS, 29xN) returns the
-%   files of its Floquet analysis. They live in the sibling folder
-%   <DATAFOLDER>_Floquet, so the data folder itself is never written to:
-%       folder     <parent of DATAFOLDER>/<name of DATAFOLDER>_Floquet
+%   files of its Floquet analysis. They live in the subfolder _Floquet of
+%   the data folder (the GUI lists only the .mat files directly in a data
+%   folder, so the spectra never show up as branches):
+%       folder     <DATAFOLDER>/_Floquet
 %       analysis   <folder>/<stem>_floquet.mat    FloquetAnalysis_Quadruped_v2 output
 %       partial    <folder>/<stem>_partial.mat    progress of a stopped run (resume)
 %       log        <folder>/<stem>_floquet.log
@@ -19,12 +20,8 @@ function files = BranchFloquetFiles(dataFolder, datasetName)
     while numel(dataFolder) > 1 && any(dataFolder(end) == '/\')
         dataFolder(end) = [];
     end
-    [parent, folderName] = fileparts(dataFolder);
-    if isempty(folderName)
-        error('BranchFloquetFiles:Folder', 'The data folder "%s" has no name.', dataFolder);
-    end
     [~, stem] = fileparts(char(string(datasetName)));
-    folder = fullfile(parent, [folderName '_Floquet']);
+    folder = fullfile(dataFolder, '_Floquet');
     files = struct('folder', folder, ...
         'analysis', fullfile(folder, [stem '_floquet.mat']), ...
         'partial', fullfile(folder, [stem '_partial.mat']), ...
