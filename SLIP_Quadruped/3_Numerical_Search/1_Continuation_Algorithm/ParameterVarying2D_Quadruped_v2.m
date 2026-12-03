@@ -1,4 +1,4 @@
-function ParameterVarying2D_Quadruped_v2(para_new,ParaScan,radius,numOPTS)
+function ParameterVarying2D_Quadruped_v2(para_new,ParaScan,radius,numOPTS,runOptions)
 %PARAMETERVARYING2D_QUADRUPED_V2 Move every branch of the current folder to a new parameter value.
 %   ParameterVarying2D_Quadruped_v2(PARA_NEW, PARASCAN, RADIUS, NUMOPTS) runs
 %   without the GUI on every .mat file of the current folder (each must hold
@@ -17,10 +17,17 @@ function ParameterVarying2D_Quadruped_v2(para_new,ParaScan,radius,numOPTS)
 %   for one branch with seed and radius control;
 %   NumericalContinuation2D_Quadruped_v2 scans several values.
 %
+%   ParameterVarying2D_Quadruped_v2(..., RUNOPTIONS) passes RUNOPTIONS to
+%   NumericalContinuation1D_Quadruped_v2, e.g. the contact rules
+%   struct('AdmissibilityPreset', 'search') or AllowTension,
+%   AllowNegativeSpeed, RequireRetraction (ContinuationAdmissibilitySettings).
+%
 %   Example (in a folder of branch files):
 %       numOPTS = optimset('Algorithm', 'levenberg-marquardt', 'Display', 'off', ...
 %           'TolFun', 1e-12, 'TolX', 1e-12);
 %       ParameterVarying2D_Quadruped_v2(2.5, 'j', 0.05, numOPTS)
+
+if nargin < 5 || isempty(runOptions), runOptions = struct(); end
 
 switch ParaScan
     case 'kl'
@@ -73,7 +80,7 @@ for i = 1:size(fnames,2)
  
     disp('Numertical search starts')
     pause(1)
-    results = NumericalContinuation1D_Quadruped_v2(xFINAL1,xFINAL2,Para,radius,numOPTS);
+    results = NumericalContinuation1D_Quadruped_v2(xFINAL1,xFINAL2,Para,radius,numOPTS,runOptions);
 
     SaveSolutionBranch(results,filename)
 

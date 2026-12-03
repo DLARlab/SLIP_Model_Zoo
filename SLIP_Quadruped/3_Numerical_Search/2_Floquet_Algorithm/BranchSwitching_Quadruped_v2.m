@@ -15,9 +15,11 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
 %      of M - I (singular values below KernelTolerance) holds the parent
 %      tangent and the critical directions; the parent tangent (from the
 %      bracket columns) is projected out, leaving the critical space C.
-%   2. Trial directions u spread over the unit sphere of C (both signs of
-%      every axis plus TrialCount points: equally spaced angles for a 2-D
-%      space, a Fibonacci sphere for 3-D) are lifted to full solutions:
+%   2. Trial directions u: first the symmetry-adapted directions of C
+%      (SymmetrySplit, below), then directions spread over the unit sphere
+%      of C (both signs of every axis plus TrialCount points: equally
+%      spaced angles for a 2-D space, a Fibonacci sphere for 3-D), lifted
+%      to full solutions:
 %      dX from u with dy = 0,
 %      dE = response of the nine event times (PoincareMap_Quadruped_v2).
 %   3. Each trial is corrected with the periodic residual plus the
@@ -28,6 +30,16 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
 %   4. Results are grouped by their realised direction in C (one group per
 %      oriented branch) and each group gets a second point at 2*RADIUS on
 %      its realised direction.
+%   Symmetry split. The model is unchanged when the two hind legs swap
+%   (sB: BL <-> BR) or the two fore legs swap (sF: FL <-> FR); for a
+%   hind/fore symmetric body (lb = 0.5, krl = 1, osa = 0) also under the
+%   mirror x -> -x (M: hind <-> fore, angles, dx, phi, dphi negated). C is
+%   projected on the joint eigenspaces of sB and sF (and of M when the
+%   critical orbit is its own mirror, e.g. a gait in place); each nonzero
+%   projection gives trial directions (both signs) before the sphere, so a
+%   daughter that keeps a symmetry of the parent is tried along its own
+%   fixed subspace (equivariant branching) rather than by chance.
+%
 %   '-1' (period doubling, needs a two-stride orbit) and 'complex' (needs
 %   an invariant circle) are not same-stride branch points: no seeds are
 %   returned and INFO.status says so.
@@ -41,10 +53,20 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
 %                                this fraction of its distance to Z_C
 %       ClusterCosine     0.95   same branch if realised directions agree
 %       TrialCount        60     points on the sphere besides the axes
+%       SymmetrySplit     true   symmetry-adapted trial directions first
+%       DropMirrorRays    true   at a critical orbit that is its own mirror,
+%                                keep one ray of each mirror pair (the one
+%                                moving forward); INFO.mirror_pairs_dropped
+%       AdmissibilityPreset, AllowTension, AllowNegativeSpeed, RequireRetraction
+%                                contact rules (ContinuationAdmissibilitySettings);
+%                                each ray gets the verdicts of its two points
+%                                (rays are kept either way; the continuation
+%                                of a ray applies the rules)
 %       Verbose           false
 %   INFO fields: status, type, kernel (singular values, dimension, C),
 %   trials (table), rays (struct array: direction, q_direction, gait,
-%   residuals, parent_distance), n_rays.
+%   residuals, parent_distance, symmetry, admissibility, accepted), n_rays,
+%   symmetry (the components of C found by the split).
 
     if nargin < 5 || isempty(numOPTS)
         numOPTS = optimset('Algorithm','levenberg-marquardt','Display','off', ...
@@ -97,10 +119,17 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
     Q = Ur * C;                                      % 12 x c, section coordinates
     q_c = Z_c([1 2 4:13]);
     trials = TrialDirections(c, opts.TrialCount);
+    info.symmetry = struct('label', {}, 'dimension', {});
+    trialLabels = repmat({''}, 1, size(trials,2));
+    if opts.SymmetrySplit
+        [symTrials, symLabels, info.symmetry] = SymmetryTrials(Q, q_c, Para);
+        trials = [symTrials, trials];
+        trialLabels = [symLabels, trialLabels];
+    end
     sigParent = ParentSignatures(opts.ParentBranch, bifurcation.columns);
     sigC = OrbitSignature([Z_c; Para]);
-    rows = cell(0, 8);
-    accepted = zeros(22,0); realised = zeros(c,0);
+    rows = cell(0, 9);
+    accepted = zeros(22,0); realised = zeros(c,0); accepted_trial = zeros(1,0);
     for i = 1:size(trials,2)
         u = Q * trials(:,i); u = u / norm(u);
         [Z, residual, ok, why] = CorrectOnRay(Z_c, Para, u, Radius, numOPTS);
@@ -115,21 +144,25 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
                 direction = C.' * (Ur.' * (Z([1 2 4:13]) - q_c));
                 direction = direction / norm(direction);
                 accepted(:,end+1) = Z; realised(:,end+1) = direction; %#ok<AGROW>
+                accepted_trial(end+1) = i; %#ok<AGROW>
             end
         end
-        rows(end+1,:) = {i, trials(:,i).', ok, why, residual, dParent, dCentre, direction.'}; %#ok<AGROW>
+        rows(end+1,:) = {i, trials(:,i).', ok, why, residual, dParent, dCentre, direction.', trialLabels{i}}; %#ok<AGROW>
         if opts.Verbose
             fprintf('trial %2d/%d | %-22s | residual %.1e | parent %.2e / centre %.2e\n', ...
                 i, size(trials,2), why, residual, dParent, dCentre);
         end
     end
     info.trials = cell2table(rows, 'VariableNames', ...
-        {'trial', 'direction', 'accepted', 'note', 'residual', 'parent_distance', 'centre_distance', 'realised'});
+        {'trial', 'direction', 'accepted', 'note', 'residual', 'parent_distance', 'centre_distance', 'realised', 'symmetry'});
 
     %% 4. One ray per realised direction, second point at 2*Radius
     groups = Cluster(realised, opts.ClusterCosine);
     rays = struct('direction', {}, 'q_direction', {}, 'X1', {}, 'X2', {}, 'gait', {}, ...
-        'residuals', {}, 'parent_distance', {}, 'members', {});
+        'residuals', {}, 'parent_distance', {}, 'members', {}, 'symmetry', {}, ...
+        'admissibility', {}, 'accepted', {});
+    admSettings = ContinuationAdmissibilitySettings(AdmissibilityOptions(opts));
+    trialLabelOf = trialLabels(accepted_trial);
     for g = 1:numel(groups)
         members = groups{g};
         mean_dir = mean(realised(:,members), 2); mean_dir = mean_dir / norm(mean_dir);
@@ -147,11 +180,40 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
             continue;
         end
         [~, abbr1] = SafeGait(Z1); [~, abbr2] = SafeGait(Z2);
+        adm = ContactAdmissibility([[Z1; Para], [Z2; Para]], admSettings);
+        labels = unique(trialLabelOf(members)); labels = labels(~cellfun(@isempty, labels));
         rays(end+1) = struct('direction', mean_dir, 'q_direction', u2, 'X1', Z1, 'X2', Z2, ...
             'gait', {{abbr1, abbr2}}, 'residuals', [NaN res2], ...
             'parent_distance', PolylineDistance(OrbitSignature([Z2; Para]), sigParent), ...
-            'members', members); %#ok<AGROW>
+            'members', members, 'symmetry', {strjoin(labels, ' ')}, ...
+            'admissibility', adm, 'accepted', all(adm.accepted)); %#ok<AGROW>
         X1(:,end+1) = Z1; X2(:,end+1) = Z2; %#ok<AGROW>
+    end
+    % A critical orbit that is its own mirror (a gait in place of a
+    % hind/fore symmetric body) gives its rays in mirror pairs: keep the one
+    % moving forward (MirrorOrbit; D4 of the bifurcation-tree plan).
+    info.mirror_pairs_dropped = 0;
+    if opts.DropMirrorRays && numel(rays) > 1 && MirrorInvariant(Z_c, Para)
+        sigs = zeros(23, numel(rays)); sigsM = sigs;
+        for r = 1:numel(rays)
+            sigs(:,r) = OrbitSignature([rays(r).X2; Para]);
+            sigsM(:,r) = OrbitSignature(MirrorOrbit([rays(r).X2; Para]));
+        end
+        drop = false(1, numel(rays));
+        for r = 1:numel(rays)
+            if drop(r), continue; end
+            for q = r+1:numel(rays)
+                if ~drop(q) && norm(sigsM(:,r) - sigs(:,q)) <= 1e-6 * max(1, norm(sigs(:,q)))
+                    if rays(r).admissibility.meanSpeed(2) < rays(q).admissibility.meanSpeed(2)
+                        drop(r) = true; break;
+                    else
+                        drop(q) = true;
+                    end
+                end
+            end
+        end
+        rays = rays(~drop); X1 = X1(:, ~drop); X2 = X2(:, ~drop);
+        info.mirror_pairs_dropped = nnz(drop);
     end
     info.rays = rays;
     info.n_rays = numel(rays);
@@ -161,13 +223,72 @@ end
 %% Settings
 function opts = SwitchSettings(user)
     opts = struct('ParentBranch', [], 'FDMOptions', struct(), 'KernelTolerance', 1e-3, ...
-        'ParentTolerance', 0.25, 'ClusterCosine', 0.95, 'TrialCount', 60, 'Verbose', false);
+        'ParentTolerance', 0.25, 'ClusterCosine', 0.95, 'TrialCount', 60, 'Verbose', false, ...
+        'SymmetrySplit', true, 'DropMirrorRays', true, 'AdmissibilityPreset', '', 'AllowTension', [], ...
+        'AllowNegativeSpeed', [], 'RequireRetraction', []);
     names = fieldnames(user);
     for i = 1:numel(names)
         if ~isfield(opts, names{i})
             error('BranchSwitching_Quadruped_v2:UnknownOption', 'Unknown option ''%s''.', names{i});
         end
         opts.(names{i}) = user.(names{i});
+    end
+end
+
+function a = AdmissibilityOptions(opts)
+    a = struct('Preset', opts.AdmissibilityPreset);
+    names = {'AllowTension', 'AllowNegativeSpeed', 'RequireRetraction'};
+    for i = 1:numel(names)
+        if ~isempty(opts.(names{i})), a.(names{i}) = opts.(names{i}); end
+    end
+end
+
+function tf = MirrorInvariant(Z_c, Para)
+    % hind/fore symmetric body and a critical orbit equal to its mirror
+    tf = abs(Para(6) - 0.5) < 1e-12 && abs(Para(7) - 1) < 1e-12 && abs(Para(5)) < 1e-12;
+    if ~tf, return; end
+    s = OrbitSignature([Z_c(:); Para]); sm = OrbitSignature(MirrorOrbit([Z_c(:); Para]));
+    tf = norm(s - sm) <= 1e-8 * max(1, norm(s));
+end
+
+%% Symmetry split
+function [trials, labels, comps] = SymmetryTrials(Q, q_c, Para)
+    % Trial directions (in C coordinates) along the joint eigenspaces of the
+    % leg-pair swaps sB, sF and, for a mirror-invariant critical orbit of a
+    % hind/fore symmetric body, the mirror M. Q: 12 x c basis of C in q.
+    c = size(Q, 2);
+    I = eye(12);
+    sB = I; sB([5 6 9 10], :) = I([9 10 5 6], :);            % BL <-> BR
+    sF = I; sF([7 8 11 12], :) = I([11 12 7 8], :);          % FL <-> FR
+    M = I; M([5 6 7 8 9 10 11 12], :) = -I([7 8 5 6 11 12 9 10], :);
+    M(1,1) = -1; M(3,3) = -1; M(4,4) = -1;                   % dx, phi, dphi
+    useMirror = abs(Para(6) - 0.5) < 1e-12 && abs(Para(7) - 1) < 1e-12 && abs(Para(5)) < 1e-12 ...
+        && norm(M*q_c - q_c) <= 1e-8 * max(1, norm(q_c));
+    names = {'+', '-'};
+    trials = zeros(c, 0); labels = {}; comps = struct('label', {}, 'dimension', {});
+    for a = [1 -1]
+        for b = [1 -1]
+            % M exchanges the sB and sF eigenspaces: it splits a component
+            % only where both signs agree
+            split = useMirror && a == b;
+            mirrorSigns = 1;
+            if split, mirrorSigns = [1 -1]; end
+            for m = mirrorSigns
+                P = (I + a*sB)/2 * (I + b*sF)/2;
+                if split, P = P * (I + m*M)/2; end
+                A = Q.' * P * Q;                              % projection seen in C coordinates
+                [V, D] = eig((A + A.')/2);
+                keep = diag(D) > 0.5;                         % eigenvalue 1: inside the component
+                if ~any(keep), continue; end
+                label = sprintf('sB%s sF%s', names{(3-a)/2}, names{(3-b)/2});
+                if split, label = sprintf('%s M%s', label, names{(3-m)/2}); end
+                comps(end+1) = struct('label', label, 'dimension', nnz(keep)); %#ok<AGROW>
+                for v = V(:, keep)
+                    trials(:, end+1) = v; trials(:, end+1) = -v; %#ok<AGROW>
+                    labels(end+1:end+2) = {label, label}; %#ok<AGROW>
+                end
+            end
+        end
     end
 end
 

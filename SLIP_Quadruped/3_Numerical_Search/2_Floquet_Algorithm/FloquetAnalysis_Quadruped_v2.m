@@ -12,7 +12,9 @@ function [floquet_results, flags, info] = FloquetAnalysis_Quadruped_v2(results, 
 %     INDICES     columns to analyse, in this order (default 1:N)
 %     FDMOPTS     options for FiniteDifferenceMethod_Quadruped_v2
 %     RUNOPTIONS  fields (defaults):
-%       Coordinate       1xN continuation coordinate (results(1,:) = dx)
+%       Coordinate       1xN continuation coordinate (results(1,:) = dx; for
+%                        a branch in place, where dx stays 0, the apex
+%                        height results(2,:))
 %       Detection        struct: PersistencePoints 1, CrossingTolerance 1e-6,
 %                        ImaginaryTolerance 1e-6, MinimumExcursion 1e-6,
 %                        TrivialCosine 0.95, TrivialTolerance 1e-3,
@@ -104,7 +106,9 @@ end
 
 %% Configuration Helpers
 function runtime = AnalysisRuntimeSettings(runOptions, results)
-    runtime = struct('Coordinate', results(1,:), 'Detection', struct(), 'Spectra', [], ...
+    coordinate = results(1,:);
+    if max(abs(coordinate)) <= 1e-9, coordinate = results(2,:); end   % in place: apex height
+    runtime = struct('Coordinate', coordinate, 'Detection', struct(), 'Spectra', [], ...
         'Callbacks', struct(), 'ControlCallback', [], 'TemporaryFile', '', 'SaveEvery', 10, ...
         'Resume', false, 'OutputFile', '', 'LogFile', '', 'Verbose', true);
     names = fieldnames(runOptions);

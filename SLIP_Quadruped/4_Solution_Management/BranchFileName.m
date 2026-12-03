@@ -20,7 +20,7 @@ function name = BranchFileName(results, abbr, folder)
 
     if nargin < 2 || isempty(abbr)
         try
-            [~, abbr, ~, ~, info] = Gait_Identification(results(1:22, :));
+            [~, abbr, ~, ~, info] = Gait_Identification(results);   % with the parameter rows: IP when in place
             if ~info.valid, abbr = 'Unknown'; end
         catch
             abbr = 'Unknown';

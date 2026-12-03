@@ -100,7 +100,10 @@ when within 1e-8 of a stride):
 
 Suspension at the stored apex: `G` gathered (feet closer together than the
 hips), `E` extended (farther apart), `N` neutral (spacings differ by less
-than 0.05 leg lengths); none for `PK`, `APC`, `ATR`. A branch gets the most
+than 0.05 leg lengths); for `PK`, `APC`, `ATR` only `G` or `E` (legs
+spread), never `N`. A gait whose mean speed over the stride is zero (needs
+the parameter rows) gets `IP` (in place) after the pattern: `PKIP1` is
+pronking in place, `PKIPG1` the same with gathered legs. A branch gets the most
 common label of 10 columns spread along it. In plots a branch is coloured
 by its pattern, drawn **dashed** when most of those columns have more than
 one apex per stride, dotted when extended, solid otherwise. Two seeds have
@@ -184,15 +187,16 @@ output paths, errors.
 |---|---|
 | **Info** | Plotted datasets (select / remove), solution info, axis limits (**Roadmap** limits), aspect ratio, view, **Save Plot** (PNG/PDF to `_Media`). |
 | **Visualization** | The selected solution in motion: animation with its periodic orbit, torso and leg trajectories, ground-reaction forces; stride slider, **Run** / **Stop**; GIF, MP4 and PDF keyframes to `_Media`. |
-| **Solve** | Seed from the cursor or a branch index; edit states, timings, parameters (Tune); solver settings; noise (Percent / Absolute, **Apply Noise**); **Plot Predicted**, **Solve For Solution** (residual, gait, apex), **Plot Solved**, **Save Solved Solution** (`_Solved`). |
-| **Continuation** | First seed (cursor, index, percentage or the Solve tab's solution), state **Radius**, **Solve Second Seed** (same gait required), **Plot Sol Pair**. **1D**: continue the branch through the pair (name field empty = named after the branch found). **Para**: move the pair to a target parameter value, then continue there (suggested name: the source's name at the target). **2D**: one branch per target value; resumes earlier runs. **Pause** / **Stop** act after the current step. |
+| **Solve** | Seed from the cursor or a branch index; edit states, timings, parameters (Tune); solver settings; noise (Percent / Absolute, **Apply Noise**); **Plot Predicted**, **Solve For Solution** (residual, gait, apex, contact rules), **Plot Solved**, **Save Solved Solution** (`_Solved`). |
+| **Continuation** | First seed (cursor, index, percentage or the Solve tab's solution), state **Radius**, **Solve Second Seed** (same gait required), **Plot Sol Pair**. **Contact rules** (one setting for all runs, also the Floquet tab's rays): **Physical** (legs push, mean speed not negative, legs land retracting) or **Bifurcation search** (legs may pull, speeds may turn negative); a run stops at the first solution that breaks a rule that is not allowed. **1D**: continue the branch through the pair (name field empty = named after the branch found). **Para**: move the pair to a target parameter value, then continue there (suggested name: the source's name at the target). **2D**: one branch per target value; resumes earlier runs. **Pause** / **Stop** act after the current step. |
 | **Floquet** | **Spectrum**: Analyze / Resume / Recompute the selected branch, multipliers on the unit circle and along the branch, shared player with the Oscillator Plot. **Bifurcations**: detected crossings, **Refine** to the critical orbit (marked in the State Plot). **Branch Switching**: **Find Rays** at a refined +1 orbit, **Continue Selected** (saved in `_Rays`, plotted). |
 | **Oscillator Plot** | Touchdown / liftoff phases of the four legs along the branch; index, speed, **Play** / **Pause** / **Reset**; GIF to `_Media`. Moving the index moves the selected solution in every tab. |
 
 Scripted control (for tests): `[fig, api] = SLIP_Quadruped_GUI('Visible', 'off')`
 returns handles such as `api.LoadDataset(folder, name)`, `api.SelectIndex(k)`,
 `api.GetState()`, `api.AnalyzeBranch()`, `api.RefineRows(rows)`,
-`api.FindRays(radius)`, `api.ContinueRays(rows, steps, radius, name)`.
+`api.FindRays(radius)`, `api.ContinueRays(rows, steps, radius, name)`,
+`api.SetContactPreset(preset)`, `api.ContinuationOptions(title)`.
 
 ## Stand-alone windows
 
@@ -246,22 +250,29 @@ if ~isfolder(files.folder), mkdir(files.folder); end
 | gait of a solution or branch | `Gait_Identification`, `SeedGait_Quadruped_v2`, `SeedGaitsMatch_Quadruped_v2` |
 | solve one orbit | `SolvePeriodicOrbit_Quadruped_v2`, `RootSolverOptions_Quadruped_v2`, `CanonicalApexSolution_Quadruped_v2` |
 | second seed at a radius | `SeedAtRadius_Quadruped_v2` |
-| continue a branch | `NumericalContinuation1D_Quadruped_v2(X1, X2, Para, radius, numOPTS, runOptions)` |
+| continue a branch | `NumericalContinuation1D_Quadruped_v2(X1, X2, Para, radius, numOPTS, runOptions)`; contact rules in `runOptions` (`AllowTension`, `AllowNegativeSpeed`, `RequireRetraction`, or `AdmissibilityPreset = 'search'`) |
+| contact rules of solutions | `ContactAdmissibility` (leg force, mean speed, energy, retraction), `ContinuationAdmissibilitySettings`; where a rule changes verdict along a branch: `RuleBoundaryRefinement_Quadruped_v2(results, columns, rule)` |
 | move a seed pair in a parameter | `ParameterInterimSearch_Quadruped_v2`, `ReconditionSeedPair_Quadruped_v2` |
 | scan a parameter | `NumericalContinuation2D_Quadruped_v2(source, targets, key, radius, [], numOPTS, scanOptions)` with `source = struct('BranchFile', file, 'SeedIndices', [i i+1])`; runs go to `_Scans` |
-| move every branch of the current folder to a new parameter value | `ParameterVarying2D_Quadruped_v2(value, key, radius, numOPTS)` (saves in the current folder) |
+| move every branch of the current folder to a new parameter value | `ParameterVarying2D_Quadruped_v2(value, key, radius, numOPTS, runOptions)` (saves in the current folder) |
 | Floquet multipliers along a branch | `FloquetAnalysis_Quadruped_v2(results, [], [], runOptions)`; one orbit: `FiniteDifferenceMethod_Quadruped_v2` |
 | refine a crossing, switch branches | `CriticalOrbitRefinement_Quadruped_v2`, `BranchSwitching_Quadruped_v2` |
-| apexes, canonical apex, duplicates | `ApexStructure`, `PoincareSectionRegulation`, `OrbitSignature`, `RegulateBranchFolder` |
+| apexes, canonical apex, duplicates, mirror image | `ApexStructure`, `PoincareSectionRegulation`, `OrbitSignature`, `RegulateBranchFolder`, `MirrorOrbit` |
+| the bifurcation tree of a data folder | `BifurcationTreePlot(folder)` (reads `bifurcation_tree_edges.csv`) |
 | names and folders | `BranchFileName`, `BranchNameParts`, `FileValueToken`, `FileTokenValue`, `ResultFolder`, `BranchFloquetFiles` |
 
 Each function's help (`help <name>`) gives its inputs, outputs and options.
 
 ## Open items
 
-- Ten high-speed critical orbits of the C1 branches (PK at dx 17.42 and
-  19.74; BE 17.62, 17.99, 19.78; BG 12.94, 17.45, 17.81, 19.39, 19.67) are
-  refined but not switched (`MaxSwitchDx` 7: corrections there are slow).
+- The bifurcation tree of the asymmetrical gaits, rooted at the gaits in
+  place (`C0`), is built (`P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits`,
+  section Bifurcation tree); what is still open is listed there and in
+  `BUILD_PLAN_Asymmetrical_Bifurcation_Tree.md`.
+- `FloquetAnalysis_Quadruped_v2` misses a +1 crossing when a branch stores the
+  critical orbit twice (two identical columns): the crossing multiplier is
+  then 1 at both and is taken for the family tangent (delayed PIP, columns
+  431–432).
 - The trot/pace family through PK (`APC` / `ATR`, found by branch
   switching) is continued 15 steps only and is not in the project data.
 - Symmetrical gaits are not in the project-2 data; the canonical-apex

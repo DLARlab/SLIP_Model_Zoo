@@ -762,11 +762,12 @@ classdef SLIP_SolveTab_Quad < handle
                 end
 
                 try
-                    [gaitType, gaitAbbr, ~, ~] = Gait_Identification(xSolved);
+                    [gaitType, gaitAbbr, ~, ~] = Gait_Identification([xSolved(:); ParaGuess(:)]);
                 catch
                     gaitType = "Unknown";
                     gaitAbbr = "n/a";
                 end
+                contactText = SLIP_SolveTab_Quad.ContactText(xSolved, ParaGuess);
 
                 seedInfo = struct('sourceMode', obj.SourceMode, ...
                     'datasetName', baseSeed.datasetName, ...
@@ -802,6 +803,7 @@ classdef SLIP_SolveTab_Quad < handle
                     'guessMode', char(string(guessMode)), ...
                     'sectionInfo', sectionInfo, ...
                     'sectionText', sectionText, ...
+                    'contactText', contactText, ...
                     'handle', gobjects(0), 'textHandle', gobjects(0));
                 obj.Host.SolvedSeedChanged();
                 solvedText = obj.updateSolvedDisplay();
@@ -837,6 +839,9 @@ classdef SLIP_SolveTab_Quad < handle
                 solvedText = sprintf('Solved Solution Info:\nResidual: %s\nGait type: %s', residualText, gaitText);
                 if isfield(obj.Solved, 'sectionText') && ~isempty(obj.Solved.sectionText)
                     solvedText = sprintf('%s\nSection: %s', solvedText, obj.Solved.sectionText);
+                end
+                if isfield(obj.Solved, 'contactText') && ~isempty(obj.Solved.contactText)
+                    solvedText = sprintf('%s\nContact: %s', solvedText, obj.Solved.contactText);
                 end
             end
             SLIP_GUIStyle_Quad.SetText(obj.UI.SolvedInfoLabel, solvedText);
@@ -1056,8 +1061,21 @@ classdef SLIP_SolveTab_Quad < handle
                 'residualNorm', [], 'residualVector', [], 'gaitType', '', 'gaitAbbr', '', ...
                 'seedInfo', struct(), 'predictedInfo', struct(), 'solverSettings', struct(), ...
                 'solverOutput', struct(), 'exitflag', [], 'guessMode', '', ...
-                'sectionInfo', struct(), 'sectionText', '', ...
+                'sectionInfo', struct(), 'sectionText', '', 'contactText', '', ...
                 'handle', gobjects(0), 'textHandle', gobjects(0));
+        end
+
+        function text = ContactText(X, Para)
+            % verdicts of the three contact rules for a solved orbit (ContactAdmissibility)
+            text = '';
+            try
+                adm = ContactAdmissibility([X(:); Para(:)]);
+                if ~adm.valid, return; end
+                yesNo = {'no', 'yes'};
+                text = sprintf('legs push %s (min force %.3g), mean speed %.4g, retraction %s', ...
+                    yesNo{adm.push + 1}, adm.minLegForce, adm.meanSpeed, yesNo{adm.retract + 1});
+            catch
+            end
         end
     end
 end

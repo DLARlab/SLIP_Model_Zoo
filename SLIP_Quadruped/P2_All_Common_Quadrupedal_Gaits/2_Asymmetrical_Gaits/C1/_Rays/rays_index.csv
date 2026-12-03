@@ -1,0 +1,25 @@
+file,parent,switched_at,value,ray,symmetry,extended_from,columns,dx_first,dx_last,y_first,y_last,note
+APC1_10_20_2,C1_PK1_10_20_2,dx,17.421099,4,sB+ sF- sB- sF+,,3,17.4199,17.4170,0.1879,0.1879,stops at the torso-height limit (y < 0.3 l)
+APC1_10_20_2_dup2,C1_PK1_10_20_2,dx,17.421099,5,sB- sF+,,3,17.4199,17.4170,0.1879,0.1879,stops at the torso-height limit (y < 0.3 l)
+ATR1_10_20_2,C1_PK1_10_20_2,dx,17.421099,3,sB+ sF-,,3,17.4199,17.4170,0.1879,0.1879,stops at the torso-height limit (y < 0.3 l)
+ATR1_10_20_2_dup2,C1_PK1_10_20_2,dx,17.421099,6,,,3,17.4199,17.4170,0.1879,0.1879,stops at the torso-height limit (y < 0.3 l)
+BE1_10_20_2,C1_PK1_10_20_2,dx,19.739700,2,sB+ sF+,,82,19.7414,19.7215,0.4382,0.4152,
+BE2_10_20_2,C1_BE2_10_20_2,dx,19.776227,1,sB+ sF+,,82,19.7756,19.7248,0.3988,0.4144,
+BE2_10_20_2_dup2,C1_BE2_10_20_2,dx,19.776227,2,sB+ sF+,,82,19.7767,19.7888,0.3982,0.3874,
+BG1_10_20_2,C1_PK1_10_20_2,dx,19.739700,1,sB+ sF+,,82,19.7368,19.7165,0.4388,0.4196,
+BG2_10_20_2,C1_BG2_10_20_2,dx,19.666871,1,sB+ sF+,,82,19.6676,19.7041,0.3963,0.4095,
+BG2_10_20_2_dup2,C1_BG2_10_20_2,dx,19.666871,2,sB+ sF+,,82,19.6660,19.6354,0.3958,0.3862,
+BG2_10_20_2_dup3,C1_BG2_10_20_2,dx,19.388179,1,sB- sF+,,82,19.4064,19.6456,0.4134,0.3894,lies on BG2_10_20_2 (the ray from dx 19.666871)
+BN1_10_20_2,C1_PK1_10_20_2,dx,17.421099,1,sB+ sF+,,3,17.4138,17.4058,0.1878,0.1878,stops at the torso-height limit (y < 0.3 l)
+BN1_10_20_2_dup2,C1_PK1_10_20_2,dx,17.421099,2,sB+ sF+,,3,17.4251,17.4264,0.1880,0.1881,stops at the torso-height limit (y < 0.3 l)
+FE1_10_20_2,C1_BE2_10_20_2,dx,17.622588,1,sB+ sF-,,3,17.6252,17.6338,0.1886,0.1887,stops at the torso-height limit (y < 0.3 l)
+FE1_10_20_2_dup2,C1_BE2_10_20_2,dx,17.622588,2,sB+ sF-,,3,17.6252,17.6338,0.1886,0.1887,stops at the torso-height limit (y < 0.3 l)
+FG1_10_20_2,C1_BG2_10_20_2,dx,17.814226,1,sB+ sF-,,3,17.8129,17.8075,0.1891,0.1891,stops at the torso-height limit (y < 0.3 l)
+FG1_10_20_2_dup2,C1_BG2_10_20_2,dx,17.814226,2,sB+ sF-,,3,17.8129,17.8075,0.1891,0.1891,stops at the torso-height limit (y < 0.3 l)
+HE1_10_20_2,C1_BE2_10_20_2,dx,17.994027,1,sB- sF+,,3,17.9932,17.9891,0.1924,0.1924,stops at the torso-height limit (y < 0.3 l)
+HE1_10_20_2_dup2,C1_BE2_10_20_2,dx,17.994027,2,sB- sF+,,3,17.9932,17.9891,0.1924,0.1924,stops at the torso-height limit (y < 0.3 l)
+HG1_10_20_2,C1_BG2_10_20_2,dx,17.450323,1,sB- sF+,,3,17.4537,17.4646,0.1859,0.1861,stops at the torso-height limit (y < 0.3 l)
+HG1_10_20_2_dup2,C1_BG2_10_20_2,dx,17.450323,2,sB- sF+,,3,17.4537,17.4646,0.1859,0.1861,stops at the torso-height limit (y < 0.3 l)
+HG2_10_20_2,C1_BG2_10_20_2,dx,12.936091,1,,,82,12.9343,12.1831,0.6678,0.6864,from C1 BG dx 12.936091; lies on C2_HG2_H (C1 -> C2)
+HG2_10_20_2_dup2,C1_BG2_10_20_2,dx,12.936091,2,,,82,12.9343,12.1840,0.6678,0.6863,from C1 BG dx 12.936091; C2_HG2_H relabelled
+HG2_10_20_2_dup3,C1_BG2_10_20_2,dx,19.388179,2,sB- sF+,,82,19.4059,19.3915,0.4134,0.4145,

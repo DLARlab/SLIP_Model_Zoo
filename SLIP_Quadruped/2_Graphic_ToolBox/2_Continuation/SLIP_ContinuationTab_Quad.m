@@ -10,7 +10,10 @@ classdef SLIP_ContinuationTab_Quad < handle
 %   Each subtab has a Continuation Preview (HOST.BuildPreview), Seed Selection
 %   (Cursor | Index input | Percentage input | Solver, shared by the three),
 %   Seed Solving (second seed at a state radius, SeedAtRadius_Quadruped_v2;
-%   seed pair markers on the State Plot) and its Run / Pause / Stop panel.
+%   seed pair markers on the State Plot; the contact rules of the runs,
+%   shared by the three subtabs and by the Floquet tab's rays: preset
+%   Physical / Bifurcation search, pulling legs, negative speed, retraction,
+%   ContinuationAdmissibilitySettings) and its Run / Pause / Stop panel.
 %   Results are saved in subfolders of the data folder (HOST.Session.DataFolder,
 %   ResultFolder): 1D and Para in _Continuation (with their temporary file
 %   and debug log), 2D scans in _Scans/<run>.
@@ -53,6 +56,7 @@ classdef SLIP_ContinuationTab_Quad < handle
         ScanValuesSignature = ''        % branch, parameter and value the default list was made for
         SuggestedFileName = ''          % Para file name suggested last
         FileNameTyped = false           % the Para file name was typed
+        ContactRules = struct()         % ContinuationAdmissibilitySettings of the runs
         MinHeight = struct('Action1D', 190, 'ActionPara', 250, 'Action2D', 250)
         UI = struct()
     end
@@ -65,6 +69,8 @@ classdef SLIP_ContinuationTab_Quad < handle
             obj.SolverOptions = host.SolverOptions;
             obj.ParameterOptions = host.ParameterOptions;
             obj.SecondSeed = SLIP_ContinuationTab_Quad.EmptySecondSeed();
+            obj.ContactRules = ContinuationAdmissibilitySettings();
+            obj.UI.ContactRules = {};
             none = gobjects(0);
             names = {'File1D', 'Pause1D', 'Stop1D', 'Action1D', 'ActionContent1D', ...
                 'ActionPara', 'ActionContentPara', 'FilePara', 'PausePara', 'StopPara', ...
@@ -608,6 +614,41 @@ classdef SLIP_ContinuationTab_Quad < handle
             drawnow limitrate;
         end
 
+        function contactPresetChanged(obj, value)
+            switch value
+                case 'Physical'
+                    obj.ContactRules = ContinuationAdmissibilitySettings();
+                case 'Bifurcation search'
+                    obj.ContactRules = ContinuationAdmissibilitySettings(struct('Preset', 'search'));
+            end
+            obj.syncContactRules();
+        end
+
+        function contactRuleChanged(obj, field, value)
+            obj.ContactRules.(field) = logical(value);
+            obj.syncContactRules();
+        end
+
+        function syncContactRules(obj)
+            % show the shared settings in every subtab, with the preset they match
+            s = obj.ContactRules;
+            if isequal(s, ContinuationAdmissibilitySettings())
+                preset = 'Physical';
+            elseif isequal(s, ContinuationAdmissibilitySettings(struct('Preset', 'search')))
+                preset = 'Bifurcation search';
+            else
+                preset = 'Custom';
+            end
+            for k = 1:numel(obj.UI.ContactRules)
+                c = obj.UI.ContactRules{k};
+                if ~isvalid(c.Preset), continue; end
+                c.Preset.Value = preset;
+                c.Tension.Value = s.AllowTension;
+                c.Speed.Value = s.AllowNegativeSpeed;
+                c.Retraction.Value = s.RequireRetraction;
+            end
+        end
+
         function continuationOptions = options(obj, branchTitle, temporaryFile)
             callbacks = struct();
             callbacks.onAcceptedPoint = [];
@@ -628,6 +669,9 @@ classdef SLIP_ContinuationTab_Quad < handle
             continuationOptions.FailurePauseSeconds = 0;
             continuationOptions.RadiusReductionPauseSeconds = 0;
             continuationOptions.PromptVelocityZeroCrossing = false;
+            continuationOptions.AllowTension = obj.ContactRules.AllowTension;
+            continuationOptions.AllowNegativeSpeed = obj.ContactRules.AllowNegativeSpeed;
+            continuationOptions.RequireRetraction = obj.ContactRules.RequireRetraction;
             continuationOptions.BranchTitle = branchTitle;
             continuationOptions.Callbacks = callbacks;
         end
@@ -687,8 +731,8 @@ classdef SLIP_ContinuationTab_Quad < handle
         end
 
         function [radiusInput, solveButton, removeButton, plotButton, removePlotButton] = buildSeedSolving(obj, parentPanel)
-            seedSolveGrid = uigridlayout(parentPanel, [3, 4]);
-            seedSolveGrid.RowHeight = {'fit', 'fit', 'fit'};
+            seedSolveGrid = uigridlayout(parentPanel, [4, 4]);
+            seedSolveGrid.RowHeight = {'fit', 'fit', 'fit', 'fit'};
             seedSolveGrid.ColumnWidth = {'fit', '1x', '1x', '1x'};
             seedSolveGrid.Padding = SLIP_GUIStyle_Quad.Padding.Panel;
             seedSolveGrid.RowSpacing = SLIP_GUIStyle_Quad.Gap.M;
@@ -738,6 +782,49 @@ classdef SLIP_ContinuationTab_Quad < handle
                 'ButtonPushedFcn', @(src, event) obj.removeSeedPairPlot());
             removePlotButton.Layout.Row = 1;
             removePlotButton.Layout.Column = 2;
+
+            obj.buildContactRules(seedSolveGrid, 4);
+        end
+
+        function buildContactRules(obj, grid, row)
+            % contact rules of the runs (ContinuationAdmissibilitySettings), one set for all subtabs
+            rulesGrid = uigridlayout(grid, [2, 3]);
+            rulesGrid.Layout.Row = row;
+            rulesGrid.Layout.Column = [1 4];
+            rulesGrid.RowHeight = {'fit', 'fit'};
+            rulesGrid.ColumnWidth = {'1x', '1x', '1x'};
+            rulesGrid.Padding = SLIP_GUIStyle_Quad.Padding.None;
+            rulesGrid.RowSpacing = SLIP_GUIStyle_Quad.Gap.M;
+            rulesGrid.ColumnSpacing = SLIP_GUIStyle_Quad.Gap.L;
+
+            rulesLabel = uilabel(rulesGrid, 'Text', 'Contact rules');
+            rulesLabel.Layout.Row = 1;
+            rulesLabel.Layout.Column = 1;
+            c = struct();
+            c.Preset = uidropdown(rulesGrid, 'Items', {'Physical', 'Bifurcation search', 'Custom'}, ...
+                'Tooltip', ['Physical: legs push, speed not negative, legs land retracting. ' ...
+                'Bifurcation search: legs may pull and speeds turn negative; retraction still required.'], ...
+                'ValueChangedFcn', @(src, event) obj.contactPresetChanged(src.Value));
+            c.Preset.Layout.Row = 1;
+            c.Preset.Layout.Column = [2 3];
+            c.Tension = uicheckbox(rulesGrid, 'Text', 'Pulling legs', ...
+                'Tooltip', 'Allow solutions whose stance legs pull on the ground (leg force < 0).', ...
+                'ValueChangedFcn', @(src, event) obj.contactRuleChanged('AllowTension', src.Value));
+            c.Tension.Layout.Row = 2;
+            c.Tension.Layout.Column = 1;
+            c.Speed = uicheckbox(rulesGrid, 'Text', 'Negative speed', ...
+                'Tooltip', 'Allow the mean speed to turn negative (gaits in place always pass).', ...
+                'ValueChangedFcn', @(src, event) obj.contactRuleChanged('AllowNegativeSpeed', src.Value));
+            c.Speed.Layout.Row = 2;
+            c.Speed.Layout.Column = 2;
+            c.Retraction = uicheckbox(rulesGrid, 'Text', 'Retraction', ...
+                'Tooltip', ['Require every leg to land swinging against the direction of travel ' ...
+                '(not tested below mean speed 0.05).'], ...
+                'ValueChangedFcn', @(src, event) obj.contactRuleChanged('RequireRetraction', src.Value));
+            c.Retraction.Layout.Row = 2;
+            c.Retraction.Layout.Column = 3;
+            obj.UI.ContactRules{end+1} = c;
+            obj.syncContactRules();
         end
 
         function seedSourceChanged(obj, src)

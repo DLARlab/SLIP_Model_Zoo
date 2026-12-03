@@ -13,6 +13,10 @@
 %       symmetric         true for a symmetrical gait (Hildebrand)
 %       pattern           footfall pattern (PK, B, APC, ATR, F, H, G; PC, TR, TL)
 %       suspension        'G' gathered, 'E' extended, 'N' neutral, '' none
+%       inPlace           the mean speed over the stride is zero (needs
+%                         the parameter rows; false without them)
+%       meanSpeed         x displacement over the stride / T (NaN without
+%                         the parameter rows)
 %       flights           number of flight phases in the stride
 %       abbr              abbreviation (char)
 %       key               pattern + suspension (asymmetrical) or abbr
@@ -48,7 +52,12 @@
 %       describes the orbit at that apex.
 %     Flight phases: gaps longer than Tol*T in the union of the four
 %       stance intervals on the circle.
-%     ABBR = pattern + suspension + flights, e.g. BE2, FG1, FN2, PK1, APC1.
+%     In place: |mean speed| <= 1e-6 (integrated from the 29-row
+%       solution; a 22-row solution is never in place). IP follows the
+%       pattern, and for PK, APC and ATR the suspension letter is shown
+%       when it is G or E (legs spread) and left out when N.
+%     ABBR = pattern + [IP] + suspension + flights, e.g. BE2, FG1, FN2, PK1,
+%       APC1, PKIP1 (pronking in place), PKIPG1, BIPG2.
 %   LINETYPE: '--' for a branch of orbits with more than one apex per stride
 %   (most of the sampled columns; counted with ApexStructure, so RESULTS
 %   needs the parameter rows 23:29), ':' extended, '-' otherwise.
@@ -70,7 +79,7 @@ function [gait, abbr, color_plot, linetype, info] = Gait_Identification(results)
         results = results(:);
     end
     if size(results, 2) <= 1
-        info = TypeOfGait(results);
+        info = TypeOfGait(results, MeanSpeed(results));
         info.sampleColumns = 1;
         info.sampleAbbr = {info.abbr};
         info.apexCount = NaN;
@@ -92,8 +101,23 @@ end
 function info = BranchGait(results)
     N = size(results, 2);
     columns = unique(round(linspace(1, N, 10)));
+    % Apexes per stride and mean speed of the sampled columns (one
+    % integration each; needs the parameters)
+    apexCount = NaN(1, numel(columns));
+    speed = NaN(1, numel(columns));
+    if size(results, 1) >= 29
+        for k = 1:numel(columns)
+            try
+                [apex, stride] = ApexStructure(results(1:22, columns(k)), results(23:29, columns(k)));
+                apexCount(k) = numel(apex);
+                speed(k) = (stride.Y(end,1) - stride.Y(1,1)) / (stride.T(end) - stride.T(1));
+            catch
+                % an orbit that does not integrate is not counted
+            end
+        end
+    end
     for k = numel(columns):-1:1
-        samples(k) = TypeOfGait(results(:, columns(k)));
+        samples(k) = TypeOfGait(results(:, columns(k)), speed(k));
     end
     labels = {samples.abbr};
     validLabels = labels([samples.valid]);
@@ -106,7 +130,7 @@ function info = BranchGait(results)
         if numel(best) > 1
             allLabels = cell(1, N);
             for j = 1:N
-                column = TypeOfGait(results(:, j));
+                column = TypeOfGait(results(:, j), MeanSpeed(results(:, j)));
                 allLabels{j} = column.abbr;
             end
             allCounts = cellfun(@(name) sum(strcmp(allLabels, name)), names(best));
@@ -117,28 +141,31 @@ function info = BranchGait(results)
     end
     info.sampleColumns = columns;
     info.sampleAbbr = labels;
-
-    % Apexes per stride of the sampled columns (needs the parameters)
-    info.apexCount = NaN(1, numel(columns));
-    if size(results, 1) >= 29
-        for k = 1:numel(columns)
-            try
-                apex = ApexStructure(results(1:22, columns(k)), results(23:29, columns(k)));
-                info.apexCount(k) = numel(apex);
-            catch
-                % an orbit that does not integrate is not counted
-            end
-        end
-    end
+    info.apexCount = apexCount;
     counted = isfinite(info.apexCount);
     info.multiApex = any(counted) && nnz(info.apexCount(counted) > 1) > nnz(counted) / 2;
 end
 
+%% Mean speed over the stride (NaN without the parameter rows)
+function v = MeanSpeed(X)
+    v = NaN;
+    X = double(X(:));
+    if numel(X) < 29 || ~all(isfinite(X(1:29))), return; end
+    try
+        [~, t, Y] = Quadrupedal_ZeroFun_v2(X(1:22).', X(23:29).', 'skipSolve');
+        v = (Y(end,1) - Y(1,1)) / (t(end) - t(1));
+    catch
+    end
+end
+
 %% One solution
-function info = TypeOfGait(X)
+function info = TypeOfGait(X, meanSpeed)
+    if nargin < 2, meanSpeed = NaN; end
     Tol = 1e-8;
+    SpeedTol = 1e-6;                           % |mean speed| of a gait in place
     info = struct('valid', false, 'symmetric', false, 'pattern', '', ...
-        'suspension', '', 'flights', NaN, 'abbr', 'n/a', 'key', 'n/a', ...
+        'suspension', '', 'inPlace', false, 'meanSpeed', meanSpeed, ...
+        'flights', NaN, 'abbr', 'n/a', 'key', 'n/a', ...
         'name', 'Unknown', 'maxStance', NaN, ...
         'color', [0.5 0.5 0.5], 'linetype', '-');
     X = double(X(:));
@@ -202,26 +229,33 @@ function info = TypeOfGait(X)
         pattern = 'G'; name = 'Galloping'; info.color = [0.4940 0.1840 0.5560];
     end
 
-    suspension = '';
-    if ~any(strcmp(pattern, {'PK', 'APC', 'ATR'}))
-        % Feet vs hips: a foot sits sin(alpha) ahead of its hip along the
-        % torso (unit leg), so the feet are closer together than the hips
-        % when the fore feet are further back than the hind feet.
-        SuspensionBand = 0.05;                 % leg lengths
-        sB = (sin(X(6)) + sin(X(10))) / 2;    % hind legs BL, BR
-        sF = (sin(X(8)) + sin(X(12))) / 2;    % fore legs FL, FR
-        if sF < sB - SuspensionBand
-            suspension = 'G'; name = [name ' with Gathered Suspension'];
-        elseif sF > sB + SuspensionBand
-            suspension = 'E'; name = [name ' with Extended Suspension'];
-        else
-            suspension = 'N'; name = [name ' with Neutral Suspension'];
-        end
+    inPlace = isfinite(meanSpeed) && abs(meanSpeed) <= SpeedTol;
+    if inPlace
+        name = [name ' in Place'];
     end
+    % Feet vs hips: a foot sits sin(alpha) ahead of its hip along the
+    % torso (unit leg), so the feet are closer together than the hips
+    % when the fore feet are further back than the hind feet. PK, APC and
+    % ATR show the letter only when the legs are spread (G or E).
+    SuspensionBand = 0.05;                     % leg lengths
+    sB = (sin(X(6)) + sin(X(10))) / 2;        % hind legs BL, BR
+    sF = (sin(X(8)) + sin(X(12))) / 2;        % fore legs FL, FR
+    if sF < sB - SuspensionBand
+        suspension = 'G'; name = [name ' with Gathered Suspension'];
+    elseif sF > sB + SuspensionBand
+        suspension = 'E'; name = [name ' with Extended Suspension'];
+    elseif any(strcmp(pattern, {'PK', 'APC', 'ATR'}))
+        suspension = '';
+    else
+        suspension = 'N'; name = [name ' with Neutral Suspension'];
+    end
+    place = '';
+    if inPlace, place = 'IP'; end
     info.pattern = pattern;
     info.suspension = suspension;
-    info.abbr = sprintf('%s%s%d', pattern, suspension, flights);
-    info.key = [pattern suspension];
+    info.inPlace = inPlace;
+    info.abbr = sprintf('%s%s%s%d', pattern, place, suspension, flights);
+    info.key = [pattern place suspension];
     if flights == 1
         info.name = sprintf('%s, 1 Flight Phase', name);
     else

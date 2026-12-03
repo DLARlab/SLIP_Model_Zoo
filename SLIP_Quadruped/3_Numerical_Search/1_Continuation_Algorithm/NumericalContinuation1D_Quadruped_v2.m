@@ -13,6 +13,18 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
 % _Continuation subfolder, a 2D scan's run folder), else to the current
 % folder; info.log_file gives its path.
 %
+% Contact rules (ContactAdmissibility, ContinuationAdmissibilitySettings):
+% after each accepted point the run checks that the stance legs push
+% (AllowTension=false), that the mean speed is not negative
+% (AllowNegativeSpeed=false; gaits in place pass) and that every leg lands
+% retracting against the direction of travel (RequireRetraction=true). A
+% rule that is not allowed stops the run at the first column that breaks
+% it; that column is kept and info.admissibility flags it. Preset 'search'
+% (runOptions.AdmissibilityPreset = 'search') allows pulling legs and
+% negative speeds for bifurcation searches. info.admissibility holds the
+% verdicts of every returned column. PromptVelocityZeroCrossing=true (off
+% by default) brings back the earlier dialog at a zero of the stored dx.
+%
 % Poincare section:
 % every column is a periodic orbit written at a point with dy = 0. The
 % corrector keeps one such point of the orbits (a "chart"): an apex, or a
@@ -88,6 +100,9 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
         'Run start | Radius=%.6g | Seeds speed=[%.6g %.6g] | T=[%.6g %.6g] | minTimingGap=[%.6g %.6g]', ...
         Radius, results(1,1), results(1,2), results(22,1), results(22,2), ...
         MinimumTimingGap(results(1:22,1)), MinimumTimingGap(results(1:22,2))));
+    seed_admissibility = ContactAdmissibility(results(:,1:2), AdmissibilitySettingsOf(runtime));
+    AppendContinuationLog(log_path, sprintf('Contact rules | %s | seeds accepted=[%d %d]', ...
+        AdmissibilitySettingsText(seed_admissibility.settings), seed_admissibility.accepted));
     RunContinuationCallback(runtime.Callbacks.onStatus, ContinuationCallbackState( ...
         'start', '1D continuation started.', results, lifted_results, Para, Radius, '', [], [], [], [], [], ...
         struct('logFile', log_path, 'solutionSolved', false)));
@@ -191,6 +206,12 @@ function [results,flags,info] = NumericalContinuation1D_Quadruped_v2(X1,X2,Para,
     info.section_guard = rmfield(section, {'chart', 'changes', 'cache', 'event_crossings', 'lift_offset'});
     info.section_info = section_info;
     info.canonicalized = runtime.CanonicalizeOnSave;
+    info.admissibility = ContactAdmissibility(results, AdmissibilitySettingsOf(runtime));
+    AppendContinuationLog(log_path, sprintf( ...
+        'Contact rules | %s | accepted=%d/%d | pulling=%d | negativeSpeed=%d | noRetraction=%d', ...
+        AdmissibilitySettingsText(info.admissibility.settings), nnz(info.admissibility.accepted), ...
+        size(results,2), nnz(~info.admissibility.push), nnz(~info.admissibility.forward), ...
+        nnz(~info.admissibility.retract)));
     info.flags = flags;
     info.termination_reasons = cellstr(flags);
     info.total_points = size(results,2);
@@ -499,6 +520,16 @@ for k = 1:search_config.max_iterations
               DisplayContinuationStatus(accepted_state);
           end
 
+          [admissibility_flag, admissibility_text] = AdmissibilityStop(results(:,end), runtime);
+          AppendContinuationLog(log_path, sprintf('%s | iter %d | contact rules | %s', ...
+              direction_label, k, admissibility_text));
+          if ~isempty(admissibility_flag)
+              flag = admissibility_flag;
+              AppendContinuationLog(log_path, sprintf('%s | iter %d | stop | %s', direction_label, k, flag));
+              disp(flag)
+              break;
+          end
+
           if runtime.PromptVelocityZeroCrossing
               [stop_for_zero_crossing, zero_crossing_flag] = PromptVelocityZeroCrossing( ...
                   results(1,end-1), results(1,end), direction_label, k, log_path);
@@ -676,7 +707,11 @@ function runtime = ContinuationRuntimeSettings(runOptions)
     runtime.DirectionPauseSeconds = 5;
     runtime.FailurePauseSeconds = 3;
     runtime.RadiusReductionPauseSeconds = 0.2;
-    runtime.PromptVelocityZeroCrossing = true;
+    runtime.PromptVelocityZeroCrossing = false;   % earlier dialog at a zero of the stored dx
+    runtime.AdmissibilityPreset = '';         % '' | 'physical' | 'search' (ContinuationAdmissibilitySettings)
+    runtime.AllowTension = [];                % [] = from the preset (default false)
+    runtime.AllowNegativeSpeed = [];          % [] = from the preset (default false)
+    runtime.RequireRetraction = [];           % [] = from the preset (default true)
     runtime.PreserveSeedOrder = false;
     runtime.DirectionCount = 2;
     runtime.BranchTitle = '1D Continuation';
@@ -2528,6 +2563,41 @@ function label_position = PredictorTextPosition(X_state, branch_axes)
         X_state(1) + 0.02 * x_span, ...
         X_state(3), ...
         X_state(5) + 0.03 * z_span];
+end
+
+%% Contact rules
+function settings = AdmissibilitySettingsOf(runtime)
+%ADMISSIBILITYSETTINGSOF The contact-rule settings of a run (preset, then the three switches).
+    opts = struct('Preset', runtime.AdmissibilityPreset);
+    names = {'AllowTension', 'AllowNegativeSpeed', 'RequireRetraction'};
+    for i = 1:numel(names)
+        if ~isempty(runtime.(names{i})), opts.(names{i}) = runtime.(names{i}); end
+    end
+    settings = ContinuationAdmissibilitySettings(opts);
+end
+
+function text = AdmissibilitySettingsText(s)
+    text = sprintf('AllowTension=%d AllowNegativeSpeed=%d RequireRetraction=%d', ...
+        s.AllowTension, s.AllowNegativeSpeed, s.RequireRetraction);
+end
+
+function [flag, text] = AdmissibilityStop(column, runtime)
+%ADMISSIBILITYSTOP Stop flag when an accepted point breaks a contact rule the run forbids.
+    flag = '';
+    adm = ContactAdmissibility(column, AdmissibilitySettingsOf(runtime));
+    text = sprintf('push=%d forward=%d retract=%d minLegForce=%.3g meanSpeed=%.6g', ...
+        adm.push, adm.forward, adm.retract, adm.minLegForce, adm.meanSpeed);
+    if ~adm.valid || adm.accepted
+        return;
+    end
+    switch adm.broken{1}{1}
+        case 'push'
+            flag = 'Algorithm stopped: a stance leg pulls on the ground (AllowTension off).';
+        case 'forward'
+            flag = 'Algorithm stopped: the mean speed turned negative (AllowNegativeSpeed off).';
+        case 'retract'
+            flag = 'Algorithm stopped: a leg lands without retraction (RequireRetraction on).';
+    end
 end
 
 %% Interaction Helpers

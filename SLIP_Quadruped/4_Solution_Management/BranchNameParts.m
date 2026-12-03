@@ -5,7 +5,7 @@ function parts = BranchNameParts(name)
 %       valid       true when NAME follows the convention
 %       continuum   'C1', 'C2', ... ('' without prefix)
 %       prefix      'C1_', 'C2_', ... ('' without prefix)
-%       abbr        gait abbreviation, e.g. 'HG2', 'PK1', 'TR-W'
+%       abbr        gait abbreviation, e.g. 'HG2', 'PK1', 'PKIP1', 'TR-W'
 %       tag         'L', 'M', 'H' or one of them with a number ('' without)
 %       family      abbr plus tag, e.g. 'HG2_H': with PREFIX, the name a
 %                   2D scan or a parameter-varying run of this branch keeps
@@ -32,7 +32,7 @@ function parts = BranchNameParts(name)
         stem = head{2};
     end
     number = '(n?\d+(?:p\d+)?(?:en?\d+)?)';             % FileValueToken
-    gait = '((?:PK|APC|ATR|[BFHG][GEN]?)\d|(?:PC|TR|TL)(?:-[WA])?)';
+    gait = '((?:PK|APC|ATR|[BFHG])(?:IP)?[GEN]?\d|(?:PC|TR|TL)(?:-[WA])?)';
     tail = ['_' number '_' number '_' number '((?:_.+)?)$'];
     tag = '';
     tokens = regexp(stem, ['^' gait '_([LMH]\d*)' tail], 'tokens', 'once');

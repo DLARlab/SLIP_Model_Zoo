@@ -293,8 +293,13 @@ classdef SLIP_FloquetTab_Quad < handle
             t0 = tic;
             failed = '';
             try
+                % the Continuation tab's contact rules flag the rays
+                rules = obj.Host.ContinuationOptions('Branch switching', '');
+                switchOptions = struct('ParentBranch', state.results, ...
+                    'AllowTension', rules.AllowTension, 'AllowNegativeSpeed', rules.AllowNegativeSpeed, ...
+                    'RequireRetraction', rules.RequireRetraction);
                 [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(entry.Zc, entry.Para, entry.record, ...
-                    radius, obj.NumOptions, struct('ParentBranch', state.results));
+                    radius, obj.NumOptions, switchOptions);
             catch ME
                 failed = ME.message;
             end

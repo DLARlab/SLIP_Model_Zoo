@@ -7,7 +7,7 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
 %   columns at their canonical apex (PoincareSectionRegulation) and saves
 %   them in DST. Orbits that differ only by relabelling left and right legs
 %   are distinct solutions and are kept.
-%   Files are visited in priority order C1_* (or earlier BD1*) > C2_* (or
+%   Files are visited in priority order C0_* > C1_* (or earlier BD1*) > C2_* (or
 %   the earlier road map's gathered-apex views *_G) > others, and within a
 %   group a branch named by the convention (BranchNameParts) with more
 %   columns first, so the most complete coverage of a family is kept and
@@ -30,6 +30,13 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
 %                                  columns of the P2 road map lie within 5e-4,
 %                                  different orbits >= 9e-3)
 %       RetraceGap          0.06  (path length in OrbitSignature space)
+%       ForwardOnly         true  for a hind/fore symmetric body (lb = 0.5,
+%                                 krl = 1, osa = 0) a column moving backwards
+%                                 (mean speed < -1e-6) is replaced by its
+%                                 forward mirror (MirrorOrbit) before the
+%                                 duplicate screening, so a branch through
+%                                 zero speed keeps one half and a backward
+%                                 orbit is stored once, as forward motion
 %
 %   Each output file holds results, section_info, source_file and
 %   source_columns. REPORT is a table, also written to
@@ -45,6 +52,11 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
         retraceGap = regOPTS.RetraceGap;
         regOPTS = rmfield(regOPTS, 'RetraceGap');
     end
+    forwardOnly = true;
+    if isfield(regOPTS, 'ForwardOnly')
+        forwardOnly = logical(regOPTS.ForwardOnly);
+        regOPTS = rmfield(regOPTS, 'ForwardOnly');
+    end
     if strcmp(CanonicalPath(srcFolder), CanonicalPath(dstFolder))
         error('RegulateBranchFolder:SameFolder', 'DST must differ from SRC.');
     end
@@ -54,7 +66,7 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
 
     files = PriorityOrder(dir(fullfile(srcFolder, '*.mat')));
     kept = struct('Para', {}, 'sig', {});              % registry of kept branches
-    rows = cell(0, 11);
+    rows = cell(0, 12);
     t0 = tic;
     for f = 1:numel(files)
         name = files(f).name;
@@ -63,6 +75,17 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
             continue;
         end
         R = S.results; N = size(R,2);
+
+        %% Backward columns as their forward mirror (D4)
+        nMirrored = 0;
+        symmetric = abs(R(28,:) - 0.5) < 1e-12 & abs(R(29,:) - 1) < 1e-12 & abs(R(27,:)) < 1e-12;
+        if forwardOnly && any(symmetric)
+            adm = ContactAdmissibility(R(:, symmetric));
+            backward = false(1, N);
+            backward(symmetric) = adm.meanSpeed < -1e-6;
+            R(:, backward) = MirrorOrbit(R(:, backward));
+            nMirrored = nnz(backward);
+        end
 
         %% Duplicate screening (phase-invariant)
         sig = OrbitSignature(R);
@@ -103,12 +126,12 @@ function report = RegulateBranchFolder(srcFolder, dstFolder, regOPTS)
                     'sig', sig(:, keepCols(idx))); %#ok<AGROW>
             end
         end
-        rows(end+1,:) = {name, N, nnz(duplicate), nnz(repeat & ~duplicate), numel(keepCols), nShift, nFail, ...
+        rows(end+1,:) = {name, N, nMirrored, nnz(duplicate), nnz(repeat & ~duplicate), numel(keepCols), nShift, nFail, ...
             nIrr, runs, worstRes, toc(t0)}; %#ok<AGROW>
         WriteLine(progress, sprintf('%2d/%d %-26s in=%5d dup=%5d retrace=%5d kept=%5d shifted=%5d failed=%3d irregular=%3d runs=%d maxres=%.1e  %.0fs', ...
             f, numel(files), name, N, nnz(duplicate), nnz(repeat & ~duplicate), numel(keepCols), nShift, nFail, nIrr, runs, worstRes, toc(t0)), 'a');
     end
-    report = cell2table(rows, 'VariableNames', {'file','n_in','n_duplicate','n_retrace','n_kept', ...
+    report = cell2table(rows, 'VariableNames', {'file','n_in','n_mirrored','n_duplicate','n_retrace','n_kept', ...
         'n_shifted','n_failed','n_irregular','n_runs','max_residual','elapsed_s'});
     writetable(report, fullfile(dstFolder, 'regulation_report.csv'));
     WriteLine(progress, sprintf('done %s', datestr(now)), 'a');
@@ -143,6 +166,7 @@ function files = PriorityOrder(files)
     rank = 3*ones(1, numel(names));
     rank(startsWith(names, 'C2_') | endsWith(names, '_G.mat')) = 2;
     rank(startsWith(names, 'BD1') | startsWith(names, 'C1_')) = 1;
+    rank(startsWith(names, 'C0_')) = 0;            % gaits in place: the roots
     columns = zeros(1, numel(names));              % longer convention branches first
     for i = 1:numel(names)
         parts = BranchNameParts(names{i});
