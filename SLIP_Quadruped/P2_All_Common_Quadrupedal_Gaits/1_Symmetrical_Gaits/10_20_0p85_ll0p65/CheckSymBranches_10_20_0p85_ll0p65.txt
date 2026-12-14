@@ -1,0 +1,27 @@
+CheckSymBranches
+10_20_0p85_ll0p65
+  PC_10_20_0p85_ll0p65.mat | 467 columns | speed 0.00457304 to 13.1589 | footfall (none)
+    Label runs | PC-W x124 [0.00457304, 1.01636] | PC x343 [1.02575, 13.1589]
+    Stop flags | Algorithm stopped: Torso height smaller than 30% of leg length. | Algorithm stopped: the mean speed turned negative (AllowNegativeSpeed off).
+    Max residual 9.93872e-13 (pass 1), symmetry defect 9.8882e-13 (pass 1), pair defect 9.77039e-13 (checked 1, pass 1)
+    Polish 0/467 rejected (pass 1) | section 467/467 accepted (pass 1) | parameters pass 1 | finite speeds 1 | file checks pass 1
+  TL_10_20_0p85_ll0p65.mat | 916 columns | speed 0.413558 to 13.0445 | footfall lateral, diagonal
+    Label runs | TL-W x183 [0.413558, 1.02082] | TL-A x488 [1.02996, 4.41018] | TL x245 [4.43392, 13.0445]
+    Stop flags | Algorithm stopped: Torso height smaller than 30% of leg length. | Algorithm stopped: closed solution component detected.
+    Max residual 8.20677e-13 (pass 1), symmetry defect 2.10554e-13 (pass 1), pair defect 0.245332 (checked 0, pass 1)
+    Polish 0/916 rejected (pass 1) | section 916/916 accepted (pass 1) | parameters pass 1 | finite speeds 1 | file checks pass 1
+  TL_10_20_0p85_ll0p65_hind.mat | 916 columns | speed 0.413558 to 13.0445 | footfall diagonal, lateral
+    Label runs | TL-W x183 [0.413558, 1.02082] | TL-A x488 [1.02996, 4.41018] | TL x245 [4.43392, 13.0445]
+    Stop flags | Algorithm stopped: Torso height smaller than 30% of leg length. | Algorithm stopped: closed solution component detected.
+    Max residual 9.73444e-13 (pass 1), symmetry defect 2.04281e-13 (pass 1), pair defect 0.245332 (checked 0, pass 1)
+    Polish 0/916 rejected (pass 1) | section 916/916 accepted (pass 1) | parameters pass 1 | finite speeds 1 | file checks pass 1
+  TR_10_20_0p85_ll0p65.mat | 467 columns | speed 0.00457304 to 13.1589 | footfall (none)
+    Label runs | TR-W x124 [0.00457304, 1.01636] | TR x343 [1.02575, 13.1589]
+    Stop flags | Algorithm stopped: Torso height smaller than 30% of leg length. | Algorithm stopped: the mean speed turned negative (AllowNegativeSpeed off).
+    Max residual 9.84546e-13 (pass 1), symmetry defect 9.38694e-13 (pass 1), pair defect 9.77039e-13 (checked 1, pass 1)
+    Polish 0/467 rejected (pass 1) | section 467/467 accepted (pass 1) | parameters pass 1 | finite speeds 1 | file checks pass 1
+  PC-W shown within PC_10_20_0p85_ll0p65.mat
+  TL_10_20_0p85_ll0p65_hind.mat vs renamed source | max transverse error 0 (<= 1e-8), max slide 0 | pass 1
+  TR_10_20_0p85_ll0p65.mat vs renamed source | max transverse error 8.24723e-13 (<= 1e-8), max slide 8.17316e-16 | pass 1
+  Set passes 1
+(sets 2 and 1 were checked in one run; the run's overall result: All checks pass 1)

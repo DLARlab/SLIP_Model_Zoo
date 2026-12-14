@@ -7,7 +7,8 @@ function varargout = SLIP_Quadruped_GUI(varargin)
 %   SelectDataset(name), SelectIndex(k), ClearCurrentSolution(),
 %   DeleteSelectedDataset(), Play(), Pause(), Reset(), GetState(),
 %   AnalyzeBranch(), StopFloquet(), RefineRows(rows), SelectCritical(k),
-%   FindRays(radius), ContinueRays(rows, steps, radius, baseName).
+%   FindRays(radius), ContinueRays(rows, steps, radius, baseName),
+%   SetBranchStyle(name, style), GetBranchStyle(name).
     guiVisible = 'on';
     for iArgument = 1:2:numel(varargin)
         switch lower(char(string(varargin{iArgument})))
@@ -334,6 +335,8 @@ function varargout = SLIP_Quadruped_GUI(varargin)
     if nargout > 1
         varargout{2} = struct( ...
             'LoadDataset', @(folder, name) ApiLoadDataset(folder, name), ...
+            'SetBranchStyle', @(name, style) infoPanel.applyLineStyle(name, style), ...
+            'GetBranchStyle', @(name) statePlot.getStyle(name), ...
             'SelectDataset', @(name) ActivateDatasetSelection(name), ...
             'SelectIndex', @(index) SelectOscillatorSolution(index), ...
             'ClearCurrentSolution', @() ClearCurrentSolutionInfo(), ...
@@ -532,6 +535,7 @@ function varargout = SLIP_Quadruped_GUI(varargin)
         plotHandle = PlotBranchInGUI(branchResults, false);
         statePlot.Branches{end + 1} = struct('filename', filename, 'results', branchResults, ...
             'handle', plotHandle, 'origin', 'file', 'folder', folder); %#ok<AGROW>
+        statePlot.restoreStyle(filename);
 
         infoPanel.refreshList();
         ActivateDatasetSelection(filename);
@@ -938,7 +942,7 @@ function varargout = SLIP_Quadruped_GUI(varargin)
     end
 
     function plotHandle = PlotBranchInGUI(branchResults, baselineFlag)
-        [~, ~, color_plot, linetype] = Gait_Identification(branchResults);
+        [~, ~, color_plot] = Gait_Identification(branchResults);
         if baselineFlag
             color_plot = [0.5, 0.5, 0.5];
         end
@@ -955,7 +959,7 @@ function varargout = SLIP_Quadruped_GUI(varargin)
         end
 
         adjustedColor = min(1, max(0, color_plot * brightness));
-        plotHandle = statePlot.plotBranch(branchResults, adjustedColor, linetype);
+        plotHandle = statePlot.plotBranch(branchResults, adjustedColor, '-');
     end
 
     function [xCoord, yCoord, zCoord] = GetSolutionCoordinates(solutionVector)

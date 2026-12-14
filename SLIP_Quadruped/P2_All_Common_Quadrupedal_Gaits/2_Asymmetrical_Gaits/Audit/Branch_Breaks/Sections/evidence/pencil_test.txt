@@ -1,0 +1,149 @@
+# tpencil: section-free monodromy pencil eig(A,B) vs the stored apex Floquet ('dist' = largest relative distance; apex NaN = rejected there)
+===== C2_GG2_10_20_2
+col   100 | finite nonzero 9 | |A-B| null check 1.1e-10 | max|lam|    1.629 vs apex    1.629 | dist 4.6e-05 | 0.9s
+      pencil: -0.8287+1.4020i  -0.8287-1.4020i  1.1516+0.0000i  1.0000+0.0000i  
+      apex:   -0.8287+1.4020i  -0.8287-1.4020i  1.1516+0.0000i  1.0000+0.0000i  
+col   300 | finite nonzero 9 | |A-B| null check 9.0e-11 | max|lam|    1.692 vs apex    1.692 | dist 2.5e-05 | 0.4s
+      pencil: -1.6917+0.0000i  1.0185+0.0000i  1.0000-0.0000i  0.2718+0.9595i  
+      apex:   -1.6917+0.0000i  1.0185+0.0000i  1.0000+0.0000i  0.2718+0.9595i  
+col   481 | finite nonzero 9 | |A-B| null check 3.1e-11 | max|lam|    2.309 vs apex    2.309 | dist 1.5e-05 | 0.3s
+      pencil: -2.3091+0.0000i  1.1425+0.0000i  1.0289+0.0000i  1.0000+0.0000i  
+      apex:   -2.3091+0.0000i  1.1425+0.0000i  1.0289+0.0000i  1.0000+0.0000i  
+col   482 | finite nonzero 9 | |A-B| null check 1.2e-10 | max|lam|    2.310 vs apex    2.310 | dist 3.0e-05 | 0.3s
+      pencil: -2.3105+0.0000i  1.1438+0.0000i  1.0300+0.0000i  1.0000+0.0000i  
+      apex:   -2.3105+0.0000i  1.1438+0.0000i  1.0300+0.0000i  1.0000+0.0000i  
+col   483 | finite nonzero 9 | |A-B| null check 1.7e-11 | max|lam|    2.312 vs apex    2.312 | dist 1.1e-05 | 0.3s
+      pencil: -2.3118+0.0000i  1.1452+0.0000i  1.0310+0.0000i  1.0000-0.0000i  
+      apex:   -2.3118+0.0000i  1.1452+0.0000i  1.0310+0.0000i  1.0000+0.0000i  
+col   601 | finite nonzero 9 | |A-B| null check 2.3e-11 | max|lam|    1.805 vs apex    1.805 | dist 1.0e-05 | 0.2s
+      pencil: -1.8054+0.0000i  1.2490+0.0000i  1.1213+0.0000i  1.0000-0.0000i  
+      apex:   -1.8054+0.0000i  1.2490+0.0000i  1.1213+0.0000i  1.0000+0.0000i  
+col   602 | finite nonzero 9 | |A-B| null check 5.4e-11 | max|lam|    1.793 vs apex    1.793 | dist 1.6e-05 | 0.2s
+      pencil: -1.7931+0.0000i  1.2490+0.0000i  1.1220+0.0000i  1.0000-0.0000i  
+      apex:   -1.7931+0.0000i  1.2490+0.0000i  1.1220+0.0000i  1.0000+0.0000i  
+col   603 | finite nonzero 9 | |A-B| null check 1.6e-11 | max|lam|    1.780 vs apex    1.780 | dist 8.4e-06 | 0.2s
+      pencil: -1.7805+0.0000i  1.2490+0.0000i  1.1226+0.0000i  1.0000-0.0000i  
+      apex:   -1.7805+0.0000i  1.2490+0.0000i  1.1226+0.0000i  1.0000+0.0000i  
+col   604 | finite nonzero 9 | |A-B| null check 9.8e-11 | max|lam|    1.768 vs apex    1.768 | dist 2.1e-05 | 0.2s
+      pencil: -1.7677+0.0000i  1.2490+0.0000i  1.1233+0.0000i  1.0000+0.0000i  
+      apex:   -1.7677+0.0000i  1.2490+0.0000i  1.1233+0.0000i  1.0000+0.0000i  
+col   605 | finite nonzero 9 | |A-B| null check 9.0e-11 | max|lam|    1.755 vs apex    1.755 | dist 2.0e-05 | 0.2s
+      pencil: -1.7547+0.0000i  1.2490+0.0000i  1.1239+0.0000i  1.0000+0.0000i  
+      apex:   -1.7547+0.0000i  1.2490+0.0000i  1.1239+0.0000i  1.0000+0.0000i  
+col   606 | finite nonzero 9 | |A-B| null check 1.1e-10 | max|lam|    1.742 vs apex    1.742 | dist 2.2e-05 | 0.2s
+      pencil: -1.7416+0.0000i  1.2490+0.0000i  1.1246+0.0000i  1.0000+0.0000i  
+      apex:   -1.7416+0.0000i  1.2490+0.0000i  1.1246+0.0000i  1.0000+0.0000i  
+col   747 | finite nonzero 9 | |A-B| null check 6.7e-11 | max|lam|    1.326 vs apex    1.326 | dist 2.8e-05 | 0.2s
+      pencil: 1.3265+0.0000i  -0.3928+1.1133i  -0.3928-1.1133i  1.0456+0.0000i  
+      apex:   1.3265+0.0000i  -0.3928+1.1133i  -0.3928-1.1133i  1.0456+0.0000i  
+col   748 | finite nonzero 9 | |A-B| null check 5.4e-12 | max|lam|    1.327 vs apex    1.327 | dist 7.9e-06 | 0.2s
+      pencil: 1.3268+0.0000i  -0.3924+1.1142i  -0.3924-1.1142i  1.0451+0.0000i  
+      apex:   1.3268+0.0000i  -0.3924+1.1142i  -0.3924-1.1142i  1.0451+0.0000i  
+col   749 | finite nonzero 9 | |A-B| null check 8.0e-11 | max|lam|    1.327 vs apex    1.327 | dist 3.1e-05 | 0.2s
+      pencil: 1.3271+0.0000i  -0.3921+1.1151i  -0.3921-1.1151i  1.0447+0.0000i  
+      apex:   1.3271+0.0000i  -0.3921+1.1151i  -0.3921-1.1151i  1.0447+0.0000i  
+
+===== C2_FN2_10_20_2
+col   536 | finite nonzero 9 | |A-B| null check 5.9e-11 | max|lam|    4.631 vs apex    4.631 | dist 5.9e-05 | 0.2s
+      pencil: 1.0941+4.4996i  1.0941-4.4996i  -3.5860+0.0000i  0.0793+1.0840i  
+      apex:   1.0941+4.4996i  1.0941-4.4996i  -3.5860+0.0000i  0.0793+1.0840i  
+col   537 | finite nonzero 9 | |A-B| null check 1.3e-11 | max|lam|    4.968 vs apex    4.968 | dist 2.6e-05 | 0.2s
+      pencil: 1.3995+4.7669i  1.3995-4.7669i  -4.2376+0.0000i  0.0661+1.0662i  
+      apex:   1.3995+4.7669i  1.3995-4.7669i  -4.2376+0.0000i  0.0661+1.0662i  
+col   538 | finite nonzero 9 | |A-B| null check 5.7e-11 | max|lam|    5.362 vs apex    5.362 | dist 5.5e-05 | 0.2s
+      pencil: 1.7826+5.0572i  1.7826-5.0572i  -5.0572+0.0000i  0.0566+1.0524i  
+      apex:   1.7826+5.0572i  1.7826-5.0572i  -5.0572+0.0000i  0.0566+1.0524i  
+col   539 | finite nonzero 9 | |A-B| null check 1.4e-11 | max|lam|    6.126 vs apex    6.126 | dist 2.6e-05 | 0.2s
+      pencil: -6.1264+0.0000i  2.2820+5.3725i  2.2820-5.3725i  0.0498+1.0414i  
+      apex:   -6.1264+0.0000i  2.2820+5.3725i  2.2820-5.3725i  0.0498+1.0414i  
+col   540 | finite nonzero 9 | |A-B| null check 1.5e-13 | max|lam|    7.587 vs apex    7.587 | dist 2.7e-06 | 0.2s
+      pencil: -7.5874+0.0000i  2.9647+5.7067i  2.9647-5.7067i  0.0448+1.0325i  
+      apex:   -7.5874+0.0000i  2.9647+5.7067i  2.9647-5.7067i  0.0448+1.0325i  
+col   541 | finite nonzero 9 | |A-B| null check 7.7e-11 | max|lam|    9.713 vs apex    9.713 | dist 5.9e-05 | 0.2s
+      pencil: -9.7133+0.0000i  3.9593+6.0256i  3.9593-6.0256i  0.0414+1.0252i  
+      apex:   -9.7133+0.0000i  3.9593+6.0256i  3.9593-6.0256i  0.0414+1.0252i  
+col   542 | finite nonzero 9 | |A-B| null check 6.1e-14 | max|lam|   13.105 vs apex   13.105 | dist 1.6e-06 | 0.2s
+      pencil: -13.1051+0.0000i  5.5480+6.1804i  5.5480-6.1804i  0.0392+1.0191i  
+      apex:   -13.1051+0.0000i  5.5480+6.1804i  5.5480-6.1804i  0.0392+1.0191i  
+col   543 | finite nonzero 9 | |A-B| null check 7.9e-12 | max|lam|   19.395 vs apex   19.395 | dist 1.8e-05 | 0.2s
+      pencil: -19.3951+0.0000i  8.4977+5.3229i  8.4977-5.3229i  0.0379+1.0140i  
+      apex:   -19.3951+0.0000i  8.4977+5.3229i  8.4977-5.3229i  0.0379+1.0140i  
+col   544 | finite nonzero 9 | |A-B| null check 2.8e-11 | max|lam|   35.127 vs apex      NaN | dist NaN | 0.2s
+      pencil: -35.1268+0.0000i  24.4055+0.0000i  7.3585+0.0000i  0.0373+1.0097i  
+col   545 | finite nonzero 9 | |A-B| null check 4.7e-11 | max|lam|  146.324 vs apex      NaN | dist NaN | 0.2s
+      pencil: -146.3240+0.0000i  130.5563+0.0000i  5.6578+0.0000i  0.0374+1.0061i  
+col   546 | finite nonzero 9 | |A-B| null check 1.6e-11 | max|lam|   75.688 vs apex      NaN | dist NaN | 0.2s
+      pencil: -75.6880+0.0000i  74.0366+0.0000i  4.8809+0.0000i  0.0381+1.0030i  
+col   547 | finite nonzero 9 | |A-B| null check 5.5e-11 | max|lam|   34.393 vs apex      NaN | dist NaN | 0.2s
+      pencil: -34.3930+0.0000i  30.5886+0.0000i  4.3908+0.0000i  0.0392+1.0004i  
+col   548 | finite nonzero 9 | |A-B| null check 3.7e-11 | max|lam|   23.798 vs apex   23.798 | dist 3.7e-05 | 0.2s
+      pencil: -23.7976+0.0000i  19.6706+0.0000i  4.0411+0.0000i  1.0000-0.0000i  
+      apex:   -23.7977+0.0000i  19.6706+0.0000i  4.0411+0.0000i  1.0000+0.0000i  
+col   549 | finite nonzero 9 | |A-B| null check 6.8e-12 | max|lam|   18.869 vs apex   18.869 | dist 1.6e-05 | 0.2s
+      pencil: -18.8688+0.0000i  14.6967+0.0000i  3.7738+0.0000i  1.0000+0.0000i  
+      apex:   -18.8688+0.0000i  14.6967+0.0000i  3.7738+0.0000i  1.0000+0.0000i  
+col   550 | finite nonzero 9 | |A-B| null check 3.1e-13 | max|lam|   15.992 vs apex   15.992 | dist 3.3e-06 | 0.2s
+      pencil: -15.9917+0.0000i  11.8495+0.0000i  3.5605+0.0000i  1.0000-0.0000i  
+      apex:   -15.9918+0.0000i  11.8495+0.0000i  3.5605+0.0000i  1.0000+0.0000i  
+col   551 | finite nonzero 9 | |A-B| null check 1.8e-11 | max|lam|   14.093 vs apex   14.093 | dist 2.5e-05 | 0.2s
+      pencil: -14.0934+0.0000i  10.0040+0.0000i  3.3850+0.0000i  1.0000-0.0000i  
+      apex:   -14.0934+0.0000i  10.0040+0.0000i  3.3850+0.0000i  1.0000+0.0000i  
+col   552 | finite nonzero 9 | |A-B| null check 4.2e-11 | max|lam|   12.741 vs apex   12.741 | dist 3.8e-05 | 0.2s
+      pencil: -12.7407+0.0000i  8.7099+0.0000i  3.2371+0.0000i  1.0000-0.0000i  
+      apex:   -12.7407+0.0000i  8.7099+0.0000i  3.2371+0.0000i  1.0000+0.0000i  
+
+===== C1_BG2_10_20_2
+col    50 | finite nonzero 9 | |A-B| null check 7.0e-11 | max|lam|    4.889 vs apex    4.889 | dist 3.1e-05 | 0.2s
+      pencil: -4.8892+0.0000i  1.0358+0.0000i  1.0000-0.0000i  0.0736+0.9868i  
+      apex:   -4.8892+0.0000i  1.0358+0.0000i  1.0000+0.0000i  0.0736+0.9868i  
+col   150 | finite nonzero 9 | |A-B| null check 7.9e-12 | max|lam|    2.475 vs apex    2.475 | dist 1.1e-05 | 0.3s
+      pencil: -2.4745+0.0000i  1.0704+0.0000i  0.4324+0.9036i  0.4324-0.9036i  
+      apex:   -2.4745+0.0000i  1.0704+0.0000i  0.4324+0.9036i  0.4324-0.9036i  
+
+===== C0_BIPE0_10_20_2
+col   300 | finite nonzero 9 | |A-B| null check 5.6e-11 | max|lam|    6.401 vs apex    6.401 | dist 1.4e-04 | 0.3s
+      pencil: 6.4015+0.0000i  4.3492+0.0000i  1.0001+0.0000i  0.9573+0.0000i  
+      apex:   6.4015+0.0000i  4.3492+0.0000i  1.0000+0.0000i  0.9573+0.0000i  
+col   403 | finite nonzero 9 | |A-B| null check 5.8e-12 | max|lam|    4.031 vs apex    4.031 | dist 3.1e-05 | 0.4s
+      pencil: 4.0315+0.0000i  3.3914+0.0000i  1.0000-0.0000i  0.7643+0.0000i  
+      apex:   4.0315+0.0000i  3.3914+0.0000i  1.0000+0.0000i  0.7643+0.0000i  
+col   415 | finite nonzero 9 | |A-B| null check 2.3e-11 | max|lam|    2.893 vs apex    2.893 | dist 1.1e-05 | 0.4s
+      pencil: 2.7349+0.9443i  2.7349-0.9443i  1.0000-0.0000i  0.9392+0.0000i  
+      apex:   2.7349+0.9443i  2.7349-0.9443i  1.0000+0.0000i  0.9392+0.0000i  
+col   416 | finite nonzero 9 | |A-B| null check 1.9e-11 | max|lam|    2.927 vs apex    2.927 | dist 2.4e-05 | 0.4s
+      pencil: 2.6952+1.1421i  2.6952-1.1421i  1.0184+0.0000i  1.0000+0.0000i  
+      apex:   2.6952+1.1421i  2.6952-1.1421i  1.0184+0.0000i  1.0000+0.0000i  
+col   417 | finite nonzero 9 | |A-B| null check 1.5e-11 | max|lam|    3.065 vs apex      NaN | dist NaN | 0.4s
+      pencil: 2.7240+1.4058i  2.7240-1.4058i  1.0805+0.0000i  1.0000-0.0000i  
+col   418 | finite nonzero 9 | |A-B| null check 1.2e-11 | max|lam|    3.406 vs apex      NaN | dist NaN | 0.4s
+      pencil: 2.9110+1.7678i  2.9110-1.7678i  1.2160+0.0000i  1.2160+0.0000i  
+col   419 | finite nonzero 9 | |A-B| null check 1.3e-11 | max|lam|    4.257 vs apex      NaN | dist NaN | 0.4s
+      pencil: 3.6015+2.2704i  3.6015-2.2704i  2.0166+0.0000i  2.0166+0.0000i  
+col   420 | finite nonzero 9 | |A-B| null check 8.3e-12 | max|lam|   15.017 vs apex      NaN | dist NaN | 0.4s
+      pencil: 15.0166+0.0000i  7.4570+0.0000i  7.4570+0.0000i  4.8577+0.0000i  
+col   421 | finite nonzero 9 | |A-B| null check 1.1e-11 | max|lam|    4.812 vs apex      NaN | dist NaN | 0.4s
+      pencil: -4.6963+1.0492i  -4.6963-1.0492i  -4.2680+0.0000i  -4.2680+0.0000i  
+col   422 | finite nonzero 9 | |A-B| null check 3.5e-12 | max|lam|    3.293 vs apex      NaN | dist NaN | 0.4s
+      pencil: 3.2930+0.0000i  -2.0125+0.3101i  -2.0125-0.3101i  -1.7263+0.0000i  
+col   423 | finite nonzero 9 | |A-B| null check 5.2e-12 | max|lam|    3.029 vs apex      NaN | dist NaN | 0.4s
+      pencil: 3.0287+0.0000i  -1.2888+0.5002i  -1.2888-0.5002i  -1.1400+0.0000i  
+col   424 | finite nonzero 9 | |A-B| null check 1.2e-11 | max|lam|    2.821 vs apex      NaN | dist NaN | 0.4s
+      pencil: 2.8210+0.0000i  -0.9543+0.5648i  -0.9543-0.5648i  1.0000+0.0000i  
+col   425 | finite nonzero 9 | |A-B| null check 9.8e-12 | max|lam|    2.644 vs apex    2.644 | dist 1.0e-05 | 0.4s
+      pencil: 2.6439+0.0000i  1.0000-0.0000i  -0.7643+0.6015i  -0.7643-0.6015i  
+      apex:   2.6439+0.0000i  1.0000+0.0000i  -0.7643+0.6015i  -0.7643-0.6015i  
+
+===== C0_BIPE0_10_20_0p85_ll0p65
+col     1 | finite nonzero 9 | |A-B| null check 9.6e-13 | max|lam|    9.145 vs apex      NaN | dist NaN | 0.2s
+      pencil: 9.1447+0.0000i  1.0000-0.0000i  0.2587+0.9634i  0.2587-0.9634i  
+col     2 | finite nonzero 9 | |A-B| null check 4.8e-13 | max|lam|    9.002 vs apex      NaN | dist NaN | 0.2s
+      pencil: 9.0018+0.0000i  1.0000-0.0000i  0.2403+0.9679i  0.2403-0.9679i  
+col     3 | finite nonzero 9 | |A-B| null check 3.0e-12 | max|lam|    8.853 vs apex      NaN | dist NaN | 0.2s
+      pencil: 8.8526+0.0000i  1.0000+0.0000i  0.2216+0.9721i  0.2216-0.9721i  
+col     4 | finite nonzero 9 | |A-B| null check 9.1e-13 | max|lam|    8.697 vs apex      NaN | dist NaN | 0.2s
+      pencil: 8.6973+0.0000i  1.0000+0.0000i  0.2025+0.9760i  0.2025-0.9760i  
+col     5 | finite nonzero 9 | |A-B| null check 3.7e-12 | max|lam|    8.536 vs apex      NaN | dist NaN | 0.2s
+      pencil: 8.5361+0.0000i  1.0000-0.0000i  0.1831+0.9797i  0.1831-0.9797i  
+col   128 | finite nonzero 9 | |A-B| null check 2.2e-12 | max|lam|    5.543 vs apex    5.543 | dist 4.4e-06 | 0.6s
+      pencil: 5.5078+0.6247i  5.5078-0.6247i  1.3276+0.0000i  1.3276+0.0000i  
+      apex:   5.5078+0.6247i  5.5078-0.6247i  1.3276+0.0000i  1.3276+0.0000i  

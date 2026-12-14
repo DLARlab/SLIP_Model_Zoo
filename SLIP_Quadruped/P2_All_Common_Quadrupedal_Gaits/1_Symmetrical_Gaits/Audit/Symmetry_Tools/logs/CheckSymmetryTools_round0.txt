@@ -1,0 +1,20 @@
+CheckSymmetryTools
+Leg renaming
+  Pace hind vs fore: max change 3.3766e-07 (<= 1e-8), pass 0
+  Renamed residuals: max 1.22746e-12 (<= 1e-9), pass 1
+  Canonical apex: 0 failed columns across renames and references, pass 1
+  Pace labels: 451 PC/PC-W columns, 0 hind and 0 fore mismatches, pass 1
+  Pace hind to canonical trot polyline: median 9.35472e-06, p95 0.00018403, max 0.0361412
+  Pace fore to canonical trot polyline: median 9.35472e-06, p95 0.00018403, max 0.0361412
+  Polyline thresholds: median <= 1e-4, p95 <= 1e-3, pass 1
+  Tolt both vs canonical original: max change 3.9771e-09 (<= 1e-8), pass 1
+  Tolt fore sequence: 0 mismatches in 556 columns, pass 1
+Symmetry polish
+  Pace/kl/BD1_11_20_2_PC.mat column 441: TL-A -> PC, pair defect 1.05687e-15, residual 5.67102e-13, pass 1
+  Pace/ks/BD1_10_30_2_PC.mat column 492: TL-A -> PC, pair defect 3.56304e-16, residual 1.57652e-13, pass 1
+  Trot/BD1_10_25_2_TR.mat column 452: TL-A -> TR, pair defect 2.38559e-15, residual 3.3884e-13, pass 1
+  Trot/BD1_10_27_2_TR.mat column 468: TL-A -> TR, pair defect 2.25311e-16, residual 1.9007e-13, pass 1
+  Trot/BD1_10_30_2_TR.mat column 492: TL-A -> TR, pair defect 6.53131e-15, residual 1.74971e-13, pass 1
+  Random sample: 100 columns from 72 branches, max change 1.70461e-05 (<= 1e-8), 14 polished, 86 unchanged, 0 rejected, 0 without a class, pass 0
+All checks pass: 0
+elapsed 142 s

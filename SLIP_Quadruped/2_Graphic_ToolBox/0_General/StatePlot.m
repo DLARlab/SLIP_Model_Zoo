@@ -1,16 +1,16 @@
 function varargout = StatePlot(source, files)
 %STATEPLOT Branches of periodic solutions in state space, in a window of its own.
 %   StatePlot(FOLDER, FILES) plots the branch files FILES (a name or a cell
-%   array of names of .mat files holding RESULTS, 29xN) of FOLDER, as the
-%   State Plot of SLIP_Quadruped_GUI does: one line per branch, coloured and
-%   dashed by gait, with the x/y/z state selection below the axes and, on
-%   the right, the list of branches, the axis limits (with Roadmap) and
-%   aspect ratio, and the view angles (SLIP_StatePlotPanel_Quad).
+%   array of names of .mat files holding RESULTS, 29xN) of FOLDER. Each
+%   branch is coloured by gait and solid by default. Select x/y/z states
+%   below the axes. The right column contains the branch list, axis limits
+%   (with Roadmap), aspect ratio and view angles (SLIP_StatePlotPanel_Quad).
 %   StatePlot(FOLDER) plots every branch file of FOLDER.
 %   StatePlot(FILE) plots one branch file; StatePlot(RESULTS) or
 %   StatePlot(RESULTS, NAME) plots a branch matrix.
 %   Clicking a line selects the branch and marks the nearest solution;
 %   its index and coordinates are shown below the controls.
+%   Right-click a name in the branch list to edit or reset its line properties.
 %
 %   APP = StatePlot(...) returns a struct with
 %       Figure, View (SLIP_StatePlot_Quad), Controls (SLIP_StatePlotPanel_Quad)
@@ -56,6 +56,8 @@ function varargout = StatePlot(source, files)
     listGrid.Padding = SLIP_GUIStyle_Quad.Padding.Panel;
     branchList = uilistbox(listGrid, 'Items', {'<None>'}, 'Value', '<None>', ...
         'ValueChangedFcn', @(src, ~) Select(src.Value));
+    SLIP_LineStyleDialog_Quad.attachMenu(fig, branchList, ...
+        @OpenLineProperties, @(name) plotView.resetStyle(name));
     axisPanel = uipanel(sideGrid, 'Title', 'Axis');
     controls.buildLimits(axisPanel);
     viewPanel = uipanel(sideGrid, 'Title', 'View');
@@ -164,6 +166,19 @@ function varargout = StatePlot(source, files)
 
     function SetStatus(message)
         statusLabel.Text = message;
+    end
+
+    function OpenLineProperties(name)
+        SLIP_LineStyleDialog_Quad(fig, name, plotView.getStyle(name), ...
+            @(style) ApplyLineStyle(name, style));
+    end
+
+    function ApplyLineStyle(name, style)
+        if ischar(style) && strcmp(style, 'reset')
+            plotView.resetStyle(name);
+        else
+            plotView.setStyle(name, style);
+        end
     end
 end
 

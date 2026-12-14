@@ -1,0 +1,34 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+PASS 1 push boundary at columns 420-421
+PASS 2 push verdicts along BIP
+PASS 3 junction signs at the four sets
+PASS 4 same-parameter tracking
+PASS 5 tracking from J = 0.85 to 0.86
+PASS 6 fixed-speed BG2 at the four sets
+PASS 7 fixed-speed and junction margins at ll = 0.70 and 0.80
+PASS 8 fixed-speed tracking from J = 0.85 to 0.87
+PASS 9 synthetic curve traced to the ll = 1 edge
+PASS 10 synthetic curve lost where evaluations fail
+PASS 11 power-law speed fit
+PASS 12 tree BG2 reaches BIP pushing at J = 1.0
+PASS 13 tree BG2 folds above zero speed at J = 1.034
+PASS 14 tree BG2 reaches BIP with pulling on descent at J = 1.025
+PASS 15 anchor carried to (1.10, 1.0) via (1.0, 1.0)
+s=0 | J=1.1 | ll=1 | g=+1.208393e-03 | ok | 69.636 s
+s=0.02 | J=1.12 | ll=1 | g=+1.113932e-03 | ok | 76.198 s
+s=0.04 | J=1.14 | ll=1 | g=+1.033978e-03 | ok | 78.935 s
+s=0.06 | J=1.16 | ll=1 | g=NaN | failed | 12.778 s
+s=0.05 | J=1.15 | ll=1 | g=+9.672887e-04 | ok | 75.186 s
+s=0.07 | J=1.17 | ll=1 | g=+8.580289e-04 | ok | 77.308 s
+s=0.09 | J=1.19 | ll=1 | g=+7.456878e-04 | ok | 77.596 s
+s=0.11 | J=1.21 | ll=1 | g=NaN | failed | 93.548 s
+s=0.1 | J=1.2 | ll=1 | g=NaN | failed | 90.100 s
+s=0.095 | J=1.195 | ll=1 | g=NaN | failed | 81.691 s
+s=0.0925 | J=1.1925 | ll=1 | g=+7.264755e-04 | ok | 73.734 s
+s=0.1125 | J=1.2125 | ll=1 | g=NaN | failed | 94.300 s
+s=0.1025 | J=1.2025 | ll=1 | g=NaN | failed | 90.985 s
+s=0.0975 | J=1.1975 | ll=1 | g=NaN | failed | 90.876 s
+s=0.095 | J=1.195 | ll=1 | g=NaN | failed | 86.745 s

@@ -1,0 +1,83 @@
+(10, 20, 1.0, ll 0.80): every branch traced to its end with the screening solver (code/set_10_20_1_ll0p8/full.py, fast.py)
+
+## BG2: 486 orbits, ends ('v<0', 'step too small'), speed -0.021 (start) -0.021..16.242 16.242 (end), E end 132.471, minF -3.2e-06
+   retracting pieces (first,last index, first,last,min,max speed) [(25, 485, 0.147, 16.242, 0.147, 16.242)]
+   H crossings (index, speed, E, T, sep): [(176, 2.9157, 5.0085, 1.1249, 0.38)]
+   F crossings (index, speed, E, T, sep): [(204, 3.7942, 7.9429, 1.0981, 0.373)]
+   left-right symmetric +1 (chi) at speeds [0.246, 15.909]  energy extrema at [-0.001]
+## C1 BG: 665 orbits, ends ('step too small', 'step too small'), speed 16.320 (start) 4.155..16.396 16.396 (end), E end 135.026, minF -4.8e-06
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 664, 16.32, 16.396, 4.155, 16.396)]
+   H crossings (index, speed, E, T, sep): [(7, 16.2173, 132.1, 0.878, 0.169), (221, 7.2424, 26.9349, 1.0438, 0.248), (295, 4.293, 9.9806, 1.0845, 0.179), (358, 4.652, 11.6152, 1.0816, 0.0), (412, 6.0614, 19.1124, 1.0483, 0.158)]
+   F crossings (index, speed, E, T, sep): [(271, 5.3194, 14.8886, 1.0668, 0.229), (358, 4.6516, 11.6133, 1.0816, 0.0), (384, 5.0415, 13.4727, 1.0638, 0.129)]
+## from BG2 H at 2.916: 311 orbits, ends pull, speed 2.915 (start) 0.407..2.915 0.699 (end), E end 1.059, minF -7.4e-04
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 142, 2.915, 0.768, 0.768, 2.915)]
+   F crossings (index, speed, E, T, sep): []
+## from BG2 F at 3.794: 493 orbits, ends fore pair closes, speed 3.794 (start) 3.633..16.077 16.077 (end), E end 129.811, minF -1.7e-06
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 492, 3.794, 16.077, 3.633, 16.077)]
+   H crossings (index, speed, E, T, sep): []
+## from C1 BG H at 16.217 off failed
+## from C1 BG H at 7.242: 459 orbits, ends pull, speed 7.242 (start) 0.789..7.242 0.789 (end), E end 1.144, minF 9.7e-04
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 416, 7.242, 0.875, 0.875, 7.242)]
+   F crossings (index, speed, E, T, sep): [(136, 4.2353, 9.7078, 1.0873, 0.326)]
+## from C1 BG H at 4.293: 210 orbits, ends hind pair closes, speed 4.293 (start) 3.427..4.651 4.651 (end), E end 11.609, minF 7.1e-04
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 209, 4.293, 4.651, 3.427, 4.651)]
+   F crossings (index, speed, E, T, sep): []
+## from C1 BG H at 6.061: 61 orbits, ends hind pair closes, speed 6.061 (start) 4.662..6.061 4.662 (end), E end 11.660, minF 1.4e-02
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 60, 6.061, 4.662, 4.662, 6.061)]
+   F crossings (index, speed, E, T, sep): [(18, 5.9935, 18.7079, 1.0512, 0.132)]
+## from C1 BG F at 5.319: 97 orbits, ends fore pair closes, speed 5.320 (start) 4.655..5.742 4.655 (end), E end 11.629, minF -5.0e-12
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 96, 5.32, 4.655, 4.655, 5.742)]
+   H crossings (index, speed, E, T, sep): [(34, 5.5921, 16.3757, 1.0616, 0.193)]
+## from C1 BG F at 5.042: 87 orbits, ends fore pair closes, speed 5.041 (start) 4.189..5.041 4.654 (end), E end 11.626, minF -6.3e-11
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 86, 5.041, 4.654, 4.189, 5.041)]
+   H crossings (index, speed, E, T, sep): [(85, 4.6516, 11.6133, 1.0816, 0.0)]
+## FG2: 4248 orbits, ends ('v>19', 'v>19'), speed 19.002 (start) 0.988..19.002 19.000 (end), E end 181.112, minF 4.9e-04
+   retracting pieces (first,last index, first,last,min,max speed) [(1530, 2740, 1.417, 1.48, 1.417, 14.778)]
+   H crossings (index, speed, E, T, sep): [(1726, 3.1257, 5.6369, 1.1, 0.325), (2552, 5.9441, 18.3728, 1.0455, 0.005)]
+## from C1 BG H at 7.242 > F at 4.235: 356 orbits, ends hind pair closes, speed 4.235 (start) 3.125..6.568 3.126 (end), E end 5.637, minF 5.3e-03
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 355, 4.235, 3.126, 3.125, 6.568)]
+   H crossings (index, speed, E, T, sep): []
+   F crossings (index, speed, E, T, sep): []
+## from C1 BG H at 6.061 > F at 5.993: 275 orbits, ends hind pair closes, speed 5.993 (start) 5.074..5.993 5.592 (end), E end 16.376, minF 2.5e-03
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 274, 5.993, 5.592, 5.074, 5.993)]
+   H crossings (index, speed, E, T, sep): []
+   F crossings (index, speed, E, T, sep): []
+## from C1 BG F at 5.319 > H at 5.592: 275 orbits, ends fore pair closes, speed 5.592 (start) 5.074..5.993 5.993 (end), E end 18.708, minF 1.3e-03
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 274, 5.592, 5.993, 5.074, 5.993)]
+   H crossings (index, speed, E, T, sep): []
+   F crossings (index, speed, E, T, sep): []
+## from C1 BG F at 5.042 > H at 4.652: 21 orbits, ends fore pair closes, speed 4.607 (start) 4.607..4.997 4.997 (end), E end 13.269, minF -3.6e-11
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 20, 4.607, 4.997, 4.607, 4.997)]
+   H crossings (index, speed, E, T, sep): []
+   F crossings (index, speed, E, T, sep): []
+## FG2 > H at 3.126: 764 orbits, ends closed, speed 3.126 (start) 3.125..6.568 3.126 (end), E end 5.637, minF 7.7e-04
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 763, 3.126, 3.126, 3.125, 6.568)]
+   H crossings (index, speed, E, T, sep): []
+   F crossings (index, speed, E, T, sep): []
+## FG2 > H at 5.944: 569 orbits, ends step too small, speed 5.944 (start) 5.944..16.055 15.960 (end), E end 127.917, minF 3.2e-03
+   retracting pieces (first,last index, first,last,min,max speed) [(0, 568, 5.944, 15.96, 5.944, 16.055)]
+   H crossings (index, speed, E, T, sep): []
+   F crossings (index, speed, E, T, sep): []
+
+Fast end (fast.py)
+FG3 end on a bound: res 3.8e-08 {'v': 16.077, 'E': 129.811, 'T': 0.887, 'sep': 0.321}
+## bound at FG3 end: 889 orbits, ends ('v<0', 'closed'), speed -0.025 (start) -0.025..16.108 16.069 (end), E end 129.718, minF 6.1e-04
+   retracting pieces (first,last index, first,last,min,max speed) [(26, 888, 0.146, 16.069, 0.146, 16.108)]
+   H crossings (index, speed, E, T, sep): [(192, 2.9157, 5.0085, 1.1249, 0.38)]
+   F crossings (index, speed, E, T, sep): [(242, 3.7942, 7.9429, 1.0981, 0.373), (742, 16.0766, 129.8107, 0.887, 0.321)]
+  chi zero at [0.246, 16.108, 16.084] E extrema v [0.001, 16.108] sep range 0.118..0.500 height [0.762, 0.734, 0.674, 0.627, 0.558, 0.449, 0.322, 0.257, 0.264, 0.277, 0.292]
+## 10_20_1 l0.8  BG2 low end v=0
+  junction {'v': 0.0, 'E': 0.816, 'T': 1.989, 'sep': 0.5} flights 0 duty 0.693 lamH -0.860 lamF -0.860
+  BIP up: E>3 n121 E 0.8155->3.2646 (min 0.6888 max 3.2646) T 1.989->1.840 minF -2.5e-09 flights [0, 2] duty 0.69->0.38 | lamH=1 at (E,T) [(0.825, 2.026), (0.772, 1.997)] lamF=1 [(0.825, 2.026), (0.772, 1.997)] sym [(0.82, 2.0), (0.825, 2.035), (0.772, 1.997), (0.689, 1.898)]
+  BIP dn: grazing n36 E 0.8155->0.7966 (min 0.7966 max 0.8155) T 1.989->1.985 minF -2.9e-10 flights [0] duty 0.69->1.00 | lamH=1 at (E,T) [] lamF=1 [] sym [(0.816, 1.989), (0.814, 1.988)]
+BG2 end [15.119, 15.167, 15.214, 15.262, 15.309, 15.357, 15.404, 15.451, 15.498, 15.545, 15.592, 15.639, 15.685, 15.731, 15.777, 15.823, 15.868, 15.913, 15.957, 16.001, 16.045, 16.088, 16.13, 16.17, 16.21, 16.229, 16.241, 16.241, 16.241, 16.242]
+  v 13.671 E 94.050 T 0.9657 sep 0.409 chi -0.043
+  v 13.962 E 98.066 T 0.9597 sep 0.410 chi -0.037
+  v 14.252 E 102.161 T 0.9533 sep 0.411 chi -0.032
+  v 14.542 E 106.333 T 0.9462 sep 0.412 chi -0.026
+  v 14.832 E 110.575 T 0.9384 sep 0.413 chi -0.021
+  v 15.119 E 114.878 T 0.9297 sep 0.414 chi -0.015
+  v 15.404 E 119.225 T 0.9199 sep 0.415 chi -0.010
+  v 15.685 E 123.587 T 0.9084 sep 0.416 chi -0.004
+  v 15.957 E 127.898 T 0.8945 sep 0.418 chi 0.001
+  v 16.210 E 131.959 T 0.8766 sep 0.419 chi 0.005

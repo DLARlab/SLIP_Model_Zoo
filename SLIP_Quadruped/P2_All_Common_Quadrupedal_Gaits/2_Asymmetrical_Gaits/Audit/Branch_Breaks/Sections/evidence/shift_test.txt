@@ -1,0 +1,83 @@
+# tsecA: PoincareSectionShift/Check at BL touchdown, comparison with the first scratch copy, round trip back to the apex
+===== C2/C2_GG2_10_20_2.mat (N = 1360)
+status: shifted 1360
+shift 20s | res before max 3.9e-12 | after max 9.4e-13 | after>1e-9: 0 | drift max 3.2e-10
+vs scratch copy: max |diff| body 1.2e-10, all rows 3.2e-10, cols > 1e-6: 0
+            columns: 1360
+        off_section: 0
+          irregular: 0
+        R1_failures: 0
+        R2_failures: 0
+       breaks_state: 2
+        breaks_body: 0
+    reset_crossings: 3
+          no_flight: 0
+       max_residual: 9.4236e-13
+
+breaks state at [669 842] | body at zeros(1,0) | reset crossings at [359 669 1093]
+            columns: 1360
+        off_section: 0
+          irregular: 8
+        R1_failures: 2
+        R2_failures: 6
+       breaks_state: 3
+        breaks_body: 2
+    reset_crossings: 0
+          no_flight: 0
+       max_residual: 3.9220e-12
+
+apex breaks at [746 896 1328]
+status: shifted 1360
+status: canonical 1360
+round trip 46s | max |state diff| 2.5e-09 | max |event diff| 1.7e-10 | cols > 1e-6: 0
+
+===== 10_20_2/C2/C2_BG2_10_20_2.mat (N = 542)
+status: shifted 542
+shift 97s | res before max 2.7e-10 | after max 1.5e-11 | after>1e-9: 0 | drift max 1.8e-06
+vs scratch copy: max |diff| body 1.7e-06, all rows 1.8e-06, cols > 1e-6: 2
+            columns: 542
+        off_section: 0
+          irregular: 542
+        R1_failures: 4
+        R2_failures: 542
+       breaks_state: 0
+        breaks_body: 0
+    reset_crossings: 1
+          no_flight: 53
+       max_residual: 1.5128e-11
+
+breaks state at zeros(1,0) | body at zeros(1,0) | reset crossings at 61
+            columns: 542
+        off_section: 0
+          irregular: 0
+        R1_failures: 0
+        R2_failures: 0
+       breaks_state: 1
+        breaks_body: 1
+    reset_crossings: 0
+          no_flight: 53
+       max_residual: 2.7295e-10
+
+apex breaks at 30
+status: shifted 542
+status: canonical 542
+round trip 58s | max |state diff| 1.8e-06 | max |event diff| 3.6e-07 | cols > 1e-6: 4
+   col 2: shifted / canonical diff 1.6e-06 apex t 0.1756 vs 0
+   col 6: shifted / canonical diff 1.8e-06 apex t 0.1667 vs 0
+   col 7: shifted / canonical diff 1.1e-06 apex t 0.1637 vs 0
+   col 485: shifted / canonical diff 1.3e-06 apex t 0.8861 vs 0
+
+# tsecC: after fix round 1 (polish-failed handling, live check)
+===== C1/C1_BE2_10_20_2.mat (N = 466) shift 157s | polish-failed 1 shifted 465
+   polish-failed col 455: E_BL 0, residual 9.5e-09 (candidate 7.7e-07)
+off_section 0 | breaks state zeros(1,0) | body zeros(1,0) | live zeros(1,0) | reset crossings 1 | NaN live steps 0 of 465
+apex chart: breaks state zeros(1,0) | live zeros(1,0) | NaN live steps 0
+
+===== C2/C2_GG2_10_20_2.mat (N = 1360) shift 31s | shifted 1360
+off_section 0 | breaks state [669 842] | body zeros(1,0) | live 842 | reset crossings [359 669 1093] | NaN live steps 0 of 1359
+   live break col 842: step 0.214 = 14.4 x median
+apex chart: breaks state [746 896 1328] | live [746 896 1328] | NaN live steps 0
+
+===== C2/C2_FN2_10_20_2.mat (N = 1273) shift 37s | shifted 1273
+off_section 0 | breaks state 1267 | body zeros(1,0) | live zeros(1,0) | reset crossings 1267 | NaN live steps 0 of 1272
+apex chart: breaks state zeros(1,0) | live zeros(1,0) | NaN live steps 0

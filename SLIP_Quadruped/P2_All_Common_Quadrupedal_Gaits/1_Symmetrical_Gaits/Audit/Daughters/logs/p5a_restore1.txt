@@ -1,0 +1,39 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+P2_All_Common_Quadrupedal_Gaits/1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65.mat | radius 0.05 steps 60 | 62 columns | dx [0.004132 0.1488] | y [0.6741 0.6979] | crossing columns 67-68
+P2_All_Common_Quadrupedal_Gaits/1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65_dup2.mat | radius 0.05 steps 60 | 62 columns | dx [0.004163 0.1493] | y [0.6827 0.7073] | crossing columns 72-73
+P2_All_Common_Quadrupedal_Gaits/1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PCIP-W_10_20_0p85_ll0p65.mat | radius 0.02 steps 60 | 62 columns | dx [-3.394e-12 2.14e-12] | y [0.7824 0.899] | crossing columns 97-98
+
+1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/PCIP_10_20_0p85_ll0p65.mat
+                 Radius: 0.0200
+               RaySteps: 60
+        SwapPlaneTrials: 24
+    AdmissibilityPreset: 'search'
+      RequireRetraction: 0
+         MatchTolerance: 1.0000e-03
+                  Reuse: 1
+                Verbose: 1
+                   Root: '.'
+             SpeedRange: [-Inf Inf]
+                Indices: '1:N'
+
+Refining +1 crossing at columns 67-68.
+Continuing ray 1/1 at dx -3.4770502e-13.
+Algorithm stopped, the requested continuation direction finished.
+Matching rays against the parent and 42 stored branches.
+Refining +1 crossing at columns 72-73.
+Continuing ray 1/1 at dx -5.5852828e-14.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 97-98.
+Continuing ray 1/1 at dx 4.509926e-16.
+Refining +1 crossing at columns 127-128.
+Found 3 daughter row(s) and recorded 0 failure(s) in 199.7 s.
+                                    parent                                      status     seconds    n_crossings    n_rays    n_certified    n_new    n_undecided    n_parent    n_failed_rays    n_failures     message  
+    _______________________________________________________________________    ________    _______    ___________    ______    ___________    _____    ___________    ________    _____________    __________    __________
+
+    {'1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/PCIP_10_20_0p85_ll0p65.mat'}    {'done'}    199.74          4           3            0           1           2            0              0              0         {0×0 char}
+
+P2_All_Common_Quadrupedal_Gaits/1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65.mat | radius 0.02 steps 60 | 62 columns | dx [0.001653 0.06155] | y [0.694 0.6979] | crossing columns 67-68
+P2_All_Common_Quadrupedal_Gaits/1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65_dup2.mat | radius 0.02 steps 60 | 62 columns | dx [0.001665 0.06201] | y [0.7034 0.7074] | crossing columns 72-73

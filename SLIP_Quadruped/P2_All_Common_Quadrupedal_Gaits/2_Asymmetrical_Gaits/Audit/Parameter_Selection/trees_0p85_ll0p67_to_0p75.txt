@@ -1,0 +1,136 @@
+### (10, 20, 0.85, 0.67, 0, 0.5, 1)
+C1 BG low end: step too small {'v': 13.734, 'E': 94.8, 'T': 0.7266, 'sep': 0.156} | high end: pronking {'v': 4.864, 'E': 12.46, 'T': 0.8963, 'sep': 0.003} | rules {'minF': '2.5e-02', 'noret': None, 'vr': (4.29, 13.73)}
+    lam_H=1 at [(12.965, 0.183), (7.851, 0.234), (4.363, 0.17), (4.848, 0.004)]
+    lam_F=1 at [(5.428, 0.222), (4.855, 0.0)]
+C1 BE low end: step too small {'v': 13.924, 'E': 97.435, 'T': 0.7092, 'sep': 0.121} | high end: step too small {'v': 13.734, 'E': 94.8, 'T': 0.7266, 'sep': 0.156} | rules {'minF': '-2.5e-06', 'noret': None, 'vr': (4.29, 13.92)}
+    lam_H=1 at [(6.194, 0.155), (4.854, 0.0), (4.365, 0.171), (7.851, 0.234), (12.903, 0.184)]
+    lam_F=1 at [(5.233, 0.128), (4.854, 0.0), (5.433, 0.222)]
+C2 BG2 low end: v=0 {'v': -0.001, 'E': 0.682, 'T': 1.8663, 'sep': 0.5} | high end: step too small {'v': 13.678, 'E': 94.029, 'T': 0.7297, 'sep': 0.409} | rules {'minF': '-2.6e-06', 'noret': (0.06, 0.09), 'vr': (-0.0, 13.68)}
+    lam_H=1 at [(3.367, 0.37)]
+    lam_F=1 at [(4.001, 0.367)]
+C1 BG@12.96>H -> None off-branch step failed | daughters at []
+C1 BG@7.85>H -> H hind pair closes {'v': 3.367, 'E': 6.284, 'T': 0.9286, 'sep': 0.37} {'minF': '5.6e-03', 'noret': None, 'vr': (3.22, 7.85)} 228 | daughters at ['F v4.323']
+C1 BG@4.36>H -> H hind pair closes {'v': 4.863, 'E': 12.458, 'T': 0.8963, 'sep': 0.001} {'minF': '9.5e-03', 'noret': None, 'vr': (3.72, 4.85)} 146 | daughters at ['F v4.857']
+C1 BG@5.43>F -> F fore pair closes {'v': 4.854, 'E': 12.415, 'T': 0.8964, 'sep': 0.002} {'minF': '1.8e-02', 'noret': None, 'vr': (4.86, 5.78)} 84 | daughters at ['H v5.693', 'H v4.856']
+C1 BE@6.19>H -> H hind pair closes {'v': 4.84, 'E': 12.345, 'T': 0.8968, 'sep': 0.003} {'minF': '3.1e-03', 'noret': None, 'vr': (4.84, 6.19)} 53 | daughters at ['F v6.102', 'F v4.862']
+C1 BE@4.37>H -> H hind pair closes {'v': 4.863, 'E': 12.457, 'T': 0.8963, 'sep': 0.001} {'minF': '9.6e-03', 'noret': None, 'vr': (3.72, 4.85)} 146 | daughters at ['F v4.856']
+C1 BE@7.85>H -> H hind pair closes {'v': 3.367, 'E': 6.284, 'T': 0.9286, 'sep': 0.37} {'minF': '6.2e-03', 'noret': None, 'vr': (3.22, 7.85)} 227 | daughters at ['F v4.323']
+C1 BE@12.90>H -> None off-branch step failed | daughters at []
+C1 BE@5.23>F -> F fore pair closes {'v': 4.862, 'E': 12.451, 'T': 0.8964, 'sep': 0.002} {'minF': '-3.6e-11', 'noret': None, 'vr': (4.41, 5.22)} 76 | daughters at ['H v4.857']
+C1 BE@5.43>F -> F fore pair closes {'v': 4.854, 'E': 12.415, 'T': 0.8964, 'sep': 0.002} {'minF': '-1.8e-11', 'noret': None, 'vr': (4.86, 5.78)} 84 | daughters at ['H v5.693', 'H v4.855']
+C2 BG2@3.37>H -> H hind pair closes {'v': 7.85, 'E': 31.374, 'T': 0.853, 'sep': 0.234} {'minF': '-1.0e-10', 'noret': None, 'vr': (3.22, 7.85)} 228 | daughters at ['F v4.323']
+C2 BG2@4.00>F -> F fore pair closes {'v': 13.608, 'E': 93.072, 'T': 0.7347, 'sep': 0.344} {'minF': '-1.5e-06', 'noret': None, 'vr': (3.83, 13.61)} 392 | daughters at []
+    C1 BG@7.85>H>F from {'v': 4.323, 'E': 9.944, 'T': 0.9048, 'sep': 0.329} -> G hind pair closes {'v': 3.663, 'E': 7.321, 'T': 0.912, 'sep': 0.266} {'minF': '2.4e-03', 'noret': None, 'vr': (3.66, 7.47)} 363
+    C1 BG@4.36>H>F from {'v': 4.857, 'E': 12.426, 'T': 0.8965, 'sep': 0.0} -> G fore pair closes {'v': 5.428, 'E': 15.328, 'T': 0.8844, 'sep': 0.222} {'minF': '-1.1e-11', 'noret': None, 'vr': (4.84, 5.78)} 88
+    C1 BG@5.43>F>H from {'v': 5.693, 'E': 16.8, 'T': 0.8795, 'sep': 0.184} -> G fore pair closes {'v': 6.102, 'E': 19.216, 'T': 0.8706, 'sep': 0.13} {'minF': '4.7e-03', 'noret': None, 'vr': (5.26, 6.1)} 237
+    C1 BG@5.43>F>H from {'v': 4.856, 'E': 12.424, 'T': 0.8965, 'sep': 0.0} -> G hind pair closes {'v': 6.193, 'E': 19.773, 'T': 0.8681, 'sep': 0.154} {'minF': '-8.4e-11', 'noret': None, 'vr': (4.81, 6.19)} 57
+    C1 BE@6.19>H>F from {'v': 6.102, 'E': 19.217, 'T': 0.8706, 'sep': 0.13} -> G hind pair closes {'v': 5.693, 'E': 16.8, 'T': 0.8795, 'sep': 0.184} {'minF': '2.1e-03', 'noret': None, 'vr': (5.26, 6.1)} 237
+    C1 BE@6.19>H>F from {'v': 4.862, 'E': 12.451, 'T': 0.8964, 'sep': 0.001} -> G step too small {'v': 13.79, 'E': 95.579, 'T': 0.7231, 'sep': 0.0} {'minF': '-2.5e-06', 'noret': None, 'vr': (4.77, 13.79)} 227
+    C1 BE@4.37>H>F from {'v': 4.856, 'E': 12.424, 'T': 0.8965, 'sep': 0.0} -> G step too small {'v': 13.79, 'E': 95.579, 'T': 0.7231, 'sep': 0.0} {'minF': '-2.8e-06', 'noret': None, 'vr': (4.77, 13.79)} 226
+    C1 BE@7.85>H>F from {'v': 4.323, 'E': 9.944, 'T': 0.9048, 'sep': 0.329} -> G hind pair closes {'v': 3.663, 'E': 7.321, 'T': 0.912, 'sep': 0.266} {'minF': '1.4e-03', 'noret': None, 'vr': (3.66, 7.47)} 364
+    C1 BE@5.23>F>H from {'v': 4.857, 'E': 12.43, 'T': 0.8964, 'sep': 0.0} -> G step too small {'v': 13.79, 'E': 95.579, 'T': 0.7231, 'sep': 0.0} {'minF': '-2.5e-06', 'noret': None, 'vr': (4.77, 13.79)} 225
+    C1 BE@5.43>F>H from {'v': 5.693, 'E': 16.8, 'T': 0.8795, 'sep': 0.184} -> G fore pair closes {'v': 6.102, 'E': 19.216, 'T': 0.8706, 'sep': 0.13} {'minF': '4.7e-03', 'noret': None, 'vr': (5.26, 6.1)} 237
+    C1 BE@5.43>F>H from {'v': 4.855, 'E': 12.418, 'T': 0.8965, 'sep': 0.0} -> G hind pair closes {'v': 4.361, 'E': 10.129, 'T': 0.9031, 'sep': 0.17} {'minF': '-9.1e-11', 'noret': None, 'vr': (3.72, 4.81)} 149
+    C2 BG2@3.37>H>F from {'v': 4.323, 'E': 9.944, 'T': 0.9048, 'sep': 0.329} -> G hind pair closes {'v': 3.664, 'E': 7.321, 'T': 0.912, 'sep': 0.266} {'minF': '8.2e-04', 'noret': None, 'vr': (3.66, 7.47)} 364
+### (10, 20, 0.85, 0.68, 0, 0.5, 1)
+C1 BG low end: step too small {'v': 13.922, 'E': 97.418, 'T': 0.7385, 'sep': 0.158} | high end: pronking {'v': 4.833, 'E': 12.327, 'T': 0.9109, 'sep': 0.002} | rules {'minF': '8.1e-03', 'noret': None, 'vr': (4.26, 13.92)}
+    lam_H=1 at [(13.318, 0.18), (7.541, 0.238), (4.34, 0.172)]
+    lam_F=1 at [(5.395, 0.225)]
+C1 BE low end: step too small {'v': 13.979, 'E': 98.214, 'T': 0.7354, 'sep': 0.128} | high end: step too small {'v': 13.922, 'E': 97.418, 'T': 0.7385, 'sep': 0.158} | rules {'minF': '-2.6e-06', 'noret': None, 'vr': (4.26, 13.98)}
+    lam_H=1 at [(6.176, 0.155), (4.833, 0.0), (4.339, 0.172), (7.541, 0.238), (13.275, 0.181)]
+    lam_F=1 at [(5.218, 0.128), (4.838, 0.0), (5.398, 0.225)]
+C2 BG2 low end: v=0 {'v': -0.003, 'E': 0.692, 'T': 1.8672, 'sep': 0.499} | high end: nmax {'v': 12.525, 'E': 78.933, 'T': 0.7948, 'sep': 0.4} | rules {'minF': '-4.0e-08', 'noret': (0.07, 0.1), 'vr': (-0.0, 12.52)}
+    lam_H=1 at [(3.376, 0.367)]
+    lam_F=1 at [(4.012, 0.364)]
+C1 BG@13.32>H -> None off-branch step failed | daughters at []
+C1 BG@7.54>H -> H hind pair closes {'v': 3.377, 'E': 6.326, 'T': 0.9423, 'sep': 0.367} {'minF': '8.5e-03', 'noret': None, 'vr': (3.22, 7.54)} 215 | daughters at ['F v4.343']
+C1 BG@4.34>H -> H hind pair closes {'v': 4.845, 'E': 12.382, 'T': 0.9106, 'sep': 0.001} {'minF': '4.4e-03', 'noret': None, 'vr': (3.69, 4.84)} 149 | daughters at ['F v4.838']
+C1 BG@5.39>F -> F fore pair closes {'v': 4.832, 'E': 12.319, 'T': 0.9108, 'sep': 0.003} {'minF': '2.9e-03', 'noret': None, 'vr': (4.84, 5.76)} 86 | daughters at ['H v5.667', 'H v4.839']
+C1 BE@6.18>H -> H hind pair closes {'v': 4.839, 'E': 12.353, 'T': 0.9107, 'sep': 0.0} {'minF': '3.3e-03', 'noret': None, 'vr': (4.86, 6.18)} 52 | daughters at ['F v6.086', 'F v4.840']
+C1 BE@4.34>H -> H hind pair closes {'v': 4.852, 'E': 12.418, 'T': 0.9105, 'sep': 0.003} {'minF': '9.3e-03', 'noret': None, 'vr': (3.69, 4.83)} 148 | daughters at ['F v4.837']
+C1 BE@7.54>H -> H hind pair closes {'v': 3.377, 'E': 6.326, 'T': 0.9423, 'sep': 0.367} {'minF': '8.5e-03', 'noret': None, 'vr': (3.22, 7.54)} 215 | daughters at ['F v4.343']
+C1 BE@13.28>H -> None off-branch step failed | daughters at []
+C1 BE@5.22>F -> F fore pair closes {'v': 4.84, 'E': 12.358, 'T': 0.9107, 'sep': 0.0} {'minF': '-7.2e-11', 'noret': None, 'vr': (4.39, 5.21)} 78 | daughters at ['H v4.839']
+C1 BE@5.40>F -> F fore pair closes {'v': 4.832, 'E': 12.319, 'T': 0.9108, 'sep': 0.003} {'minF': '-1.9e-11', 'noret': None, 'vr': (4.84, 5.76)} 86 | daughters at ['H v5.666', 'H v4.837']
+C2 BG2@3.38>H -> H hind pair closes {'v': 7.54, 'E': 29.002, 'T': 0.8711, 'sep': 0.238} {'minF': '-2.1e-11', 'noret': None, 'vr': (3.22, 7.54)} 349 | daughters at ['F v4.343']
+C2 BG2@4.01>F -> F fore pair closes {'v': 13.801, 'E': 95.721, 'T': 0.7462, 'sep': 0.342} {'minF': '-6.0e-05', 'noret': None, 'vr': (3.85, 13.8)} 1166 | daughters at []
+    C1 BG@7.54>H>F from {'v': 4.343, 'E': 10.042, 'T': 0.9183, 'sep': 0.326} -> G hind pair closes {'v': 3.641, 'E': 7.25, 'T': 0.9261, 'sep': 0.267} {'minF': '5.0e-03', 'noret': None, 'vr': (3.64, 7.4)} 354
+    C1 BG@4.34>H>F from {'v': 4.838, 'E': 12.35, 'T': 0.9108, 'sep': 0.0} -> G off-branch step failed
+    C1 BG@5.39>F>H from {'v': 5.667, 'E': 16.662, 'T': 0.8939, 'sep': 0.186} -> G fore pair closes {'v': 6.086, 'E': 19.127, 'T': 0.8846, 'sep': 0.13} {'minF': '1.1e-03', 'noret': None, 'vr': (5.24, 6.09)} 240
+    C1 BG@5.39>F>H from {'v': 4.839, 'E': 12.352, 'T': 0.9108, 'sep': 0.0} -> G hind pair closes {'v': 6.176, 'E': 19.677, 'T': 0.8821, 'sep': 0.155} {'minF': '-5.1e-11', 'noret': None, 'vr': (4.79, 6.18)} 56
+    C1 BE@6.18>H>F from {'v': 6.086, 'E': 19.127, 'T': 0.8846, 'sep': 0.13} -> G hind pair closes {'v': 5.666, 'E': 16.66, 'T': 0.8939, 'sep': 0.186} {'minF': '1.0e-03', 'noret': None, 'vr': (5.24, 6.09)} 240
+    C1 BE@6.18>H>F from {'v': 4.84, 'E': 12.357, 'T': 0.9107, 'sep': 0.0} -> G fore pair closes {'v': 5.209, 'E': 14.191, 'T': 0.897, 'sep': 0.128} {'minF': '-8.8e-11', 'noret': None, 'vr': (4.39, 5.21)} 79
+    C1 BE@4.34>H>F from {'v': 4.837, 'E': 12.343, 'T': 0.9108, 'sep': 0.0} -> G step too small {'v': 13.982, 'E': 98.243, 'T': 0.7348, 'sep': 0.0} {'minF': '-2.7e-06', 'noret': None, 'vr': (4.75, 13.98)} 229
+    C1 BE@7.54>H>F from {'v': 4.343, 'E': 10.042, 'T': 0.9183, 'sep': 0.326} -> G hind pair closes {'v': 3.641, 'E': 7.25, 'T': 0.9261, 'sep': 0.267} {'minF': '5.1e-03', 'noret': None, 'vr': (3.64, 7.4)} 354
+    C1 BE@5.22>F>H from {'v': 4.839, 'E': 12.353, 'T': 0.9107, 'sep': 0.0} -> G hind pair closes {'v': 4.336, 'E': 10.033, 'T': 0.9176, 'sep': 0.172} {'minF': '6.7e-11', 'noret': None, 'vr': (3.69, 4.79)} 151
+    C1 BE@5.40>F>H from {'v': 5.666, 'E': 16.661, 'T': 0.8939, 'sep': 0.186} -> G fore pair closes {'v': 6.086, 'E': 19.127, 'T': 0.8846, 'sep': 0.13} {'minF': '1.0e-03', 'noret': None, 'vr': (5.24, 6.09)} 241
+    C1 BE@5.40>F>H from {'v': 4.837, 'E': 12.343, 'T': 0.9108, 'sep': 0.0} -> G hind pair closes {'v': 6.176, 'E': 19.677, 'T': 0.8821, 'sep': 0.155} {'minF': '-6.5e-11', 'noret': None, 'vr': (4.79, 6.18)} 56
+    C2 BG2@3.38>H>F from {'v': 4.343, 'E': 10.042, 'T': 0.9183, 'sep': 0.326} -> G hind pair closes {'v': 3.641, 'E': 7.25, 'T': 0.9261, 'sep': 0.267} {'minF': '4.7e-03', 'noret': None, 'vr': (3.64, 7.4)} 355
+### (10, 20, 0.85, 0.69, 0, 0.5, 1)
+C1 BG low end: step too small {'v': 14.11, 'E': 100.06, 'T': 0.7505, 'sep': 0.16} | high end: pronking {'v': 4.819, 'E': 12.268, 'T': 0.9251, 'sep': 0.001} | rules {'minF': '1.0e-02', 'noret': None, 'vr': (4.24, 14.11)}
+    lam_H=1 at [(13.67, 0.177), (7.262, 0.242), (4.313, 0.173)]
+    lam_F=1 at [(5.362, 0.227)]
+C1 BE low end: step too small {'v': 14.17, 'E': 100.906, 'T': 0.7472, 'sep': 0.129} | high end: step too small {'v': 14.11, 'E': 100.06, 'T': 0.7505, 'sep': 0.16} | rules {'minF': '-2.6e-06', 'noret': None, 'vr': (4.24, 14.17)}
+    lam_H=1 at [(6.159, 0.155), (4.818, 0.0), (4.315, 0.174), (7.262, 0.242), (13.594, 0.179)]
+    lam_F=1 at [(5.204, 0.128), (4.819, 0.0), (5.375, 0.228)]
+C2 BG2 low end: v=0 {'v': -0.002, 'E': 0.703, 'T': 1.8681, 'sep': 0.499} | high end: step too small {'v': 14.054, 'E': 99.25, 'T': 0.7536, 'sep': 0.407} | rules {'minF': '-2.6e-06', 'noret': (0.07, 0.1), 'vr': (-0.0, 14.05)}
+    lam_H=1 at [(3.393, 0.365)]
+    lam_F=1 at [(4.034, 0.361)]
+C1 BG@13.67>H -> None off-branch step failed | daughters at []
+C1 BG@7.26>H -> H hind pair closes {'v': 3.387, 'E': 6.373, 'T': 0.9559, 'sep': 0.365} {'minF': '5.4e-03', 'noret': None, 'vr': (3.2, 7.26)} 207 | daughters at ['F v4.364']
+C1 BG@4.31>H -> H hind pair closes {'v': 4.835, 'E': 12.347, 'T': 0.9247, 'sep': 0.003} {'minF': '4.9e-03', 'noret': None, 'vr': (3.65, 4.84)} 151 | daughters at ['F v4.819']
+C1 BG@5.36>F -> F fore pair closes {'v': 4.812, 'E': 12.235, 'T': 0.9251, 'sep': 0.004} {'minF': '3.0e-03', 'noret': None, 'vr': (4.81, 5.75)} 87 | daughters at ['H v5.640', 'H v4.818']
+C1 BE@6.16>H -> H hind pair closes {'v': 13.583, 'E': 92.763, 'T': 0.7779, 'sep': 0.18} {'minF': '-1.1e-06', 'noret': None, 'vr': (4.24, 13.58)} 309 | daughters at ['F v6.070', 'F v4.821', 'F v5.373']
+C1 BE@4.32>H -> H hind pair closes {'v': 4.835, 'E': 12.347, 'T': 0.9247, 'sep': 0.003} {'minF': '4.9e-03', 'noret': None, 'vr': (3.65, 4.84)} 151 | daughters at ['F v4.821']
+C1 BE@7.26>H -> H hind pair closes {'v': 3.387, 'E': 6.373, 'T': 0.9559, 'sep': 0.365} {'minF': '5.3e-03', 'noret': None, 'vr': (3.2, 7.26)} 208 | daughters at ['F v4.364']
+C1 BE@13.59>H -> None off-branch step failed | daughters at []
+C1 BE@5.20>F -> F fore pair closes {'v': 4.825, 'E': 12.3, 'T': 0.925, 'sep': 0.003} {'minF': '-3.0e-11', 'noret': None, 'vr': (4.38, 5.2)} 76 | daughters at ['H v4.819']
+C1 BE@5.38>F -> F fore pair closes {'v': 4.812, 'E': 12.235, 'T': 0.9251, 'sep': 0.004} {'minF': '-1.5e-11', 'noret': None, 'vr': (4.81, 5.75)} 87 | daughters at ['H v5.640', 'H v4.820']
+C2 BG2@3.39>H -> H hind pair closes {'v': 7.262, 'E': 26.958, 'T': 0.8887, 'sep': 0.242} {'minF': '-1.3e-11', 'noret': None, 'vr': (3.2, 7.26)} 208 | daughters at ['F v4.364']
+C2 BG2@4.03>F -> F fore pair closes {'v': 13.994, 'E': 98.412, 'T': 0.7577, 'sep': 0.34} {'minF': '-1.6e-06', 'noret': None, 'vr': (3.86, 13.99)} 395 | daughters at []
+    C1 BG@7.26>H>F from {'v': 4.364, 'E': 10.146, 'T': 0.9319, 'sep': 0.323} -> G hind pair closes {'v': 3.618, 'E': 7.178, 'T': 0.9403, 'sep': 0.268} {'minF': '5.5e-03', 'noret': None, 'vr': (3.62, 7.34)} 347
+    C1 BG@4.31>H>F from {'v': 4.819, 'E': 12.271, 'T': 0.9251, 'sep': 0.0} -> G off-branch step failed
+    C1 BG@5.36>F>H from {'v': 5.64, 'E': 16.524, 'T': 0.9083, 'sep': 0.188} -> G fore pair closes {'v': 6.07, 'E': 19.045, 'T': 0.8987, 'sep': 0.13} {'minF': '1.3e-02', 'noret': None, 'vr': (5.23, 6.07)} 245
+    C1 BG@5.36>F>H from {'v': 4.818, 'E': 12.265, 'T': 0.925, 'sep': 0.001} -> G step too small {'v': 14.159, 'E': 100.744, 'T': 0.7463, 'sep': 0.015} {'minF': '-2.7e-06', 'noret': None, 'vr': (4.73, 14.18)} 245
+    C1 BE@6.16>H>F from {'v': 6.07, 'E': 19.044, 'T': 0.8987, 'sep': 0.13} -> G hind pair closes {'v': 5.64, 'E': 16.524, 'T': 0.9083, 'sep': 0.188} {'minF': '3.2e-03', 'noret': None, 'vr': (5.23, 6.07)} 246
+    C1 BE@6.16>H>F from {'v': 4.821, 'E': 12.277, 'T': 0.925, 'sep': 0.0} -> G fore pair closes {'v': 5.362, 'E': 14.993, 'T': 0.9134, 'sep': 0.227} {'minF': '-1.0e-11', 'noret': None, 'vr': (4.8, 5.75)} 89
+    C1 BE@6.16>H>F from {'v': 5.373, 'E': 15.053, 'T': 0.9133, 'sep': 0.228} -> G fore pair closes {'v': 4.819, 'E': 12.271, 'T': 0.925, 'sep': 0.001} {'minF': '1.2e-11', 'noret': None, 'vr': (4.82, 5.75)} 87
+    C1 BE@4.32>H>F from {'v': 4.821, 'E': 12.277, 'T': 0.925, 'sep': 0.0} -> G step too small {'v': 14.159, 'E': 100.744, 'T': 0.7463, 'sep': 0.015} {'minF': '-2.6e-06', 'noret': None, 'vr': (4.73, 14.18)} 246
+    C1 BE@7.26>H>F from {'v': 4.364, 'E': 10.145, 'T': 0.9319, 'sep': 0.323} -> G hind pair closes {'v': 3.618, 'E': 7.179, 'T': 0.9402, 'sep': 0.268} {'minF': '2.3e-03', 'noret': None, 'vr': (3.62, 7.34)} 348
+    C1 BE@5.20>F>H from {'v': 4.819, 'E': 12.268, 'T': 0.9251, 'sep': 0.0} -> G hind pair closes {'v': 4.312, 'E': 9.939, 'T': 0.932, 'sep': 0.173} {'minF': '-1.2e-11', 'noret': None, 'vr': (3.65, 4.78)} 154
+    C1 BE@5.38>F>H from {'v': 5.64, 'E': 16.524, 'T': 0.9083, 'sep': 0.188} -> G fore pair closes {'v': 6.07, 'E': 19.045, 'T': 0.8987, 'sep': 0.13} {'minF': '2.1e-03', 'noret': None, 'vr': (5.22, 6.07)} 246
+    C1 BE@5.38>F>H from {'v': 4.82, 'E': 12.272, 'T': 0.925, 'sep': 0.001} -> G step too small {'v': 14.159, 'E': 100.744, 'T': 0.7463, 'sep': 0.015} {'minF': '-3.0e-06', 'noret': None, 'vr': (4.73, 14.18)} 247
+    C2 BG2@3.39>H>F from {'v': 4.364, 'E': 10.146, 'T': 0.9319, 'sep': 0.323} -> G hind pair closes {'v': 3.618, 'E': 7.178, 'T': 0.9403, 'sep': 0.268} {'minF': '1.3e-03', 'noret': None, 'vr': (3.62, 7.34)} 348
+### (10, 20, 0.85, 0.75, 0, 0.5, 1)
+C1 BG low end: step too small {'v': 15.37, 'E': 118.683, 'T': 0.8105, 'sep': 0.162} | high end: pronking {'v': 4.719, 'E': 11.867, 'T': 1.0107, 'sep': 0.001} | rules {'minF': '-3.2e-06', 'noret': None, 'vr': (4.1, 15.37)}
+    lam_H=1 at [(15.318, 0.166), (5.929, 0.261), (4.172, 0.183)]
+    lam_F=1 at [(5.152, 0.246)]
+C1 BE low end: step too small {'v': 15.444, 'E': 119.827, 'T': 0.8064, 'sep': 0.128} | high end: step too small {'v': 15.37, 'E': 118.683, 'T': 0.8105, 'sep': 0.162} | rules {'minF': '-4.0e-06', 'noret': None, 'vr': (4.1, 15.44)}
+    lam_H=1 at [(6.081, 0.155), (4.731, 0.004), (4.173, 0.183), (5.918, 0.261), (15.31, 0.166)]
+    lam_F=1 at [(5.129, 0.128), (4.731, 0.004), (5.155, 0.246)]
+C2 BG2 low end: v=0 {'v': -0.003, 'E': 0.765, 'T': 1.8742, 'sep': 0.499} | high end: step too small {'v': 15.308, 'E': 117.717, 'T': 0.8139, 'sep': 0.4} | rules {'minF': '-3.2e-06', 'noret': (0.06, 0.14), 'vr': (-0.0, 15.31)}
+    lam_H=1 at [(3.487, 0.348)]
+    lam_F=1 at [(4.205, 0.34)]
+C1 BG@15.32>H -> None off-branch step failed | daughters at []
+C1 BG@5.93>H -> H pull {'v': 0.727, 'E': 1.036, 'T': 1.2981, 'sep': 0.165} {'minF': '-1.6e-04', 'noret': (0.73, 0.85), 'vr': (0.73, 5.92)} 405 | daughters at ['F v4.527']
+C1 BG@4.17>H -> H hind pair closes {'v': 4.741, 'E': 11.968, 'T': 1.0102, 'sep': 0.003} {'minF': '7.5e-04', 'noret': None, 'vr': (3.44, 4.74)} 183 | daughters at ['F v4.722']
+C1 BG@5.15>F -> F fore pair closes {'v': 4.718, 'E': 11.86, 'T': 1.0106, 'sep': 0.002} {'minF': '-8.8e-12', 'noret': None, 'vr': (4.72, 5.69)} 93 | daughters at ['H v5.474', 'H v4.720']
+C1 BE@6.08>H -> H hind pair closes {'v': 4.705, 'E': 11.798, 'T': 1.011, 'sep': 0.003} {'minF': '4.2e-03', 'noret': None, 'vr': (4.73, 6.08)} 52 | daughters at ['F v5.995', 'F v4.721']
+C1 BE@4.17>H -> H hind pair closes {'v': 4.739, 'E': 11.96, 'T': 1.0102, 'sep': 0.003} {'minF': '3.0e-04', 'noret': None, 'vr': (3.44, 4.72)} 184 | daughters at ['F v4.722']
+C1 BE@5.92>H -> H pull {'v': 0.727, 'E': 1.036, 'T': 1.2981, 'sep': 0.165} {'minF': '-1.9e-04', 'noret': (0.73, 0.85), 'vr': (0.73, 5.92)} 405 | daughters at ['F v4.527']
+C1 BE@15.31>H -> None off-branch step failed | daughters at []
+C1 BE@5.13>F -> F fore pair closes {'v': 4.73, 'E': 11.916, 'T': 1.0106, 'sep': 0.004} {'minF': '-5.0e-11', 'noret': None, 'vr': (4.29, 5.13)} 74 | daughters at ['H v4.719']
+C1 BE@5.16>F -> F fore pair closes {'v': 4.717, 'E': 11.855, 'T': 1.0106, 'sep': 0.003} {'minF': '-6.4e-12', 'noret': None, 'vr': (4.73, 5.69)} 94 | daughters at ['H v5.474', 'H v4.720']
+C2 BG2@3.49>H -> H pull {'v': 0.67, 'E': 0.986, 'T': 1.2074, 'sep': 0.203} {'minF': '-8.0e-12', 'noret': (0.49, 0.86), 'vr': (0.49, 3.48)} 324 | daughters at []
+C2 BG2@4.21>F -> F fore pair closes {'v': 15.138, 'E': 115.13, 'T': 0.8277, 'sep': 0.327} {'minF': '-1.6e-06', 'noret': None, 'vr': (3.94, 15.14)} 410 | daughters at []
+    C1 BG@5.93>H>F from {'v': 4.527, 'E': 10.935, 'T': 1.0124, 'sep': 0.305} -> G hind pair closes {'v': 5.474, 'E': 15.666, 'T': 0.9947, 'sep': 0.205} {'minF': '1.5e-02', 'noret': None, 'vr': (4.53, 5.47)} 106
+    C1 BG@4.17>H>F from {'v': 4.722, 'E': 11.88, 'T': 1.0106, 'sep': 0.0} -> G fore pair closes {'v': 5.127, 'E': 13.849, 'T': 0.9941, 'sep': 0.128} {'minF': '-9.3e-11', 'noret': None, 'vr': (4.29, 5.13)} 74
+    C1 BG@5.15>F>H from {'v': 5.474, 'E': 15.666, 'T': 0.9947, 'sep': 0.205} -> G fore pair closes {'v': 4.527, 'E': 10.935, 'T': 1.0124, 'sep': 0.305} {'minF': '2.5e-03', 'noret': None, 'vr': (4.53, 5.47)} 106
+    C1 BG@5.15>F>H from {'v': 4.72, 'E': 11.873, 'T': 1.0106, 'sep': 0.0} -> G hind pair closes {'v': 6.077, 'E': 19.152, 'T': 0.9796, 'sep': 0.155} {'minF': '-1.3e-10', 'noret': None, 'vr': (4.67, 6.08)} 56
+    C1 BE@6.08>H>F from {'v': 5.995, 'E': 18.66, 'T': 0.9823, 'sep': 0.131} -> G hind pair closes {'v': 3.474, 'E': 6.732, 'T': 1.0249, 'sep': 0.277} {'minF': '2.1e-03', 'noret': None, 'vr': (3.47, 7.03)} 400
+    C1 BE@6.08>H>F from {'v': 4.721, 'E': 11.876, 'T': 1.0106, 'sep': 0.0} -> G step too small {'v': 15.446, 'E': 119.839, 'T': 0.8056, 'sep': 0.0} {'minF': '-3.2e-06', 'noret': None, 'vr': (4.63, 15.45)} 253
+    C1 BE@4.17>H>F from {'v': 4.722, 'E': 11.881, 'T': 1.0106, 'sep': 0.0} -> G fore pair closes {'v': 5.146, 'E': 13.925, 'T': 1.001, 'sep': 0.246} {'minF': '-1.7e-11', 'noret': None, 'vr': (4.71, 5.69)} 96
+    C1 BE@5.92>H>F from {'v': 4.527, 'E': 10.935, 'T': 1.0124, 'sep': 0.305} -> G hind pair closes {'v': 5.474, 'E': 15.666, 'T': 0.9947, 'sep': 0.205} {'minF': '2.2e-03', 'noret': None, 'vr': (4.53, 5.47)} 107
+    C1 BE@5.13>F>H from {'v': 4.719, 'E': 11.868, 'T': 1.0106, 'sep': 0.0} -> G hind pair closes {'v': 6.077, 'E': 19.152, 'T': 0.9796, 'sep': 0.155} {'minF': '-1.4e-10', 'noret': None, 'vr': (4.67, 6.08)} 56
+    C1 BE@5.16>F>H from {'v': 5.474, 'E': 15.666, 'T': 0.9947, 'sep': 0.205} -> G fore pair closes {'v': 4.527, 'E': 10.935, 'T': 1.0124, 'sep': 0.305} {'minF': '2.4e-04', 'noret': None, 'vr': (4.53, 5.47)} 107
+    C1 BE@5.16>F>H from {'v': 4.72, 'E': 11.872, 'T': 1.0106, 'sep': 0.0} -> G hind pair closes {'v': 6.077, 'E': 19.152, 'T': 0.9796, 'sep': 0.155} {'minF': '-1.4e-10', 'noret': None, 'vr': (4.67, 6.08)} 56

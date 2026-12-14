@@ -1,0 +1,721 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+Indices 183:719 (537 columns)
+
+1_Symmetrical_Gaits/10_20_2/S0/PCIP_10_20_2.mat
+                 Radius: 0.0200
+               RaySteps: 60
+        SwapPlaneTrials: 24
+    AdmissibilityPreset: 'search'
+      RequireRetraction: 0
+         MatchTolerance: 1.0000e-03
+                  Reuse: 1
+                Verbose: 1
+                   Root: '.'
+             SpeedRange: [-Inf Inf]
+                Indices: [183 184 185 186 187 188 189 190 … ] (1×537 double)
+
+   1/537 col   183 | accepted | max|lambda| 20.6203 | 2.2 s
+   2/537 col   184 | accepted | max|lambda| 21.5183 | 2.2 s
+   3/537 col   185 | accepted | max|lambda| 22.3691 | 2.2 s
+   4/537 col   186 | accepted | max|lambda| 23.1676 | 2.2 s
+   5/537 col   187 | accepted | max|lambda| 23.9094 | 2.1 s
+   6/537 col   188 | accepted | max|lambda| 24.5903 | 2.1 s
+   7/537 col   189 | accepted | max|lambda| 25.2066 | 2.2 s
+   8/537 col   190 | accepted | max|lambda| 25.7552 | 2.1 s
+   9/537 col   191 | accepted | max|lambda| 26.2335 | 2.2 s
+  10/537 col   192 | accepted | max|lambda| 26.6393 | 2.3 s
+  11/537 col   193 | accepted | max|lambda| 26.9709 | 2.5 s
+  12/537 col   194 | accepted | max|lambda| 27.2272 | 2.5 s
+  13/537 col   195 | accepted | max|lambda| 27.4077 | 2.4 s
+  14/537 col   196 | accepted | max|lambda| 27.5124 | 2.4 s
+  15/537 col   197 | accepted | max|lambda| 27.5418 | 2.7 s
+  16/537 col   198 | accepted | max|lambda| 27.4968 | 2.8 s
+  17/537 col   199 | accepted | max|lambda| 27.3790 | 2.6 s
+  18/537 col   200 | accepted | max|lambda| 27.1903 | 2.4 s
+  19/537 col   201 | accepted | max|lambda| 26.9331 | 2.2 s
+  20/537 col   202 | accepted | max|lambda| 26.6103 | 2.4 s
+  21/537 col   203 | accepted | max|lambda| 26.2251 | 2.6 s
+  22/537 col   204 | accepted | max|lambda| 25.7811 | 2.5 s
+  23/537 col   205 | accepted | max|lambda| 25.2821 | 2.3 s
+  24/537 col   206 | accepted | max|lambda| 24.7325 | 2.3 s
+  25/537 col   207 | accepted | max|lambda| 24.1367 | 2.0 s
+  26/537 col   208 | accepted | max|lambda| 23.4994 | 2.0 s
+  27/537 col   209 | accepted | max|lambda| 22.8255 | 1.9 s
+  28/537 col   210 | accepted | max|lambda| 22.1203 | 2.1 s
+  29/537 col   211 | accepted | max|lambda| 21.3889 | 1.9 s
+  30/537 col   212 | accepted | max|lambda| 20.6368 | 2.1 s
+  31/537 col   213 | accepted | max|lambda| 19.8695 | 2.1 s
+  32/537 col   214 | accepted | max|lambda| 19.0925 | 2.1 s
+  33/537 col   215 | accepted | max|lambda| 18.3115 | 2.3 s
+  34/537 col   216 | accepted | max|lambda| 17.5323 | 2.1 s
+  35/537 col   217 | accepted | max|lambda| 16.7608 | 1.9 s
+  36/537 col   218 | accepted | max|lambda| 16.0030 | 1.9 s
+  37/537 col   219 | accepted | max|lambda| 15.2649 | 1.9 s
+  38/537 col   220 | accepted | max|lambda| 14.5527 | 1.9 s
+  39/537 col   221 | accepted | max|lambda| 13.8728 | 1.9 s
+  40/537 col   222 | accepted | max|lambda| 13.2317 | 1.7 s
+  41/537 col   223 | accepted | max|lambda| 12.6363 | 1.7 s
+  42/537 col   224 | accepted | max|lambda| 12.0930 | 1.6 s
+  43/537 col   225 | accepted | max|lambda| 11.6085 | 1.5 s
+  44/537 col   226 | accepted | max|lambda| 11.1889 | 1.6 s
+  45/537 col   227 | accepted | max|lambda| 10.8392 | 1.5 s
+  46/537 col   228 | accepted | max|lambda| 10.5631 | 1.4 s
+  47/537 col   229 | accepted | max|lambda| 10.3622 | 1.5 s
+  48/537 col   230 | accepted | max|lambda| 10.2358 | 1.6 s
+  49/537 col   231 | accepted | max|lambda| 10.1806 | 1.6 s
+  50/537 col   232 | accepted | max|lambda| 10.1914 | 1.6 s
+  51/537 col   233 | accepted | max|lambda| 10.2611 | 1.5 s
+  52/537 col   234 | accepted | max|lambda| 10.3820 | 1.5 s
+  53/537 col   235 | accepted | max|lambda| 10.5460 | 1.6 s
+  54/537 col   236 | accepted | max|lambda| 10.7452 | 1.7 s
+  55/537 col   237 | accepted | max|lambda| 10.9723 | 1.8 s
+  56/537 col   238 | accepted | max|lambda| 11.2205 | 1.7 s
+  57/537 col   239 | accepted | max|lambda| 11.4836 | 1.8 s
+  58/537 col   240 | accepted | max|lambda| 11.7562 | 1.7 s
+  59/537 col   241 | accepted | max|lambda| 12.0333 | 1.8 s
+  60/537 col   242 | accepted | max|lambda| 12.3107 | 2.1 s
+  61/537 col   243 | accepted | max|lambda| 12.5844 | 2.0 s
+  62/537 col   244 | accepted | max|lambda| 12.8509 | 2.0 s
+  63/537 col   245 | accepted | max|lambda| 13.1071 | 2.1 s
+  64/537 col   246 | accepted | max|lambda| 13.3503 | 2.0 s
+  65/537 col   247 | accepted | max|lambda| 13.5778 | 2.1 s
+  66/537 col   248 | accepted | max|lambda| 13.7875 | 2.1 s
+  67/537 col   249 | accepted | max|lambda| 13.9774 | 2.1 s
+  68/537 col   250 | accepted | max|lambda| 14.1457 | 2.4 s
+  69/537 col   251 | accepted | max|lambda| 14.2909 | 2.3 s
+  70/537 col   252 | accepted | max|lambda| 14.4117 | 2.4 s
+  71/537 col   253 | accepted | max|lambda| 14.5069 | 2.4 s
+  72/537 col   254 | accepted | max|lambda| 14.5757 | 2.3 s
+  73/537 col   255 | accepted | max|lambda| 14.6173 | 2.1 s
+  74/537 col   256 | accepted | max|lambda| 14.6312 | 2.1 s
+  75/537 col   257 | accepted | max|lambda| 14.6170 | 2.1 s
+  76/537 col   258 | accepted | max|lambda| 14.5745 | 2.3 s
+  77/537 col   259 | accepted | max|lambda| 14.5038 | 2.3 s
+  78/537 col   260 | accepted | max|lambda| 14.4050 | 2.4 s
+  79/537 col   261 | accepted | max|lambda| 14.2783 | 2.5 s
+  80/537 col   262 | accepted | max|lambda| 14.1243 | 2.7 s
+  81/537 col   263 | accepted | max|lambda| 13.9434 | 2.5 s
+  82/537 col   264 | accepted | max|lambda| 13.7364 | 2.5 s
+  83/537 col   265 | accepted | max|lambda| 13.5042 | 2.5 s
+  84/537 col   266 | accepted | max|lambda| 13.2477 | 2.4 s
+  85/537 col   267 | accepted | max|lambda| 12.9680 | 2.5 s
+  86/537 col   268 | accepted | max|lambda| 12.6662 | 2.3 s
+  87/537 col   269 | accepted | max|lambda| 12.3435 | 2.3 s
+  88/537 col   270 | accepted | max|lambda| 12.0014 | 2.4 s
+  89/537 col   271 | accepted | max|lambda| 11.6410 | 2.1 s
+  90/537 col   272 | accepted | max|lambda| 11.2640 | 2.2 s
+  91/537 col   273 | accepted | max|lambda| 10.8719 | 2.2 s
+  92/537 col   274 | accepted | max|lambda| 10.4660 | 2.2 s
+  93/537 col   275 | accepted | max|lambda| 10.0480 | 2.1 s
+  94/537 col   276 | accepted | max|lambda| 9.6195 | 1.9 s
+  95/537 col   277 | accepted | max|lambda| 9.1820 | 1.9 s
+  96/537 col   278 | accepted | max|lambda| 8.7371 | 2.1 s
+  97/537 col   279 | accepted | max|lambda| 8.2863 | 2.1 s
+  98/537 col   280 | accepted | max|lambda| 7.8312 | 2.1 s
+  99/537 col   281 | accepted | max|lambda| 7.3733 | 2.1 s
+ 100/537 col   282 | accepted | max|lambda| 6.9138 | 2.1 s
+ 101/537 col   283 | accepted | max|lambda| 6.4543 | 2.1 s
+ 102/537 col   284 | accepted | max|lambda| 5.9958 | 2.1 s
+ 103/537 col   285 | accepted | max|lambda| 5.5396 | 2.2 s
+ 104/537 col   286 | accepted | max|lambda| 5.0866 | 2.1 s
+ 105/537 col   287 | accepted | max|lambda| 4.9964 | 2.1 s
+ 106/537 col   288 | accepted | max|lambda| 4.9337 | 2.1 s
+ 107/537 col   289 | accepted | max|lambda| 4.8714 | 2.1 s
+ 108/537 col   290 | accepted | max|lambda| 4.8094 | 2.1 s
+ 109/537 col   291 | accepted | max|lambda| 4.7479 | 2.0 s
+ 110/537 col   292 | accepted | max|lambda| 4.6867 | 2.1 s
+ 111/537 col   293 | accepted | max|lambda| 4.6259 | 2.1 s
+ 112/537 col   294 | accepted | max|lambda| 4.5654 | 2.1 s
+ 113/537 col   295 | accepted | max|lambda| 4.5053 | 1.9 s
+ 114/537 col   296 | accepted | max|lambda| 4.4456 | 1.9 s
+ 115/537 col   297 | accepted | max|lambda| 4.3862 | 1.8 s
+ 116/537 col   298 | accepted | max|lambda| 4.3272 | 1.9 s
+ 117/537 col   299 | accepted | max|lambda| 4.2685 | 1.8 s
+ 118/537 col   300 | accepted | max|lambda| 4.2101 | 1.9 s
+ 119/537 col   301 | accepted | max|lambda| 4.1521 | 2.1 s
+ 120/537 col   302 | accepted | max|lambda| 4.0944 | 2.2 s
+ 121/537 col   303 | accepted | max|lambda| 4.0370 | 2.3 s
+ 122/537 col   304 | accepted | max|lambda| 3.9800 | 2.2 s
+ 123/537 col   305 | accepted | max|lambda| 3.9232 | 2.2 s
+ 124/537 col   306 | accepted | max|lambda| 3.8668 | 2.3 s
+ 125/537 col   307 | accepted | max|lambda| 3.8106 | 2.5 s
+ 126/537 col   308 | accepted | max|lambda| 3.7548 | 2.5 s
+ 127/537 col   309 | accepted | max|lambda| 3.6992 | 2.4 s
+ 128/537 col   310 | accepted | max|lambda| 3.6440 | 2.4 s
+ 129/537 col   311 | accepted | max|lambda| 3.5890 | 2.1 s
+ 130/537 col   312 | accepted | max|lambda| 3.5343 | 2.2 s
+ 131/537 col   313 | accepted | max|lambda| 3.4798 | 2.2 s
+ 132/537 col   314 | accepted | max|lambda| 3.4256 | 2.2 s
+ 133/537 col   315 | accepted | max|lambda| 3.3716 | 2.3 s
+ 134/537 col   316 | accepted | max|lambda| 3.3179 | 2.3 s
+ 135/537 col   317 | accepted | max|lambda| 3.2644 | 2.5 s
+ 136/537 col   318 | accepted | max|lambda| 3.2820 | 2.5 s
+ 137/537 col   319 | accepted | max|lambda| 3.5925 | 2.3 s
+ 138/537 col   320 | accepted | max|lambda| 3.9089 | 2.3 s
+ 139/537 col   321 | accepted | max|lambda| 4.2302 | 2.2 s
+ 140/537 col   322 | accepted | max|lambda| 4.5553 | 2.2 s
+ 141/537 col   323 | accepted | max|lambda| 4.8831 | 2.2 s
+ 142/537 col   324 | accepted | max|lambda| 5.2125 | 2.2 s
+ 143/537 col   325 | accepted | max|lambda| 5.5425 | 2.2 s
+ 144/537 col   326 | accepted | max|lambda| 5.8719 | 2.2 s
+ 145/537 col   327 | accepted | max|lambda| 6.1997 | 2.3 s
+ 146/537 col   328 | accepted | max|lambda| 6.5248 | 2.1 s
+ 147/537 col   329 | accepted | max|lambda| 6.8463 | 2.1 s
+ 148/537 col   330 | accepted | max|lambda| 7.1630 | 2.0 s
+ 149/537 col   331 | accepted | max|lambda| 7.4741 | 2.0 s
+ 150/537 col   332 | accepted | max|lambda| 7.7784 | 2.0 s
+ 151/537 col   333 | accepted | max|lambda| 8.0751 | 1.9 s
+ 152/537 col   334 | accepted | max|lambda| 8.3632 | 1.9 s
+ 153/537 col   335 | accepted | max|lambda| 8.6418 | 1.9 s
+ 154/537 col   336 | accepted | max|lambda| 8.9102 | 1.8 s
+ 155/537 col   337 | accepted | max|lambda| 9.1674 | 1.9 s
+ 156/537 col   338 | accepted | max|lambda| 9.4128 | 1.9 s
+ 157/537 col   339 | accepted | max|lambda| 9.6455 | 1.8 s
+ 158/537 col   340 | accepted | max|lambda| 9.8650 | 1.5 s
+ 159/537 col   341 | accepted | max|lambda| 10.0706 | 1.5 s
+ 160/537 col   342 | accepted | max|lambda| 10.2618 | 1.6 s
+ 161/537 col   343 | accepted | max|lambda| 10.4380 | 1.5 s
+ 162/537 col   344 | accepted | max|lambda| 10.5988 | 1.6 s
+ 163/537 col   345 | accepted | max|lambda| 10.7437 | 1.5 s
+ 164/537 col   346 | accepted | max|lambda| 10.8725 | 1.5 s
+ 165/537 col   347 | accepted | max|lambda| 10.9848 | 1.5 s
+ 166/537 col   348 | accepted | max|lambda| 11.0804 | 1.6 s
+ 167/537 col   349 | accepted | max|lambda| 11.1591 | 1.5 s
+ 168/537 col   350 | accepted | max|lambda| 11.2208 | 1.6 s
+ 169/537 col   351 | accepted | max|lambda| 11.2654 | 1.5 s
+ 170/537 col   352 | accepted | max|lambda| 11.2930 | 1.7 s
+ 171/537 col   353 | accepted | max|lambda| 11.3035 | 1.7 s
+ 172/537 col   354 | accepted | max|lambda| 11.2971 | 1.7 s
+ 173/537 col   355 | accepted | max|lambda| 11.2739 | 1.7 s
+ 174/537 col   356 | accepted | max|lambda| 11.2340 | 1.7 s
+ 175/537 col   357 | accepted | max|lambda| 11.1778 | 1.7 s
+ 176/537 col   358 | accepted | max|lambda| 11.1056 | 1.7 s
+ 177/537 col   359 | accepted | max|lambda| 11.0176 | 1.7 s
+ 178/537 col   360 | accepted | max|lambda| 10.9143 | 1.6 s
+ 179/537 col   361 | accepted | max|lambda| 10.7960 | 1.9 s
+ 180/537 col   362 | accepted | max|lambda| 10.6633 | 1.9 s
+ 181/537 col   363 | accepted | max|lambda| 10.5165 | 1.8 s
+ 182/537 col   364 | accepted | max|lambda| 10.3563 | 1.8 s
+ 183/537 col   365 | accepted | max|lambda| 10.1832 | 1.8 s
+ 184/537 col   366 | accepted | max|lambda| 9.9977 | 1.7 s
+ 185/537 col   367 | accepted | max|lambda| 9.8005 | 1.6 s
+ 186/537 col   368 | accepted | max|lambda| 9.5922 | 1.7 s
+ 187/537 col   369 | accepted | max|lambda| 9.3734 | 1.8 s
+ 188/537 col   370 | accepted | max|lambda| 9.1448 | 1.8 s
+ 189/537 col   371 | accepted | max|lambda| 8.9070 | 1.8 s
+ 190/537 col   372 | accepted | max|lambda| 8.6608 | 1.7 s
+ 191/537 col   373 | accepted | max|lambda| 8.4068 | 1.5 s
+ 192/537 col   374 | accepted | max|lambda| 8.1457 | 1.5 s
+ 193/537 col   375 | accepted | max|lambda| 7.8781 | 1.5 s
+ 194/537 col   376 | accepted | max|lambda| 7.6048 | 1.3 s
+ 195/537 col   377 | accepted | max|lambda| 7.3265 | 1.4 s
+ 196/537 col   378 | accepted | max|lambda| 7.0438 | 1.4 s
+ 197/537 col   379 | accepted | max|lambda| 6.7573 | 1.5 s
+ 198/537 col   380 | accepted | max|lambda| 6.4676 | 1.4 s
+ 199/537 col   381 | accepted | max|lambda| 6.1754 | 1.6 s
+ 200/537 col   382 | accepted | max|lambda| 5.8812 | 1.6 s
+ 201/537 col   383 | accepted | max|lambda| 5.5856 | 1.4 s
+ 202/537 col   384 | accepted | max|lambda| 5.2889 | 1.4 s
+ 203/537 col   385 | accepted | max|lambda| 4.9915 | 1.4 s
+ 204/537 col   386 | accepted | max|lambda| 4.6938 | 1.4 s
+ 205/537 col   387 | accepted | max|lambda| 4.3958 | 1.5 s
+ 206/537 col   388 | accepted | max|lambda| 4.0976 | 1.5 s
+ 207/537 col   389 | accepted | max|lambda| 3.7989 | 1.5 s
+ 208/537 col   390 | accepted | max|lambda| 3.4989 | 1.4 s
+ 209/537 col   391 | accepted | max|lambda| 3.1964 | 1.4 s
+ 210/537 col   392 | accepted | max|lambda| 2.8885 | 1.3 s
+ 211/537 col   393 | accepted | max|lambda| 2.5699 | 1.3 s
+ 212/537 col   394 | accepted | max|lambda| 2.2280 | 1.3 s
+ 213/537 col   395 | accepted | max|lambda| 1.8190 | 1.3 s
+ 214/537 col   396 | accepted | max|lambda| 1.3332 | 1.3 s
+ 215/537 col   397 | accepted | max|lambda| 1.3628 | 1.3 s
+ 216/537 col   398 | accepted | max|lambda| 1.3855 | 1.3 s
+ 217/537 col   399 | accepted | max|lambda| 1.4000 | 1.3 s
+ 218/537 col   400 | accepted | max|lambda| 1.4055 | 1.3 s
+ 219/537 col   401 | accepted | max|lambda| 1.4010 | 1.2 s
+ 220/537 col   402 | accepted | max|lambda| 1.3854 | 1.2 s
+ 221/537 col   403 | accepted | max|lambda| 1.3575 | 1.2 s
+ 222/537 col   404 | accepted | max|lambda| 1.3157 | 1.1 s
+ 223/537 col   405 | accepted | max|lambda| 1.2577 | 1.2 s
+ 224/537 col   406 | accepted | max|lambda| 1.1814 | 1.2 s
+ 225/537 col   407 | accepted | max|lambda| 1.0879 | 1.2 s
+ 226/537 col   408 | accepted | max|lambda| 1.0224 | 1.2 s
+ 227/537 col   409 | accepted | max|lambda| 1.2344 | 1.3 s
+ 228/537 col   410 | accepted | max|lambda| 1.4440 | 1.3 s
+ 229/537 col   411 | accepted | max|lambda| 1.6454 | 1.3 s
+ 230/537 col   412 | accepted | max|lambda| 1.8398 | 1.3 s
+ 231/537 col   413 | accepted | max|lambda| 2.0295 | 1.3 s
+ 232/537 col   414 | accepted | max|lambda| 2.2161 | 1.3 s
+ 233/537 col   415 | accepted | max|lambda| 2.4006 | 1.3 s
+ 234/537 col   416 | accepted | max|lambda| 2.5839 | 1.3 s
+ 235/537 col   417 | accepted | max|lambda| 2.7662 | 1.3 s
+ 236/537 col   418 | accepted | max|lambda| 2.9477 | 1.2 s
+ 237/537 col   419 | accepted | max|lambda| 3.1286 | 1.3 s
+ 238/537 col   420 | accepted | max|lambda| 3.3088 | 1.2 s
+ 239/537 col   421 | accepted | max|lambda| 3.4881 | 1.3 s
+ 240/537 col   422 | accepted | max|lambda| 3.6664 | 1.2 s
+ 241/537 col   423 | accepted | max|lambda| 3.8436 | 1.3 s
+ 242/537 col   424 | accepted | max|lambda| 4.0193 | 1.2 s
+ 243/537 col   425 | accepted | max|lambda| 4.1933 | 1.3 s
+ 244/537 col   426 | accepted | max|lambda| 4.3654 | 1.3 s
+ 245/537 col   427 | accepted | max|lambda| 4.5353 | 1.5 s
+ 246/537 col   428 | accepted | max|lambda| 4.7027 | 1.4 s
+ 247/537 col   429 | accepted | max|lambda| 4.8673 | 1.5 s
+ 248/537 col   430 | accepted | max|lambda| 5.0289 | 1.5 s
+ 249/537 col   431 | accepted | max|lambda| 5.1872 | 1.6 s
+ 250/537 col   432 | accepted | max|lambda| 5.3418 | 1.6 s
+ 251/537 col   433 | accepted | max|lambda| 5.4926 | 1.6 s
+ 252/537 col   434 | accepted | max|lambda| 5.6392 | 1.5 s
+ 253/537 col   435 | accepted | max|lambda| 5.7814 | 1.6 s
+ 254/537 col   436 | accepted | max|lambda| 5.9190 | 1.6 s
+ 255/537 col   437 | accepted | max|lambda| 6.0516 | 1.5 s
+ 256/537 col   438 | accepted | max|lambda| 6.1791 | 1.6 s
+ 257/537 col   439 | accepted | max|lambda| 6.3013 | 1.7 s
+ 258/537 col   440 | accepted | max|lambda| 6.4179 | 1.7 s
+ 259/537 col   441 | accepted | max|lambda| 6.5287 | 1.5 s
+ 260/537 col   442 | accepted | max|lambda| 6.6336 | 1.5 s
+ 261/537 col   443 | accepted | max|lambda| 6.7323 | 1.5 s
+ 262/537 col   444 | accepted | max|lambda| 6.8247 | 1.6 s
+ 263/537 col   445 | accepted | max|lambda| 6.9108 | 1.6 s
+ 264/537 col   446 | accepted | max|lambda| 6.9902 | 1.6 s
+ 265/537 col   447 | accepted | max|lambda| 7.0630 | 1.5 s
+ 266/537 col   448 | accepted | max|lambda| 7.1289 | 1.5 s
+ 267/537 col   449 | accepted | max|lambda| 7.1880 | 1.5 s
+ 268/537 col   450 | accepted | max|lambda| 7.2401 | 1.4 s
+ 269/537 col   451 | accepted | max|lambda| 7.2852 | 1.4 s
+ 270/537 col   452 | accepted | max|lambda| 7.3231 | 1.4 s
+ 271/537 col   453 | accepted | max|lambda| 7.3540 | 1.4 s
+ 272/537 col   454 | accepted | max|lambda| 7.3777 | 1.4 s
+ 273/537 col   455 | accepted | max|lambda| 7.3942 | 1.4 s
+ 274/537 col   456 | accepted | max|lambda| 7.4036 | 1.4 s
+ 275/537 col   457 | accepted | max|lambda| 7.4059 | 1.5 s
+ 276/537 col   458 | accepted | max|lambda| 7.4011 | 1.5 s
+ 277/537 col   459 | accepted | max|lambda| 7.3892 | 1.5 s
+ 278/537 col   460 | accepted | max|lambda| 7.3703 | 1.6 s
+ 279/537 col   461 | accepted | max|lambda| 7.3445 | 1.5 s
+ 280/537 col   462 | accepted | max|lambda| 7.3118 | 1.6 s
+ 281/537 col   463 | accepted | max|lambda| 7.2724 | 1.6 s
+ 282/537 col   464 | accepted | max|lambda| 7.2263 | 1.5 s
+ 283/537 col   465 | accepted | max|lambda| 7.1737 | 1.7 s
+ 284/537 col   466 | accepted | max|lambda| 7.1147 | 1.8 s
+ 285/537 col   467 | accepted | max|lambda| 7.0494 | 1.8 s
+ 286/537 col   468 | accepted | max|lambda| 6.9780 | 1.7 s
+ 287/537 col   469 | accepted | max|lambda| 6.9006 | 1.9 s
+ 288/537 col   470 | accepted | max|lambda| 6.8174 | 1.7 s
+ 289/537 col   471 | accepted | max|lambda| 6.7286 | 1.7 s
+ 290/537 col   472 | accepted | max|lambda| 6.6343 | 1.7 s
+ 291/537 col   473 | accepted | max|lambda| 6.5347 | 1.7 s
+ 292/537 col   474 | accepted | max|lambda| 6.4301 | 1.7 s
+ 293/537 col   475 | accepted | max|lambda| 6.3207 | 1.7 s
+ 294/537 col   476 | accepted | max|lambda| 6.2066 | 1.7 s
+ 295/537 col   477 | accepted | max|lambda| 6.0880 | 1.7 s
+ 296/537 col   478 | accepted | max|lambda| 5.9652 | 1.7 s
+ 297/537 col   479 | accepted | max|lambda| 5.8385 | 1.7 s
+ 298/537 col   480 | accepted | max|lambda| 5.7079 | 1.7 s
+ 299/537 col   481 | accepted | max|lambda| 5.5739 | 1.7 s
+ 300/537 col   482 | accepted | max|lambda| 5.4365 | 1.6 s
+ 301/537 col   483 | accepted | max|lambda| 5.2961 | 1.5 s
+ 302/537 col   484 | accepted | max|lambda| 5.1529 | 1.5 s
+ 303/537 col   485 | accepted | max|lambda| 5.0071 | 1.6 s
+ 304/537 col   486 | accepted | max|lambda| 4.8591 | 1.5 s
+ 305/537 col   487 | accepted | max|lambda| 4.7089 | 1.7 s
+ 306/537 col   488 | accepted | max|lambda| 4.5570 | 1.6 s
+ 307/537 col   489 | accepted | max|lambda| 4.4034 | 1.6 s
+ 308/537 col   490 | accepted | max|lambda| 4.2486 | 1.5 s
+ 309/537 col   491 | accepted | max|lambda| 4.0928 | 1.5 s
+ 310/537 col   492 | accepted | max|lambda| 3.9361 | 1.5 s
+ 311/537 col   493 | accepted | max|lambda| 3.7790 | 1.5 s
+ 312/537 col   494 | accepted | max|lambda| 3.6215 | 1.6 s
+ 313/537 col   495 | accepted | max|lambda| 3.4642 | 1.5 s
+ 314/537 col   496 | accepted | max|lambda| 3.3071 | 1.4 s
+ 315/537 col   497 | accepted | max|lambda| 3.1506 | 1.2 s
+ 316/537 col   498 | accepted | max|lambda| 2.9949 | 1.3 s
+ 317/537 col   499 | accepted | max|lambda| 2.8405 | 1.3 s
+ 318/537 col   500 | accepted | max|lambda| 2.6877 | 1.3 s
+ 319/537 col   501 | accepted | max|lambda| 2.5367 | 1.4 s
+ 320/537 col   502 | accepted | max|lambda| 2.3881 | 1.2 s
+ 321/537 col   503 | accepted | max|lambda| 2.2422 | 1.3 s
+ 322/537 col   504 | accepted | max|lambda| 2.0997 | 1.1 s
+ 323/537 col   505 | accepted | max|lambda| 1.9611 | 1.2 s
+ 324/537 col   506 | accepted | max|lambda| 1.8271 | 1.2 s
+ 325/537 col   507 | accepted | max|lambda| 1.6985 | 1.1 s
+ 326/537 col   508 | accepted | max|lambda| 1.5764 | 1.3 s
+ 327/537 col   509 | accepted | max|lambda| 1.4618 | 1.3 s
+ 328/537 col   510 | accepted | max|lambda| 1.3558 | 1.4 s
+ 329/537 col   511 | accepted | max|lambda| 1.2594 | 1.4 s
+ 330/537 col   512 | accepted | max|lambda| 1.1736 | 1.4 s
+ 331/537 col   513 | accepted | max|lambda| 1.0987 | 1.3 s
+ 332/537 col   514 | accepted | max|lambda| 1.0348 | 1.5 s
+ 333/537 col   515 | accepted | max|lambda| 1.0000 | 1.5 s
+ 334/537 col   516 | accepted | max|lambda| 1.0000 | 1.8 s
+ 335/537 col   517 | accepted | max|lambda| 1.0000 | 1.7 s
+ 336/537 col   518 | accepted | max|lambda| 1.0000 | 1.8 s
+ 337/537 col   519 | accepted | max|lambda| 1.0000 | 1.9 s
+ 338/537 col   520 | accepted | max|lambda| 1.0000 | 1.7 s
+ 339/537 col   521 | accepted | max|lambda| 1.0000 | 2.0 s
+ 340/537 col   522 | accepted | max|lambda| 1.0000 | 1.7 s
+ 341/537 col   523 | accepted | max|lambda| 1.0000 | 1.7 s
+ 342/537 col   524 | accepted | max|lambda| 1.0000 | 1.8 s
+ 343/537 col   525 | accepted | max|lambda| 1.0000 | 1.6 s
+ 344/537 col   526 | accepted | max|lambda| 1.0000 | 1.8 s
+ 345/537 col   527 | accepted | max|lambda| 1.0077 | 1.6 s
+ 346/537 col   528 | accepted | max|lambda| 1.0189 | 1.7 s
+ 347/537 col   529 | accepted | max|lambda| 1.0261 | 1.8 s
+ 348/537 col   530 | accepted | max|lambda| 1.0294 | 1.8 s
+ 349/537 col   531 | accepted | max|lambda| 1.0289 | 1.7 s
+ 350/537 col   532 | accepted | max|lambda| 1.0247 | 2.0 s
+ 351/537 col   533 | accepted | max|lambda| 1.0167 | 1.9 s
+ 352/537 col   534 | accepted | max|lambda| 1.0053 | 1.8 s
+ 353/537 col   535 | accepted | max|lambda| 1.0214 | 1.8 s
+ 354/537 col   536 | accepted | max|lambda| 1.0595 | 1.7 s
+ 355/537 col   537 | accepted | max|lambda| 1.1018 | 1.8 s
+ 356/537 col   538 | accepted | max|lambda| 1.1486 | 1.8 s
+ 357/537 col   539 | accepted | max|lambda| 1.2001 | 1.8 s
+ 358/537 col   540 | accepted | max|lambda| 1.2566 | 1.9 s
+ 359/537 col   541 | accepted | max|lambda| 1.3183 | 1.5 s
+ 360/537 col   542 | accepted | max|lambda| 1.3854 | 1.6 s
+ 361/537 col   543 | accepted | max|lambda| 1.4582 | 1.6 s
+ 362/537 col   544 | accepted | max|lambda| 1.5367 | 1.3 s
+ 363/537 col   545 | accepted | max|lambda| 1.6209 | 1.4 s
+ 364/537 col   546 | accepted | max|lambda| 1.7109 | 1.4 s
+ 365/537 col   547 | accepted | max|lambda| 1.8065 | 1.5 s
+ 366/537 col   548 | accepted | max|lambda| 1.9078 | 1.5 s
+ 367/537 col   549 | accepted | max|lambda| 2.0146 | 1.5 s
+ 368/537 col   550 | accepted | max|lambda| 2.1265 | 1.4 s
+ 369/537 col   551 | accepted | max|lambda| 2.2436 | 1.5 s
+ 370/537 col   552 | accepted | max|lambda| 2.3654 | 1.5 s
+ 371/537 col   553 | accepted | max|lambda| 2.4918 | 1.5 s
+ 372/537 col   554 | accepted | max|lambda| 2.6225 | 1.4 s
+ 373/537 col   555 | accepted | max|lambda| 2.7573 | 1.4 s
+ 374/537 col   556 | accepted | max|lambda| 2.8959 | 1.4 s
+ 375/537 col   557 | accepted | max|lambda| 3.0379 | 1.3 s
+ 376/537 col   558 | accepted | max|lambda| 3.1833 | 1.3 s
+ 377/537 col   559 | accepted | max|lambda| 3.3317 | 1.2 s
+ 378/537 col   560 | accepted | max|lambda| 3.4828 | 1.1 s
+ 379/537 col   561 | accepted | max|lambda| 3.6364 | 1.2 s
+ 380/537 col   562 | accepted | max|lambda| 3.7923 | 1.1 s
+ 381/537 col   563 | accepted | max|lambda| 3.9502 | 1.1 s
+ 382/537 col   564 | accepted | max|lambda| 4.1098 | 1.1 s
+ 383/537 col   565 | accepted | max|lambda| 4.2709 | 1.3 s
+ 384/537 col   566 | accepted | max|lambda| 4.4333 | 1.3 s
+ 385/537 col   567 | accepted | max|lambda| 4.5967 | 1.2 s
+ 386/537 col   568 | accepted | max|lambda| 4.7608 | 1.2 s
+ 387/537 col   569 | accepted | max|lambda| 4.9253 | 1.1 s
+ 388/537 col   570 | accepted | max|lambda| 5.0901 | 1.2 s
+ 389/537 col   571 | accepted | max|lambda| 5.2548 | 1.0 s
+ 390/537 col   572 | accepted | max|lambda| 5.4191 | 1.1 s
+ 391/537 col   573 | accepted | max|lambda| 5.5829 | 1.0 s
+ 392/537 col   574 | accepted | max|lambda| 5.7457 | 0.9 s
+ 393/537 col   575 | accepted | max|lambda| 5.9073 | 0.9 s
+ 394/537 col   576 | accepted | max|lambda| 6.0674 | 0.9 s
+ 395/537 col   577 | accepted | max|lambda| 6.2258 | 0.9 s
+ 396/537 col   578 | accepted | max|lambda| 6.3821 | 0.9 s
+ 397/537 col   579 | accepted | max|lambda| 6.5360 | 0.9 s
+ 398/537 col   580 | accepted | max|lambda| 6.6873 | 1.0 s
+ 399/537 col   581 | accepted | max|lambda| 6.8356 | 0.9 s
+ 400/537 col   582 | accepted | max|lambda| 6.9808 | 1.0 s
+ 401/537 col   583 | accepted | max|lambda| 7.1226 | 0.9 s
+ 402/537 col   584 | accepted | max|lambda| 7.2607 | 0.9 s
+ 403/537 col   585 | accepted | max|lambda| 7.3949 | 0.9 s
+ 404/537 col   586 | accepted | max|lambda| 7.5250 | 0.9 s
+ 405/537 col   587 | accepted | max|lambda| 7.6508 | 0.9 s
+ 406/537 col   588 | accepted | max|lambda| 7.7722 | 1.0 s
+ 407/537 col   589 | accepted | max|lambda| 7.8889 | 1.0 s
+ 408/537 col   590 | accepted | max|lambda| 8.0009 | 1.0 s
+ 409/537 col   591 | accepted | max|lambda| 8.1079 | 1.0 s
+ 410/537 col   592 | accepted | max|lambda| 8.2099 | 1.0 s
+ 411/537 col   593 | accepted | max|lambda| 8.3066 | 1.0 s
+ 412/537 col   594 | accepted | max|lambda| 8.3979 | 1.0 s
+ 413/537 col   595 | accepted | max|lambda| 8.4836 | 1.1 s
+ 414/537 col   596 | accepted | max|lambda| 8.5636 | 1.1 s
+ 415/537 col   597 | accepted | max|lambda| 8.6376 | 1.4 s
+ 416/537 col   598 | rejected | Map rejected (level 1, coordinate 2, sign +1): Timing equations not solved: |r(1:9)| = 4.0e-06.
+ 417/537 col   599 | accepted | max|lambda| 8.7670 | 1.2 s
+ 418/537 col   600 | accepted | max|lambda| 8.8218 | 1.0 s
+ 419/537 col   601 | accepted | max|lambda| 8.8696 | 1.0 s
+ 420/537 col   602 | accepted | max|lambda| 8.9101 | 0.9 s
+ 421/537 col   603 | accepted | max|lambda| 8.9431 | 0.9 s
+ 422/537 col   604 | accepted | max|lambda| 8.9683 | 0.9 s
+ 423/537 col   605 | accepted | max|lambda| 8.9855 | 0.9 s
+ 424/537 col   606 | accepted | max|lambda| 8.9946 | 0.9 s
+ 425/537 col   607 | accepted | max|lambda| 8.9954 | 0.9 s
+ 426/537 col   608 | accepted | max|lambda| 8.9878 | 0.9 s
+ 427/537 col   609 | accepted | max|lambda| 8.9718 | 0.9 s
+ 428/537 col   610 | accepted | max|lambda| 8.9474 | 0.9 s
+ 429/537 col   611 | accepted | max|lambda| 8.9146 | 0.9 s
+ 430/537 col   612 | accepted | max|lambda| 8.8735 | 0.9 s
+ 431/537 col   613 | accepted | max|lambda| 8.8244 | 1.0 s
+ 432/537 col   614 | accepted | max|lambda| 8.7675 | 0.9 s
+ 433/537 col   615 | accepted | max|lambda| 8.7031 | 0.9 s
+ 434/537 col   616 | accepted | max|lambda| 8.6315 | 0.9 s
+ 435/537 col   617 | accepted | max|lambda| 8.5530 | 0.9 s
+ 436/537 col   618 | accepted | max|lambda| 8.4680 | 0.9 s
+ 437/537 col   619 | accepted | max|lambda| 8.3770 | 0.9 s
+ 438/537 col   620 | accepted | max|lambda| 8.2803 | 1.2 s
+ 439/537 col   621 | accepted | max|lambda| 8.1784 | 1.2 s
+ 440/537 col   622 | accepted | max|lambda| 8.0718 | 0.9 s
+ 441/537 col   623 | accepted | max|lambda| 7.9608 | 1.0 s
+ 442/537 col   624 | accepted | max|lambda| 7.8458 | 1.1 s
+ 443/537 col   625 | accepted | max|lambda| 7.7274 | 1.5 s
+ 444/537 col   626 | accepted | max|lambda| 7.6058 | 1.0 s
+ 445/537 col   627 | accepted | max|lambda| 7.4814 | 1.6 s
+ 446/537 col   628 | accepted | max|lambda| 7.3547 | 1.5 s
+ 447/537 col   629 | accepted | max|lambda| 7.2259 | 1.4 s
+ 448/537 col   630 | accepted | max|lambda| 7.0953 | 1.2 s
+ 449/537 col   631 | accepted | max|lambda| 6.9633 | 1.3 s
+ 450/537 col   632 | accepted | max|lambda| 6.8301 | 1.3 s
+ 451/537 col   633 | accepted | max|lambda| 6.6961 | 1.3 s
+ 452/537 col   634 | accepted | max|lambda| 6.5614 | 1.2 s
+ 453/537 col   635 | accepted | max|lambda| 6.4263 | 1.4 s
+ 454/537 col   636 | accepted | max|lambda| 6.2909 | 1.4 s
+ 455/537 col   637 | accepted | max|lambda| 6.1556 | 1.5 s
+ 456/537 col   638 | accepted | max|lambda| 6.0205 | 1.6 s
+ 457/537 col   639 | accepted | max|lambda| 5.8857 | 1.5 s
+ 458/537 col   640 | accepted | max|lambda| 5.7514 | 1.5 s
+ 459/537 col   641 | accepted | max|lambda| 5.6178 | 1.4 s
+ 460/537 col   642 | accepted | max|lambda| 5.4851 | 1.6 s
+ 461/537 col   643 | accepted | max|lambda| 5.3532 | 1.7 s
+ 462/537 col   644 | accepted | max|lambda| 5.2224 | 1.7 s
+ 463/537 col   645 | accepted | max|lambda| 5.0929 | 1.8 s
+ 464/537 col   646 | accepted | max|lambda| 4.9645 | 1.7 s
+ 465/537 col   647 | accepted | max|lambda| 4.8376 | 1.9 s
+ 466/537 col   648 | accepted | max|lambda| 4.7121 | 1.9 s
+ 467/537 col   649 | accepted | max|lambda| 4.5882 | 1.8 s
+ 468/537 col   650 | accepted | max|lambda| 4.4660 | 1.7 s
+ 469/537 col   651 | accepted | max|lambda| 4.3454 | 2.0 s
+ 470/537 col   652 | accepted | max|lambda| 4.2267 | 2.3 s
+ 471/537 col   653 | accepted | max|lambda| 4.1098 | 2.0 s
+ 472/537 col   654 | accepted | max|lambda| 3.9948 | 2.1 s
+ 473/537 col   655 | accepted | max|lambda| 3.8818 | 2.1 s
+ 474/537 col   656 | accepted | max|lambda| 3.7708 | 2.3 s
+ 475/537 col   657 | accepted | max|lambda| 3.6620 | 2.2 s
+ 476/537 col   658 | accepted | max|lambda| 3.5553 | 1.8 s
+ 477/537 col   659 | accepted | max|lambda| 3.4507 | 2.3 s
+ 478/537 col   660 | accepted | max|lambda| 3.3485 | 2.4 s
+ 479/537 col   661 | accepted | max|lambda| 3.2485 | 2.5 s
+ 480/537 col   662 | accepted | max|lambda| 3.1508 | 2.5 s
+ 481/537 col   663 | accepted | max|lambda| 3.0555 | 2.5 s
+ 482/537 col   664 | accepted | max|lambda| 2.9626 | 2.5 s
+ 483/537 col   665 | accepted | max|lambda| 2.8722 | 2.4 s
+ 484/537 col   666 | accepted | max|lambda| 2.7842 | 2.4 s
+ 485/537 col   667 | accepted | max|lambda| 2.6986 | 2.5 s
+ 486/537 col   668 | accepted | max|lambda| 2.6154 | 2.2 s
+ 487/537 col   669 | accepted | max|lambda| 2.5346 | 2.1 s
+ 488/537 col   670 | accepted | max|lambda| 2.4558 | 2.4 s
+ 489/537 col   671 | accepted | max|lambda| 2.3947 | 2.4 s
+ 490/537 col   672 | accepted | max|lambda| 2.3564 | 2.0 s
+ 491/537 col   673 | accepted | max|lambda| 2.3539 | 2.4 s
+ 492/537 col   674 | accepted | max|lambda| 2.3157 | 2.4 s
+ 493/537 col   675 | accepted | max|lambda| 2.2548 | 2.5 s
+ 494/537 col   676 | accepted | max|lambda| 2.1735 | 2.5 s
+ 495/537 col   677 | accepted | max|lambda| 2.0709 | 2.6 s
+ 496/537 col   678 | accepted | max|lambda| 1.9538 | 2.6 s
+ 497/537 col   679 | accepted | max|lambda| 2.0539 | 2.6 s
+ 498/537 col   680 | accepted | max|lambda| 2.1583 | 2.6 s
+ 499/537 col   681 | accepted | max|lambda| 2.3921 | 2.9 s
+ 500/537 col   682 | accepted | max|lambda| 2.8060 | 2.7 s
+ 501/537 col   683 | accepted | max|lambda| 3.2026 | 2.7 s
+ 502/537 col   684 | accepted | max|lambda| 3.6357 | 2.7 s
+ 503/537 col   685 | accepted | max|lambda| 4.1199 | 2.8 s
+ 504/537 col   686 | accepted | max|lambda| 4.6666 | 2.9 s
+ 505/537 col   687 | accepted | max|lambda| 5.2879 | 2.8 s
+ 506/537 col   688 | accepted | max|lambda| 5.9981 | 2.8 s
+ 507/537 col   689 | accepted | max|lambda| 6.8151 | 3.0 s
+ 508/537 col   690 | accepted | max|lambda| 7.7621 | 2.9 s
+ 509/537 col   691 | accepted | max|lambda| 8.8700 | 2.7 s
+ 510/537 col   692 | accepted | max|lambda| 10.1806 | 2.8 s
+ 511/537 col   693 | accepted | max|lambda| 11.7515 | 2.7 s
+ 512/537 col   694 | accepted | max|lambda| 13.6635 | 2.5 s
+ 513/537 col   695 | accepted | max|lambda| 16.0330 | 2.7 s
+ 514/537 col   696 | accepted | max|lambda| 19.0318 | 2.8 s
+ 515/537 col   697 | accepted | max|lambda| 22.9216 | 2.7 s
+ 516/537 col   698 | accepted | max|lambda| 28.1156 | 2.9 s
+ 517/537 col   699 | accepted | max|lambda| 35.2961 | 2.9 s
+ 518/537 col   700 | accepted | max|lambda| 45.6505 | 2.8 s
+ 519/537 col   701 | accepted | max|lambda| 61.3843 | 2.7 s
+ 520/537 col   702 | accepted | max|lambda| 86.9441 | 2.7 s
+ 521/537 col   703 | accepted | max|lambda| 132.2998 | 2.5 s
+ 522/537 col   704 | accepted | max|lambda| 223.2568 | 2.7 s
+ 523/537 col   705 | accepted | max|lambda| 441.9183 | 2.5 s
+ 524/537 col   706 | accepted | max|lambda| 1150.3308 | 2.7 s
+ 525/537 col   707 | accepted | max|lambda| 2220.9503 | 2.8 s
+ 526/537 col   708 | accepted | max|lambda| 3139.7632 | 2.8 s
+ 527/537 col   709 | accepted | max|lambda| 3536.8341 | 2.8 s
+ 528/537 col   710 | accepted | max|lambda| 3870.1979 | 2.9 s
+ 529/537 col   711 | rejected | Forward/backward derivatives disagree: 5.2e-03.
+ 530/537 col   712 | rejected | Forward/backward derivatives disagree: 6.2e-03.
+ 531/537 col   713 | rejected | Forward/backward derivatives disagree: 8.6e-03.
+ 532/537 col   714 | rejected | Forward/backward derivatives disagree: 1.5e-02.
+ 533/537 col   715 | rejected | Derivative not converged over step levels: 5.7e-03. | Forward/backward derivatives disagree: 5.3e-02.
+ 534/537 col   716 | rejected | Map rejected (level 1, coordinate 1, sign +1): Timing equations not solved: |r(1:9)| = 5.6e-03.
+ 535/537 col   717 | rejected | Map rejected (level 1, coordinate 1, sign +1): Timing equations not solved: |r(1:9)| = 4.7e-01.
+ 536/537 col   718 | rejected | Map rejected (level 1, coordinate 1, sign +1): Timing equations not solved: |r(1:9)| = 1.0e+00.
+ 537/537 col   719 | rejected | Map rejected (level 1, coordinate 1, sign +1): Timing equations not solved: |r(1:9)| = 2.5e+00.
+Refining +1 crossing at columns 189-190.
+Continuing ray 1/1 at dx -6.2518901e-11.
+Algorithm stopped, the requested continuation direction finished.
+Matching rays against the parent and 31 stored branches.
+Refining +1 crossing at columns 195-196.
+Continuing ray 1/5 at dx 3.4885244e-10.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/5 at dx 3.4885244e-10.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/5 at dx 3.4885244e-10.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 4/5 at dx 3.4885244e-10.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 5/5 at dx 3.4885244e-10.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 195-196.
+Continuing ray 1/5 at dx 3.6349328e-10.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/5 at dx 3.6349328e-10.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/5 at dx 3.6349328e-10.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 4/5 at dx 3.6349328e-10.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 5/5 at dx 3.6349328e-10.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 195-196.
+Refining +1 crossing at columns 202-203.
+Continuing ray 1/3 at dx 3.7137355e-17.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/3 at dx 3.7137355e-17.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/3 at dx 3.7137355e-17.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 202-203.
+Refining +1 crossing at columns 224-225.
+Continuing ray 1/1 at dx -7.453127e-12.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 230-231.
+Continuing ray 1/1 at dx 3.4248094e-10.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 266-267.
+Continuing ray 1/6 at dx -1.0644057e-12.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/6 at dx -1.0644057e-12.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/6 at dx -1.0644057e-12.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 4/6 at dx -1.0644057e-12.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 5/6 at dx -1.0644057e-12.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 6/6 at dx -1.0644057e-12.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 266-267.
+Refining +1 crossing at columns 266-267.
+Refining +1 crossing at columns 270-271.
+Continuing ray 1/1 at dx -1.2393787e-12.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 273-274.
+Continuing ray 1/3 at dx -3.2865382e-16.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/3 at dx -3.2865382e-16.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/3 at dx -3.2865382e-16.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 273-274.
+Refining +1 crossing at columns 294-295.
+Continuing ray 1/1 at dx -1.9529047e-12.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 308-309.
+Continuing ray 1/1 at dx -4.0189176e-12.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 348-349.
+Continuing ray 1/1 at dx -7.1305326e-10.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 354-355.
+Refining +1 crossing at columns 354-355.
+Continuing ray 1/8 at dx 1.0714634e-14.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/8 at dx 1.0714634e-14.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/8 at dx 1.0714634e-14.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 4/8 at dx 1.0714634e-14.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 5/8 at dx 1.0714634e-14.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 6/8 at dx 1.0714634e-14.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 7/8 at dx 1.0714634e-14.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 8/8 at dx 1.0714634e-14.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 354-355.
+Refining +1 crossing at columns 360-361.
+Continuing ray 1/3 at dx 4.6814724e-17.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/3 at dx 4.6814724e-17.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/3 at dx 4.6814724e-17.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 360-361.
+Refining +1 crossing at columns 407-408.
+Continuing ray 1/1 at dx 2.9290202e-13.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 467-468.
+Continuing ray 1/5 at dx -1.3055942e-13.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/5 at dx -1.3055942e-13.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/5 at dx -1.3055942e-13.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 4/5 at dx -1.3055942e-13.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 5/5 at dx -1.3055942e-13.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 467-468.
+Refining +1 crossing at columns 467-468.
+Refining +1 crossing at columns 468-469.
+Continuing ray 1/1 at dx -2.9687715e-13.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 471-472.
+Continuing ray 1/2 at dx -1.9020809e-16.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/2 at dx -1.9020809e-16.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 471-472.
+Refining +1 crossing at columns 514-515.
+Continuing ray 1/1 at dx 1.5986187e-14.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 534-535.
+Continuing ray 1/1 at dx 4.2802822e-14.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 592-593.
+Refining +1 crossing at columns 600-601.
+Continuing ray 1/2 at dx 2.9515168e-14.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/2 at dx 2.9515168e-14.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 600-601.
+Refining +1 crossing at columns 601-602.
+Continuing ray 1/4 at dx 8.3088798e-13.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/4 at dx 8.3088798e-13.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 3/4 at dx 8.3088798e-13.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 4/4 at dx 8.3088798e-13.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 601-602.
+Continuing ray 1/2 at dx -6.3271081e-13.
+Algorithm stopped, the requested continuation direction finished.
+Continuing ray 2/2 at dx -6.3271081e-13.
+Algorithm stopped, the requested continuation direction finished.
+Refining +1 crossing at columns 601-602.
+Refining +1 crossing at columns 672-673.
+Continuing ray 1/1 at dx 3.9312058e-12.
+Algorithm stopped, the requested continuation direction finished.
+Found 41 daughter row(s) and recorded 1 failure(s) in 46157.5 s.
+                          parent                            status     seconds    n_crossings    n_rays    n_certified    n_new    n_undecided    n_parent    n_failed_rays    n_failures     message  
+    ___________________________________________________    ________    _______    ___________    ______    ___________    _____    ___________    ________    _____________    __________    __________
+
+    {'1_Symmetrical_Gaits/10_20_2/S0/PCIP_10_20_2.mat'}    {'done'}     46158         26           60           1          15          44            0              0              1         {0×0 char}
+

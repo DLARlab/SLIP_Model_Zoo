@@ -1,0 +1,150 @@
+% CheckC0C1, CheckC2, CheckTree for the three tree sets and CompareTrees(), run 2026-12-06 after the 0.80 BG2_H rebuild with Newton-step column repair.
+==== 10_20_0p85_ll0p7
+V10.2: C1/C1_PK1_10_20_0p85_ll0p7.mat passed branch checks (716 columns).
+V10.2: C1/C1_BG2_10_20_0p85_ll0p7.mat passed branch checks (395 columns).
+V10.2: C1/C1_BE1_10_20_0p85_ll0p7.mat passed branch checks (250 columns).
+V10.2: C1/C1_FG1_10_20_0p85_ll0p7.mat passed branch checks (174 columns).
+V10.2: C1/C1_HG1_10_20_0p85_ll0p7.mat passed branch checks (283 columns).
+V10.2: C1/C1_FE1_10_20_0p85_ll0p7.mat passed branch checks (131 columns).
+V10.2: C1/C1_HE1_10_20_0p85_ll0p7.mat passed branch checks (93 columns).
+V10.2: C1/C1_GG1_10_20_0p85_ll0p7.mat passed branch checks (338 columns).
+V10.2: C1/C1_GE1_10_20_0p85_ll0p7.mat passed branch checks (129 columns).
+V10.2: A PK to BG, expected speed 4.802, found 4.803455.
+V10.2: A PK to BE, expected speed 4.802, found 4.803455.
+V10.2: A PK to FG, expected speed 4.802, found 4.803455.
+V10.2: A PK to FE, expected speed 4.802, found 4.803455.
+V10.2: A PK to HG, expected speed 4.802, found 4.803455.
+V10.2: A PK to HE, expected speed 4.802, found 4.803455.
+V10.2: B BG to HG, expected speed 4.290, found 4.288109.
+V10.2: C BE to HE, expected speed 6.143, found 6.143437.
+V10.2: D BG to FG, expected speed 5.328, found 5.328083.
+V10.2: E BE to FE, expected speed 5.191, found 5.182680.
+V10.2: F FG to GG, expected speed 5.614, found 5.613971.
+V10.2: G HE to GE, expected speed 6.056, found 6.055799.
+V10.2: B (4.288109) precedes D (5.328083) on BG.
+V10.2: E (5.182680) precedes C (6.143437) on BE.
+V10.3: C0/C0_PKIP1_10_20_0p85_ll0p7.mat passed branch checks (163 columns).
+V10.3: C0/C0_BIPE2_10_20_0p85_ll0p7.mat passed branch checks (511 columns).
+V10.3: PIP to PK certified, expected apex height 0.748, found 0.748362.
+V10.3: BIP period at duty 0.942 is 1.831982, expected 1.831848.
+10_20_0p85_ll0p7: V10.2 and V10.3 passed.
+V10.4: C2/C2_BG2_10_20_0p85_ll0p7.mat passed branch checks (583 columns, 9 without retraction).
+V10.4: C2/C2_HG2_10_20_0p85_ll0p7.mat passed branch checks (1621 columns, 386 without retraction).
+V10.4: C2/C2_FG2_H_10_20_0p85_ll0p7.mat passed branch checks (605 columns, 0 without retraction).
+V10.4: C2/C2_GG2_10_20_0p85_ll0p7.mat passed branch checks (611 columns, 0 without retraction).
+V10.4: C2/C2_FG2_L_10_20_0p85_ll0p7.mat passed branch checks (839 columns, 0 without retraction).
+V10.4: C2/C2_BG2_H_10_20_0p85_ll0p7.mat passed branch checks (998 columns, 0 without retraction).
+V10.4: C2/C2_GG2_H_10_20_0p85_ll0p7.mat passed branch checks (502 columns, 0 without retraction).
+V10.4: BIP to BG2 certified at energy 0.712952, period 1.869099.
+V10.5: C2/C2_BG2_10_20_0p85_ll0p7.mat to C2/C2_HG2_10_20_0p85_ll0p7.mat, expected speed 3.405, found 3.399059.
+V10.5: C2/C2_BG2_10_20_0p85_ll0p7.mat to C2/C2_FG2_H_10_20_0p85_ll0p7.mat, expected speed 4.062, found 4.054938.
+V10.5: C1/C1_BG2_10_20_0p85_ll0p7.mat to C2/C2_HG2_10_20_0p85_ll0p7.mat, expected speed 7.007, found 7.006772.
+V10.5: C2/C2_HG2_10_20_0p85_ll0p7.mat to C2/C2_GG2_10_20_0p85_ll0p7.mat, expected speed 4.387, found 4.387044.
+V10.5: C2/C2_FG2_L_10_20_0p85_ll0p7.mat to C2/C2_GG2_10_20_0p85_ll0p7.mat, expected speed 3.595, found 3.595045.
+V10.5: C2/C2_BG2_10_20_0p85_ll0p7.mat to C2/C2_BG2_H_10_20_0p85_ll0p7.mat, expected speed 14.056, found 14.055550.
+V10.5: C2/C2_BG2_H_10_20_0p85_ll0p7.mat to C2/C2_FG2_H_10_20_0p85_ll0p7.mat, expected speed 14.186, found 14.186192.
+V10.5: C2/C2_FG2_L_10_20_0p85_ll0p7.mat to C2/C2_GG2_H_10_20_0p85_ll0p7.mat, expected speed 6.027, found 6.027189.
+V10.5: HG2 (3.399059) precedes FG2_H (4.054938) on BG2.
+V10.7: C2/C2_FG2_S_10_20_0p85_ll0p7.mat passed (259 retracting columns, mean speeds 1.334421 to 2.196327).
+V10.7: C2/C2_GE2_10_20_0p85_ll0p7.mat passed (368 retracting columns, mean speeds 4.436158 to 7.602483).
+10_20_0p85_ll0p7: V10.4, V10.5 and V10.7 passed.
+V10.6: 20 branches (2 separate), 1 connected parts, 22 certified, 26 new, 1 undecided edges.
+10_20_0p85_ll0p7: V10.6 passed.
+==== 10_20_0p85_ll0p65
+V10.2: C1/C1_PK1_10_20_0p85_ll0p65.mat passed branch checks (732 columns).
+V10.2: C1/C1_BG2_10_20_0p85_ll0p65.mat passed branch checks (384 columns).
+V10.2: C1/C1_BE1_10_20_0p85_ll0p65.mat passed branch checks (259 columns).
+V10.2: C1/C1_FG1_10_20_0p85_ll0p65.mat passed branch checks (166 columns).
+V10.2: C1/C1_HG1_10_20_0p85_ll0p65.mat passed branch checks (256 columns).
+V10.2: C1/C1_FE1_10_20_0p85_ll0p65.mat passed branch checks (135 columns).
+V10.2: C1/C1_HE1_10_20_0p85_ll0p65.mat passed branch checks (94 columns).
+V10.2: C1/C1_GG1_10_20_0p85_ll0p65.mat passed branch checks (279 columns).
+V10.2: C1/C1_GE1_10_20_0p85_ll0p65.mat passed branch checks (131 columns).
+V10.2: A PK to BG, expected speed 4.898, found 4.897645.
+V10.2: A PK to BE, expected speed 4.898, found 4.897645.
+V10.2: A PK to FG, expected speed 4.898, found 4.897645.
+V10.2: A PK to FE, expected speed 4.898, found 4.897645.
+V10.2: A PK to HG, expected speed 4.898, found 4.897645.
+V10.2: A PK to HE, expected speed 4.898, found 4.897645.
+V10.2: B BG to HG, expected speed 4.417, found 4.412214.
+V10.2: C BE to HE, expected speed 6.234, found 6.233617.
+V10.2: D BG to FG, expected speed 5.494, found 5.493646.
+V10.2: E BE to FE, expected speed 5.265, found 5.255291.
+V10.2: F FG to GG, expected speed 5.747, found 5.746689.
+V10.2: G HE to GE, expected speed 6.139, found 6.138870.
+V10.2: B (4.412214) precedes D (5.493646) on BG.
+V10.2: E (5.255291) precedes C (6.233617) on BE.
+V10.3: C0/C0_PKIP1_10_20_0p85_ll0p65.mat passed branch checks (163 columns).
+V10.3: C0/C0_BIPE0_10_20_0p85_ll0p65.mat passed branch checks (511 columns).
+V10.3: PIP to PK certified, expected apex height 0.690, found 0.690366.
+V10.3: BIP period at duty 0.941 is 1.832054, expected 1.831848.
+10_20_0p85_ll0p65: V10.2 and V10.3 passed.
+V10.4: C2/C2_BG2_10_20_0p85_ll0p65.mat passed branch checks (595 columns, 7 without retraction).
+V10.4: C2/C2_HG2_10_20_0p85_ll0p65.mat passed branch checks (473 columns, 0 without retraction).
+V10.4: C2/C2_FG2_H_10_20_0p85_ll0p65.mat passed branch checks (608 columns, 0 without retraction).
+V10.4: C2/C2_GG2_10_20_0p85_ll0p65.mat passed branch checks (691 columns, 0 without retraction).
+V10.4: C2/C2_FG2_L_10_20_0p85_ll0p65.mat passed branch checks (856 columns, 0 without retraction).
+V10.4: C2/C2_BG2_H_10_20_0p85_ll0p65.mat passed branch checks (1040 columns, 0 without retraction).
+V10.4: BIP to BG2 certified at energy 0.661443, period 1.864595.
+V10.5: C2/C2_BG2_10_20_0p85_ll0p65.mat to C2/C2_HG2_10_20_0p85_ll0p65.mat, expected speed 3.359, found 3.351565.
+V10.5: C2/C2_BG2_10_20_0p85_ll0p65.mat to C2/C2_FG2_H_10_20_0p85_ll0p65.mat, expected speed 3.968, found 3.957392.
+V10.5: C1/C1_BG2_10_20_0p85_ll0p65.mat to C2/C2_HG2_10_20_0p85_ll0p65.mat, expected speed 8.649, found 8.649239.
+V10.5: C2/C2_HG2_10_20_0p85_ll0p65.mat to C2/C2_GG2_10_20_0p85_ll0p65.mat, expected speed 4.287, found 4.286707.
+V10.5: C2/C2_FG2_L_10_20_0p85_ll0p65.mat to C2/C2_GG2_10_20_0p85_ll0p65.mat, expected speed 3.708, found 3.707533.
+V10.5: C2/C2_BG2_10_20_0p85_ll0p65.mat to C2/C2_BG2_H_10_20_0p85_ll0p65.mat, expected speed 13.107, found 13.106860.
+V10.5: C2/C2_BG2_H_10_20_0p85_ll0p65.mat to C2/C2_FG2_H_10_20_0p85_ll0p65.mat, expected speed 13.220, found 13.220130.
+V10.5: HG2 (3.351565) precedes FG2_H (3.957392) on BG2.
+V10.7: C2/C2_FG2_S_10_20_0p85_ll0p65.mat passed (232 retracting columns, mean speeds 1.272749 to 2.002611).
+V10.7: C2/C2_HG1_S_10_20_0p85_ll0p65.mat passed (991 retracting columns, mean speeds 0.814174 to 3.243526).
+10_20_0p85_ll0p65: V10.4, V10.5 and V10.7 passed.
+V10.6: 19 branches (2 separate), 1 connected parts, 21 certified, 26 new, 2 undecided edges.
+10_20_0p85_ll0p65: V10.6 passed.
+==== 10_20_1_ll0p8
+V10.2: C1/C1_PK1_10_20_1_ll0p8.mat passed branch checks (689 columns).
+V10.2: C1/C1_BG2_10_20_1_ll0p8.mat passed branch checks (370 columns).
+V10.2: C1/C1_BE2_10_20_1_ll0p8.mat passed branch checks (279 columns).
+V10.2: C1/C1_FG1_10_20_1_ll0p8.mat passed branch checks (161 columns).
+V10.2: C1/C1_HG1_10_20_1_ll0p8.mat passed branch checks (332 columns).
+V10.2: C1/C1_FE1_10_20_1_ll0p8.mat passed branch checks (132 columns).
+V10.2: C1/C1_HE1_10_20_1_ll0p8.mat passed branch checks (95 columns).
+V10.2: C1/C1_GG1_10_20_1_ll0p8.mat passed branch checks (305 columns).
+V10.2: C1/C1_GE1_10_20_1_ll0p8.mat passed branch checks (125 columns).
+V10.2: A PK to BG, expected speed 4.652, found 4.651576.
+V10.2: A PK to BE, expected speed 4.652, found 4.651576.
+V10.2: A PK to FG, expected speed 4.652, found 4.651576.
+V10.2: A PK to FE, expected speed 4.652, found 4.651576.
+V10.2: A PK to HG, expected speed 4.652, found 4.651576.
+V10.2: A PK to HE, expected speed 4.652, found 4.651576.
+V10.2: B BG to HG, expected speed 4.293, found 4.292991.
+V10.2: C BE to HE, expected speed 6.061, found 6.061395.
+V10.2: D BG to FG, expected speed 5.319, found 5.319438.
+V10.2: E BE to FE, expected speed 5.042, found 5.041515.
+V10.2: F FG to GG, expected speed 5.592, found 5.592118.
+V10.2: G HE to GE, expected speed 5.993, found 5.993494.
+V10.2: B (4.292991) precedes D (5.319438) on BG.
+V10.2: E (5.041515) precedes C (6.061395) on BE.
+V10.3: C0/C0_PKIP1_10_20_1_ll0p8.mat passed branch checks (163 columns).
+V10.3: C0/C0_BIPE2_10_20_1_ll0p8.mat passed branch checks (518 columns).
+V10.3: PIP to PK certified, expected apex height 0.867, found 0.867190.
+V10.3: BIP period at duty 0.952 is 1.985496, expected 1.986918.
+10_20_1_ll0p8: V10.2 and V10.3 passed.
+V10.4: C2/C2_BG2_10_20_1_ll0p8.mat passed branch checks (423 columns, 9 without retraction).
+V10.4: C2/C2_HG0_L_10_20_1_ll0p8.mat passed branch checks (415 columns, 197 without retraction).
+V10.4: C2/C2_HG2_H_10_20_1_ll0p8.mat passed branch checks (715 columns, 24 without retraction).
+V10.4: C2/C2_FG2_H_10_20_1_ll0p8.mat passed branch checks (574 columns, 0 without retraction).
+V10.4: C2/C2_GG2_10_20_1_ll0p8.mat passed branch checks (536 columns, 0 without retraction).
+V10.4: C2/C2_FG2_L_10_20_1_ll0p8.mat passed branch checks (1904 columns, 614 without retraction).
+V10.4: C2/C2_BG2_H_10_20_1_ll0p8.mat passed branch checks (923 columns, 0 without retraction).
+V10.4: BIP to BG2 certified at energy 0.815518, period 1.988992.
+V10.5: C2/C2_BG2_10_20_1_ll0p8.mat to C2/C2_HG0_L_10_20_1_ll0p8.mat, expected speed 2.916, found 2.915661.
+V10.5: C2/C2_BG2_10_20_1_ll0p8.mat to C2/C2_FG2_H_10_20_1_ll0p8.mat, expected speed 3.794, found 3.794167.
+V10.5: C1/C1_BG2_10_20_1_ll0p8.mat to C2/C2_HG2_H_10_20_1_ll0p8.mat, expected speed 7.242, found 7.242386.
+V10.5: C2/C2_HG2_H_10_20_1_ll0p8.mat to C2/C2_GG2_10_20_1_ll0p8.mat, expected speed 4.235, found 4.235252.
+V10.5: C2/C2_FG2_L_10_20_1_ll0p8.mat to C2/C2_GG2_10_20_1_ll0p8.mat, expected speed 3.126, found 3.125722.
+V10.5: C2/C2_BG2_10_20_1_ll0p8.mat to C2/C2_BG2_H_10_20_1_ll0p8.mat, expected speed 15.910, found 15.908677.
+V10.5: C2/C2_BG2_H_10_20_1_ll0p8.mat to C2/C2_FG2_H_10_20_1_ll0p8.mat, expected speed 16.077, found 16.076547.
+V10.5: HG2 (2.915661) precedes FG2_H (3.794167) on BG2.
+10_20_1_ll0p8: V10.4 and V10.5 passed.
+V10.6: 18 branches (0 separate), 2 connected parts, 21 certified, 28 new, 0 undecided edges.
+10_20_1_ll0p8: V10.6 passed.
+==== CompareTrees

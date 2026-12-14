@@ -1,0 +1,49 @@
+[2026-12-08 06:49:53.467] Continuation debug log created.
+[2026-12-08 06:49:53.528] Section guard | seeds | height minimum at phaseBL=0.500094 | seed1 shifted (ddy=-1, gap=9.37e-05 T) | seed2 shifted | shifts/T=[0.500000 0.500000]
+[2026-12-08 06:49:53.529] Run start | Radius=0.05 | Seeds speed=[-1.75347e-17 5.26368e-18] | T=[1.40492 1.40492] | minTimingGap=[0.0160654 0.0160654]
+[2026-12-08 06:49:53.541] Contact rules | AllowTension=1 AllowNegativeSpeed=0 RequireRetraction=0 | seeds accepted=[1 1]
+[2026-12-08 06:49:53.542] Seed secant start | branchCols=2 | endSpeed=5.26368e-18 | endT=1.40492 | minTimingGap=0.0160654
+[2026-12-08 06:49:53.545] Seed secant | iter 1 | predict | speed=5.26368e-18 | T=1.40492 | theta=0 | numericalRadius=0.05 | directionRadius=0.1 | predictorRadius=0.05 | minTimingGap=0.0160654
+[2026-12-08 06:51:52.115] Seed secant | iter 1 | corrector primary | exitflag=-2 | residual=17.2709 | solverIterations=15 | funcCount=371
+[2026-12-08 06:52:01.062] Seed secant | iter 1 | backtrack 1 | radiusTry=0.025 | exitflag=-2 | residual=4.72087 | solverIterations=6 | funcCount=159
+[2026-12-08 06:52:13.353] Seed secant | iter 1 | backtrack 2 | radiusTry=0.0125 | exitflag=-2 | residual=4.79361 | solverIterations=2 | funcCount=67
+[2026-12-08 06:52:19.418] Seed secant | iter 1 | backtrack 3 | radiusTry=0.00625 | exitflag=-2 | residual=0.11631 | solverIterations=55 | funcCount=1323
+[2026-12-08 06:52:41.753] Seed secant | iter 1 | backtrack 4 | radiusTry=0.003125 | exitflag=-2 | residual=1.67068 | solverIterations=108 | funcCount=2580
+[2026-12-08 06:52:47.494] Seed secant | iter 1 | backtrack 5 | radiusTry=0.0015625 | exitflag=-2 | residual=0.0959116 | solverIterations=55 | funcCount=1304
+[2026-12-08 06:52:47.494] Seed secant | iter 1 | failed correction | reason=Algorithm stops because of numerical issues. | retryNumericalRadius=0.025 | failedCount=1
+[2026-12-08 06:52:47.497] Seed secant | iter 2 | predict | speed=5.26368e-18 | T=1.40492 | theta=0 | numericalRadius=0.025 | directionRadius=0.1 | predictorRadius=0.025 | minTimingGap=0.0160654
+[2026-12-08 06:52:56.062] Seed secant | iter 2 | corrector primary | exitflag=-2 | residual=4.72087 | solverIterations=6 | funcCount=159
+[2026-12-08 06:53:08.466] Seed secant | iter 2 | backtrack 1 | radiusTry=0.0125 | exitflag=-2 | residual=4.79361 | solverIterations=2 | funcCount=67
+[2026-12-08 06:53:14.441] Seed secant | iter 2 | backtrack 2 | radiusTry=0.00625 | exitflag=-2 | residual=0.11631 | solverIterations=55 | funcCount=1323
+[2026-12-08 06:53:36.852] Seed secant | iter 2 | backtrack 3 | radiusTry=0.003125 | exitflag=-2 | residual=1.67068 | solverIterations=108 | funcCount=2580
+[2026-12-08 06:53:42.604] Seed secant | iter 2 | backtrack 4 | radiusTry=0.0015625 | exitflag=-2 | residual=0.0959116 | solverIterations=55 | funcCount=1304
+[2026-12-08 06:53:47.397] Seed secant | iter 2 | backtrack 5 | radiusTry=0.00078125 | exitflag=-2 | residual=0.163039 | solverIterations=35 | funcCount=844
+[2026-12-08 06:53:47.397] Seed secant | iter 2 | failed correction | reason=Algorithm stops because of numerical issues. | retryNumericalRadius=0.0125 | failedCount=2
+[2026-12-08 06:53:47.398] Seed secant | iter 3 | predict | speed=5.26368e-18 | T=1.40492 | theta=0 | numericalRadius=0.0125 | directionRadius=0.1 | predictorRadius=0.0125 | minTimingGap=0.0160654
+[2026-12-08 06:53:59.656] Seed secant | iter 3 | corrector primary | exitflag=-2 | residual=4.79361 | solverIterations=2 | funcCount=67
+[2026-12-08 06:54:05.626] Seed secant | iter 3 | backtrack 1 | radiusTry=0.00625 | exitflag=-2 | residual=0.11631 | solverIterations=55 | funcCount=1323
+[2026-12-08 06:54:28.012] Seed secant | iter 3 | backtrack 2 | radiusTry=0.003125 | exitflag=-2 | residual=1.67068 | solverIterations=108 | funcCount=2580
+[2026-12-08 06:54:33.718] Seed secant | iter 3 | backtrack 3 | radiusTry=0.0015625 | exitflag=-2 | residual=0.0959116 | solverIterations=55 | funcCount=1304
+[2026-12-08 06:54:38.621] Seed secant | iter 3 | backtrack 4 | radiusTry=0.00078125 | exitflag=-2 | residual=0.163039 | solverIterations=35 | funcCount=844
+[2026-12-08 06:55:18.399] Seed secant | iter 3 | backtrack 5 | radiusTry=0.000390625 | exitflag=0 | residual=0.0891759 | solverIterations=400 | funcCount=9448
+[2026-12-08 06:55:18.400] Seed secant | iter 3 | failed correction | reason=Algorithm stops because of numerical issues. | retryNumericalRadius=0.00625 | failedCount=3
+[2026-12-08 06:55:18.401] Seed secant | iter 4 | predict | speed=5.26368e-18 | T=1.40492 | theta=0 | numericalRadius=0.00625 | directionRadius=0.1 | predictorRadius=0.00625 | minTimingGap=0.0160654
+[2026-12-08 06:55:24.398] Seed secant | iter 4 | corrector primary | exitflag=-2 | residual=0.11631 | solverIterations=55 | funcCount=1323
+[2026-12-08 06:55:46.846] Seed secant | iter 4 | backtrack 1 | radiusTry=0.003125 | exitflag=-2 | residual=1.67068 | solverIterations=108 | funcCount=2580
+[2026-12-08 06:55:52.566] Seed secant | iter 4 | backtrack 2 | radiusTry=0.0015625 | exitflag=-2 | residual=0.0959116 | solverIterations=55 | funcCount=1304
+[2026-12-08 06:55:57.386] Seed secant | iter 4 | backtrack 3 | radiusTry=0.00078125 | exitflag=-2 | residual=0.163039 | solverIterations=35 | funcCount=844
+[2026-12-08 06:56:36.938] Seed secant | iter 4 | backtrack 4 | radiusTry=0.000390625 | exitflag=0 | residual=0.0891759 | solverIterations=400 | funcCount=9448
+[2026-12-08 06:56:45.069] Seed secant | iter 4 | backtrack 5 | radiusTry=0.000195313 | exitflag=-2 | residual=0.0942036 | solverIterations=49 | funcCount=1171
+[2026-12-08 06:56:45.069] Seed secant | iter 4 | failed correction | reason=Algorithm stops because of numerical issues. | retryNumericalRadius=0.005 | failedCount=4
+[2026-12-08 06:56:45.070] Seed secant | iter 5 | predict | speed=5.26368e-18 | T=1.40492 | theta=0 | numericalRadius=0.005 | directionRadius=0.1 | predictorRadius=0.005 | minTimingGap=0.0160654
+[2026-12-08 06:56:51.757] Seed secant | iter 5 | corrector primary | exitflag=-2 | residual=0.0664952 | solverIterations=46 | funcCount=1115
+[2026-12-08 06:56:56.275] Seed secant | iter 5 | backtrack 1 | radiusTry=0.0025 | exitflag=-2 | residual=4.88551 | solverIterations=2 | funcCount=71
+[2026-12-08 06:57:31.349] Seed secant | iter 5 | backtrack 2 | radiusTry=0.00125 | exitflag=0 | residual=0.101777 | solverIterations=400 | funcCount=9433
+[2026-12-08 06:58:09.453] Seed secant | iter 5 | backtrack 3 | radiusTry=0.000625 | exitflag=0 | residual=0.107908 | solverIterations=400 | funcCount=9448
+[2026-12-08 06:58:16.902] Seed secant | iter 5 | backtrack 4 | radiusTry=0.0003125 | exitflag=-2 | residual=0.0605209 | solverIterations=63 | funcCount=1513
+[2026-12-08 06:58:21.134] Seed secant | iter 5 | backtrack 5 | radiusTry=0.00015625 | exitflag=-2 | residual=0.0843367 | solverIterations=34 | funcCount=818
+[2026-12-08 06:58:21.135] Seed secant | iter 5 | stop on failed correction | flag=Algorithm stops because of numerical issues. | residual=0.0843367 | failedCount=5
+[2026-12-08 06:58:21.136] Seed secant stop | terminated=1 | lastIteration=5 | flag=Algorithm stops because of numerical issues. | branchCols=2 | dx=5.26368e-18 | gait=APCE1
+[2026-12-08 06:58:21.179] Canonicalize | cols=2 | canonical=0 | shifted=2 | notMoved=0 | irregular=2 | maxResidual=1.16e-13 | seconds=0.0416
+[2026-12-08 06:58:21.191] Contact rules | AllowTension=1 AllowNegativeSpeed=0 RequireRetraction=0 | accepted=2/2 | pulling=0 | negativeSpeed=0 | noRetraction=0
+[2026-12-08 06:58:21.192] Run end | flags=[Algorithm stops because of numerical issues.] | finalCols=2

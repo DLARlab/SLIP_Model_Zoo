@@ -1,0 +1,125 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+
+1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat
+                 Radius: 0.0200
+               RaySteps: 60
+        SwapPlaneTrials: 24
+    AdmissibilityPreset: 'search'
+      RequireRetraction: 0
+         MatchTolerance: 1.0000e-03
+                  Reuse: 1
+                Verbose: 1
+                   Root: '.'
+             SpeedRange: [-Inf Inf]
+                Indices: '1:N'
+
+   1/50 col     1 | accepted | max|lambda| 2.8556 | 1.5 s
+   2/50 col     2 | accepted | max|lambda| 2.8752 | 1.1 s
+   3/50 col     3 | accepted | max|lambda| 2.8776 | 1.2 s
+   4/50 col     4 | accepted | max|lambda| 2.8779 | 1.7 s
+   5/50 col     5 | accepted | max|lambda| 2.8723 | 1.5 s
+   6/50 col     6 | accepted | max|lambda| 2.8582 | 1.6 s
+   7/50 col     7 | accepted | max|lambda| 2.8349 | 1.8 s
+   8/50 col     8 | accepted | max|lambda| 2.8018 | 1.9 s
+   9/50 col     9 | accepted | max|lambda| 2.7579 | 1.6 s
+  10/50 col    10 | accepted | max|lambda| 2.7024 | 1.3 s
+  11/50 col    11 | accepted | max|lambda| 2.6346 | 1.5 s
+  12/50 col    12 | accepted | max|lambda| 2.5534 | 1.4 s
+  13/50 col    13 | accepted | max|lambda| 2.4582 | 1.4 s
+  14/50 col    14 | accepted | max|lambda| 2.3480 | 1.6 s
+  15/50 col    15 | accepted | max|lambda| 2.2219 | 1.4 s
+  16/50 col    16 | accepted | max|lambda| 2.0790 | 1.6 s
+  17/50 col    17 | accepted | max|lambda| 1.9172 | 1.6 s
+  18/50 col    18 | accepted | max|lambda| 1.7303 | 1.6 s
+  19/50 col    19 | accepted | max|lambda| 1.4820 | 1.6 s
+  20/50 col    20 | accepted | max|lambda| 1.4375 | 1.7 s
+  21/50 col    21 | accepted | max|lambda| 1.4883 | 1.6 s
+  22/50 col    22 | accepted | max|lambda| 1.5420 | 1.6 s
+  23/50 col    23 | accepted | max|lambda| 1.5982 | 1.6 s
+  24/50 col    24 | accepted | max|lambda| 1.6559 | 1.6 s
+  25/50 col    25 | accepted | max|lambda| 1.7139 | 1.6 s
+  26/50 col    26 | accepted | max|lambda| 1.7710 | 1.6 s
+  27/50 col    27 | accepted | max|lambda| 1.8255 | 1.7 s
+  28/50 col    28 | accepted | max|lambda| 1.8759 | 1.5 s
+  29/50 col    29 | accepted | max|lambda| 1.9208 | 1.1 s
+  30/50 col    30 | accepted | max|lambda| 1.9590 | 1.2 s
+  31/50 col    31 | accepted | max|lambda| 1.9898 | 1.1 s
+  32/50 col    32 | accepted | max|lambda| 2.0127 | 1.3 s
+  33/50 col    33 | accepted | max|lambda| 2.0277 | 1.4 s
+  34/50 col    34 | accepted | max|lambda| 2.0343 | 1.3 s
+  35/50 col    35 | accepted | max|lambda| 2.0327 | 1.1 s
+  36/50 col    36 | accepted | max|lambda| 2.0223 | 1.3 s
+  37/50 col    37 | accepted | max|lambda| 2.0026 | 1.3 s
+  38/50 col    38 | accepted | max|lambda| 1.9727 | 1.4 s
+  39/50 col    39 | accepted | max|lambda| 2.0506 | 1.1 s
+  40/50 col    40 | accepted | max|lambda| 2.3193 | 1.1 s
+  41/50 col    41 | accepted | max|lambda| 2.7052 | 1.2 s
+  42/50 col    42 | accepted | max|lambda| 3.0290 | 1.3 s
+  43/50 col    43 | rejected | Forward/backward derivatives disagree: 6.4e-03.
+  44/50 col    44 | rejected | Forward/backward derivatives disagree: 9.6e-03.
+  45/50 col    45 | rejected | Forward/backward derivatives disagree: 1.3e-02.
+  46/50 col    46 | rejected | Forward/backward derivatives disagree: 1.6e-02.
+  47/50 col    47 | rejected | Forward/backward derivatives disagree: 1.9e-02.
+  48/50 col    48 | rejected | Forward/backward derivatives disagree: 2.0e-02.
+  49/50 col    49 | rejected | Map rejected (level 1, coordinate 2, sign +1): Timing equations not solved: |r(1:9)| = 4.5e-06.
+  50/50 col    50 | rejected | Start apex 1.1e-05*T from an event (R2).
+Refining +1 crossing at columns 17-18.
+Continuing ray 1/1 at dx -9.9454212e-14.
+Algorithm stopped, the requested continuation direction finished.
+Matching rays against the parent and 31 stored branches.
+Found 1 daughter row(s) and recorded 0 failure(s) in 237.1 s.
+                            parent                             status     seconds    n_crossings    n_rays    n_certified    n_new    n_undecided    n_parent    n_failed_rays    n_failures     message  
+    ______________________________________________________    ________    _______    ___________    ______    ___________    _____    ___________    ________    _____________    __________    __________
+
+    {'1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat'}    {'done'}    237.08          1           1            0           1           0            0              0              0         {0×0 char}
+
+CheckSymDaughters (VS5)
+
+Set 10_20_2
+Parent 1_Symmetrical_Gaits/10_20_2/S1/APC1_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S1_APC1_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S1/PC_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S1_PC_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S1/TL_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S1_TL_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat
+    Spectra 1_Symmetrical_Gaits/10_20_2/S0/_Floquet/APCIPE1_10_20_2_floquet.mat | analysed 50, expected 50 | pass 1
+      rejected columns 43-50 (length 8) | check by hand
+  Crossings 1
+    1 | columns [17 18] | mean speed -9.888464e-14 | dx -9.94542116e-14 | g -2.6578849e-08 | refined | kernel dimension 2 | 1 rays | 1 branch(es) found (critical space dimension 1) | pass 1
+  Rays 1
+    Ray 1 crossing 1 | 1_Symmetrical_Gaits/10_20_2/S0/_Rays/GE1_10_20_2.mat | gait GE1 | new | nearest 1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2.mat | image fore swap | distance 0.0965054020158 | 62 columns | mean speed [-0.00861583398, 0.00890199519] | energy [1.13489913, 1.16074699] | labels GE1 | fail push 0, retract 0 | flags Maximum iteration count reached. | pass 1
+  Failures 0
+Parent 1_Symmetrical_Gaits/10_20_2/S0/APCIPG1_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S0_APCIPG1_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S0/ATRIPE1_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S0_ATRIPE1_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S0_ATRIPG1_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S0/PCIP_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S0_PCIP_10_20_2_daughters.mat
+  1_Symmetrical_Gaits/10_20_2/symmetrical_daughter_edges.csv | 1 rows, expected 1 | pass 1
+Expected pace-to-tölt crossings | 1_Symmetrical_Gaits/10_20_2/S1/PC_10_20_2.mat
+  Target 0.752 | no recorded crossing within 0.02
+  Target 0.752 +/- 0.02 | pass 0
+  Target 2.172 | no recorded crossing within 0.02
+  Target 2.172 +/- 0.02 | pass 0
+Check by hand
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat | rejected columns 43-50 (length 8) | check by hand
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat | crossing 1 columns [17 18] | kernel dimension 2
+New daughters
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat | Ray 1 crossing 1 | 1_Symmetrical_Gaits/10_20_2/S0/_Rays/GE1_10_20_2.mat | gait GE1 | new | nearest 1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2.mat | image fore swap | distance 0.0965054020158 | 62 columns | mean speed [-0.00861583398, 0.00890199519] | energy [1.13489913, 1.16074699] | labels GE1 | fail push 0, retract 0 | flags Maximum iteration count reached. | pass 1
+Images
+  1_Symmetrical_Gaits/10_20_2/S1/ATR1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S1/APC1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S1/TL_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S1/TL_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S1/TR_10_20_2.mat <- 1_Symmetrical_Gaits/10_20_2/S1/PC_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S0/ATRIPE1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPG1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/ATRIPE1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S0/APCIPG1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/TRIP_10_20_2.mat <- 1_Symmetrical_Gaits/10_20_2/S0/PCIP_10_20_2.mat
+Set 10_20_2 pass 0
+All checks pass 0 (1 sets)

@@ -3,7 +3,8 @@ classdef SLIP_InfoTab_Quad < handle
 %   TAB = SLIP_InfoTab_Quad(HOST) holds the tab's state; TAB.build(PARENT,
 %   FIG, AX, STATEPLOT, STATEPLOTCONTROLS) builds in PARENT (a uitab):
 %       Plotted Datasets   the branches on the State Plot (a click selects or
-%                          deselects one); Delete
+%                          deselects one), with Delete and a right-click menu
+%                          to edit or reset line properties
 %       Solution Info      Cursor Info (hover) and Selected Info (current
 %                          solution); Remove Selected
 %       Axis, View         the State Plot's limits, ratio and view angles
@@ -24,6 +25,9 @@ classdef SLIP_InfoTab_Quad < handle
 %   windowClicked() (the window's button-down, for list boxes without
 %   ClickedFcn), savePlot(); the manager reads and sets UI.DatasetList
 %   (ApiState also returns UI.DeleteButton and UI.RemoveSelectedButton).
+%   D = openLineProperties(NAME) opens the style dialog.
+%   applyLineStyle(NAME, STYLE) changes the line or restores its defaults
+%   when STYLE is 'reset'.
 
     properties
         Host
@@ -83,6 +87,8 @@ classdef SLIP_InfoTab_Quad < handle
             if isprop(obj.UI.DatasetList, 'ClickedFcn')
                 obj.UI.DatasetList.ClickedFcn = @(src, event) obj.listClicked(src, event);
             end
+            SLIP_LineStyleDialog_Quad.attachMenu(obj.Figure, obj.UI.DatasetList, ...
+                @(name) obj.openLineProperties(name), @(name) obj.applyLineStyle(name, 'reset'));
 
             obj.UI.DeleteButton = uibutton(currentDatasetGrid, 'Text', 'Delete', ...
                 'ButtonPushedFcn', @(src, event) obj.Host.DeleteSelected());
@@ -199,6 +205,21 @@ classdef SLIP_InfoTab_Quad < handle
         function layout(obj)
             SLIP_GUIStyle_Quad.FitScrollContent(obj.UI.HoverScroll, obj.UI.HoverContent, obj.MinHeight.Hover);
             SLIP_GUIStyle_Quad.FitScrollContent(obj.UI.SelectedScroll, obj.UI.SelectedContent, obj.MinHeight.Selected);
+        end
+
+        function d = openLineProperties(obj, name)
+            d = SLIP_LineStyleDialog_Quad(obj.Figure, name, obj.StatePlot.getStyle(name), ...
+                @(style) obj.applyLineStyle(name, style));
+        end
+
+        function applyLineStyle(obj, name, style)
+            if (ischar(style) || (isstring(style) && isscalar(style))) && strcmp(style, 'reset')
+                obj.StatePlot.resetStyle(name);
+                obj.Host.SetStatus(sprintf('Reset line style for %s.', name));
+            else
+                obj.StatePlot.setStyle(name, style);
+                obj.Host.SetStatus(sprintf('Updated line style for %s.', name));
+            end
         end
 
         function windowClicked(obj)

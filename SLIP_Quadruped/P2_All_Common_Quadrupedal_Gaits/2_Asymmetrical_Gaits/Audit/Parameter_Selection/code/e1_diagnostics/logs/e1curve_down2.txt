@@ -1,0 +1,33 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+k=2 | predict | J=1.0428125 | ll=0.68 | g=-1.224316e-03 | ok | 5.026 s
+k=2 | probe | J=1.0378125 | ll=0.68 | g=+1.640984e-04 | ok | 8.712 s
+k=2 | bisect | J=1.0403125 | ll=0.68 | g=-6.919492e-04 | ok | 4.631 s
+k=2 | bisect | J=1.0390625 | ll=0.68 | g=-3.203955e-04 | ok | 9.585 s
+k=2 | bisect | J=1.0384375 | ll=0.68 | g=-5.652250e-05 | ok | 5.847 s
+k=3 | predict | J=1.03356117 | ll=0.660527674 | g=+1.681679e-04 | ok | 7.445 s
+k=3 | probe | J=1.03842926 | ll=0.659386717 | g=-1.233125e-03 | ok | 9.365 s
+k=3 | bisect | J=1.03599521 | ll=0.659957195 | g=-6.520891e-04 | ok | 5.047 s
+k=3 | bisect | J=1.03477819 | ll=0.660242435 | g=-1.617747e-04 | ok | 6.830 s
+k=3 | bisect | J=1.03416968 | ll=0.660385054 | g=+1.568932e-04 | ok | 5.299 s
+k=4 | predict | J=1.02900335 | ll=0.63081675 | g=+9.948849e-05 | ok | 11.656 s
+k=4 | probe | J=1.03391952 | ll=0.629904985 | g=-1.436088e-03 | ok | 9.125 s
+k=4 | bisect | J=1.03146144 | ll=0.630360868 | g=NaN | carry-failed | 18.717 s
+k=4 | bisect | J=1.03146144 | ll=0.630360868 | g=-9.131900e-04 | ok | 5.556 s
+k=4 | bisect | J=1.0302324 | ll=0.630588809 | g=-8.194973e-04 | ok | 7.146 s
+k=4 | bisect | J=1.02961787 | ll=0.630702779 | g=-3.156999e-04 | ok | 4.692 s
+k=5 | predict | J=1.02414757 | ll=0.601207388 | g=+1.523174e-04 | ok | 6.404 s
+k=5 | probe | J=1.02907297 | ll=0.60034688 | g=-1.455977e-03 | ok | 8.728 s
+k=5 | bisect | J=1.02661027 | ll=0.600777134 | g=NaN | carry-failed | 18.719 s
+k=5 | bisect | J=1.02661027 | ll=0.600777134 | g=-8.765048e-04 | ok | 6.452 s
+k=5 | bisect | J=1.02537892 | ll=0.600992261 | g=-4.318871e-04 | ok | 6.249 s
+k=5 | bisect | J=1.02476324 | ll=0.601099824 | g=-1.156332e-04 | ok | 8.615 s
+k=6 | edge | J=1.02426622 | ll=0.6 | g=+1.146320e-04 | ok | 12.936 s
+k=6 | probe | J=1.02926622 | ll=0.6 | g=-1.502046e-03 | ok | 4.293 s
+k=6 | bisect | J=1.02676622 | ll=0.6 | g=-9.522592e-04 | ok | 4.464 s
+k=6 | bisect | J=1.02551622 | ll=0.6 | g=-5.477979e-04 | ok | 4.884 s
+k=6 | bisect | J=1.02489122 | ll=0.6 | g=-2.664751e-04 | ok | 12.004 s
+Reached a plane boundary at the last accepted point (J=1.02457872, ll=0.6).
+total 219 s

@@ -1,0 +1,20 @@
+pace->sF vs trot: nearest-column distance median 6.44 max 7.76 (cols 451 vs 450)
+labels of swapped pace: Trotting Trotting-Walk
+residual of swapped pace columns: max 4.82e-13
+PC: 40 columns, apexes per stride 2, 80 re-anchored labels, 0 differ
+TR: 40 columns, apexes per stride 2, 80 re-anchored labels, 0 differ
+TL: 40 columns, apexes per stride [2 4 6], 144 re-anchored labels, 0 differ
+Pace/kl/BD1_11_20_2_PC.mat col 441/450 label Tolting-Amble (others Pacing/Tolting-Amble): |BL-FL| td 2.3e-08 lo 2.3e-08, |BL-FR| td 0.5 lo 0.5, half defect 5e-16, speed col
+neighbours: Pacing Pacing
+Trot/BD1_10_25_2_TR.mat col 452/458 label Tolting-Amble (others Tolting-Amble/Trotting): |BL-FL| td 0.5 lo 0.5, |BL-FR| td 3.8e-07 lo 3.9e-07, half defect 3.7e-15, speed col
+neighbours: Trotting Trotting
+Tolt/kl/BD1_12_20_2_TL.mat col 52/642 label Pacing (others Pacing/Tolting/Tolting-Amble/Tolting-Walk): |BL-FL| td 1e-12 lo 1e-12, |BL-FR| td 0.5 lo 0.5, half defect 1.2e-15, speed col
+neighbours: Tolting-Amble Tolting-Amble
+Tolt/ll/BD1_10_20_2_TL_0.6.mat col 383/497 label Pacing (others Pacing/Tolting/Tolting-Amble/Tolting-Walk): |BL-FL| td 1.9e-12 lo 1.9e-12, |BL-FR| td 0.5 lo 0.5, half defect 1.1e-16, speed col
+neighbours: Tolting-Amble Tolting-Amble
+TL pair phase (FL-BL midstance, in (-0.5,0.5]): first 0.2512 last 0.2486 min -0.1927 max 0.2515
+Tolting: phase 0.2349..0.2486 (373 cols)
+Tolting-Amble: phase -0.1927..0.2345 (138 cols)
+Tolting-Walk: phase 0.1849..0.2515 (45 cols)
+end 1 label TL-W, nearest pace column distance 2.21, nearest trot 2.33
+end 2 label TL, nearest pace column distance 10.5, nearest trot 11.3

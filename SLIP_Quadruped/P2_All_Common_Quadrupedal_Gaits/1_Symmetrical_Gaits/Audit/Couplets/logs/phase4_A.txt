@@ -1,0 +1,1343 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+
+===== 10_20_2 =====
+Algorithm stops because of numerical issues.
+Finish searching Seed secant, start searching Opposite secant.
+Algorithm stopped: Torso height smaller than 30% of leg length.
+Algorithm stopped, the entire branch found.
+PCIP_10_20_2.mat | 725 columns | speed [-2.95798e-10, 7.17922e-10] | energy [1, 9.91278] | PCIP x597 [1.00001, 5.21309], PCIP-W x128 [1, 9.91278] | stops Algorithm stops because of numerical issues. / Algorithm stopped: Torso height smaller than 30% of leg length. | zero-speed distance 3.06781e-07 | source distance 0.00847861 | polish rejected 2
+TRIP_10_20_2.mat | 725 columns | speed [-2.9054e-10, 7.1224e-10] | energy [1, 9.91278] | TRIP x597 [1.00001, 5.21309], TRIP-W x128 [1, 9.91278] | stops Algorithm stops because of numerical issues. / Algorithm stopped: Torso height smaller than 30% of leg length. | zero-speed distance 3.06734e-07 | source distance 0.00847785 | polish rejected 6 | unanchored 2
+[10_20_2 PCIP 35.8 min]
+APCIPE1_10_20_2.mat | 50 columns (50 ray + 0 new) | speed [-3.64626e-15, 2.64003e-15] | energy [1, 1.22332] | APCIP1 x1, APCIPE1 x49 | offset [-9.48795e-13, 1.3883e-12] | rest | rejected 0
+ATRIPE1_10_20_2_hind.mat | 50 columns (50 ray + 0 new) | speed [-3.64682e-15, 2.677e-15] | energy [1, 1.22332] | ATRIP1 x1, ATRIPE1 x49 | offset [-1.3883e-12, 1.03374e-12] | rest | rejected 0 | unanchored 0
+-> built
+[10_20_2 group 1 APCIPE1_10_20_2.mat 0.1 min]
+APCIPE1_10_20_2_dup2.mat | contained in APCIPE1_10_20_2.mat
+-> contained in APCIPE1_10_20_2.mat
+[10_20_2 group 1 APCIPE1_10_20_2_dup2.mat 0.0 min]
+ATRIPG1_10_20_2.mat | 50 columns (50 ray + 0 new) | speed [-1.05273e-13, 3.62968e-15] | energy [1, 1.22325] | ATRIP1 x1, ATRIPG1 x49 | offset [-9.12988e-10, 6.16165e-14] | rest | rejected 0
+APCIPG1_10_20_2_hind.mat | 50 columns (50 ray + 0 new) | speed [-1.05275e-13, 3.64156e-15] | energy [1, 1.22325] | APCIP1 x1, APCIPG1 x49 | offset [-1.1764e-13, 9.12988e-10] | rest | rejected 0 | unanchored 0
+-> built
+[10_20_2 group 1 ATRIPG1_10_20_2.mat 0.1 min]
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (1.776357e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (1.776357e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (1.776357e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (8.881784e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.469447e-18)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.469447e-18)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (7.105427e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.552714e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.552714e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+Reducing numerical radius after failed correction.
+    0.0250
+
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.552714e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.552714e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+Reducing numerical radius after failed correction.
+    0.0125
+
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.552714e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.552714e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+Reducing numerical radius after failed correction.
+    0.0063
+
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.552714e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (3.552714e-15)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (2.220446e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+Reducing numerical radius after failed correction.
+    0.0050
+
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 320)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+without reducing the step size below the smallest value allowed (4.440892e-16)
+at time t.] 
+In Quadrupedal_ZeroFun_v2 (line 177)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2/Residual (line 1163)
+In levenbergMarquardt (line 259)
+In fsolve (line 351)
+In NumericalContinuation1D_Quadruped_v2>ContinuationFun_Quadruped_v2 (line 1157)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolve (line 1130)
+In NumericalContinuation1D_Quadruped_v2>SafeCorrectorSolveAnchors (line 2091)
+In NumericalContinuation1D_Quadruped_v2>UniDirectionSearch (line 368)
+In NumericalContinuation1D_Quadruped_v2 (line 123)
+In BuildCouplet>FollowCouplet (line 241)
+In BuildCouplet (line 55)
+In phase4set (line 23)] 
+Algorithm stops because of numerical issues.
+Algorithm stopped, the requested continuation direction finished.
+APCIPG1_10_20_2.mat | 61 columns (61 ray + 0 new) | speed [-5.54168e-15, 1.05805e-13] | energy [1, 1.24631] | APCIP1 x1, APCIPG1 x60 | offset [-6.95362e-10, 3.99941e-13] | rest | rejected 0
+ATRIPG1_10_20_2_hind.mat | 61 columns (61 ray + 0 new) | speed [-5.46409e-15, 1.05792e-13] | energy [1, 1.24631] | ATRIP1 x1, ATRIPG1 x60 | offset [-1.15778e-12, 6.95362e-10] | rest | rejected 0 | unanchored 0
+-> built
+[10_20_2 group 2 APCIPG1_10_20_2.mat 8.6 min]
+APCIPG1_10_20_2_dup2.mat | contained in APCIPG1_10_20_2.mat
+-> contained in APCIPG1_10_20_2.mat
+[10_20_2 group 2 APCIPG1_10_20_2_dup2.mat 0.0 min]
+ATRIPG1_10_20_2_dup2.mat | contained in ATRIPG1_10_20_2_hind.mat
+-> contained in ATRIPG1_10_20_2_hind.mat
+[10_20_2 group 2 ATRIPG1_10_20_2_dup2.mat 0.0 min]
+ATRIPE1_10_20_2.mat | 61 columns (61 ray + 0 new) | speed [-7.12543e-15, 1.40946e-15] | energy [1, 1.24624] | ATRIP1 x1, ATRIPE1 x60 | offset [-8.66172e-10, 1.19729e-12] | rest | rejected 0
+APCIPE1_10_20_2_hind.mat | 61 columns (61 ray + 0 new) | speed [-7.19767e-15, 1.3549e-15] | energy [1, 1.24624] | APCIP1 x1, APCIPE1 x60 | offset [-1.19619e-12, 8.66172e-10] | rest | rejected 0 | unanchored 0
+-> built
+[10_20_2 group 2 ATRIPE1_10_20_2.mat 0.1 min]
+Algorithm stopped, the requested continuation direction finished.
+Algorithm stopped, the requested continuation direction finished.
+Algorithm stopped: Torso height smaller than 30% of leg length.
+Algorithm stopped, the requested continuation direction finished.
+APC1_10_20_2.mat | 378 columns (62 ray + 316 new) | speed [4.34475, 20.3776] | energy [10.4749, 208.401] | APC1 x99, APC2 x279 | offset [-0.201414, -0.00323107] | height | rejected 0
+ATR1_10_20_2_hind.mat | 378 columns (62 ray + 316 new) | speed [4.34475, 20.3776] | energy [10.4749, 208.401] | ATR1 x99, ATR2 x279 | offset [0.00323107, 0.201414] | height | rejected 0 | unanchored 0
+-> built
+[10_20_2 group 3 APC1_10_20_2.mat 18.1 min]
+APC1_10_20_2_dup2.mat | contained in APC1_10_20_2.mat
+-> contained in APC1_10_20_2.mat
+[10_20_2 group 3 APC1_10_20_2_dup2.mat 0.1 min]
+ATR1_10_20_2.mat | contained in ATR1_10_20_2_hind.mat
+-> contained in ATR1_10_20_2_hind.mat
+[10_20_2 group 3 ATR1_10_20_2.mat 0.1 min]
+
+===== 10_20_0p85_ll0p7 =====
+Algorithm stops because of numerical issues.
+Finish searching Seed secant, start searching Opposite secant.
+Reducing numerical radius after failed correction.
+    0.0027
+
+Reducing numerical radius after failed correction.
+    0.0013
+
+Reducing numerical radius after failed correction.
+   1.0000e-03
+
+Algorithm stopped: the corrector left the tracked apex.
+Algorithm stopped, the entire branch found.
+PCIP_10_20_0p85_ll0p7.mat | 135 columns | speed [-4.49423e-09, 2.35355e-09] | energy [0.7, 9.53507] | PCIP-W x135 [0.7, 9.53507] | stops Algorithm stops because of numerical issues. / Algorithm stopped: the corrector left the tracked apex. | zero-speed distance 1.25538e-05 | source distance 0.0428907 | polish rejected 5
+TRIP_10_20_0p85_ll0p7.mat | 135 columns | speed [-4.49423e-09, 2.35285e-09] | energy [0.7, 9.53507] | TRIP-W x135 [0.7, 9.53507] | stops Algorithm stops because of numerical issues. / Algorithm stopped: the corrector left the tracked apex. | zero-speed distance 1.25546e-05 | source distance 0.0428907 | polish rejected 6 | unanchored 5
+[10_20_0p85_ll0p7 PCIP 8.6 min]
+APCIPE1_10_20_0p85_ll0p7.mat | 44 columns (44 ray + 0 new) | speed [-7.25535e-16, 1.10517e-15] | energy [0.7, 0.812449] | APCIP1 x1, APCIPE1 x43 | offset [-1.97895e-10, 6.48094e-10] | rest | rejected 0
+ATRIPE1_10_20_0p85_ll0p7_hind.mat | 44 columns (44 ray + 0 new) | speed [-7.19235e-16, 1.10606e-15] | energy [0.7, 0.812449] | ATRIP1 x1, ATRIPE1 x43 | offset [-6.48094e-10, 1.97895e-10] | rest | rejected 0 | unanchored 0
+-> built
+[10_20_0p85_ll0p7 group 1 APCIPE1_10_20_0p85_ll0p7.mat 0.1 min]
+APCIPG1_10_20_0p85_ll0p7.mat | 42 columns (42 ray + 0 new) | speed [-1.358e-15, 9.30811e-16] | energy [0.7, 0.812393] | APCIP1 x1, APCIPG1 x41 | offset [-1.08344e-08, 9.55918e-11] | rest | rejected 0
+ATRIPG1_10_20_0p85_ll0p7_hind.mat | 42 columns (42 ray + 0 new) | speed [-1.3457e-15, 9.06553e-16] | energy [0.7, 0.812393] | ATRIP1 x1, ATRIPG1 x41 | offset [-9.55917e-11, 1.08344e-08] | rest | rejected 0 | unanchored 0
+-> built
+[10_20_0p85_ll0p7 group 1 APCIPG1_10_20_0p85_ll0p7.mat 0.1 min]
+ATRIPE1_10_20_0p85_ll0p7.mat | contained in ATRIPE1_10_20_0p85_ll0p7_hind.mat
+-> contained in ATRIPE1_10_20_0p85_ll0p7_hind.mat
+[10_20_0p85_ll0p7 group 1 ATRIPE1_10_20_0p85_ll0p7.mat 0.0 min]
+ATRIPG1_10_20_0p85_ll0p7.mat | contained in ATRIPG1_10_20_0p85_ll0p7_hind.mat
+-> contained in ATRIPG1_10_20_0p85_ll0p7_hind.mat
+[10_20_0p85_ll0p7 group 1 ATRIPG1_10_20_0p85_ll0p7.mat 0.0 min]
+APCIPE1_10_20_0p85_ll0p7_dup2.mat | 49 columns (49 ray + 0 new) | speed [-4.42561e-15, 1.05671e-15] | energy [0.7, 0.820584] | APCIP1 x1, APCIPE1 x48 | offset [-2.4255e-10, 5.18598e-10] | rest | rejected 0
+ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat | 49 columns (49 ray + 0 new) | speed [-4.52619e-15, 1.1417e-15] | energy [0.7, 0.820584] | ATRIP1 x1, ATRIPE1 x48 | offset [-5.18599e-10, 2.4255e-10] | rest | rejected 0 | unanchored 0
+-> built
+[10_20_0p85_ll0p7 group 2 APCIPE1_10_20_0p85_ll0p7_dup2.mat 0.1 min]
+APCIPG1_10_20_0p85_ll0p7_dup2.mat | 48 columns (48 ray + 0 new) | speed [-5.43747e-15, 3.16561e-15] | energy [0.7, 0.820577] | APCIP1 x1, APCIPG1 x47 | offset [-1.87573e-12, 1.17346e-08] | rest | rejected 0
+ATRIPG1_10_20_0p85_ll0p7_dup2_hind.mat | 48 columns (48 ray + 0 new) | speed [-5.43362e-15, 3.28189e-15] | energy [0.7, 0.820577] | ATRIP1 x1, ATRIPG1 x47 | offset [-1.17349e-08, 1.86611e-12] | rest | rejected 0 | unanchored 0
+-> built
+[10_20_0p85_ll0p7 group 2 APCIPG1_10_20_0p85_ll0p7_dup2.mat 0.1 min]
+ATRIPE1_10_20_0p85_ll0p7_dup2.mat | contained in ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat
+-> contained in ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat
+[10_20_0p85_ll0p7 group 2 ATRIPE1_10_20_0p85_ll0p7_dup2.mat 0.0 min]
+APCIPE1_10_20_0p85_ll0p7_dup3.mat | 53 columns (53 ray + 0 new) | speed [-2.32658e-15, 5.01066e-15] | energy [0.839527, 1.15136] | APCIP1 x1, APCIPE1 x52 | offset [-4.19147e-10, 2.07504e-13] | grazing | rejected 0
+ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat | 53 columns (53 ray + 0 new) | speed [-2.32065e-15, 5.31681e-15] | energy [0.839527, 1.15136] | ATRIP1 x1, ATRIPE1 x52 | offset [-2.06517e-13, 4.18989e-10] | grazing | rejected 0 | unanchored 0
+-> built
+[10_20_0p85_ll0p7 group 3 APCIPE1_10_20_0p85_ll0p7_dup3.mat 0.1 min]
+APCIPE1_10_20_0p85_ll0p7_dup4.mat | contained in APCIPE1_10_20_0p85_ll0p7_dup3.mat
+-> contained in APCIPE1_10_20_0p85_ll0p7_dup3.mat
+[10_20_0p85_ll0p7 group 3 APCIPE1_10_20_0p85_ll0p7_dup4.mat 0.0 min]
+ATRIPE1_10_20_0p85_ll0p7_dup3.mat | contained in ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat
+-> contained in ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat
+[10_20_0p85_ll0p7 group 3 ATRIPE1_10_20_0p85_ll0p7_dup3.mat 0.0 min]
+Algorithm stopped: corrector solver exception.
+Algorithm stopped, the requested continuation direction finished.
+APCIPE1_10_20_0p85_ll0p7_dup5.mat | 98 columns (62 ray + 36 new) | speed [-1.13157e-12, 5.69333e-13] | energy [0.8382, 1.18345] | APCIP1 x3, APCIPE1 x95 | offset [-2.42427e-13, 1.54597e-08] | grazing | rejected 0
+ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat | 98 columns (62 ray + 36 new) | speed [-1.13151e-12, 5.6939e-13] | energy [0.8382, 1.18345] | ATRIP1 x3, ATRIPE1 x95 | offset [-1.54598e-08, 2.29155e-13] | grazing | rejected 0 | unanchored 0
+-> built
+[10_20_0p85_ll0p7 group 4 APCIPE1_10_20_0p85_ll0p7_dup5.mat 1.9 min]
+APCIPE1_10_20_0p85_ll0p7_dup6.mat | contained in APCIPE1_10_20_0p85_ll0p7_dup5.mat
+-> contained in APCIPE1_10_20_0p85_ll0p7_dup5.mat
+[10_20_0p85_ll0p7 group 4 APCIPE1_10_20_0p85_ll0p7_dup6.mat 0.0 min]
+ATRIPE1_10_20_0p85_ll0p7_dup4.mat | contained in ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat
+-> contained in ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat
+[10_20_0p85_ll0p7 group 4 ATRIPE1_10_20_0p85_ll0p7_dup4.mat 0.1 min]
+Algorithm stopped: corrector solver exception.
+Algorithm stopped, the requested continuation direction finished.
+ATRIPG1_10_20_0p85_ll0p7_dup2.mat | 97 columns (62 ray + 35 new) | speed [-1.3774e-14, 6.76234e-15] | energy [0.838198, 1.18346] | ATRIP1 x3, ATRIPG1 x94 | offset [-1.80174e-13, 1.08222e-08] | grazing | rejected 0
+APCIPG1_10_20_0p85_ll0p7_dup2_hind.mat | 97 columns (62 ray + 35 new) | speed [-1.33901e-14, 6.64602e-15] | energy [0.838198, 1.18346] | APCIP1 x3, APCIPG1 x94 | offset [-1.08222e-08, 1.79023e-13] | grazing | rejected 0 | unanchored 0
+-> built
+[10_20_0p85_ll0p7 group 4 ATRIPG1_10_20_0p85_ll0p7_dup2.mat 1.8 min]
+Algorithm stopped, the requested continuation direction finished.
+Algorithm stopped: Torso height smaller than 30% of leg length.
+Algorithm stopped, the requested continuation direction finished.
+APC1_10_20_0p85_ll0p7.mat | 307 columns (62 ray + 245 new) | speed [4.71283, 14.5516] | energy [11.7661, 106.393] | APC1 x133, APC2 x173, APC1 x1 | offset [-0.183766, -0.00333534] | height | rejected 0
+ATR1_10_20_0p85_ll0p7_hind.mat | 307 columns (62 ray + 245 new) | speed [4.71283, 14.5516] | energy [11.7661, 106.393] | ATR1 x133, ATR2 x173, ATR1 x1 | offset [0.00333534, 0.183766] | height | rejected 0 | unanchored 0
+-> built
+[10_20_0p85_ll0p7 group 5 APC1_10_20_0p85_ll0p7.mat 9.6 min]
+APC1_10_20_0p85_ll0p7_dup2.mat | contained in APC1_10_20_0p85_ll0p7.mat
+-> contained in APC1_10_20_0p85_ll0p7.mat
+[10_20_0p85_ll0p7 group 5 APC1_10_20_0p85_ll0p7_dup2.mat 0.0 min]
+ATR1_10_20_0p85_ll0p7.mat | contained in ATR1_10_20_0p85_ll0p7_hind.mat
+-> contained in ATR1_10_20_0p85_ll0p7_hind.mat
+[10_20_0p85_ll0p7 group 5 ATR1_10_20_0p85_ll0p7.mat 0.1 min]
+ATR1_10_20_0p85_ll0p7_dup2.mat | contained in ATR1_10_20_0p85_ll0p7_hind.mat
+-> contained in ATR1_10_20_0p85_ll0p7_hind.mat
+[10_20_0p85_ll0p7 group 5 ATR1_10_20_0p85_ll0p7_dup2.mat 0.0 min]

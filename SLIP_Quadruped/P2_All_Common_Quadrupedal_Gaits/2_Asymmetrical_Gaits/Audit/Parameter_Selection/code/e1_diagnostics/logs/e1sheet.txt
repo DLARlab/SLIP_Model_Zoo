@@ -1,0 +1,12 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+small steps to T1            J 1.03410 ll 0.76850 | ok | g -8.428e-05 | E 0.783508 | T 2.010832 | jump 0.0062
+small steps to T2            J 1.04370 ll 0.79700 | ok | g -1.146e-03 | E 0.812397 | T 2.017275 | jump 0.0053
+small steps to T3            J 1.03400 ll 0.80000 | ok | g -3.195e-03 | E 0.815049 | T 2.010807 | jump 0.0129
+from ll0.80 path to T3       J 1.03400 ll 0.80000 | ok | g +5.654e-04 | E 0.815606 | T 2.011142 | jump 0.0365
+from ll0.80 path to T2       J 1.04370 ll 0.79700 | ok | g +3.464e-04 | E 0.812535 | T 2.017336 | jump 0.0062
+T1 -> T2, 2 carry steps      J 1.04370 ll 0.79700 | ok | g -1.146e-03 | E 0.812397 | T 2.017275 | jump 0.0372
+T1 -> T2, 4 carry steps      J 1.04370 ll 0.79700 | ok | g -1.146e-03 | E 0.812397 | T 2.017275 | jump 0.0372
+T1 -> T2, 8 carry steps      J 1.04370 ll 0.79700 | ok | g -1.146e-03 | E 0.812397 | T 2.017275 | jump 0.0372

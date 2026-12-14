@@ -1,0 +1,85 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+
+===== 10_20_1_ll0p8 (FromRaw) =====
+PCIP_10_20_1_ll0p8.mat | 146 columns | speed [-1.01299e-10, 4.79306e-10] | energy [0.8, 12.3764] | PCIP-W x146 [0.8, 12.3764] | stops Algorithm stops because of numerical issues. / Algorithm stopped: the corrector left the tracked apex. | zero-speed distance 6.88124e-07 | source distance 0.00315672 | polish rejected 5 | chart switches 0
+TRIP_10_20_1_ll0p8.mat | 146 columns | speed [-9.81602e-11, 4.7932e-10] | energy [0.8, 12.3764] | TRIP-W x146 [0.8, 12.3764] | stops Algorithm stops because of numerical issues. / Algorithm stopped: the corrector left the tracked apex. | zero-speed distance 6.88124e-07 | source distance 0.00315672 | polish rejected 5 | unanchored 5 | chart switches 0
+[10_20_1_ll0p8 PCIP 4.6 min]
+TLIP_10_20_1_ll0p8.mat | 340 columns | speed [-9.21584e-10, 3.78778e-12] | energy [0.799928, 7.34144] | TLIP-W x340 [0.799928, 7.34144] | stops Algorithm stops because of numerical issues. / Algorithm stopped: no other transversal point with dy = 0 to continue on. | zero-speed distance 0.00120971 | source distance 0.0209028 | polish rejected 35 | chart switches 247
+TLIP_10_20_1_ll0p8_hind.mat | 340 columns | speed [-9.96558e-10, 4.17077e-12] | energy [0.799928, 7.34144] | TLIP-W x340 [0.799928, 7.34144] | stops Algorithm stops because of numerical issues. / Algorithm stopped: no other transversal point with dy = 0 to continue on. | zero-speed distance 0.00120827 | source distance 0.0209022 | polish rejected 25 | unanchored 0 | chart switches 247
+[10_20_1_ll0p8 TLIP 45.6 min]
+APCIPE1_10_20_1_ll0p8.mat | 47 columns (47 ray + 0 new) | speed [-1.71204e-15, 4.94927e-13] | energy [0.8, 0.945496] | APCIP1 x1, APCIPE1 x46 | offset [-3.9713e-10, 1.74415e-10] | rest | rejected 0 | chart switches 0
+ATRIPE1_10_20_1_ll0p8_hind.mat | 47 columns (47 ray + 0 new) | speed [-1.77186e-15, 4.94954e-13] | energy [0.8, 0.945496] | ATRIP1 x1, ATRIPE1 x46 | offset [-1.74415e-10, 3.9713e-10] | rest | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_1_ll0p8 group 1 APCIPE1_10_20_1_ll0p8.mat 0.1 min]
+APCIPE1_10_20_1_ll0p8_dup3.mat | 49 columns (49 ray + 0 new) | speed [-1.65417e-15, 8.02108e-14] | energy [0.800006, 0.957502] | APCIP1 x1, APCIPE1 x48 | offset [-5.74573e-12, 2.5021e-13] | rest | rejected 0 | chart switches 0 | state jump at 49
+ATRIPE1_10_20_1_ll0p8_dup3_hind.mat | 49 columns (49 ray + 0 new) | speed [-1.64044e-15, 8.02118e-14] | energy [0.800006, 0.957502] | ATRIP1 x1, ATRIPE1 x48 | offset [-1.82981e-13, 5.80847e-12] | rest | rejected 0 | unanchored 0 | chart switches 0 | state jump at 49
+-> built
+[10_20_1_ll0p8 group 2 APCIPE1_10_20_1_ll0p8_dup3.mat 0.1 min]
+ATRIPG1_10_20_1_ll0p8.mat | 52 columns (52 ray + 0 new) | speed [-1.63955e-15, 6.28758e-15] | energy [0.8, 0.957554] | ATRIP1 x1, ATRIPG1 x51 | offset [-2.52848e-13, 3.93942e-10] | rest | rejected 0 | chart switches 0
+APCIPG1_10_20_1_ll0p8_hind.mat | 52 columns (52 ray + 0 new) | speed [-1.59502e-15, 6.29885e-15] | energy [0.8, 0.957554] | APCIP1 x1, APCIPG1 x51 | offset [-3.93942e-10, 3.85442e-13] | rest | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_1_ll0p8 group 2 ATRIPG1_10_20_1_ll0p8.mat 0.1 min]
+APCIPE1_10_20_1_ll0p8_dup5.mat | 52 columns (52 ray + 0 new) | speed [-6.81976e-15, 2.94724e-15] | energy [1.03294, 1.38436] | APCIP1 x1, APCIPE1 x51 | offset [-1.03734e-09, 7.85674e-13] | grazing | rejected 0 | chart switches 0
+ATRIPE1_10_20_1_ll0p8_dup5_hind.mat | 52 columns (52 ray + 0 new) | speed [-6.81976e-15, 2.95349e-15] | energy [1.03294, 1.38436] | ATRIP1 x1, ATRIPE1 x51 | offset [-7.85574e-13, 1.03734e-09] | grazing | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_1_ll0p8 group 3 APCIPE1_10_20_1_ll0p8_dup5.mat 0.8 min]
+ATRIPG1_10_20_1_ll0p8_dup2.mat | 49 columns (49 ray + 0 new) | speed [-8.20337e-15, 4.42424e-15] | energy [1.03293, 1.38436] | ATRIP1 x1, ATRIPG1 x48 | offset [-9.30984e-08, 2.15079e-13] | grazing | rejected 0 | chart switches 0
+APCIPG1_10_20_1_ll0p8_dup2_hind.mat | 49 columns (49 ray + 0 new) | speed [-8.02376e-15, 2.32246e-15] | energy [1.03293, 1.38436] | APCIP1 x1, APCIPG1 x48 | offset [-1.91029e-13, 9.30984e-08] | grazing | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_1_ll0p8 group 3 ATRIPG1_10_20_1_ll0p8_dup2.mat 0.8 min]
+APCIPG1_10_20_1_ll0p8.mat | 96 columns (62 ray + 34 new) | speed [-2.4274e-13, 1.50782e-14] | energy [1.03205, 1.43148] | APCIP1 x3, APCIPG1 x93 | offset [-9.09574e-14, 3.90222e-07] | grazing | rejected 1 | chart switches 0
+ATRIPG1_10_20_1_ll0p8_hind.mat | 96 columns (62 ray + 34 new) | speed [-2.42485e-13, 5.21025e-15] | energy [1.03205, 1.43148] | ATRIP1 x3, ATRIPG1 x93 | offset [-3.90222e-07, 2.65236e-13] | grazing | rejected 1 | unanchored 0 | chart switches 0
+-> built
+[10_20_1_ll0p8 group 4 APCIPG1_10_20_1_ll0p8.mat 1.7 min]
+ATRIPE1_10_20_1_ll0p8_dup2.mat | 98 columns (62 ray + 36 new) | speed [-1.6927e-12, 1.31111e-12] | energy [1.03205, 1.43147] | ATRIP1 x3, ATRIPE1 x95 | offset [-2.54734e-13, 2.9903e-07] | grazing | rejected 1 | chart switches 0
+APCIPE1_10_20_1_ll0p8_dup2_hind.mat | 98 columns (62 ray + 36 new) | speed [-1.69253e-12, 1.31119e-12] | energy [1.03205, 1.43147] | APCIP1 x3, APCIPE1 x95 | offset [-2.9903e-07, 1.56166e-13] | grazing | rejected 1 | unanchored 0 | chart switches 0
+-> built
+[10_20_1_ll0p8 group 4 ATRIPE1_10_20_1_ll0p8_dup2.mat 1.9 min]
+APC1_10_20_1_ll0p8.mat | 330 columns (62 ray + 268 new) | speed [4.56327, 16.5509] | energy [11.194, 137.57] | APC1 x116, APC2 x214 | offset [-0.191402, -0.00346575] | height | rejected 0 | chart switches 0
+ATR1_10_20_1_ll0p8_hind.mat | 330 columns (62 ray + 268 new) | speed [4.56327, 16.5509] | energy [11.194, 137.57] | ATR1 x116, ATR2 x214 | offset [0.00346575, 0.191402] | height | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_1_ll0p8 group 5 APC1_10_20_1_ll0p8.mat 1.5 min]
+
+===== 10_20_0p85_ll0p65 (FromRaw) =====
+PCIP_10_20_0p85_ll0p65.mat | 137 columns | speed [-1.19768e-10, 5.79037e-10] | energy [0.65, 8.19591] | PCIP-W x137 [0.65, 8.19591] | stops Algorithm stops because of numerical issues. / Algorithm stopped: the corrector left the tracked apex. | zero-speed distance 1.61735e-05 | source distance 0.0579201 | polish rejected 5 | chart switches 0
+TRIP_10_20_0p85_ll0p65.mat | 137 columns | speed [-1.17398e-10, 7.83196e-10] | energy [0.65, 8.19591] | TRIP-W x137 [0.65, 8.19591] | stops Algorithm stops because of numerical issues. / Algorithm stopped: the corrector left the tracked apex. | zero-speed distance 1.61735e-05 | source distance 0.0579201 | polish rejected 4 | unanchored 1 | chart switches 0
+[10_20_0p85_ll0p65 PCIP 3.2 min]
+APCIPE1_10_20_0p85_ll0p65.mat | 37 columns (37 ray + 0 new) | speed [-1.27708e-15, 8.63231e-16] | energy [0.650014, 0.747392] | APCIP1 x1, APCIPE1 x36 | offset [-5.58121e-12, 3.40756e-14] | rest | rejected 0 | chart switches 0 | state jump at 37
+ATRIPE1_10_20_0p85_ll0p65_hind.mat | 37 columns (37 ray + 0 new) | speed [-1.27512e-15, 8.53207e-16] | energy [0.650014, 0.747392] | ATRIP1 x1, ATRIPE1 x36 | offset [-7.45415e-14, 5.56764e-12] | rest | rejected 0 | unanchored 0 | chart switches 0 | state jump at 37
+-> built
+[10_20_0p85_ll0p65 group 1 APCIPE1_10_20_0p85_ll0p65.mat 0.0 min]
+APCIPG1_10_20_0p85_ll0p65.mat | 42 columns (42 ray + 0 new) | speed [-8.50235e-16, 4.48273e-15] | energy [0.65, 0.747399] | APCIP1 x1, APCIPG1 x41 | offset [-4.38394e-10, 5.20978e-12] | rest | rejected 0 | chart switches 0
+ATRIPG1_10_20_0p85_ll0p65_hind.mat | 42 columns (42 ray + 0 new) | speed [-8.57007e-16, 4.4564e-15] | energy [0.65, 0.747399] | ATRIP1 x1, ATRIPG1 x41 | offset [-5.1957e-12, 4.38401e-10] | rest | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_0p85_ll0p65 group 1 APCIPG1_10_20_0p85_ll0p65.mat 0.1 min]
+APCIPG1_10_20_0p85_ll0p65_dup2.mat | 46 columns (46 ray + 0 new) | speed [-4.5135e-15, 2.9241e-15] | energy [0.65, 0.753968] | APCIP1 x1, APCIPG1 x45 | offset [-2.11428e-10, 6.83374e-11] | rest | rejected 0 | chart switches 0
+ATRIPG1_10_20_0p85_ll0p65_dup2_hind.mat | 46 columns (46 ray + 0 new) | speed [-4.51527e-15, 2.91898e-15] | energy [0.65, 0.753968] | ATRIP1 x1, ATRIPG1 x45 | offset [-6.83374e-11, 2.11428e-10] | rest | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_0p85_ll0p65 group 2 APCIPG1_10_20_0p85_ll0p65_dup2.mat 0.1 min]
+ATRIPE1_10_20_0p85_ll0p65_dup2.mat | 46 columns (46 ray + 0 new) | speed [-1.25761e-15, 3.48227e-15] | energy [0.65, 0.753941] | ATRIP1 x1, ATRIPE1 x45 | offset [-5.10194e-12, 2.12178e-10] | rest | rejected 0 | chart switches 0
+APCIPE1_10_20_0p85_ll0p65_dup2_hind.mat | 46 columns (46 ray + 0 new) | speed [-1.26208e-15, 3.47694e-15] | energy [0.65, 0.753941] | APCIP1 x1, APCIPE1 x45 | offset [-2.12178e-10, 5.10194e-12] | rest | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_0p85_ll0p65 group 2 ATRIPE1_10_20_0p85_ll0p65_dup2.mat 0.1 min]
+APCIPE1_10_20_0p85_ll0p65_dup2.mat | 52 columns (52 ray + 0 new) | speed [-1.34732e-15, 1.09019e-15] | energy [0.74915, 1.04103] | APCIP1 x1, APCIPE1 x51 | offset [-1.97267e-13, 3.43787e-10] | grazing | rejected 0 | chart switches 0
+ATRIPE1_10_20_0p85_ll0p65_dup2_hind.mat | 52 columns (52 ray + 0 new) | speed [-1.34732e-15, 1.00377e-15] | energy [0.74915, 1.04103] | ATRIP1 x1, ATRIPE1 x51 | offset [-3.43783e-10, 1.81969e-13] | grazing | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_0p85_ll0p65 group 3 APCIPE1_10_20_0p85_ll0p65_dup2.mat 0.1 min]
+ATRIPG1_10_20_0p85_ll0p65_dup3.mat | 51 columns (51 ray + 0 new) | speed [-1.16082e-12, 3.68327e-15] | energy [0.749147, 1.04107] | ATRIP1 x1, ATRIPG1 x50 | offset [-1.42691e-13, 1.3186e-09] | grazing | rejected 0 | chart switches 0
+APCIPG1_10_20_0p85_ll0p65_dup3_hind.mat | 51 columns (51 ray + 0 new) | speed [-1.16059e-12, 3.68814e-15] | energy [0.749147, 1.04107] | APCIP1 x1, APCIPG1 x50 | offset [-1.3186e-09, 1.48645e-13] | grazing | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_0p85_ll0p65 group 3 ATRIPG1_10_20_0p85_ll0p65_dup3.mat 0.1 min]
+APCIPG1_10_20_0p85_ll0p65_dup4.mat | 98 columns (62 ray + 36 new) | speed [-1.31717e-14, 9.34555e-15] | energy [0.748232, 1.06683] | APCIP1 x3, APCIPG1 x95 | offset [-4.19144e-07, 1.83216e-13] | grazing | rejected 1 | chart switches 0
+ATRIPG1_10_20_0p85_ll0p65_dup4_hind.mat | 98 columns (62 ray + 36 new) | speed [-1.31817e-14, 9.35595e-15] | energy [0.748232, 1.06683] | ATRIP1 x3, ATRIPG1 x95 | offset [-1.8129e-13, 4.19144e-07] | grazing | rejected 1 | unanchored 0 | chart switches 0
+-> built
+[10_20_0p85_ll0p65 group 4 APCIPG1_10_20_0p85_ll0p65_dup4.mat 0.5 min]
+ATRIPE1_10_20_0p85_ll0p65_dup3.mat | 98 columns (62 ray + 36 new) | speed [-3.21366e-14, 6.87415e-14] | energy [0.748236, 1.06684] | ATRIP1 x3, ATRIPE1 x95 | offset [-1.2251e-08, 2.89613e-13] | grazing | rejected 0 | chart switches 0
+APCIPE1_10_20_0p85_ll0p65_dup3_hind.mat | 98 columns (62 ray + 36 new) | speed [-3.21135e-14, 6.87347e-14] | energy [0.748236, 1.06684] | APCIP1 x3, APCIPE1 x95 | offset [-2.65236e-13, 1.22509e-08] | grazing | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_0p85_ll0p65 group 4 ATRIPE1_10_20_0p85_ll0p65_dup3.mat 0.3 min]
+APC1_10_20_0p85_ll0p65_dup3.mat | 303 columns (62 ray + 241 new) | speed [4.80729, 13.5358] | energy [12.1566, 92.088] | APC1 x146, APC2 x151, APC1 x6 | offset [0.00329862, 0.178925] | height | rejected 0 | chart switches 0
+ATR1_10_20_0p85_ll0p65_dup3_hind.mat | 303 columns (62 ray + 241 new) | speed [4.80729, 13.5358] | energy [12.1566, 92.088] | ATR1 x146, ATR2 x151, ATR1 x6 | offset [-0.178925, -0.00329862] | height | rejected 0 | unanchored 0 | chart switches 0
+-> built
+[10_20_0p85_ll0p65 group 5 APC1_10_20_0p85_ll0p65_dup3.mat 1.4 min]

@@ -1,0 +1,5 @@
+name,J,ll,g,status,outcome,crossingSpeed,endSpeed,minSpeed,maxSpeed,columns,flag,seconds,message
+J0p80_ll0p65,0.8,0.65,1,ok,FG3,4.12825065501502,9.00783057455916,3.94883809493848,9.00783057455916,283,Maximum iteration count reached.,1408.1454455,"Mean speed exceeded 9."
+J0p80_ll0p70,0.8,0.7,1,ok,FG3,4.27451255380147,9.03630107773215,4.01594507372948,9.03630107773215,275,Maximum iteration count reached.,1702.86968033333,"Mean speed exceeded 9."
+J0p80_ll0p80,0.8,0.8,NaN,carry-failed,,NaN,NaN,NaN,NaN,0,,4286.809698375,"Crossing carry failed at step 8 (J 0.8375, ll 0.8). No +1 crossing matched the direction and orientation."
+J2p10_ll0p80,2.1,0.8,NaN,stopped,,2.87389584808324,2.5030434738701,2.5030434738701,2.87375492601774,135,Algorithm stopped: closed solution component detected.,393.225703166667,"Algorithm stopped: closed solution component detected."

@@ -1,0 +1,119 @@
+
+
+10_20_0p85_ll0p65 | 32 ray rows | 21 groups
+Ray status
+      status       count
+    ___________    _____
+
+    "certified"      6  
+    "new"           25  
+    "undecided"      1  
+
+Ray action
+      action      count
+    __________    _____
+
+    "continue"     10  
+    "list"         16  
+    "none"          6  
+
+Group status
+      status       count
+    ___________    _____
+
+    "certified"      6  
+    "new"           14  
+    "undecided"      1  
+
+Group action
+      action      count
+    __________    _____
+
+    "continue"      5  
+    "list"         10  
+    "none"          6  
+
+  1 | new | continue | couplet | labels APCIPG1 / APCIP1 / ATRIPE1 / ATRIP1 | speed [-2.00921647e-13, 2.09044635e-13] | max travel 0.372349983 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/APCIP1_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIP1_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIPE1_10_20_0p85_ll0p65.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIP1_10_20_0p85_ll0p65.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPG1_10_20_0p85_ll0p65_hind.mat | image fore swap | d 0.0602989599
+  2 | new | continue | couplet | labels APCIPG1 / ATRIPE1 | speed [-1.20058283e-12, 1.35208292e-12] | max travel 0.342168793 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/APCIPG1_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIPE1_10_20_0p85_ll0p65_dup2.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIPE1_10_20_0p85_ll0p65_dup2.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup2.mat | image mirror of hind and fore swaps | d 0.0513532856
+  3 | new | list | asymmetrical | labels GE1 | speed [-0.00108223481, 0.00108322085] | max travel 0.192486406 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup2_hind.mat | image mirror of hind and fore swaps | d 0.0638003085
+  4 | new | list | asymmetrical | labels GE1 | speed [-0.00194170611, 0.00194170611] | max travel 0.188224867 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup2.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup3.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | image mirror of hind swap | d 0.073561874
+  5 | new | list | asymmetrical | labels GE1 / GIPE1 | speed [-5.46748255e-05, 5.46965635e-05] | max travel 0.0179973635 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup4.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup5.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | image hind and fore swaps | d 0.018941367
+  6 | new | list | asymmetrical | labels GE1 | speed [-0.00112517371, 0.00112517371] | max travel 0.147726686 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup6.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup7.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | image mirror of fore swap | d 0.0319102631
+  7 | new | list | asymmetrical | labels GE1 | speed [-0.0083739656, 0.0083739656] | max travel 0.253930044 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup8.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup9.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | image identity | d 0.0856133316
+  8 | new | list | asymmetrical | labels GG1 | speed [-0.00165610341, 0.00165553571] | max travel 0.316484785 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup3.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup2_hind.mat | image hind and fore swaps | d 0.0881552433
+  9 | undecided | list | asymmetrical | labels GG1 | speed [-6.77378301e-05, 6.80447699e-05] | max travel 0.00240850606 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup2.mat | seed  | nearest 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C0/C0_PKIP1_10_20_0p85_ll0p65.mat | file 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C0/C0_PKIP1_10_20_0p85_ll0p65.mat | image mirror of fore swap | d 0.0223739336
+  10 | new | list | asymmetrical | labels GG1 | speed [-0.000634832727, 0.000635002267] | max travel 0.0941703783 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup4.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup4.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup4.mat | image mirror of hind swap | d 0.0253083539
+  11 | new | list | asymmetrical | labels GG1 | speed [0.000542036995, 0.00746391153] | max travel 0.296061975 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup5.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup3_hind.mat | image hind and fore swaps | d 0.0340513843
+  12 | new | list | asymmetrical | labels GG1 | speed [-0.0108899091, 0.0108899091] | max travel 0.204148853 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup6.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup7.mat | seed  | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPG1_10_20_0p85_ll0p65_dup3.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPG1_10_20_0p85_ll0p65_dup3.mat | image identity | d 0.0794456553
+  13 | new | continue | symmetrical | labels PC-W | speed [0.00157446418, 0.0588535285] | max travel 0.0594656497 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/PCIP_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/TRIP_10_20_0p85_ll0p65.mat | image mirror of fore swap | d 0.0301770166
+  14 | certified | none | symmetrical | labels PC-W | speed [0.0015791182, 0.0590300721] | max travel 0.0596946037 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65_dup2.mat | seed  | match 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/PC_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TR_10_20_0p85_ll0p65.mat | image fore swap | d 2.98177981e-05
+  15 | new | continue | symmetrical | labels PCIP-W | speed [-1.78236102e-12, 1.61844938e-12] | max travel 0.802398855 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PCIP-W_10_20_0p85_ll0p65.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PCIP-W_10_20_0p85_ll0p65.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/PCIP_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/TRIP_10_20_0p85_ll0p65.mat | image fore swap | d 0.171516515
+  16 | new | continue | couplet | labels APC0 | speed [0.614185768, 0.615319324] | max travel 0.173534891 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/APC0_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/APC0_10_20_0p85_ll0p65_dup2.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/APC0_10_20_0p85_ll0p65.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/PC_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TR_10_20_0p85_ll0p65.mat | image hind swap | d 0.0713007858
+  17 | certified | none | asymmetrical | labels GN1 / GE1 | speed [5.30699234, 5.4240463] | max travel 0.501983901 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/GE1_10_20_0p85_ll0p65.mat | seed  | match 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C1/C1_GE1_10_20_0p85_ll0p65.mat | file 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C1/C1_GE1_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 2.09648458e-05
+  18 | certified | none | asymmetrical | labels GN1 / GG1 | speed [5.30046612, 5.3392274] | max travel 0.458036271 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/GG1_10_20_0p85_ll0p65.mat | seed  | match 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C1/C1_GG1_10_20_0p85_ll0p65.mat | file 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C1/C1_GG1_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 2.23555442e-05
+  19 | certified | none | symmetrical | labels TL-A | speed [2.07680417, 2.14811614] | max travel 0.272043914 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/TL-A_10_20_0p85_ll0p65.mat | seed  | match 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 7.50287273e-06
+  20 | certified | none | symmetrical | labels TL-A | speed [2.15155467, 2.20479628] | max travel 0.266427169 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/TL-A_10_20_0p85_ll0p65_dup2.mat | seed  | match 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 7.1640152e-06
+  21 | certified | none | symmetrical | labels TL-W | speed [0.880245388, 0.9555061] | max travel 1.5493445 | members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/TL-W_10_20_0p85_ll0p65.mat | seed  | match 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 0.000125680712
+seconds 561.6
+CheckRayGroups (VS5b.1)
+
+Set 10_20_0p85_ll0p65
+Ray status | certified=6, parent=0, new=25, undecided=1, missing=0
+Group status | certified=6, parent=0, new=14, undecided=1, missing=0, conflict=0
+Group action | none=6, continue=5, extend=0, list=10, check=0
+Ray action | none=6, continue=10, extend=0, list=16, check=0
+Groups
+  1 | new | continue | couplet | APCIPG1 / APCIP1 / ATRIPE1 / ATRIP1 | mean speed [-2.00921647e-13, 2.09044635e-13] | max travel 0.372349983
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/APCIP1_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIP1_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIPE1_10_20_0p85_ll0p65.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIP1_10_20_0p85_ll0p65.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPG1_10_20_0p85_ll0p65_hind.mat | image fore swap | d 0.0602989598665 | New symmetrical or couplet daughter.
+  2 | new | continue | couplet | APCIPG1 / ATRIPE1 | mean speed [-1.20058283e-12, 1.35208292e-12] | max travel 0.342168793
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/APCIPG1_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIPE1_10_20_0p85_ll0p65_dup2.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/ATRIPE1_10_20_0p85_ll0p65_dup2.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup2.mat | image mirror of hind and fore swaps | d 0.0513532856143 | New symmetrical or couplet daughter.
+  3 | new | list | asymmetrical | GE1 | mean speed [-0.00108223481, 0.00108322085] | max travel 0.192486406
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup2_hind.mat | image mirror of hind and fore swaps | d 0.0638003085168 | New daughter outside the groups selected for continuation.
+  4 | new | list | asymmetrical | GE1 | mean speed [-0.00194170611, 0.00194170611] | max travel 0.188224867
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup2.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup3.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | image mirror of hind swap | d 0.0735618739869 | New daughter outside the groups selected for continuation.
+  5 | new | list | asymmetrical | GE1 / GIPE1 | mean speed [-5.46748255e-05, 5.46965635e-05] | max travel 0.0179973635
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup4.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup5.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | image hind and fore swaps | d 0.0189413669517 | New daughter outside the groups selected for continuation.
+  6 | new | list | asymmetrical | GE1 | mean speed [-0.00112517371, 0.00112517371] | max travel 0.147726686
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup6.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup7.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | image mirror of fore swap | d 0.0319102630662 | New daughter outside the groups selected for continuation.
+  7 | new | list | asymmetrical | GE1 | mean speed [-0.0083739656, 0.0083739656] | max travel 0.253930044
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup8.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GE1_10_20_0p85_ll0p65_dup9.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | image identity | d 0.0856133316216 | New daughter outside the groups selected for continuation.
+  8 | new | list | asymmetrical | GG1 | mean speed [-0.00165610341, 0.00165553571] | max travel 0.316484785
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup3.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup2.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup2_hind.mat | image hind and fore swaps | d 0.088155243341 | New daughter outside the groups selected for continuation.
+  9 | undecided | list | asymmetrical | GG1 | mean speed [-6.77378301e-05, 6.80447699e-05] | max travel 0.00240850606
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup2.mat | seed (none) | nearest 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C0/C0_PKIP1_10_20_0p85_ll0p65.mat | file 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C0/C0_PKIP1_10_20_0p85_ll0p65.mat | image mirror of fore swap | d 0.0223739336058 | Undecided ray outside the classes selected for extension.
+  10 | new | list | asymmetrical | GG1 | mean speed [-0.000634832727, 0.000635002267] | max travel 0.0941703783
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup4.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup4.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPG1_10_20_0p85_ll0p65_dup4.mat | image mirror of hind swap | d 0.0253083539307 | New daughter outside the groups selected for continuation.
+  11 | new | list | asymmetrical | GG1 | mean speed [0.000542036995, 0.00746391153] | max travel 0.296061975
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup5.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/APCIPE1_10_20_0p85_ll0p65_dup3_hind.mat | image hind and fore swaps | d 0.034051384267 | New daughter outside the groups selected for continuation.
+  12 | new | list | asymmetrical | GG1 | mean speed [-0.0108899091, 0.0108899091] | max travel 0.204148853
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup6.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/GG1_10_20_0p85_ll0p65_dup7.mat | seed (none) | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPG1_10_20_0p85_ll0p65_dup3.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/ATRIPG1_10_20_0p85_ll0p65_dup3.mat | image identity | d 0.0794456552686 | New daughter outside the groups selected for continuation.
+  13 | new | continue | symmetrical | PC-W | mean speed [0.00157446418, 0.0588535285] | max travel 0.0594656497
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/PCIP_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/TRIP_10_20_0p85_ll0p65.mat | image mirror of fore swap | d 0.0301770166279 | New symmetrical or couplet daughter.
+  14 | certified | none | symmetrical | PC-W | mean speed [0.0015791182, 0.0590300721] | max travel 0.0596946037
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PC-W_10_20_0p85_ll0p65_dup2.mat | seed (none) | match 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/PC_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TR_10_20_0p85_ll0p65.mat | image fore swap | d 2.98177981368e-05 | All members match the same stored branch family.
+  15 | new | continue | symmetrical | PCIP-W | mean speed [-1.78236102e-12, 1.61844938e-12] | max travel 0.802398855
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PCIP-W_10_20_0p85_ll0p65.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/_Rays/PCIP-W_10_20_0p85_ll0p65.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/PCIP_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S0/TRIP_10_20_0p85_ll0p65.mat | image fore swap | d 0.171516515183 | New symmetrical or couplet daughter.
+  16 | new | continue | couplet | APC0 | mean speed [0.614185768, 0.615319324] | max travel 0.173534891
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/APC0_10_20_0p85_ll0p65.mat; 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/APC0_10_20_0p85_ll0p65_dup2.mat | seed 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/APC0_10_20_0p85_ll0p65.mat | nearest 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/PC_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TR_10_20_0p85_ll0p65.mat | image hind swap | d 0.0713007857991 | New symmetrical or couplet daughter.
+  17 | certified | none | asymmetrical | GN1 / GE1 | mean speed [5.30699234, 5.4240463] | max travel 0.501983901
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/GE1_10_20_0p85_ll0p65.mat | seed (none) | match 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C1/C1_GE1_10_20_0p85_ll0p65.mat | file 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C1/C1_GE1_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 2.09648458108e-05 | All members match the same stored branch family.
+  18 | certified | none | asymmetrical | GN1 / GG1 | mean speed [5.30046612, 5.3392274] | max travel 0.458036271
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/GG1_10_20_0p85_ll0p65.mat | seed (none) | match 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C1/C1_GG1_10_20_0p85_ll0p65.mat | file 2_Asymmetrical_Gaits/10_20_0p85_ll0p65/C1/C1_GG1_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 2.23555441656e-05 | All members match the same stored branch family.
+  19 | certified | none | symmetrical | TL-A | mean speed [2.07680417, 2.14811614] | max travel 0.272043914
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/TL-A_10_20_0p85_ll0p65.mat | seed (none) | match 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 7.50287273483e-06 | All members match the same stored branch family.
+  20 | certified | none | symmetrical | TL-A | mean speed [2.15155467, 2.20479628] | max travel 0.266427169
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/TL-A_10_20_0p85_ll0p65_dup2.mat | seed (none) | match 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 7.16401519644e-06 | All members match the same stored branch family.
+  21 | certified | none | symmetrical | TL-W | mean speed [0.880245388, 0.9555061] | max travel 1.5493445
+    members 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/TL-W_10_20_0p85_ll0p65.mat | seed (none) | match 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | file 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/TL_10_20_0p85_ll0p65.mat | image hind and fore swaps | d 0.000125680711857 | All members match the same stored branch family.
+5a -> 5b status transitions
+  certified -> certified | 5
+  new -> new | 24
+  new -> undecided | 1
+  undecided -> certified | 1
+  undecided -> new | 1
+Groups with action check
+  (none)
+FAIL 1_Symmetrical_Gaits/10_20_0p85_ll0p65/_logs/daughters/S1_APC1_10_20_0p85_ll0p65_dup3_daughters.mat crossing 1 | paired rays 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/GE1_10_20_0p85_ll0p65.mat (group 17) and 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/GG1_10_20_0p85_ll0p65.mat (group 18).
+FAIL 1_Symmetrical_Gaits/10_20_0p85_ll0p65/_logs/daughters/S1_PC_10_20_0p85_ll0p65_daughters.mat crossing 3 | paired rays 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/TL-A_10_20_0p85_ll0p65.mat (group 19) and 1_Symmetrical_Gaits/10_20_0p85_ll0p65/S1/_Rays/TL-A_10_20_0p85_ll0p65_dup2.mat (group 20).
+Set 10_20_0p85_ll0p65 pass 0
+All checks pass 0

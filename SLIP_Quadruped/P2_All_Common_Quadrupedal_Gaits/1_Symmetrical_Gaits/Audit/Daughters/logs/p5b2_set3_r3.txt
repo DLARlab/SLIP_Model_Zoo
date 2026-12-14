@@ -1,0 +1,34 @@
+
+
+10_20_1_ll0p8 | group order 16 17 1 2 19
+10_20_1_ll0p8 | g16 | built | PC-W | 1120 columns | height | 525.8 s | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/PC-W_10_20_1_ll0p8.mat | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/TR-W_10_20_1_ll0p8.mat | raw 1_Symmetrical_Gaits/10_20_1_ll0p8/_logs/daughters_5b/g16_PC-W_10_20_1_ll0p8_raw.mat
+10_20_1_ll0p8 | g17 | built | PC-W | 362 columns | time limit | 1209.8 s | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/PC-W_10_20_1_ll0p8_dup2.mat | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/TR-W_10_20_1_ll0p8_dup2.mat | raw 1_Symmetrical_Gaits/10_20_1_ll0p8/_logs/daughters_5b/g17_PC-W_10_20_1_ll0p8_dup2_raw.mat
+10_20_1_ll0p8 | g1 | built | ATRIPG1 | 572 columns | numerical | 173.2 s | 1_Symmetrical_Gaits/10_20_1_ll0p8/S0/ATRIPG1_10_20_1_ll0p8_dup3.mat | 1_Symmetrical_Gaits/10_20_1_ll0p8/S0/APCIPG1_10_20_1_ll0p8_dup3_hind.mat | raw 1_Symmetrical_Gaits/10_20_1_ll0p8/_logs/daughters_5b/g1_ATRIPG1_10_20_1_ll0p8_dup2_raw.mat
+10_20_1_ll0p8 | g2 | built | ATRIPE1 | 446 columns | numerical | 253.5 s | 1_Symmetrical_Gaits/10_20_1_ll0p8/S0/ATRIPE1_10_20_1_ll0p8.mat | 1_Symmetrical_Gaits/10_20_1_ll0p8/S0/APCIPE1_10_20_1_ll0p8_hind.mat | raw 1_Symmetrical_Gaits/10_20_1_ll0p8/_logs/daughters_5b/g2_ATRIPE1_10_20_1_ll0p8_raw.mat
+10_20_1_ll0p8 | g19 | built | GG0 | 42 columns | junction | 14.8 s | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/GG0_10_20_1_ll0p8.mat | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/GG0_10_20_1_ll0p8_hind.mat | raw 1_Symmetrical_Gaits/10_20_1_ll0p8/_logs/daughters_5b/g19_GG0_10_20_1_ll0p8_raw.mat
+Table 1_Symmetrical_Gaits/10_20_1_ll0p8/symmetrical_daughter_branches.csv | log 1_Symmetrical_Gaits/10_20_1_ll0p8/_logs/daughter_branches_10_20_1_ll0p8.mat
+seconds 2179.6
+CheckDaughterBranches (VS5b.2)
+
+Set 10_20_1_ll0p8
+Group | Build version | Status | File | Columns | End type | Landing file, column, distance | Label runs | Speed range | Energy range | Polish rejections | Crossings found | Class exits | Junction | Unconfirmed closures | Continuation seconds | Seconds
+16 | 5b2-r3 | built | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/PC-W_10_20_1_ll0p8.mat | 1120 | height | , NaN, NaN | PC-W x214 > PC x906 | [0.00250113084, 22.8466104] | [0.825178613, 261.532617] |  |  | 900:APC2:1_Symmetrical_Gaits/10_20_1_ll0p8/_logs/daughters_5b/g16_PC-W_10_20_1_ll0p8_exit1.mat |  |  | 171.078 | 525.848
+17 | 5b2-r3 | built | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/PC-W_10_20_1_ll0p8_dup2.mat | 362 | time limit | , NaN, NaN | PC-W x362 | [0.00276083422, 0.356559045] | [2.50907598, 6.21490888] | 159 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 216 220 225 231 235 237 238 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 289 290 291 292 293 295 296 298 299 300 302 303 304 305 306 307 308 309 311 313 314 316 317 318 319 320 321 322 323 325 326 327 328 329 331 332 333 334 335 336 338 339 340 341 342 343 345 347 348 349 350 351 352 353 354 355 356 358 359 360 361 |  |  |  |  | 108.833 | 1209.85
+1 | 5b2-r3 | built | 1_Symmetrical_Gaits/10_20_1_ll0p8/S0/ATRIPG1_10_20_1_ll0p8_dup3.mat | 572 | numerical | , NaN, NaN | ATRIPG1 x572 | [-6.81886641e-11, 3.64599789e-11] | [0.650587296, 0.9459758] | 465 508 521 523 526 531 532 541 542 551 560 563 564 570 571 572 |  |  |  |  | 70.369 | 173.228
+2 | 5b2-r3 | built | 1_Symmetrical_Gaits/10_20_1_ll0p8/S0/ATRIPE1_10_20_1_ll0p8.mat | 446 | numerical | , NaN, NaN | ATRIPE1 x179 > ATRIP1 x267 | [-3.32381049e-12, 2.15841242e-12] | [1.17946708, 1.38477321] | 327 331 333 334 341 342 343 345 352 353 364 367 368 369 373 402 405 431 438 439 440 441 443 444 445 446 |  |  |  |  | 83.8426 | 253.535
+19 | 5b2-r3 | built | 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/GG0_10_20_1_ll0p8.mat | 42 | junction | , NaN, NaN | GG0 x42 | [0.208498212, 0.215336777] | [0.79488008, 0.796265969] |  |  |  | 43:TL-W:1_Symmetrical_Gaits/10_20_1_ll0p8/_logs/daughters_5b/g19_GG0_10_20_1_ll0p8_junction1.mat |  | 7.31703 | 14.7914
+  1_Symmetrical_Gaits/10_20_1_ll0p8/S0/ATRIPG1_10_20_1_ll0p8_dup3.mat | polish rejections [465 508 521 523 526 531 532 541 542 551 560 563 564 570 571 572]
+  1_Symmetrical_Gaits/10_20_1_ll0p8/S0/APCIPG1_10_20_1_ll0p8_dup3_hind.mat | polish rejections [465 508 521 523 526 531 532 541 542 551 560 563 564 570 571 572]
+  1_Symmetrical_Gaits/10_20_1_ll0p8/S0/ATRIPE1_10_20_1_ll0p8.mat | polish rejections [327 331 333 334 341 342 343 345 352 353 364 367 368 369 373 402 405 431 438 439 440 441 443 444 445 446]
+  1_Symmetrical_Gaits/10_20_1_ll0p8/S0/APCIPE1_10_20_1_ll0p8_hind.mat | polish rejections [327 331 333 334 341 342 343 345 348 352 353 364 367 368 369 373 402 405 431 438 439 440 441 443 444 445 446]
+chart break 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/PC-W_10_20_1_ll0p8.mat after column 214: state ratio 134.069222, signature ratio 0.773495034
+chart break 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/TR-W_10_20_1_ll0p8.mat after column 214: state ratio 134.069222, signature ratio 0.773495034
+  1_Symmetrical_Gaits/10_20_1_ll0p8/S1/PC-W_10_20_1_ll0p8_dup2.mat | polish rejections [159 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 216 220 225 231 235 237 238 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 289 290 291 292 293 295 296 298 299 300 302 303 304 305 306 307 308 309 311 313 314 316 317 318 319 320 321 322 323 325 326 327 328 329 331 332 333 334 335 336 338 339 340 341 342 343 345 347 348 349 350 351 352 353 354 355 356 358 359 360 361]
+chart break 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/TR-W_10_20_1_ll0p8_dup2.mat after column 161: state ratio 934.042026, signature ratio 1.00869836
+chart break 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/TR-W_10_20_1_ll0p8_dup2.mat after column 353: state ratio 13839.062, signature ratio 0.500350863
+chart break 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/TR-W_10_20_1_ll0p8_dup2.mat after column 356: state ratio 18413.5699, signature ratio 1.99672408
+  1_Symmetrical_Gaits/10_20_1_ll0p8/S1/TR-W_10_20_1_ll0p8_dup2.mat | polish rejections [205 211 214 255 257 275 279 285 286 287 288 290 291 306 308 312 316 321 325 333 343 348 352 353 354 356 359]
+large step 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/GG0_10_20_1_ll0p8.mat after column 6: state ratio 132.73453, signature ratio 61.993328, cosines 0.993463351, 0.942541102
+large step 1_Symmetrical_Gaits/10_20_1_ll0p8/S1/GG0_10_20_1_ll0p8_hind.mat after column 6: state ratio 132.73453, signature ratio 61.2126557, cosines 0.990070768, 0.948019286
+Set 10_20_1_ll0p8 pass 1
+All checks pass 1

@@ -1,0 +1,47 @@
+CheckSymDaughters (VS5)
+
+Set 10_20_2
+Parent 1_Symmetrical_Gaits/10_20_2/S1/APC1_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S1_APC1_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S1/PC_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S1_PC_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S1/TL_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S1_TL_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat
+    Spectra 1_Symmetrical_Gaits/10_20_2/S0/_Floquet/APCIPE1_10_20_2_floquet.mat | analysed 50, expected 50 | pass 1
+      rejected columns 43-50 (length 8) | check by hand
+  Crossings 1
+    1 | columns [17 18] | mean speed -9.888464e-14 | dx -9.94542116e-14 | g -2.6578849e-08 | refined | kernel dimension 2 | 1 rays | 1 branch(es) found (critical space dimension 1) | pass 1
+  Rays 1
+    Ray 1 crossing 1 | 1_Symmetrical_Gaits/10_20_2/S0/_Rays/GE1_10_20_2.mat | gait GE1 | new | nearest 1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2.mat | image fore swap | distance 0.0965054020158 | 62 columns | mean speed [-0.00861583398, 0.00890199519] | energy [1.13489913, 1.16074699] | labels GE1 | fail push 0, retract 0 | flags Maximum iteration count reached. | pass 1
+  Failures 0
+Parent 1_Symmetrical_Gaits/10_20_2/S0/APCIPG1_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S0_APCIPG1_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S0/ATRIPE1_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S0_ATRIPE1_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S0_ATRIPG1_10_20_2_daughters.mat
+Parent 1_Symmetrical_Gaits/10_20_2/S0/PCIP_10_20_2.mat
+  FAIL missing 1_Symmetrical_Gaits/10_20_2/_logs/daughters/S0_PCIP_10_20_2_daughters.mat
+  1_Symmetrical_Gaits/10_20_2/symmetrical_daughter_edges.csv | 1 rows, expected 1 | pass 1
+Expected pace-to-tölt crossings | 1_Symmetrical_Gaits/10_20_2/S1/PC_10_20_2.mat
+  Target 0.752 | no recorded crossing within 0.02
+  Target 0.752 +/- 0.02 | pass 0
+  Target 2.172 | no recorded crossing within 0.02
+  Target 2.172 +/- 0.02 | pass 0
+Check by hand
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat | rejected columns 43-50 (length 8) | check by hand
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat | crossing 1 columns [17 18] | kernel dimension 2
+New daughters
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat | Ray 1 crossing 1 | 1_Symmetrical_Gaits/10_20_2/S0/_Rays/GE1_10_20_2.mat | gait GE1 | new | nearest 1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2.mat | image fore swap | distance 0.0965054020158 | 62 columns | mean speed [-0.00861583398, 0.00890199519] | energy [1.13489913, 1.16074699] | labels GE1 | fail push 0, retract 0 | flags Maximum iteration count reached. | pass 1
+Images
+  1_Symmetrical_Gaits/10_20_2/S1/ATR1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S1/APC1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S1/TL_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S1/TL_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S1/TR_10_20_2.mat <- 1_Symmetrical_Gaits/10_20_2/S1/PC_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S0/ATRIPE1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/APCIPG1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/ATRIPE1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S0/APCIPE1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/ATRIPG1_10_20_2_hind.mat <- 1_Symmetrical_Gaits/10_20_2/S0/APCIPG1_10_20_2.mat
+  1_Symmetrical_Gaits/10_20_2/S0/TRIP_10_20_2.mat <- 1_Symmetrical_Gaits/10_20_2/S0/PCIP_10_20_2.mat
+Set 10_20_2 pass 0
+All checks pass 0 (1 sets)

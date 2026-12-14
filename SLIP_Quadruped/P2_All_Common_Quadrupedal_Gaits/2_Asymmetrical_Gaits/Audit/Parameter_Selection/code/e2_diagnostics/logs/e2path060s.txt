@@ -1,0 +1,15 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+carry to (2.5, 0.6): ok, 13 steps, 687 s
+J=2.5 ll=0.6 g=1 FG3 min 0.5689 max 9.017 (Mean speed exceeded 9.)
+s=0 | J=2.5 | ll=0.6 | g=+1.000000e+00 | ok | 1187.413 s
+J=2.4875 ll=0.6 g=1 FG3 min 0.5707 max 9.016 (Mean speed exceeded 9.)
+s=0.0125 | J=2.4875 | ll=0.6 | g=+1.000000e+00 | ok | 2486.140 s
+      s         J       ll     g    status    outcome    crossingSpeed    endSpeed    minSpeed    maxSpeed    columns                   flag               
+    ______    ______    ___    _    ______    _______    _____________    ________    ________    ________    _______    __________________________________
+
+         0       2.5    0.6    1     "ok"      "FG3"         2.675         9.0167     0.56886      9.0167      1056      "Maximum iteration count reached."
+    0.0125    2.4875    0.6    1     "ok"      "FG3"        2.6782         9.0157     0.57071      9.0157      1059      "Maximum iteration count reached."
+

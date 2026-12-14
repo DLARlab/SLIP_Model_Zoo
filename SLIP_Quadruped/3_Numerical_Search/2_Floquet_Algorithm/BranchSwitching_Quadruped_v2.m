@@ -16,10 +16,11 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
 %      tangent and the critical directions; the parent tangent (from the
 %      bracket columns) is projected out, leaving the critical space C.
 %   2. Trial directions u: first the symmetry-adapted directions of C
-%      (SymmetrySplit, below), then directions spread over the unit sphere
-%      of C (both signs of every axis plus TrialCount points: equally
-%      spaced angles for a 2-D space, a Fibonacci sphere for 3-D), lifted
-%      to full solutions:
+%      (SymmetrySplit, below), then trials in each subspace of C fixed by
+%      one leg-pair swap (SwapPlaneTrials), then directions spread over the
+%      unit sphere of C (both signs of every axis plus TrialCount points:
+%      equally spaced angles for a 2-D space, a Fibonacci sphere for 3-D).
+%      Each trial is lifted to a full solution:
 %      dX from u with dy = 0,
 %      dE = response of the nine event times (PoincareMap_Quadruped_v2).
 %   3. Each trial is corrected with the periodic residual plus the
@@ -39,6 +40,10 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
 %   projection gives trial directions (both signs) before the sphere, so a
 %   daughter that keeps a symmetry of the parent is tried along its own
 %   fixed subspace (equivariant branching) rather than by chance.
+%   Swap-plane trials. At a critical orbit fixed by a leg-pair swap, the
+%   corrector preserves that swap's fixed subspace for a trial in it.
+%   Sampling it helps find daughters that keep only one swap, such as
+%   half-bounds.
 %
 %   '-1' (period doubling, needs a two-stride orbit) and 'complex' (needs
 %   an invariant circle) are not same-stride branch points: no seeds are
@@ -54,6 +59,10 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
 %       ClusterCosine     0.95   same branch if realised directions agree
 %       TrialCount        60     points on the sphere besides the axes
 %       SymmetrySplit     true   symmetry-adapted trial directions first
+%       SwapPlaneTrials   0      extra points besides the axes in each
+%                                single-swap fixed subspace of dimension
+%                                at least two (0 disables these trials)
+%                                independent of SymmetrySplit
 %       DropMirrorRays    true   at a critical orbit that is its own mirror,
 %                                keep one ray of each mirror pair (the one
 %                                moving forward); INFO.mirror_pairs_dropped
@@ -118,14 +127,19 @@ function [X1, X2, Para, info] = BranchSwitching_Quadruped_v2(Z_c, Para, bifurcat
     %% 2-3. Trial directions, lifted and corrected
     Q = Ur * C;                                      % 12 x c, section coordinates
     q_c = Z_c([1 2 4:13]);
-    trials = TrialDirections(c, opts.TrialCount);
+    trials = zeros(c, 0); trialLabels = {};
     info.symmetry = struct('label', {}, 'dimension', {});
-    trialLabels = repmat({''}, 1, size(trials,2));
     if opts.SymmetrySplit
-        [symTrials, symLabels, info.symmetry] = SymmetryTrials(Q, q_c, Para);
-        trials = [symTrials, trials];
-        trialLabels = [symLabels, trialLabels];
+        [trials, trialLabels, info.symmetry] = SymmetryTrials(Q, q_c, Para);
     end
+    if opts.SwapPlaneTrials > 0
+        [planeTrials, planeLabels] = SwapPlaneDirections(Q, opts.SwapPlaneTrials);
+        trials = [trials, planeTrials];
+        trialLabels = [trialLabels, planeLabels];
+    end
+    sphereTrials = TrialDirections(c, opts.TrialCount);
+    trials = [trials, sphereTrials];
+    trialLabels = [trialLabels, repmat({''}, 1, size(sphereTrials, 2))];
     sigParent = ParentSignatures(opts.ParentBranch, bifurcation.columns);
     sigC = OrbitSignature([Z_c; Para]);
     rows = cell(0, 9);
@@ -224,8 +238,8 @@ end
 function opts = SwitchSettings(user)
     opts = struct('ParentBranch', [], 'FDMOptions', struct(), 'KernelTolerance', 1e-3, ...
         'ParentTolerance', 0.25, 'ClusterCosine', 0.95, 'TrialCount', 60, 'Verbose', false, ...
-        'SymmetrySplit', true, 'DropMirrorRays', true, 'AdmissibilityPreset', '', 'AllowTension', [], ...
-        'AllowNegativeSpeed', [], 'RequireRetraction', []);
+        'SymmetrySplit', true, 'SwapPlaneTrials', 0, 'DropMirrorRays', true, ...
+        'AdmissibilityPreset', '', 'AllowTension', [], 'AllowNegativeSpeed', [], 'RequireRetraction', []);
     names = fieldnames(user);
     for i = 1:numel(names)
         if ~isfield(opts, names{i})
@@ -233,6 +247,9 @@ function opts = SwitchSettings(user)
         end
         opts.(names{i}) = user.(names{i});
     end
+    validateattributes(opts.SwapPlaneTrials, {'numeric'}, ...
+        {'real', 'finite', 'scalar', 'integer', 'nonnegative'}, mfilename, 'SwapPlaneTrials');
+    opts.SwapPlaneTrials = double(opts.SwapPlaneTrials);
 end
 
 function a = AdmissibilityOptions(opts)
@@ -258,8 +275,7 @@ function [trials, labels, comps] = SymmetryTrials(Q, q_c, Para)
     % hind/fore symmetric body, the mirror M. Q: 12 x c basis of C in q.
     c = size(Q, 2);
     I = eye(12);
-    sB = I; sB([5 6 9 10], :) = I([9 10 5 6], :);            % BL <-> BR
-    sF = I; sF([7 8 11 12], :) = I([11 12 7 8], :);          % FL <-> FR
+    [sB, sF] = LegSwapMatrices(I);
     M = I; M([5 6 7 8 9 10 11 12], :) = -I([7 8 5 6 11 12 9 10], :);
     M(1,1) = -1; M(3,3) = -1; M(4,4) = -1;                   % dx, phi, dphi
     useMirror = abs(Para(6) - 0.5) < 1e-12 && abs(Para(7) - 1) < 1e-12 && abs(Para(5)) < 1e-12 ...
@@ -285,11 +301,34 @@ function [trials, labels, comps] = SymmetryTrials(Q, q_c, Para)
                 comps(end+1) = struct('label', label, 'dimension', nnz(keep)); %#ok<AGROW>
                 for v = V(:, keep)
                     trials(:, end+1) = v; trials(:, end+1) = -v; %#ok<AGROW>
-                    labels(end+1:end+2) = {label, label}; %#ok<AGROW>
+                    labels(end+1:end+2) = {label, label};
                 end
             end
         end
     end
+end
+
+function [trials, labels] = SwapPlaneDirections(Q, count)
+    I = eye(12);
+    [sB, sF] = LegSwapMatrices(I);
+    swaps = {sB, sF};
+    names = {'sB+', 'sF+'};
+    trials = zeros(size(Q, 2), 0); labels = {};
+    for j = 1:numel(swaps)
+        A = Q.' * ((I + swaps{j})/2) * Q;
+        [V, D] = eig((A + A.')/2);
+        V = V(:, diag(D) > 0.5);
+        % A one-dimensional subspace is already covered by the symmetry split.
+        if size(V, 2) < 2, continue; end
+        directions = V * TrialDirections(size(V, 2), count);
+        trials = [trials, directions]; %#ok<AGROW>
+        labels = [labels, repmat(names(j), 1, size(directions, 2))]; %#ok<AGROW>
+    end
+end
+
+function [sB, sF] = LegSwapMatrices(I)
+    sB = I; sB([5 6 9 10], :) = I([9 10 5 6], :);            % BL <-> BR
+    sF = I; sF([7 8 11 12], :) = I([11 12 7 8], :);          % FL <-> FR
 end
 
 %% Critical space helpers
@@ -333,7 +372,7 @@ end
 %% Correction on a ray
 function [Z, residual, ok, why] = CorrectOnRay(Z_c, Para, u, h, numOPTS, guess)
     % Periodic orbit with u'(q - q_c) = h, from the lifted guess.
-    ok = false; why = ''; residual = NaN;
+    ok = false; residual = NaN;
     q_c = Z_c([1 2 4:13]);
     if nargin < 6 || isempty(guess)
         guess = Lift(Z_c, Para, u, h);

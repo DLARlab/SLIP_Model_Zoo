@@ -4,9 +4,9 @@ classdef SLIP_StatePlotPanel_Quad < handle
 %   SLIP_StatePlot_Quad VIEW. Build each group where it belongs:
 %       P.buildAxisSelection(GRID)  '$x$-, $y$-, $z$-Axis' labels (row 2)
 %                                   and state dropdowns (row 3), columns 1-3
-%       P.buildLimits(PANEL)        tabs 'Limit' (X/Y/Z min and max,
-%                                   Roadmap) and 'Ratio' (Auto / Manual
-%                                   aspect ratio, Apply) in PANEL
+%       P.buildLimits(PANEL)        tabs 'Limit' (X/Y/Z min and max, Roadmap
+%                                   limits and top view) and 'Ratio'
+%                                   (Auto / Manual aspect ratio, Apply)
 %       P.buildView(PANEL)          view angles and Top / Side / Custom
 %   CALLBACKS (optional function handles):
 %       AxisChangedFcn()    after a state dropdown changed VIEW.AxisIndex
@@ -232,7 +232,9 @@ classdef SLIP_StatePlotPanel_Quad < handle
             ax.XLim = obj.RoadmapLimits.X;
             ax.YLim = obj.RoadmapLimits.Y;
             ax.ZLim = obj.RoadmapLimits.Z;
+            ax.View = [0, 90];
             obj.refreshLimits();
+            obj.refreshView();
         end
     end
 

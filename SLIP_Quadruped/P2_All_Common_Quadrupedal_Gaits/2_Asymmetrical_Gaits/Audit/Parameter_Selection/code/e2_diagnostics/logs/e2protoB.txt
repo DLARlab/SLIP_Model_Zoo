@@ -1,0 +1,26 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+start 10_20_2: J 2 ll 1, crossing energy 5.351075, speed 2.9652, mult [0.99734 1.00116] (1.0 s)
+Track +1 | J=2 | ll=1 | ok | 40.790 s
+track to (2, 1): ok  | stretch 18 | 40.8 s
+  crossing energy 5.351075, speed 2.9652, dx 0.0000, mult [0.99734 1.00116], cosine 1.0000, cols [9 10]
+  switching: 2 branch(es) found (critical space dimension 1), 2 rays [sB+ sF- | sB+ sF-], kernel dim 2 | 7.4 s
+    62 columns, speed 2.8505, fore split 0.1183
+    122 columns, speed 2.8942, fore split 0.2644
+    182 columns, speed 2.0810, fore split 0.2940
+    242 columns, speed 1.2143, fore split 0.2490
+    302 columns, speed 0.6070, fore split 0.1396
+  follow: FG2 at column 331, speed 0.3367, fore split 4.3e-14, flag "Maximum iteration count reached." | 362 columns, 329.4 s (0.91 s/col)
+  speed min 0.277 max 2.965, |fore split| max 0.2955 | total 377.5 s
+Track +1 | J=1.9 | ll=1 | ok | 51.194 s
+track to (1.9, 1): ok  | stretch 18 | 51.2 s
+  crossing energy 5.474748, speed 3.0064, dx 0.0000, mult [0.999628 1.0011], cosine 1.0000, cols [14 15]
+  switching: 2 branch(es) found (critical space dimension 1), 2 rays [sB+ sF- | sB+ sF-], kernel dim 2 | 9.7 s
+    62 columns, speed 2.8961, fore split 0.1172
+    122 columns, speed 3.0769, fore split 0.2517
+    182 columns, speed 6.8076, fore split 0.1730
+  follow: FG3 at column 202, speed 9.0515, fore split 0.156, flag "Maximum iteration count reached." | 242 columns, 253.4 s (1.05 s/col)
+  speed min 2.883 max 14.841, |fore split| max 0.2706 | total 314.3 s
+done 692.8 s

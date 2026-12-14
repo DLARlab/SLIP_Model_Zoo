@@ -1,0 +1,178 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+curve J1.16    J 1.1600 ll 1.0000 | v 0.000625 | g +3.022e-04 leg 1 ph 0.020 | E 1.017605 | T 2.085609
+11a.1 J1.16    J 1.1600 ll 1.0000 | v 0.000625 | g +1.074e-03 leg 1 ph 0.980 | E 1.019462 | T 2.087918
+curve J1.20    J 1.2000 ll 1.0000 | v 0.000625 | g -1.767e-03 leg 1 ph 0.000 | E 1.018047 | T 2.105867
+11a.1 J1.20    J 1.2000 ll 1.0000 | v 0.000625 | g +8.670e-04 leg 1 ph 0.020 | E 1.019078 | T 2.106766
+    |dZ| curve J1.16 vs 11a.1 J1.16 = 1.908e-01
+    |dZ| curve J1.20 vs 11a.1 J1.20 = 1.491e-01
+
+curve J1.16 down: 162 cols, speed -0.36244..0.0009, E 1.017604..1.115944, pulling cols 155
+   speed 0 between cols 2-3: E 1.017604, g +3.022e-04 .. +3.174e-04 (interp +3.154e-04)
+   col   1 speed +0.00094 E 1.017607 g +2.912e-04
+   col  11 speed -0.01031 E 1.017879 g -4.803e-03
+   col  21 speed -0.02790 E 1.019166 g -1.733e-02
+   col  31 speed -0.04920 E 1.021225 g -2.799e-02
+   col  41 speed -0.07245 E 1.023845 g -3.716e-02
+   col  51 speed -0.09629 E 1.027032 g -4.539e-02
+   col  61 speed -0.12020 E 1.030859 g -5.300e-02
+   col  71 speed -0.14400 E 1.035390 g -6.005e-02
+   col  81 speed -0.16809 E 1.040782 g -6.661e-02
+   col  91 speed -0.19231 E 1.047058 g -7.248e-02
+   col 101 speed -0.21650 E 1.054177 g -7.738e-02
+   col 111 speed -0.24064 E 1.062136 g -8.116e-02
+   col 121 speed -0.26472 E 1.070933 g -8.365e-02
+   col 131 speed -0.28871 E 1.080573 g -8.470e-02
+   col 141 speed -0.31261 E 1.091064 g -8.416e-02
+   col 151 speed -0.33640 E 1.102422 g -8.185e-02
+   col 161 speed -0.36008 E 1.114669 g -7.753e-02
+   col 162 speed -0.36244 E 1.115944 g -7.698e-02
+
+curve J1.16 up: 162 cols, speed 0.00062..0.5279, E 1.017605..1.242418, pulling cols 159
+   speed fold at col 81: speed +0.52793, E 1.241622, g -4.765e-02
+   col   1 speed +0.00062 E 1.017605 g +3.022e-04
+   col  11 speed +0.03968 E 1.020265 g -2.362e-02
+   col  21 speed +0.10890 E 1.028965 g -4.947e-02
+   col  31 speed +0.18165 E 1.044191 g -7.000e-02
+   col  41 speed +0.25413 E 1.066958 g -8.272e-02
+   col  51 speed +0.32595 E 1.097316 g -8.310e-02
+   col  61 speed +0.39676 E 1.135634 g -6.612e-02
+   col  71 speed +0.46660 E 1.183230 g -3.558e-02
+   col  81 speed +0.52793 E 1.241622 g -4.765e-02
+   col  91 speed +0.47971 E 1.218387 g -4.802e-02
+   col 101 speed +0.41020 E 1.180354 g -4.458e-02
+   col 111 speed +0.33575 E 1.145259 g -4.074e-02
+   col 121 speed +0.25783 E 1.115126 g -3.704e-02
+   col 131 speed +0.17924 E 1.090569 g -3.370e-02
+   col 141 speed +0.10927 E 1.071752 g -3.108e-02
+   col 151 speed +0.06007 E 1.058501 g -2.976e-02
+   col 161 speed +0.02880 E 1.050428 g -2.950e-02
+   col 162 speed +0.02624 E 1.049888 g -2.950e-02
+
+11a.1 J1.16 down: 162 cols, speed -0.41500..0.0009, E 1.019462..1.093336, pulling cols 0
+   speed 0 between cols 2-3: E 1.019462, g +1.074e-03 .. +1.079e-03 (interp +1.076e-03)
+   col   1 speed +0.00094 E 1.019462 g +1.072e-03
+   col  11 speed -0.02010 E 1.019610 g +1.001e-03
+   col  21 speed -0.04686 E 1.020266 g +9.393e-04
+   col  31 speed -0.07344 E 1.021432 g +9.311e-04
+   col  41 speed -0.09980 E 1.023104 g +9.924e-04
+   col  51 speed -0.12592 E 1.025291 g +1.094e-03
+   col  61 speed -0.15182 E 1.028015 g +1.192e-03
+   col  71 speed -0.17754 E 1.031306 g +1.362e-03
+   col  81 speed -0.20315 E 1.035195 g +1.536e-03
+   col  91 speed -0.22872 E 1.039717 g +1.753e-03
+   col 101 speed -0.25431 E 1.044907 g +1.923e-03
+   col 111 speed -0.28001 E 1.050802 g +2.155e-03
+   col 121 speed -0.30588 E 1.057441 g +2.311e-03
+   col 131 speed -0.33199 E 1.064866 g +2.539e-03
+   col 141 speed -0.35839 E 1.073118 g +2.756e-03
+   col 151 speed -0.38514 E 1.082241 g +2.951e-03
+   col 161 speed -0.41227 E 1.092280 g +3.227e-03
+   col 162 speed -0.41500 E 1.093336 g +3.250e-03
+
+11a.1 J1.16 up: 162 cols, speed 0.00062..1.5778, E 1.019462..2.235905, pulling cols 0
+   col   1 speed +0.00062 E 1.019462 g +1.074e-03
+   col  11 speed +0.06494 E 1.021003 g +9.315e-04
+   col  21 speed +0.14653 E 1.027412 g +1.161e-03
+   col  31 speed +0.22697 E 1.039387 g +1.736e-03
+   col  41 speed +0.30753 E 1.057890 g +2.359e-03
+   col  51 speed +0.39087 E 1.084298 g +3.057e-03
+   col  61 speed +0.47430 E 1.118192 g +3.640e-03
+   col  71 speed +0.56119 E 1.161321 g +4.240e-03
+   col  81 speed +0.65220 E 1.214919 g +4.652e-03
+   col  91 speed +0.76210 E 1.290976 g +5.253e-03
+   col 101 speed +0.87506 E 1.381944 g +5.621e-03
+   col 111 speed +0.98765 E 1.485446 g +6.102e-03
+   col 121 speed +1.10058 E 1.602065 g +6.517e-03
+   col 131 speed +1.21442 E 1.732571 g +6.900e-03
+   col 141 speed +1.32964 E 1.877876 g +7.263e-03
+   col 151 speed +1.44664 E 2.039011 g +7.774e-03
+   col 161 speed +1.56575 E 2.217114 g +8.074e-03
+   col 162 speed +1.57779 E 2.235905 g +8.033e-03
+
+curve J1.20 down: 162 cols, speed -0.04829..0.0009, E 1.018027..1.526159, pulling cols 162
+   speed 0 between cols 4-5: E 1.018027, g -9.478e-04 .. -2.373e-05 (interp -2.373e-05)
+   speed fold at col 49: speed -0.04829, E 1.037685, g -9.056e-02
+   speed fold at col 119: speed -0.04242, E 1.263867, g -3.477e-01
+   col   1 speed +0.00094 E 1.018055 g -1.942e-03
+   col  11 speed -0.00379 E 1.018141 g -8.460e-03
+   col  21 speed -0.01922 E 1.019159 g -2.139e-02
+   col  31 speed -0.03460 E 1.021721 g -4.103e-02
+   col  41 speed -0.04580 E 1.027865 g -6.638e-02
+   col  51 speed -0.04823 E 1.040852 g -9.659e-02
+   col  61 speed -0.04683 E 1.059313 g -1.246e-01
+   col  71 speed -0.04525 E 1.082961 g -1.628e-01
+   col  81 speed -0.04405 E 1.111528 g -2.012e-01
+   col  91 speed -0.04323 E 1.144850 g -2.395e-01
+   col 101 speed -0.04273 E 1.182946 g -2.779e-01
+   col 111 speed -0.04247 E 1.225907 g -3.165e-01
+   col 121 speed -0.04242 E 1.273866 g -3.555e-01
+   col 131 speed -0.04255 E 1.326972 g -3.950e-01
+   col 141 speed -0.04282 E 1.385394 g -4.352e-01
+   col 151 speed -0.04322 E 1.449304 g -4.762e-01
+   col 161 speed -0.04372 E 1.518882 g -5.180e-01
+   col 162 speed -0.04378 E 1.526159 g -5.223e-01
+
+curve J1.20 up: 162 cols, speed 0.00062..0.5810, E 1.018047..1.282287, pulling cols 162
+   speed fold at col 86: speed +0.58104, E 1.281667, g -5.465e-02
+   col   1 speed +0.00062 E 1.018047 g -1.767e-03
+   col  11 speed +0.04535 E 1.020149 g -1.965e-02
+   col  21 speed +0.11603 E 1.028313 g -4.684e-02
+   col  31 speed +0.18825 E 1.043424 g -6.931e-02
+   col  41 speed +0.26086 E 1.066393 g -8.403e-02
+   col  51 speed +0.33349 E 1.097231 g -8.659e-02
+   col  61 speed +0.40576 E 1.136313 g -7.280e-02
+   col  71 speed +0.47798 E 1.184950 g -3.542e-02
+   col  81 speed +0.55204 E 1.247625 g -4.671e-02
+   col  91 speed +0.56642 E 1.275532 g -5.623e-02
+   col 101 speed +0.50827 E 1.237297 g -5.415e-02
+   col 111 speed +0.44301 E 1.197539 g -5.068e-02
+   col 121 speed +0.37462 E 1.161706 g -4.715e-02
+   col 131 speed +0.30435 E 1.131139 g -4.395e-02
+   col 141 speed +0.23321 E 1.106261 g -4.123e-02
+   col 151 speed +0.16334 E 1.087184 g -3.911e-02
+   col 161 speed +0.09945 E 1.073890 g -3.766e-02
+   col 162 speed +0.09361 E 1.072873 g -3.756e-02
+
+11a.1 J1.20 down: 162 cols, speed -0.41109..0.0009, E 1.019078..1.090786, pulling cols 0
+   speed 0 between cols 2-3: E 1.019078, g +8.670e-04 .. +8.665e-04 (interp +8.668e-04)
+   col   1 speed +0.00094 E 1.019078 g +8.652e-04
+   col  11 speed -0.02001 E 1.019228 g +7.694e-04
+   col  21 speed -0.04655 E 1.019881 g +6.947e-04
+   col  31 speed -0.07293 E 1.021018 g +6.881e-04
+   col  41 speed -0.09908 E 1.022627 g +7.517e-04
+   col  51 speed -0.12498 E 1.024720 g +8.727e-04
+   col  61 speed -0.15064 E 1.027328 g +1.022e-03
+   col  71 speed -0.17612 E 1.030486 g +1.182e-03
+   col  81 speed -0.20147 E 1.034230 g +1.387e-03
+   col  91 speed -0.22677 E 1.038596 g +1.566e-03
+   col 101 speed -0.25209 E 1.043619 g +1.775e-03
+   col 111 speed -0.27752 E 1.049337 g +2.011e-03
+   col 121 speed -0.30311 E 1.055787 g +2.264e-03
+   col 131 speed -0.32894 E 1.063012 g +2.420e-03
+   col 141 speed -0.35506 E 1.071052 g +2.653e-03
+   col 151 speed -0.38153 E 1.079951 g +2.904e-03
+   col 161 speed -0.40838 E 1.089754 g +3.176e-03
+   col 162 speed -0.41109 E 1.090786 g +3.080e-03
+
+11a.1 J1.20 up: 162 cols, speed 0.00062..1.5895, E 1.019078..2.252946, pulling cols 0
+   col   1 speed +0.00062 E 1.019078 g +8.670e-04
+   col  11 speed +0.06500 E 1.020625 g +6.805e-04
+   col  21 speed +0.14636 E 1.026854 g +9.790e-04
+   col  31 speed +0.22630 E 1.038509 g +1.571e-03
+   col  41 speed +0.30611 E 1.056589 g +2.258e-03
+   col  51 speed +0.38848 E 1.082413 g +2.918e-03
+   col  61 speed +0.47163 E 1.115903 g +3.570e-03
+   col  71 speed +0.55795 E 1.158433 g +4.147e-03
+   col  81 speed +0.64849 E 1.211393 g +4.634e-03
+   col  91 speed +0.75846 E 1.287055 g +5.180e-03
+   col 101 speed +0.87234 E 1.378368 g +5.757e-03
+   col 111 speed +0.98642 E 1.482979 g +6.230e-03
+   col 121 speed +1.10125 E 1.601497 g +6.496e-03
+   col 131 speed +1.21732 E 1.734740 g +6.891e-03
+   col 141 speed +1.33508 E 1.883702 g +7.348e-03
+   col 151 speed +1.45491 E 2.049527 g +7.619e-03
+   col 161 speed +1.57717 E 2.233497 g +8.184e-03
+   col 162 speed +1.58954 E 2.252946 g +8.065e-03

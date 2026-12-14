@@ -1,0 +1,71 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+PASS 1 push boundary at columns 420-421
+PASS 2 push verdicts along BIP
+PASS 3 junction signs at the four sets
+PASS 4 same-parameter tracking
+PASS 5 tracking from J = 0.85 to 0.86
+PASS 6 fixed-speed BG2 at the four sets
+PASS 7 fixed-speed and junction margins at ll = 0.70 and 0.80
+PASS 8 fixed-speed tracking from J = 0.85 to 0.87
+PASS 9 synthetic curve traced to the ll = 1 edge
+PASS 10 synthetic curve lost where evaluations fail
+PASS 11 power-law speed fit
+PASS 12 tree BG2 reaches BIP pushing at J = 1.0
+PASS 13 tree BG2 folds above zero speed at J = 1.034
+PASS 14 tree BG2 reaches BIP with pulling on descent at J = 1.025
+PASS 15 anchor carried to (1.10, 1.0) via (1.0, 1.0)
+PASS 16 tree BG2 reaches BIP pushing at (1.20, 1.0)
+s=0 | J=1.1 | ll=1 | g=+1.208393e-03 | ok | 70.558 s
+s=0.02 | J=1.12 | ll=1 | g=+1.113932e-03 | ok | 77.873 s
+s=0.04 | J=1.14 | ll=1 | g=+1.033978e-03 | ok | 75.950 s
+s=0.06 | J=1.16 | ll=1 | g=+9.142166e-04 | ok | 81.017 s
+s=0.08 | J=1.18 | ll=1 | g=+8.132372e-04 | ok | 77.387 s
+s=0.1 | J=1.2 | ll=1 | g=+6.792925e-04 | ok | 168.759 s
+s=0.12 | J=1.22 | ll=1 | g=+5.362922e-04 | ok | 74.498 s
+s=0.14 | J=1.24 | ll=1 | g=-3.031229e-02 | ok | 95.201 s
+s=0.13 | J=1.23 | ll=1 | g=+4.465240e-04 | ok | 71.394 s
+s=0.135 | J=1.235 | ll=1 | g=+3.931757e-04 | ok | 71.709 s
+s=0.1375 | J=1.2375 | ll=1 | g=-1.661619e-02 | ok | 98.891 s
+s=0.13625 | J=1.23625 | ll=1 | g=+3.778140e-04 | ok | 75.509 s
+s=0.136875 | J=1.236875 | ll=1 | g=-1.038196e-02 | ok | 106.328 s
+k=2 | predict | J=1.0209375 | ll=0.77 | g=-9.997274e-02 | ok | 91.435 s
+k=2 | probe | J=1.0159375 | ll=0.77 | g=-8.821235e-02 | ok | 89.260 s
+k=2 | probe | J=1.0109375 | ll=0.77 | g=-6.098910e-03 | ok | 106.315 s
+k=2 | probe | J=1.0059375 | ll=0.77 | g=-2.089764e-03 | ok | 103.065 s
+k=2 | probe | J=1.0009375 | ll=0.77 | g=+1.690303e-04 | ok | 100.911 s
+k=2 | bisect | J=1.0034375 | ll=0.77 | g=-6.459089e-04 | ok | 108.278 s
+k=2 | bisect | J=1.0021875 | ll=0.77 | g=-5.514321e-05 | ok | 105.212 s
+k=2 | bisect | J=1.0015625 | ll=0.77 | g=+1.612781e-04 | ok | 102.634 s
+k=3 | predict | J=0.993830403 | ll=0.75733965 | g=+1.725229e-04 | ok | 106.173 s
+k=3 | probe | J=0.998050519 | ll=0.754658118 | g=-2.431400e-03 | ok | 105.350 s
+k=3 | bisect | J=0.995940461 | ll=0.755998884 | g=-7.455437e-04 | ok | 104.323 s
+k=3 | bisect | J=0.994885432 | ll=0.756669267 | g=-1.676234e-05 | ok | 106.685 s
+k=3 | bisect | J=0.994357917 | ll=0.757004459 | g=+1.585215e-04 | ok | 105.978 s
+k=4 | predict | J=0.983762874 | ll=0.737130609 | g=+1.699740e-04 | ok | 114.606 s
+k=4 | probe | J=0.988142042 | ll=0.734717542 | g=-2.406359e-03 | ok | 109.734 s
+k=4 | bisect | J=0.985952458 | ll=0.735924075 | g=-7.479480e-04 | ok | 107.748 s
+k=4 | bisect | J=0.984857666 | ll=0.736527342 | g=-1.665014e-05 | ok | 113.530 s
+k=4 | bisect | J=0.98431027 | ll=0.736828975 | g=+1.544962e-04 | ok | 106.482 s
+k=5 | predict | J=0.969540462 | ll=0.706466316 | g=+1.817932e-04 | ok | 121.716 s
+k=5 | probe | J=0.974016291 | ll=0.704237649 | g=-1.680968e-03 | ok | 113.789 s
+k=5 | bisect | J=0.971778376 | ll=0.705351982 | g=-1.591336e-04 | ok | 116.074 s
+k=5 | bisect | J=0.970659419 | ll=0.705909149 | g=+1.574291e-04 | ok | 112.312 s
+k=5 | bisect | J=0.971218898 | ll=0.705630566 | g=+1.419471e-04 | ok | 113.170 s
+k=6 | predict | J=0.956022569 | ll=0.668606436 | g=+1.880396e-04 | ok | 129.217 s
+k=6 | probe | J=0.960633174 | ll=0.666671927 | g=-1.368274e-03 | ok | 120.747 s
+k=6 | bisect | J=0.958327872 | ll=0.667639181 | g=+1.282421e-04 | ok | 121.810 s
+k=6 | bisect | J=0.959480523 | ll=0.667155554 | g=-5.854707e-04 | ok | 121.378 s
+k=6 | bisect | J=0.958904197 | ll=0.667397368 | g=-2.170607e-04 | ok | 124.107 s
+k=7 | predict | J=0.945765159 | ll=0.629638795 | g=+1.993435e-04 | ok | 138.102 s
+k=7 | probe | J=0.950500094 | ll=0.628032435 | g=-1.354344e-03 | ok | 140.828 s
+k=7 | bisect | J=0.948132627 | ll=0.628835615 | g=+1.250220e-04 | ok | 131.502 s
+k=7 | bisect | J=0.94931636 | ll=0.628434025 | g=-5.241427e-04 | ok | 133.360 s
+k=7 | bisect | J=0.948724493 | ll=0.62863482 | g=-1.376355e-04 | ok | 136.805 s
+k=8 | edge | J=0.940880437 | ll=0.6 | g=+1.705897e-04 | ok | 144.660 s
+k=8 | probe | J=0.945880437 | ll=0.6 | g=-2.169329e-03 | ok | 139.095 s
+k=8 | bisect | J=0.943380437 | ll=0.6 | g=-3.135768e-04 | ok | 152.097 s
+k=8 | bisect | J=0.942130437 | ll=0.6 | g=+1.306870e-04 | ok | 135.178 s
+k=8 | bisect | J=0.942755437 | ll=0.6 | g=+7.934205e-05 | ok | 142.023 s

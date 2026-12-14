@@ -1,0 +1,8 @@
+maxStance fixture: origin 0 -> TL-A, shifted origin -> TL-W
+wider triple support: origin 0 -> TL-W, shifted -> TL-W
+q = 0, hind duty 0.4, fore duty 0.3: TL-A
+q 0.25 duty 0.30: TL-A, flights 0, maxStance 2
+q 0.15 duty 0.20: TL-A, flights 2, maxStance 2
+q 0.25 duty 0.10: TL, flights 4, maxStance 1
+q .25 duty .5+5e-9: TL-A maxStance 2
+q .25 duty .5+1e-4: TL-W maxStance 3

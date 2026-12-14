@@ -1,0 +1,307 @@
+CheckCouplets
+Polyline distances use the Euclidean norm on rows 1:22.
+Ray members are compared at the canonical apex with wrapped event times.
+10_20_2
+  S0/APCIPE1_10_20_2.mat | 50 columns | max residual 7.57172e-13 (pass 1) | max |speed| 3.64626e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 5.85706e-13 strides across 50 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-9.48795418e-13, 1.38829951e-12] | Algorithm stops because of numerical issues. | energy - ll 1.26170407e-10 | min duty 0.0237347405 | speed 1.59694758e-17
+  S0/APCIPE1_10_20_2_hind.mat | 61 columns | max residual 7.84928e-13 (pass 1) | max |speed| 7.19767e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 6.19265e-13 strides across 61 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.19618683e-12, 8.6617228e-10] | Algorithm stops because of numerical issues. | energy - ll 1.54329438e-10 | min duty 0.0228702389 | speed -1.21548209e-16
+  S0/APCIPG1_10_20_2.mat | 61 columns | max residual 7.84928e-13 (pass 1) | max |speed| 1.05805e-13 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 9.17356e-13 strides across 61 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-6.95362218e-10, 3.99940653e-13] | Algorithm stops because of numerical issues. | energy - ll 2.39594788e-10 | min duty 0.0228702389 | speed -1.863046e-17
+  S0/APCIPG1_10_20_2_hind.mat | 50 columns | max residual 7.56506e-13 (pass 1) | max |speed| 1.05275e-13 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 8.30413e-13 strides across 50 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.17639682e-13, 9.12988366e-10] | Algorithm stops because of numerical issues. | energy - ll 1.37550416e-10 | min duty 0.0237347405 | speed -7.4675618e-17
+  S0/ATRIPE1_10_20_2.mat | 61 columns | max residual 7.88036e-13 (pass 1) | max |speed| 7.12543e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 6.19265e-13 strides across 61 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-8.6617228e-10, 1.19729317e-12] | Algorithm stops because of numerical issues. | energy - ll 1.54329438e-10 | min duty 0.0228702389 | speed -1.2250458e-16
+  S0/ATRIPE1_10_20_2_hind.mat | 50 columns | max residual 7.56728e-13 (pass 1) | max |speed| 3.64682e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 5.85706e-13 strides across 50 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.38829951e-12, 1.03374212e-12] | Algorithm stops because of numerical issues. | energy - ll 1.26170407e-10 | min duty 0.0237347405 | speed 1.59407186e-17
+  S0/ATRIPG1_10_20_2.mat | 50 columns | max residual 7.5473e-13 (pass 1) | max |speed| 1.05273e-13 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 8.30413e-13 strides across 50 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-9.12988366e-10, 6.16164837e-14] | Algorithm stops because of numerical issues. | energy - ll 1.37550416e-10 | min duty 0.0237347405 | speed -7.46756895e-17
+  S0/ATRIPG1_10_20_2_hind.mat | 61 columns | max residual 7.8515e-13 (pass 1) | max |speed| 1.05792e-13 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 9.17356e-13 strides across 61 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.15778117e-12, 6.95362218e-10] | Algorithm stops because of numerical issues. | energy - ll 2.39594788e-10 | min duty 0.0228702389 | speed -1.70431911e-17
+  S1/APC1_10_20_2.mat | 378 columns | max residual 9.66338e-13 (pass 1) | max |speed| 20.3776 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 9.939e-13 strides across 378 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [-0.201414346, -0.00323107481] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 207.272438 | min duty 0.0924850866 | speed 20.3711625
+  S1/ATR1_10_20_2_hind.mat | 378 columns | max residual 9.66338e-13 (pass 1) | max |speed| 20.3776 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 9.939e-13 strides across 378 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [0.00323107481, 0.201414346] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 207.272438 | min duty 0.0924850866 | speed 20.3711625
+  ATRIPE1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPG1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPE1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPG1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATR1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  S0 C0/C0_PKIP1_10_20_2.mat [56 57] | crossing energy 1.22332196, speed -3.64625568e-15 | default ray APCIPE1_10_20_2.mat
+    Ray APCIPE1_10_20_2.mat | covered by APCIPE1_10_20_2.mat (stored) | max 4.84872574e-11, median 0 | pass 1
+    Ray APCIPE1_10_20_2_dup2.mat | covered by APCIPE1_10_20_2.mat (both mirror) | max 0.000153853319, median 2.38841054e-09 | pass 1
+    Ray ATRIPG1_10_20_2.mat | covered by ATRIPG1_10_20_2.mat (stored) | max 2.5737232e-09, median 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_2.mat [62 63] | crossing energy 1.24630873, speed 4.60030731e-14 | default ray APCIPG1_10_20_2.mat
+    Ray APCIPG1_10_20_2.mat | covered by APCIPG1_10_20_2.mat (stored) | max 2.08192447e-09, median 0 | pass 1
+    Ray APCIPG1_10_20_2_dup2.mat | covered by APCIPG1_10_20_2.mat (both mirror) | max 0.00028919359, median 8.38451029e-05 | pass 1
+    Ray ATRIPG1_10_20_2_dup2.mat | covered by ATRIPG1_10_20_2_hind.mat (both mirror) | max 0.000258114552, median 1.53281573e-09 | pass 1
+    Ray ATRIPE1_10_20_2.mat | covered by ATRIPE1_10_20_2.mat (stored) | max 4.12663768e-09, median 0 | pass 1
+    Group coverage pass 1
+  S1 C1/C1_PK1_10_20_2.mat [287 288] | crossing energy 10.8144622, speed 4.41753594 | default ray APC1_10_20_2.mat
+    Ray APC1_10_20_2.mat | covered by APC1_10_20_2.mat (stored) | max 3.44776312e-11, median 0 | pass 1
+    Ray APC1_10_20_2_dup2.mat | covered by APC1_10_20_2.mat (both mirror) | max 0.000709021932, median 1.20497975e-08 | pass 1
+    Ray ATR1_10_20_2.mat | covered by ATR1_10_20_2_hind.mat (stored) | max 3.44788871e-05, median 1.98797963e-06 | pass 1
+    Group coverage pass 1
+  S0/PCIP_10_20_2.mat | 725 columns | max residual 4.54497e-10 (pass 1) | max |speed| 7.17922e-10 (pass 1) | section pass 1 | column checks pass 1
+    Label runs by energy | PCIP x597 [1.0000065, 5.2130879] | PCIP-W x128 [1.00000093, 9.91277733]
+    Energy [1.00000093, 9.91277733] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: Torso height smaller than 30% of leg length.
+    First column E - ll 4.2130879, min duty 0.0563141121 | last column E - ll 8.91277733, min duty 0.700197156
+    Symmetry defect 6.45395e-12 (pass 1) | pair defect 8.08724e-12 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 3.06781209e-07 | pass 1
+  S0/TRIP_10_20_2.mat | 725 columns | max residual 7.94923e-10 (pass 1) | max |speed| 7.1224e-10 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 2
+    Label runs by energy | TRIP x597 [1.0000065, 5.2130879] | TRIP-W x128 [1.00000093, 9.91277733]
+    Energy [1.00000093, 9.91277733] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: Torso height smaller than 30% of leg length.
+    First column E - ll 4.2130879, min duty 0.0563141121 | last column E - ll 8.91277733, min duty 0.700197156
+    Symmetry defect 1.9081e-11 (pass 1) | pair defect 1.0212e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 3.06734407e-07 | pass 1
+  TRIP_10_20_2.mat vs hind image | max transverse error 2.16792e-09 | max slide 5.25045e-13 | pass 1
+  Set passes 1
+10_20_0p85_ll0p7
+  S0/APCIPE1_10_20_0p85_ll0p7.mat | 44 columns | max residual 5.97189e-13 (pass 1) | max |speed| 1.10517e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 7.60511e-13 strides across 44 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.978953e-10, 6.48093934e-10] | Algorithm stopped: corrector solver exception. | energy - ll 2.32022179e-11 | min duty 0.280283015 | speed -7.44028451e-17
+  S0/APCIPE1_10_20_0p85_ll0p7_dup2.mat | 49 columns | max residual 6.05627e-13 (pass 1) | max |speed| 4.42561e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 7.59367e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-2.42549621e-10, 5.18598416e-10] | Algorithm stopped: corrector solver exception. | energy - ll 3.03644332e-10 | min duty 0.272832927 | speed 7.20110752e-18
+  S0/APCIPE1_10_20_0p85_ll0p7_dup3.mat | 53 columns | max residual 9.88543e-13 (pass 1) | max |speed| 5.01066e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 5.08079e-13 strides across 53 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-4.19147484e-10, 2.0750416e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.139527096 | min duty 9.34782023e-06 | speed 1.99337463e-17
+  S0/APCIPE1_10_20_0p85_ll0p7_dup5.mat | 98 columns | max residual 1.13765e-12 (pass 1) | max |speed| 1.13157e-12 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 8.5476e-13 strides across 98 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-2.42426914e-13, 1.54596862e-08] | Algorithm stopped: corrector solver exception. | energy - ll 0.13819998 | min duty 5.59783748e-06 | speed 1.41031555e-14
+  S0/APCIPG1_10_20_0p85_ll0p7.mat | 42 columns | max residual 5.93969e-13 (pass 1) | max |speed| 1.358e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 6.30775e-13 strides across 42 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.08343874e-08, 9.55918198e-11] | Algorithm stopped: corrector solver exception. | energy - ll 3.25126592e-11 | min duty 0.280283015 | speed -2.21384606e-16
+  S0/APCIPG1_10_20_0p85_ll0p7_dup2.mat | 48 columns | max residual 6.05516e-13 (pass 1) | max |speed| 5.43747e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 6.66433e-13 strides across 48 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.87572783e-12, 1.17345759e-08] | Algorithm stopped: corrector solver exception. | energy - ll 2.27484698e-13 | min duty 0.272832927 | speed -9.72551066e-17
+  S0/APCIPG1_10_20_0p85_ll0p7_dup2_hind.mat | 97 columns | max residual 1.01785e-12 (pass 1) | max |speed| 1.33901e-14 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 9.12054e-13 strides across 97 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.08221688e-08, 1.79023424e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.138197515 | min duty 1.69019203e-06 | speed 2.95073317e-15
+  S0/ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat | 49 columns | max residual 6.05405e-13 (pass 1) | max |speed| 4.52619e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 7.59367e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-5.18598582e-10, 2.42549621e-10] | Algorithm stopped: corrector solver exception. | energy - ll 3.03644332e-10 | min duty 0.272832927 | speed 7.57171458e-18
+  S0/ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat | 53 columns | max residual 9.91873e-13 (pass 1) | max |speed| 5.31681e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 5.08079e-13 strides across 53 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-2.06516896e-13, 4.18988575e-10] | Algorithm stopped: corrector solver exception. | energy - ll 0.139527096 | min duty 9.34782023e-06 | speed 1.99337463e-17
+  S0/ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat | 98 columns | max residual 1.13765e-12 (pass 1) | max |speed| 1.13151e-12 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 8.5476e-13 strides across 98 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.54597504e-08, 2.29155382e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.13819998 | min duty 5.59783748e-06 | speed 1.41031555e-14
+  S0/ATRIPE1_10_20_0p85_ll0p7_hind.mat | 44 columns | max residual 5.94413e-13 (pass 1) | max |speed| 1.10606e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 7.60511e-13 strides across 44 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-6.48093934e-10, 1.97895383e-10] | Algorithm stopped: corrector solver exception. | energy - ll 2.32022179e-11 | min duty 0.280283015 | speed -1.44212592e-16
+  S0/ATRIPG1_10_20_0p85_ll0p7_dup2.mat | 97 columns | max residual 1.01896e-12 (pass 1) | max |speed| 1.3774e-14 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 9.12054e-13 strides across 97 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.80174084e-13, 1.08221697e-08] | Algorithm stopped: corrector solver exception. | energy - ll 0.138197515 | min duty 1.69019203e-06 | speed 2.95073317e-15
+  S0/ATRIPG1_10_20_0p85_ll0p7_dup2_hind.mat | 48 columns | max residual 6.05183e-13 (pass 1) | max |speed| 5.43362e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 6.66433e-13 strides across 48 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.17348612e-08, 1.86611381e-12] | Algorithm stopped: corrector solver exception. | energy - ll 2.27484698e-13 | min duty 0.272832927 | speed -1.23155898e-16
+  S0/ATRIPG1_10_20_0p85_ll0p7_hind.mat | 42 columns | max residual 5.94969e-13 (pass 1) | max |speed| 1.3457e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 6.30775e-13 strides across 42 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-9.55916534e-11, 1.08343876e-08] | Algorithm stopped: corrector solver exception. | energy - ll 3.25126592e-11 | min duty 0.280283015 | speed -2.18255778e-16
+  S1/APC1_10_20_0p85_ll0p7.mat | 307 columns | max residual 8.1446e-13 (pass 1) | max |speed| 14.5516 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 9.67759e-13 strides across 307 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [-0.183766416, -0.00333533814] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 105.693261 | min duty 0.12750534 | speed 14.5515556
+  S1/ATR1_10_20_0p85_ll0p7_hind.mat | 307 columns | max residual 8.16236e-13 (pass 1) | max |speed| 14.5516 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 9.67759e-13 strides across 307 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [0.00333533814, 0.183766416] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 105.693261 | min duty 0.12750534 | speed 14.5515556
+  ATRIPE1_10_20_0p85_ll0p7_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat vs hind image | max transverse error 9.73896e-14 | max slide 3.58297e-17 | pass 1
+  ATRIPG1_10_20_0p85_ll0p7_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPG1_10_20_0p85_ll0p7_dup2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPG1_10_20_0p85_ll0p7_dup2_hind.mat vs hind image | max transverse error 1.65607e-13 | max slide 7.95936e-18 | pass 1
+  ATR1_10_20_0p85_ll0p7_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p7.mat [28 29] | crossing energy 0.81244879, speed -5.26638584e-16 | default ray APCIPE1_10_20_0p85_ll0p7.mat
+    Ray APCIPE1_10_20_0p85_ll0p7.mat | covered by APCIPE1_10_20_0p85_ll0p7.mat (stored) | max 5.26024908e-10, median 0 | pass 1
+    Ray APCIPG1_10_20_0p85_ll0p7.mat | covered by APCIPG1_10_20_0p85_ll0p7.mat (stored) | max 2.55697671e-10, median 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p7.mat | covered by ATRIPE1_10_20_0p85_ll0p7_hind.mat (stored) | max 4.62615419e-07, median 1.48655886e-10 | pass 1
+    Ray ATRIPG1_10_20_0p85_ll0p7.mat | closest ATRIPG1_10_20_0p85_ll0p7_hind.mat (both mirror) | max 0.0014870386, median 3.91962011e-05 | pass 0
+    Group coverage pass 0
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p7.mat [30 31] | crossing energy 0.820584357, speed 1.32603994e-16 | default ray APCIPE1_10_20_0p85_ll0p7_dup2.mat
+    Ray APCIPE1_10_20_0p85_ll0p7_dup2.mat | covered by APCIPE1_10_20_0p85_ll0p7_dup2.mat (stored) | max 1.39221407e-09, median 0 | pass 1
+    Ray APCIPG1_10_20_0p85_ll0p7_dup2.mat | covered by APCIPG1_10_20_0p85_ll0p7_dup2.mat (stored) | max 8.48175126e-11, median 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p7_dup2.mat | closest ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat (both mirror) | max 0.00162258853, median 8.4849111e-05 | pass 0
+    Group coverage pass 0
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p7.mat [113 114] | crossing energy 1.15135626, speed -2.32657917e-15 | default ray APCIPE1_10_20_0p85_ll0p7_dup3.mat
+    Ray APCIPE1_10_20_0p85_ll0p7_dup3.mat | covered by APCIPE1_10_20_0p85_ll0p7_dup3.mat (stored) | max 7.91120379e-11, median 0 | pass 1
+    Ray APCIPE1_10_20_0p85_ll0p7_dup4.mat | closest APCIPE1_10_20_0p85_ll0p7_dup3.mat (both mirror) | max 0.00593382497, median 1.71988921e-08 | pass 0
+    Ray ATRIPE1_10_20_0p85_ll0p7_dup3.mat | closest ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat (both mirror) | max 0.00497805414, median 1.42825217e-08 | pass 0
+    Group coverage pass 0
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p7.mat [121 122] | crossing energy 1.18345061, speed 8.17735445e-14 | default ray APCIPE1_10_20_0p85_ll0p7_dup5.mat
+    Ray APCIPE1_10_20_0p85_ll0p7_dup5.mat | covered by APCIPE1_10_20_0p85_ll0p7_dup5.mat (stored) | max 5.98405683e-10, median 0 | pass 1
+    Ray APCIPE1_10_20_0p85_ll0p7_dup6.mat | closest APCIPE1_10_20_0p85_ll0p7_dup5.mat (both mirror) | max 0.00109803862, median 1.48939648e-05 | pass 0
+    Ray ATRIPE1_10_20_0p85_ll0p7_dup4.mat | covered by ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat (both mirror) | max 0.000568249738, median 3.71318855e-05 | pass 1
+    Ray ATRIPG1_10_20_0p85_ll0p7_dup2.mat | covered by ATRIPG1_10_20_0p85_ll0p7_dup2.mat (stored) | max 2.47921714e-10, median 0 | pass 1
+    Group coverage pass 0
+  S1 C1/C1_PK1_10_20_0p85_ll0p7.mat [446 447] | crossing energy 12.2036392, speed 4.80291006 | default ray APC1_10_20_0p85_ll0p7.mat
+    Ray APC1_10_20_0p85_ll0p7.mat | covered by APC1_10_20_0p85_ll0p7.mat (stored) | max 3.10293397e-11, median 0 | pass 1
+    Ray APC1_10_20_0p85_ll0p7_dup2.mat | covered by APC1_10_20_0p85_ll0p7.mat (both mirror) | max 0.000319942067, median 8.04396422e-09 | pass 1
+    Ray ATR1_10_20_0p85_ll0p7.mat | covered by ATR1_10_20_0p85_ll0p7_hind.mat (both mirror) | max 5.18586056e-05, median 2.27024021e-06 | pass 1
+    Ray ATR1_10_20_0p85_ll0p7_dup2.mat | covered by ATR1_10_20_0p85_ll0p7_hind.mat (stored) | max 5.95868735e-05, median 3.73349407e-08 | pass 1
+    Group coverage pass 1
+  S0/PCIP_10_20_0p85_ll0p7.mat | 135 columns | max residual 6.51144e-10 (pass 1) | max |speed| 4.49423e-09 (pass 1) | section pass 1 | column checks pass 1
+    Label runs by energy | PCIP-W x135 [0.7, 9.53506959]
+    Energy [0.7, 9.53506959] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 4.19537183e-10, min duty 0.999970851 | last column E - ll 8.83506959, min duty 0.714185229
+    Symmetry defect 1.49187e-11 (pass 1) | pair defect 1.60364e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 1.25538101e-05 | pass 1
+  S0/TRIP_10_20_0p85_ll0p7.mat | 135 columns | max residual 6.51286e-10 (pass 1) | max |speed| 4.49423e-09 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 5
+    Label runs by energy | TRIP-W x135 [0.7, 9.53506959]
+    Energy [0.7, 9.53506959] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 4.19284829e-10, min duty 0.999970851 | last column E - ll 8.83506959, min duty 0.714185229
+    Symmetry defect 1.49187e-11 (pass 1) | pair defect 1.7401e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 1.25546138e-05 | pass 1
+  TRIP_10_20_0p85_ll0p7.mat vs hind image | max transverse error 5.21576e-12 | max slide 5.62941e-16 | pass 1
+  Set passes 0
+10_20_1_ll0p8
+  S0/APCIPE1_10_20_1_ll0p8.mat | 47 columns | max residual 6.50147e-13 (pass 1) | max |speed| 4.94927e-13 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 9.71493e-13 strides across 47 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-3.97130149e-10, 1.74414751e-10] | Algorithm stops because of numerical issues. | energy - ll 2.20868102e-10 | min duty 0.202605536 | speed -1.64272068e-16
+  S0/APCIPE1_10_20_1_ll0p8_dup2_hind.mat | 98 columns | max residual 1.4205e-10 (pass 1) | max |speed| 1.69253e-12 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 8.25737e-13 strides across 97 columns (pass 1) | 1 rejected columns 94
+    End grazing | offsets [-2.99029885e-07, 1.56166042e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.232045095 | min duty 1.87797091e-06 | speed 1.4512509e-16
+  S0/APCIPE1_10_20_1_ll0p8_dup3.mat | 54 columns | max residual 3.6696e-10 (pass 1) | max |speed| 3.0351e-12 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 9.90503e-13 strides across 50 columns (pass 1) | 4 rejected columns [51 52 53 54]
+    End grazing | offsets [-0.337713812, 2.50209836e-13] | Algorithm stops because of numerical issues. | energy - ll 0.139405519 | min duty 2.95809583e-10 | speed -3.03509855e-12
+    Offset jumps after columns 49
+  S0/APCIPE1_10_20_1_ll0p8_dup5.mat | 52 columns | max residual 1.10312e-12 (pass 1) | max |speed| 6.81976e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 5.0026e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.03734492e-09, 7.85674475e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.232939931 | min duty 1.41714629e-05 | speed -4.77202584e-15
+  S0/APCIPG1_10_20_1_ll0p8.mat | 96 columns | max residual 1.34056e-10 (pass 1) | max |speed| 2.4274e-13 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 4.54985e-13 strides across 95 columns (pass 1) | 1 rejected columns 94
+    End grazing | offsets [-9.09573733e-14, 3.90222462e-07] | Algorithm stopped: corrector solver exception. | energy - ll 0.232046863 | min duty 3.99279067e-06 | speed 1.12642277e-16
+  S0/APCIPG1_10_20_1_ll0p8_dup2_hind.mat | 49 columns | max residual 1.10645e-12 (pass 1) | max |speed| 8.02376e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 4.93556e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.9102928e-13, 9.30984389e-08] | Algorithm stopped: corrector solver exception. | energy - ll 0.232931137 | min duty 2.54065292e-06 | speed 2.11364309e-16
+  S0/APCIPG1_10_20_1_ll0p8_hind.mat | 52 columns | max residual 6.7224e-13 (pass 1) | max |speed| 6.29885e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 8.81004e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-3.93941878e-10, 3.85441994e-13] | Algorithm stopped: the corrector left the tracked apex. | energy - ll 1.09383846e-09 | min duty 0.195630131 | speed 1.64644407e-16
+  S0/ATRIPE1_10_20_1_ll0p8_dup2.mat | 98 columns | max residual 1.4205e-10 (pass 1) | max |speed| 1.6927e-12 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 8.25737e-13 strides across 97 columns (pass 1) | 1 rejected columns 94
+    End grazing | offsets [-2.5473377e-13, 2.99029892e-07] | Algorithm stopped: corrector solver exception. | energy - ll 0.232045095 | min duty 1.8779709e-06 | speed 1.20819468e-16
+  S0/ATRIPE1_10_20_1_ll0p8_dup3_hind.mat | 54 columns | max residual 3.6696e-10 (pass 1) | max |speed| 3.0351e-12 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 9.90503e-13 strides across 50 columns (pass 1) | 4 rejected columns [51 52 53 54]
+    End grazing | offsets [-1.82981153e-13, 0.337713821] | Algorithm stops because of numerical issues. | energy - ll 0.139405519 | min duty 2.95809583e-10 | speed -3.03509855e-12
+    Offset jumps after columns 49
+  S0/ATRIPE1_10_20_1_ll0p8_dup5_hind.mat | 52 columns | max residual 1.10134e-12 (pass 1) | max |speed| 6.81976e-15 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 5.0026e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-7.85573967e-13, 1.03734492e-09] | Algorithm stopped: corrector solver exception. | energy - ll 0.232939931 | min duty 1.41714629e-05 | speed -4.77202584e-15
+  S0/ATRIPE1_10_20_1_ll0p8_hind.mat | 47 columns | max residual 6.52034e-13 (pass 1) | max |speed| 4.94954e-13 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 9.71493e-13 strides across 47 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.74414832e-10, 3.97130149e-10] | Algorithm stops because of numerical issues. | energy - ll 2.20868102e-10 | min duty 0.202605536 | speed -1.5592693e-16
+  S0/ATRIPG1_10_20_1_ll0p8.mat | 52 columns | max residual 6.71241e-13 (pass 1) | max |speed| 6.28758e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 8.81004e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-2.52847652e-13, 3.93941959e-10] | Algorithm stopped: the corrector left the tracked apex. | energy - ll 1.09383846e-09 | min duty 0.195630131 | speed 1.742209e-16
+  S0/ATRIPG1_10_20_1_ll0p8_dup2.mat | 49 columns | max residual 1.10112e-12 (pass 1) | max |speed| 8.20337e-15 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 4.93556e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-9.30984313e-08, 2.15078796e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.232931137 | min duty 2.54065291e-06 | speed 2.19878936e-16
+  S0/ATRIPG1_10_20_1_ll0p8_hind.mat | 96 columns | max residual 1.34056e-10 (pass 1) | max |speed| 2.42485e-13 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 4.54985e-13 strides across 95 columns (pass 1) | 1 rejected columns 94
+    End grazing | offsets [-3.90222471e-07, 2.65235905e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.232046863 | min duty 3.99279065e-06 | speed 2.73047863e-16
+  S1/APC1_10_20_1_ll0p8.mat | 330 columns | max residual 9.38805e-13 (pass 1) | max |speed| 16.5509 (pass 1) | section pass 1 | column checks pass 1
+    Couplet defect 9.74849e-13 strides across 330 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [-0.191401696, -0.00346574681] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 136.77025 | min duty 0.113107161 | speed 16.5509073
+  S1/ATR1_10_20_1_ll0p8_hind.mat | 330 columns | max residual 9.38805e-13 (pass 1) | max |speed| 16.5509 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 0
+    Couplet defect 9.74849e-13 strides across 330 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [0.00346574681, 0.191401696] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 136.77025 | min duty 0.113107161 | speed 16.5509073
+  ATRIPE1_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_1_ll0p8_dup3_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_1_ll0p8_dup5_hind.mat vs hind image | max transverse error 9.76993e-14 | max slide 7.87704e-17 | pass 1
+  ATRIPG1_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 4.61183e-13 | max slide 3.09253e-16 | pass 1
+  APCIPE1_10_20_1_ll0p8_dup2_hind.mat vs hind image | max transverse error 2.87133e-13 | max slide 1.68747e-16 | pass 1
+  APCIPG1_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPG1_10_20_1_ll0p8_dup2_hind.mat vs hind image | max transverse error 1.00829e-12 | max slide 2.6756e-16 | pass 1
+  ATR1_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  S0 C0/C0_PKIP1_10_20_1_ll0p8.mat [37 38] | crossing energy 0.94549642, speed 2.22213072e-15 | default ray APCIPE1_10_20_1_ll0p8.mat
+    Ray APCIPE1_10_20_1_ll0p8.mat | covered by APCIPE1_10_20_1_ll0p8.mat (stored) | max 1.38858411e-09, median 0 | pass 1
+    Ray APCIPE1_10_20_1_ll0p8_dup2.mat | covered by APCIPE1_10_20_1_ll0p8.mat (both mirror) | max 3.20230975e-05, median 1.08446794e-08 | pass 1
+    Ray ATRIPE1_10_20_1_ll0p8.mat | closest ATRIPE1_10_20_1_ll0p8_hind.mat (both mirror) | max 0.00268285142, median 3.11539705e-08 | pass 0
+    Group coverage pass 0
+  S0 C0/C0_PKIP1_10_20_1_ll0p8.mat [39 40] | crossing energy 0.95750155, speed -5.08612083e-14 | default ray APCIPE1_10_20_1_ll0p8_dup3.mat
+    Ray APCIPE1_10_20_1_ll0p8_dup3.mat | covered by APCIPE1_10_20_1_ll0p8_dup3.mat (stored) | max 5.31308494e-10, median 0 | pass 1
+    Ray APCIPE1_10_20_1_ll0p8_dup4.mat | closest APCIPE1_10_20_1_ll0p8_dup3.mat (both mirror) | max 0.00611548756, median 2.69349281e-05 | pass 0
+    Ray ATRIPG1_10_20_1_ll0p8.mat | covered by ATRIPG1_10_20_1_ll0p8.mat (stored) | max 1.07763203e-09, median 0 | pass 1
+    Group coverage pass 0
+  S0 C0/C0_PKIP1_10_20_1_ll0p8.mat [146 147] | crossing energy 1.38435869, speed -2.66764631e-15 | default ray APCIPE1_10_20_1_ll0p8_dup5.mat
+    Ray APCIPE1_10_20_1_ll0p8_dup5.mat | covered by APCIPE1_10_20_1_ll0p8_dup5.mat (stored) | max 4.79163851e-09, median 0 | pass 1
+    Ray APCIPE1_10_20_1_ll0p8_dup6.mat | closest APCIPE1_10_20_1_ll0p8_dup5.mat (both mirror) | max 0.00111797647, median 3.40821321e-05 | pass 0
+    Ray ATRIPG1_10_20_1_ll0p8_dup2.mat | covered by ATRIPG1_10_20_1_ll0p8_dup2.mat (stored) | max 2.06016452e-10, median 0 | pass 1
+    Group coverage pass 0
+  S0 C0/C0_PKIP1_10_20_1_ll0p8.mat [158 159] | crossing energy 1.43148037, speed 3.29084905e-15 | default ray APCIPG1_10_20_1_ll0p8.mat
+    Ray APCIPG1_10_20_1_ll0p8.mat | covered by APCIPG1_10_20_1_ll0p8.mat (stored) | max 7.36541058e-11, median 0 | pass 1
+    Ray APCIPG1_10_20_1_ll0p8_dup2.mat | covered by APCIPG1_10_20_1_ll0p8.mat (both mirror) | max 0.00045161295, median 3.14071904e-05 | pass 1
+    Ray ATRIPE1_10_20_1_ll0p8_dup2.mat | covered by ATRIPE1_10_20_1_ll0p8_dup2.mat (stored) | max 1.73439736e-11, median 0 | pass 1
+    Ray ATRIPG1_10_20_1_ll0p8_dup3.mat | covered by ATRIPG1_10_20_1_ll0p8_hind.mat (both mirror) | max 0.000566134296, median 3.79481324e-05 | pass 1
+    Group coverage pass 1
+  S1 C1/C1_PK1_10_20_1_ll0p8.mat [379 380] | crossing energy 11.6105209, speed 4.65098806 | default ray APC1_10_20_1_ll0p8.mat
+    Ray APC1_10_20_1_ll0p8.mat | covered by APC1_10_20_1_ll0p8.mat (stored) | max 3.1033906e-11, median 0 | pass 1
+    Ray APC1_10_20_1_ll0p8_dup2.mat | closest APC1_10_20_1_ll0p8.mat (both mirror) | max 0.00131485404, median 2.33606031e-06 | pass 0
+    Ray ATR1_10_20_1_ll0p8.mat | closest ATR1_10_20_1_ll0p8_hind.mat (stored) | max 0.0015096114, median 9.65968877e-07 | pass 0
+    Ray ATR1_10_20_1_ll0p8_dup2.mat | closest ATR1_10_20_1_ll0p8_hind.mat (both mirror) | max 0.00170182659, median 1.40787474e-06 | pass 0
+    Group coverage pass 0
+  S0/PCIP_10_20_1_ll0p8.mat | 146 columns | max residual 6.58361e-10 (pass 1) | max |speed| 4.79306e-10 (pass 1) | section pass 1 | column checks pass 1
+    Label runs by energy | PCIP-W x146 [0.8, 12.3763649]
+    Energy [0.8, 12.3763649] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 2.38369324e-11, min duty 0.999993087 | last column E - ll 11.5763649, min duty 0.713283903
+    Symmetry defect 2.14545e-11 (pass 1) | pair defect 2.51225e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 6.88124267e-07 | pass 1
+  S0/TRIP_10_20_1_ll0p8.mat | 146 columns | max residual 6.58208e-10 (pass 1) | max |speed| 4.7932e-10 (pass 1) | section pass 1 | column checks pass 1
+    Unanchored columns 5
+    Label runs by energy | TRIP-W x146 [0.8, 12.3763649]
+    Energy [0.8, 12.3763649] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 2.35845787e-11, min duty 0.999993087 | last column E - ll 11.5763649, min duty 0.713283903
+    Symmetry defect 2.14545e-11 (pass 1) | pair defect 2.51225e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 6.8812422e-07 | pass 1
+  TRIP_10_20_1_ll0p8.mat vs hind image | max transverse error 1.73243e-11 | max slide 9.71608e-15 | pass 1
+  S0/TLIP_10_20_1_ll0p8.mat | 340 columns | max residual 1.38277e-10 (pass 1) | max |speed| 9.21584e-10 (pass 1) | section pass 1 | column checks pass 0
+    Label runs by energy | TLIP-W x340 [0.799928295, 7.34144446]
+    Energy [0.799928295, 7.34144446] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: no other transversal point with dy = 0 to continue on.
+    First column E - ll -7.17049476e-05, min duty 0.970117506 | last column E - ll 6.54144446, min duty 0.706250385
+    Symmetry defect 2.37382e-12 (pass 1) | pair defect 0.25 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 4.54115169 | pass 0
+  S0/TLIP_10_20_1_ll0p8_hind.mat | 340 columns | max residual 2.38978e-10 (pass 1) | max |speed| 9.96558e-10 (pass 1) | section pass 1 | column checks pass 0
+    Unanchored columns 0
+    Label runs by energy | TLIP-W x340 [0.799928295, 7.34144446]
+    Energy [0.799928295, 7.34144446] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: no other transversal point with dy = 0 to continue on.
+    First column E - ll -7.17049476e-05, min duty 0.970117506 | last column E - ll 6.54144446, min duty 0.706250385
+    Symmetry defect 9.21208e-13 (pass 1) | pair defect 0.25 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 4.54115177 | pass 0
+  TLIP_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 9.67299e-11 | max slide 1.07433e-13 | pass 1
+  Set passes 0
+All checks pass 0

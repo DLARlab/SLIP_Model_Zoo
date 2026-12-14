@@ -1,0 +1,20 @@
+mark,link,s10_20_2_mean_speed,s10_20_2_energy,s10_20_2_status,s0p85_ll0p65_mean_speed,s0p85_ll0p65_energy,s0p85_ll0p65_status,s0p85_ll0p7_mean_speed,s0p85_ll0p7_energy,s0p85_ll0p7_status,s1_ll0p8_mean_speed,s1_ll0p8_energy,s1_ll0p8_status
+0,PIP to PK,0.0000,1.1171,certified,0.0000,0.6904,certified,0.0000,0.7484,certified,0.0000,0.8672,certified
+A,PK to the six bounds and half-bounds,4.4180,10.8167,certified,4.8976,12.6021,certified,4.8035,12.2063,certified,4.6516,11.6133,certified
+B,BG to HG,4.4938,11.0911,certified,4.4122,10.3306,certified,4.2881,9.8479,certified,4.2930,9.9806,certified
+C,BE to HE,6.0352,19.1798,certified,6.2336,20.0002,certified,6.1434,19.4995,certified,6.0614,19.1124,certified
+D,BG to FG,5.6332,16.8283,certified,5.4936,15.6646,certified,5.3281,14.8248,certified,5.3194,14.8886,certified
+E,BE to FE,4.8206,12.6197,certified,5.2553,14.3983,certified,5.1827,14.0773,certified,5.0415,13.4727,certified
+F,FG to GG,5.8990,18.3644,certified,5.7467,17.0856,certified,5.6140,16.3876,certified,5.5921,16.3757,certified
+G,HE to GE,6.1232,19.7210,certified,6.1389,19.4175,certified,6.0558,18.9686,certified,5.9935,18.7079,certified
+1,BIP to BG2,0.0000,1.0245,certified,0.0000,0.6614,certified,0.0000,0.7130,certified,0.0000,0.8155,certified
+2,BG2 to HG2,2.2261,3.4434,certified,3.3516,6.2100,certified,3.3991,6.4238,certified,2.9157,5.0085,certified
+3,BG2 to its half-bound F,2.9652,5.3511,certified,3.9574,8.4151,certified,4.0549,8.8587,certified,3.7942,7.9429,certified
+4,HG2 to C1's BG,12.9223,84.3402,certified,8.6492,37.9337,certified,7.0068,25.1518,certified,7.2424,26.9349,certified
+5,HG2 to GG2,3.7127,7.8310,certified,4.2867,9.7675,certified,4.3870,10.2562,certified,4.2353,9.7078,certified
+6,GG2 to FG2,2.8353,4.9621,certified,3.7075,7.4611,certified,3.5950,7.1054,certified,3.1257,5.6369,certified
+7,BG2 to the fast loop of bounds,,,,13.1069,86.3589,certified,14.0555,99.2820,certified,15.9087,127.1209,certified
+8,fast loop to FG2_H,,,,13.2201,87.8516,certified,14.1862,101.1290,certified,16.0765,129.8105,certified
+9,FG2 to the fast gallop GG2_H,,,,,,,6.0272,18.7644,certified,,,
+10,HG2 back to BG2,0.3303,1.0525,end,,,,,,,,,
+11,FG2_H back to BG2,0.3403,1.0553,end,,,,,,,,,

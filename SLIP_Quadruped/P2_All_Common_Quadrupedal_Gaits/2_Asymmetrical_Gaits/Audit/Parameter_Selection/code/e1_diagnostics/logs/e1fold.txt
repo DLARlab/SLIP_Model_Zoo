@@ -1,0 +1,72 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+lo state at J 0.968750 ll 0.70
+
+J 0.969375: folds, 102 cols, fold 0.04000 at col 101, gmin -3.964e-03 at speed 0.0400
+   speed increases at cols: 102
+   col  77 speed 0.117407 E 0.717459 g +4.157e-04 leg 2
+   col  78 speed 0.113415 E 0.717295 g +3.744e-04 leg 4
+   col  79 speed 0.109408 E 0.717139 g +3.267e-04 leg 1
+   col  80 speed 0.105387 E 0.716989 g +2.815e-04 leg 1
+   col  81 speed 0.101353 E 0.716843 g +2.483e-04 leg 2
+   col  82 speed 0.097310 E 0.716698 g +2.091e-04 leg 4
+   col  83 speed 0.093262 E 0.716552 g +1.876e-04 leg 2
+   col  84 speed 0.089213 E 0.716403 g +1.637e-04 leg 1
+   col  85 speed 0.085174 E 0.716247 g +1.452e-04 leg 1
+   col  86 speed 0.081155 E 0.716084 g +8.230e-05 leg 2
+   col  87 speed 0.077154 E 0.715911 g -4.169e-05 leg 3
+   col  88 speed 0.073169 E 0.715730 g -1.701e-04 leg 3
+   col  89 speed 0.070041 E 0.715582 g -3.612e-04 leg 1
+   col  90 speed 0.066599 E 0.715413 g -6.223e-04 leg 3
+   col  91 speed 0.062779 E 0.715218 g -9.259e-04 leg 3
+   col  92 speed 0.059045 E 0.715019 g -1.189e-03 leg 3
+   col  93 speed 0.055410 E 0.714812 g -1.362e-03 leg 3
+   col  94 speed 0.051904 E 0.714594 g -1.390e-03 leg 1
+   col  95 speed 0.048632 E 0.714369 g -1.195e-03 leg 1
+   col  96 speed 0.045822 E 0.714152 g -7.091e-04 leg 1
+   col  97 speed 0.043476 E 0.713960 g +1.246e-04 leg 2
+   col  98 speed 0.041942 E 0.713847 g -1.109e-03 leg 2
+   col  99 speed 0.041028 E 0.713806 g -1.924e-03 leg 2
+   col 100 speed 0.040245 E 0.713829 g -2.965e-03 leg 4
+   col 101 speed 0.039999 E 0.713950 g -3.964e-03 leg 2
+   col 102 speed 0.040605 E 0.714153 g -4.786e-03 leg 2
+
+J 0.970000: joins, 109 cols, fold NaN at col NaN, gmin -2.968e-04 at speed 0.0776
+   speed increases at cols: zeros(1,0)
+   col  84 speed 0.089256 E 0.716436 g +1.495e-04 leg 1
+   col  85 speed 0.085213 E 0.716282 g -2.028e-05 leg 1
+   col  86 speed 0.081599 E 0.716136 g -2.334e-04 leg 1
+   col  87 speed 0.077606 E 0.715966 g -2.968e-04 leg 3
+   col  88 speed 0.073657 E 0.715787 g -1.790e-04 leg 1
+   col  89 speed 0.069762 E 0.715601 g +1.096e-04 leg 2
+   col  90 speed 0.065925 E 0.715411 g +1.539e-04 leg 1
+   col  91 speed 0.062147 E 0.715219 g +1.799e-04 leg 1
+   col  92 speed 0.058422 E 0.715030 g +2.115e-04 leg 1
+   col  93 speed 0.054745 E 0.714844 g +2.475e-04 leg 1
+   col  94 speed 0.051110 E 0.714664 g +2.869e-04 leg 1
+   col  95 speed 0.047509 E 0.714492 g +3.296e-04 leg 1
+   col  96 speed 0.043936 E 0.714330 g +3.752e-04 leg 1
+   col  97 speed 0.040388 E 0.714177 g +4.233e-04 leg 1
+   col  98 speed 0.036858 E 0.714035 g +4.721e-04 leg 2
+   col  99 speed 0.033345 E 0.713904 g +5.130e-04 leg 2
+   col 100 speed 0.029843 E 0.713786 g +5.805e-04 leg 1
+   col 101 speed 0.026352 E 0.713680 g +6.210e-04 leg 2
+   col 102 speed 0.022869 E 0.713586 g +6.917e-04 leg 2
+   col 103 speed 0.019392 E 0.713505 g +7.257e-04 leg 2
+   col 104 speed 0.015919 E 0.713437 g +7.957e-04 leg 2
+   col 105 speed 0.012450 E 0.713382 g +8.665e-04 leg 2
+   col 106 speed 0.008984 E 0.713341 g +9.371e-04 leg 1
+   col 107 speed 0.005518 E 0.713313 g +9.631e-04 leg 2
+   col 108 speed 0.002053 E 0.713298 g +1.033e-03 leg 2
+   col 109 speed -0.001412 E 0.713297 g +1.032e-03 leg 1
+route 1 ok: J 1.100 ll 1.000 E 1.089340 g +3.189e-03
+route 2 leg 1: Anchor carry failed at step 22/23 (J 1.09565217, ll 0.991304348). Fixed-speed carry failed at step 2/2 (residual 3.31292698e-05, tolerance 1e-09).
+   39/45 J 1.08667 ll 0.97333 jump 1.143e-02 E 1.061144 g +3.174e-03
+   40/45 J 1.08889 ll 0.97778 jump 1.144e-02 E 1.065839 g +3.176e-03
+   41/45 J 1.09111 ll 0.98222 jump 1.144e-02 E 1.070536 g +3.259e-03
+   42/45 J 1.09333 ll 0.98667 jump 1.144e-02 E 1.075235 g +3.238e-03
+   43/45 J 1.09556 ll 0.99111 jump 1.183e-02 E 1.079935 g +3.226e-03
+   44/45 J 1.09778 ll 0.99556 jump 1.685e-02 E 1.084636 g +3.236e-03
+   45/45 J 1.10000 ll 1.00000 jump 1.662e-02 E 1.089340 g +3.189e-03

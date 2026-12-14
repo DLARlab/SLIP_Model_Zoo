@@ -1,0 +1,44 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+path status march-failed, lo s 0.0925
+lo state J 1.1925 ll 1.000 speed 0.400
+
+J 1.1950: carry ok (1 steps, 0 halvings, jump 9.670e-04)
+   anchor: speed 0.400000 E 1.086735 g +3.006e-03 valid 1/1
+Descend to rest | failed | 0 columns | 76.123 s
+   descent: failed | Could not solve the higher-speed seed. Fixed-speed carry failed at step 1/1 (residual 0.00306194273, tolerance 1e-09). | 0 cols | 76.1 s
+   seed at 0.4160: carry-failed residual 3.06e-03
+   raw continuation: 2 cols, flag Algorithm stopped: lifted secant collapsed.
+      col 1 speed 0.40000 valid 1/1 g +3.006e-03
+      col 2 speed 0.40000 valid 1/1 g +3.006e-03
+   log tail:
+      [2026-12-08 10:10:42.338] Run start | Radius=0.02 | Seeds speed=[0.397298 0.397298] | T=[1.85411 1.85411] | minTimingGap=[0.00760767 0.00760767]
+      [2026-12-08 10:10:42.349] Contact rules | AllowTension=1 AllowNegativeSpeed=1 RequireRetraction=0 | seeds accepted=[1 1]
+      [2026-12-08 10:10:42.351] Seed secant start | branchCols=2 | endSpeed=0.397298 | endT=1.85411 | minTimingGap=0.00760767
+      [2026-12-08 10:10:42.357] Seed secant | iter 1 | secant collapsed | scaledSecant=0 | numericalRadius=0.02
+      [2026-12-08 10:10:42.371] Seed secant stop | terminated=1 | lastIteration=1 | flag=Algorithm stopped: lifted secant collapsed. | branchCols=2 | dx=0.397298 | gait=BG0
+      [2026-12-08 10:10:42.396] Canonicalize | cols=2 | canonical=2 | shifted=0 | notMoved=0 | irregular=0 | maxResidual=8.75e-14 | seconds=0.0227
+      [2026-12-08 10:10:42.410] Contact rules | AllowTension=1 AllowNegativeSpeed=1 RequireRetraction=0 | accepted=2/2 | pulling=0 | negativeSpeed=0 | noRetraction=0
+      [2026-12-08 10:10:42.413] Run end | flags=[Algorithm stopped: lifted secant collapsed.] | finalCols=2
+      
+
+J 1.2000: carry ok (1 steps, 0 halvings, jump 2.895e-03)
+   anchor: speed 0.400000 E 1.086610 g +3.022e-03 valid 1/1
+Descend to rest | failed | 0 columns | 80.737 s
+   descent: failed | Could not solve the higher-speed seed. Fixed-speed carry failed at step 1/1 (residual 0.00262248711, tolerance 1e-09). | 0 cols | 80.7 s
+   seed at 0.4160: carry-failed residual 2.62e-03
+   raw continuation: 2 cols, flag Algorithm stopped: lifted secant collapsed.
+      col 1 speed 0.40000 valid 1/1 g +3.022e-03
+      col 2 speed 0.40000 valid 1/1 g +3.022e-03
+   log tail:
+      [2026-12-08 10:13:25.442] Run start | Radius=0.02 | Seeds speed=[0.397381 0.397381] | T=[1.85506 1.85506] | minTimingGap=[0.00814633 0.00814633]
+      [2026-12-08 10:13:25.452] Contact rules | AllowTension=1 AllowNegativeSpeed=1 RequireRetraction=0 | seeds accepted=[1 1]
+      [2026-12-08 10:13:25.453] Seed secant start | branchCols=2 | endSpeed=0.397381 | endT=1.85506 | minTimingGap=0.00814633
+      [2026-12-08 10:13:25.455] Seed secant | iter 1 | secant collapsed | scaledSecant=0 | numericalRadius=0.02
+      [2026-12-08 10:13:25.457] Seed secant stop | terminated=1 | lastIteration=1 | flag=Algorithm stopped: lifted secant collapsed. | branchCols=2 | dx=0.397381 | gait=BG0
+      [2026-12-08 10:13:25.473] Canonicalize | cols=2 | canonical=2 | shifted=0 | notMoved=0 | irregular=0 | maxResidual=8.76e-14 | seconds=0.0145
+      [2026-12-08 10:13:25.484] Contact rules | AllowTension=1 AllowNegativeSpeed=1 RequireRetraction=0 | accepted=2/2 | pulling=0 | negativeSpeed=0 | noRetraction=0
+      [2026-12-08 10:13:25.485] Run end | flags=[Algorithm stopped: lifted secant collapsed.] | finalCols=2
+      

@@ -1,0 +1,96 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+                            results_lifted: [29×50 double]
+                                  log_file: ''
+                          direction_labels: "Seed secant"
+                                    radius: 0.0500
+                                   numOPTS: [1×1 struct]
+    transient_solver_option_fields_omitted: {0×1 cell}
+                               state_scale: [22×1 double]
+                                     scale: [22×1 double]
+                           results_tracked: [29×50 double]
+                             section_chart: [1 1 1 1 1 1 1 1 … ] (1×50 double)
+                     section_chart_changes: [1×1 struct]
+                   section_event_crossings: [1×0 double]
+                             section_guard: [1×1 struct]
+                              section_info: [1×50 struct]
+                             canonicalized: 1
+                             admissibility: [1×1 struct]
+                                     flags: "Algorithm stops because of numerical issues."
+                       termination_reasons: {'Algorithm stops because of numerical issues.'}
+                              total_points: 50
+                       preserve_seed_order: 1
+                           direction_count: 1
+                   temporary_solution_file: ''
+      temporary_solution_deleted_on_finish: 0
+                              daughter_run: [1×1 struct]
+
+10_20_2 APCIPE1_10_20_2.mat                | end y 1 dy 0 E-ll 1.26e-10 T 1.405 duty [1;1;0.0237;0.0237] | Algorithm stops because of numerical issues.
+10_20_2 APCIPE1_10_20_2_dup2.mat           | end y 1 dy 0 E-ll 1.25e-10 T 1.405 duty [0.0237;0.0237;1;1] | Algorithm stops because of numerical issues.
+10_20_2 APCIPG1_10_20_2.mat                | end y 1 dy 0 E-ll 2.4e-10 T 1.405 duty [1;1;0.0229;0.0229] | Maximum iteration count reached.
+10_20_2 APCIPG1_10_20_2_dup2.mat           | end y 1 dy 0 E-ll 4.66e-09 T 1.405 duty [0.0229;0.0229;1;1] | Maximum iteration count reached.
+10_20_2 ATRIPE1_10_20_2.mat                | end y 1 dy 0 E-ll 1.54e-10 T 1.405 duty [1;0.0229;0.0229;1] | Algorithm stops because of numerical issues.
+10_20_2 ATRIPG1_10_20_2.mat                | end y 1 dy 0 E-ll 1.38e-10 T 1.405 duty [1;0.0237;0.0237;1] | Algorithm stops because of numerical issues.
+10_20_2 ATRIPG1_10_20_2_dup2.mat           | end y 1 dy 0 E-ll 2.39e-10 T 1.405 duty [1;0.0229;0.0229;1] | Maximum iteration count reached.
+10_20_2 APC1_10_20_2.mat                   | end y 0.9713 dy 1.19e-19 E-ll 9.48 T 1.359 duty [0.193;0.193;0.193;0.193] | Maximum iteration count reached.
+10_20_2 APC1_10_20_2_dup2.mat              | end y 0.9713 dy 8.49e-20 E-ll 9.48 T 1.359 duty [0.193;0.193;0.193;0.193] | Maximum iteration count reached.
+10_20_2 ATR1_10_20_2.mat                   | end y 0.9714 dy 1.2e-19 E-ll 9.48 T 1.359 duty [0.193;0.193;0.193;0.193] | Maximum iteration count reached.
+10_20_1_ll0p8 APCIPE1_10_20_1_ll0p8.mat          | end y 0.8 dy 0 E-ll 2.21e-10 T 1.376 duty [1;1;0.203;0.203] | Algorithm stops because of numerical issues.
+10_20_1_ll0p8 APCIPE1_10_20_1_ll0p8_dup2.mat     | end y 0.8 dy 0 E-ll 2.25e-10 T 1.376 duty [0.203;0.203;1;1] | Algorithm stops because of numerical issues.
+10_20_1_ll0p8 APCIPE1_10_20_1_ll0p8_dup3.mat     | end y 0.8 dy 0 E-ll 0.139 T 1.966 duty [5.79e-10;2.96e-10;1;1] | Algorithm stops because of numerical issues.
+10_20_1_ll0p8 APCIPE1_10_20_1_ll0p8_dup4.mat     | end y 0.8 dy 0 E-ll 3.83e-08 T 1.379 duty [0.196;0.196;1;1] | Algorithm stopped: the corrector left the tracked apex.
+10_20_1_ll0p8 APCIPE1_10_20_1_ll0p8_dup5.mat     | end y 1.033 dy -2.58e-14 E-ll 0.233 T 2.209 duty [1.42e-05;1.42e-05;0.382;0.382] | Algorithm stopped: corrector solver exception.
+10_20_1_ll0p8 APCIPE1_10_20_1_ll0p8_dup6.mat     | end y 1.033 dy -1.04e-12 E-ll 0.233 T 2.209 duty [0.382;0.382;1.71e-05;1.71e-05] | Algorithm stopped: corrector solver exception.
+10_20_1_ll0p8 APCIPG1_10_20_1_ll0p8.mat          | end y 1.149 dy -7.52e-17 E-ll 0.349 T 2.477 duty [0.326;0.326;0.0984;0.0984] | Maximum iteration count reached.
+10_20_1_ll0p8 APCIPG1_10_20_1_ll0p8_dup2.mat     | end y 1.15 dy -7.95e-17 E-ll 0.35 T 2.479 duty [0.0989;0.0989;0.325;0.325] | Maximum iteration count reached.
+10_20_1_ll0p8 ATRIPE1_10_20_1_ll0p8.mat          | end y 0.8 dy 0 E-ll 2.08e-10 T 1.376 duty [1;0.203;0.203;1] | Algorithm stops because of numerical issues.
+10_20_1_ll0p8 ATRIPE1_10_20_1_ll0p8_dup2.mat     | end y 1.149 dy -7.57e-17 E-ll 0.349 T 2.477 duty [0.326;0.0983;0.0983;0.326] | Maximum iteration count reached.
+10_20_1_ll0p8 ATRIPG1_10_20_1_ll0p8.mat          | end y 0.8 dy 0 E-ll 1.09e-09 T 1.379 duty [0.196;1;1;0.196] | Algorithm stopped: the corrector left the tracked apex.
+10_20_1_ll0p8 ATRIPG1_10_20_1_ll0p8_dup2.mat     | end y 1.033 dy -5.33e-17 E-ll 0.233 T 2.209 duty [2.54e-06;0.382;0.382;2.54e-06] | Algorithm stopped: corrector solver exception.
+10_20_1_ll0p8 ATRIPG1_10_20_1_ll0p8_dup3.mat     | end y 1.15 dy -2.17e-22 E-ll 0.35 T 2.479 duty [0.325;0.099;0.099;0.325] | Maximum iteration count reached.
+10_20_1_ll0p8 APC1_10_20_1_ll0p8.mat             | end y 0.7147 dy 3.57e-19 E-ll 10.4 T 1.08 duty [0.205;0.205;0.205;0.205] | Maximum iteration count reached.
+10_20_1_ll0p8 APC1_10_20_1_ll0p8_dup2.mat        | end y 0.7147 dy 1.07e-19 E-ll 10.4 T 1.08 duty [0.205;0.205;0.205;0.205] | Maximum iteration count reached.
+10_20_1_ll0p8 ATR1_10_20_1_ll0p8.mat             | end y 0.7147 dy -3.42e-20 E-ll 10.4 T 1.08 duty [0.205;0.205;0.205;0.205] | Maximum iteration count reached.
+10_20_1_ll0p8 ATR1_10_20_1_ll0p8_dup2.mat        | end y 0.7147 dy 4.19e-19 E-ll 10.4 T 1.08 duty [0.205;0.205;0.205;0.205] | Maximum iteration count reached.
+10_20_0p85_ll0p7 APCIPE1_10_20_0p85_ll0p7.mat       | end y 0.7 dy 0 E-ll 2.32e-11 T 1.335 duty [1;1;0.28;0.28] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 APCIPE1_10_20_0p85_ll0p7_dup2.mat  | end y 0.7 dy 0 E-ll 3.04e-10 T 1.34 duty [0.273;0.273;1;1] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 APCIPE1_10_20_0p85_ll0p7_dup3.mat  | end y 0.8395 dy -2.09e-15 E-ll 0.14 T 1.938 duty [9.35e-06;9.35e-06;0.455;0.455] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 APCIPE1_10_20_0p85_ll0p7_dup4.mat  | end y 0.8395 dy -1.4e-14 E-ll 0.14 T 1.938 duty [0.455;0.455;8.96e-06;8.96e-06] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 APCIPE1_10_20_0p85_ll0p7_dup5.mat  | end y 0.9451 dy -2.74e-16 E-ll 0.245 T 2.224 duty [0.37;0.37;0.121;0.121] | Maximum iteration count reached.
+10_20_0p85_ll0p7 APCIPE1_10_20_0p85_ll0p7_dup6.mat  | end y 0.9448 dy 6.96e-19 E-ll 0.245 T 2.223 duty [0.121;0.121;0.371;0.371] | Maximum iteration count reached.
+10_20_0p85_ll0p7 APCIPG1_10_20_0p85_ll0p7.mat       | end y 0.7 dy 0 E-ll 3.25e-11 T 1.335 duty [0.28;0.28;1;1] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 APCIPG1_10_20_0p85_ll0p7_dup2.mat  | end y 0.7 dy 0 E-ll 2.27e-13 T 1.34 duty [1;1;0.273;0.273] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 ATRIPE1_10_20_0p85_ll0p7.mat       | end y 0.7 dy 0 E-ll 2.41e-10 T 1.335 duty [0.28;1;1;0.28] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 ATRIPE1_10_20_0p85_ll0p7_dup2.mat  | end y 0.7 dy 0 E-ll 1.49e-10 T 1.34 duty [0.273;1;1;0.273] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 ATRIPE1_10_20_0p85_ll0p7_dup3.mat  | end y 0.8395 dy -1.25e-14 E-ll 0.14 T 1.938 duty [9.02e-06;0.455;0.455;9.02e-06] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 ATRIPE1_10_20_0p85_ll0p7_dup4.mat  | end y 0.9443 dy -8.71e-19 E-ll 0.244 T 2.222 duty [0.371;0.12;0.12;0.371] | Maximum iteration count reached.
+10_20_0p85_ll0p7 ATRIPG1_10_20_0p85_ll0p7.mat       | end y 0.7 dy 0 E-ll 1.98e-12 T 1.335 duty [0.28;1;1;0.28] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p7 ATRIPG1_10_20_0p85_ll0p7_dup2.mat  | end y 0.9446 dy 1.37e-18 E-ll 0.245 T 2.223 duty [0.371;0.121;0.121;0.371] | Maximum iteration count reached.
+10_20_0p85_ll0p7 APC1_10_20_0p85_ll0p7.mat          | end y 0.5909 dy 1.72e-18 E-ll 11.1 T 0.9384 duty [0.212;0.212;0.212;0.212] | Maximum iteration count reached.
+10_20_0p85_ll0p7 APC1_10_20_0p85_ll0p7_dup2.mat     | end y 0.5909 dy -4.11e-20 E-ll 11.1 T 0.9384 duty [0.212;0.212;0.212;0.212] | Maximum iteration count reached.
+10_20_0p85_ll0p7 ATR1_10_20_0p85_ll0p7.mat          | end y 0.5909 dy -2.25e-19 E-ll 11.1 T 0.9384 duty [0.212;0.212;0.212;0.212] | Maximum iteration count reached.
+10_20_0p85_ll0p7 ATR1_10_20_0p85_ll0p7_dup2.mat     | end y 0.5909 dy 1.62e-18 E-ll 11.1 T 0.9384 duty [0.212;0.212;0.212;0.212] | Maximum iteration count reached.
+10_20_0p85_ll0p65 APCIPE1_10_20_0p85_ll0p65.mat      | end y 0.65 dy 0 E-ll 4.16e-07 T 2.263 duty [1.89e-11;1.84e-11;0.596;0.596] | Algorithm stops because of numerical issues.
+10_20_0p85_ll0p65 APCIPE1_10_20_0p85_ll0p65_dup2.mat | end y 0.7491 dy 7.62e-19 E-ll 0.0991 T 1.801 duty [0.506;0.506;1.86e-05;1.86e-05] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 APCIPE1_10_20_0p85_ll0p65_dup3.mat | end y 0.7491 dy -5.85e-14 E-ll 0.0991 T 1.801 duty [3.76e-06;3.76e-06;0.506;0.506] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 APCIPG1_10_20_0p85_ll0p65.mat      | end y 0.65 dy 0 E-ll 3.33e-16 T 1.309 duty [0.318;0.318;1;1] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 APCIPG1_10_20_0p85_ll0p65_dup2.mat | end y 0.65 dy 0 E-ll 1.35e-10 T 1.315 duty [1;1;0.311;0.311] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 APCIPG1_10_20_0p85_ll0p65_dup3.mat | end y 0.65 dy 0 E-ll 1.1e-11 T 1.315 duty [0.311;0.311;1;1] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 APCIPG1_10_20_0p85_ll0p65_dup4.mat | end y 0.8488 dy 4.93e-19 E-ll 0.199 T 2.096 duty [0.134;0.134;0.398;0.398] | Maximum iteration count reached.
+10_20_0p85_ll0p65 APCIPG1_10_20_0p85_ll0p65_dup5.mat | end y 0.8484 dy -6.7e-19 E-ll 0.198 T 2.095 duty [0.399;0.399;0.134;0.134] | Maximum iteration count reached.
+10_20_0p85_ll0p65 ATRIPE1_10_20_0p85_ll0p65.mat      | end y 0.65 dy 0 E-ll 1.18e-10 T 1.309 duty [0.318;1;1;0.318] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 ATRIPE1_10_20_0p85_ll0p65_dup2.mat | end y 0.65 dy 0 E-ll 1.92e-10 T 1.315 duty [0.311;1;1;0.311] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 ATRIPE1_10_20_0p85_ll0p65_dup3.mat | end y 0.8484 dy -5.77e-16 E-ll 0.198 T 2.095 duty [0.134;0.399;0.399;0.134] | Maximum iteration count reached.
+10_20_0p85_ll0p65 ATRIPG1_10_20_0p85_ll0p65.mat      | end y 0.65 dy 0 E-ll 7.73e-11 T 1.309 duty [0.318;1;1;0.318] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 ATRIPG1_10_20_0p85_ll0p65_dup2.mat | end y 0.65 dy 0 E-ll 2.83e-10 T 1.315 duty [0.311;1;1;0.311] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 ATRIPG1_10_20_0p85_ll0p65_dup3.mat | end y 0.7491 dy 1.48e-18 E-ll 0.0991 T 1.801 duty [0.506;1.23e-05;1.23e-05;0.506] | Algorithm stopped: corrector solver exception.
+10_20_0p85_ll0p65 APC1_10_20_0p85_ll0p65.mat         | end y 0.53 dy -2.52e-19 E-ll 11.5 T 0.8673 duty [0.216;0.216;0.216;0.216] | Maximum iteration count reached.
+10_20_0p85_ll0p65 APC1_10_20_0p85_ll0p65_dup2.mat    | end y 0.53 dy 3.27e-19 E-ll 11.5 T 0.8673 duty [0.216;0.216;0.216;0.216] | Maximum iteration count reached.
+10_20_0p85_ll0p65 APC1_10_20_0p85_ll0p65_dup3.mat    | end y 0.53 dy 9.88e-19 E-ll 11.5 T 0.8673 duty [0.216;0.216;0.216;0.216] | Maximum iteration count reached.
+10_20_0p85_ll0p65 APC1_10_20_0p85_ll0p65_dup4.mat    | end y 0.53 dy 5.39e-19 E-ll 11.5 T 0.8673 duty [0.216;0.216;0.216;0.216] | Maximum iteration count reached.
+10_20_0p85_ll0p65 ATR1_10_20_0p85_ll0p65.mat         | end y 0.53 dy 1.43e-19 E-ll 11.5 T 0.8673 duty [0.216;0.216;0.216;0.216] | Maximum iteration count reached.
+10_20_0p85_ll0p65 ATR1_10_20_0p85_ll0p65_dup2.mat    | end y 0.53 dy 5.19e-18 E-ll 11.5 T 0.8673 duty [0.216;0.216;0.216;0.216] | Maximum iteration count reached.
+10_20_0p85_ll0p65 ATR1_10_20_0p85_ll0p65_dup3.mat    | end y 0.53 dy -4.44e-20 E-ll 11.5 T 0.8673 duty [0.216;0.216;0.216;0.216] | Maximum iteration count reached.
+10_20_0p85_ll0p65 ATR1_10_20_0p85_ll0p65_dup4.mat    | end y 0.53 dy 2.32e-19 E-ll 11.5 T 0.8673 duty [0.216;0.216;0.216;0.216] | Maximum iteration count reached.

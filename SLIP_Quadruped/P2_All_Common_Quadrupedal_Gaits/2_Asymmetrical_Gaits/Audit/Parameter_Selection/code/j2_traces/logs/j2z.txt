@@ -1,0 +1,48 @@
+HG2_L dir 1 end: E 1.0245 T 2.3401 speed -0.00526 push 0
+   to BG2down        col  164 dist 0.000167 (E 1.0245 T 2.3401 speed -0.0051)
+   to bip_bipLow     col   24 dist 0.00933 (E 1.0247 T 2.3397 speed -1e-10)
+   to bip_bipHigh    col    1 dist 3.6 (E 3.5376 T 2.1313 speed 5e-12)
+   to bip_zUp        col    1 dist 0.000167 (E 1.0245 T 2.3401 speed -0.0051)
+   to bip_zDown      col    2 dist 0.000167 (E 1.0245 T 2.3401 speed -0.0051)
+   to PIP            col  100 dist 4.01 (E 1.2707 T 2.0352 speed -3.4e-35)
+   to BIParc         col    1 dist 0.878 (E 1.0175 T 2.3522 speed -9.6e-14)
+HG2_L dir 2 end: E 1.0245 T 2.3399 speed -0.0113 push 0
+   to BG2down        col  164 dist 0.00811 (E 1.0245 T 2.3401 speed -0.0051)
+   to bip_bipLow     col   24 dist 0.0136 (E 1.0247 T 2.3397 speed -1e-10)
+   to bip_bipHigh    col    1 dist 3.6 (E 3.5376 T 2.1313 speed 5e-12)
+   to bip_zUp        col    1 dist 0.00811 (E 1.0245 T 2.3401 speed -0.0051)
+   to bip_zDown      col    5 dist 0.00144 (E 1.0245 T 2.3400 speed -0.01)
+   to PIP            col   99 dist 4.01 (E 1.2599 T 2.0071 speed -8.3e-34)
+   to BIParc         col    1 dist 0.881 (E 1.0175 T 2.3522 speed -9.6e-14)
+FG2 dir 1 end: E 1.0245 T 2.3401 speed -0.00098 push 0
+   to BG2down        col  164 dist 0.00554 (E 1.0245 T 2.3401 speed -0.0051)
+   to bip_bipLow     col   24 dist 0.00989 (E 1.0247 T 2.3397 speed -1e-10)
+   to bip_bipHigh    col    1 dist 3.59 (E 3.5376 T 2.1313 speed 5e-12)
+   to bip_zUp        col    1 dist 0.00554 (E 1.0245 T 2.3401 speed -0.0051)
+   to bip_zDown      col    2 dist 0.00554 (E 1.0245 T 2.3401 speed -0.0051)
+   to PIP            col  100 dist 4.01 (E 1.2707 T 2.0352 speed -3.4e-35)
+   to BIParc         col    1 dist 0.875 (E 1.0175 T 2.3522 speed -9.6e-14)
+HG2_H dir 1 end: E 1.1681 T 1.8159 speed -0.00232 push 1
+   to BG2down        col   46 dist 2.91 (E 1.5643 T 2.1479 speed 0.89)
+   to bip_bipLow     col   68 dist 4.01 (E 1.2061 T 2.2534 speed -2.1e-12)
+   to bip_bipHigh    col    1 dist 4.18 (E 3.5376 T 2.1313 speed 5e-12)
+   to bip_zUp        col   47 dist 4.01 (E 1.2003 T 2.2542 speed -2.1e-12)
+   to bip_zDown      col  175 dist 2.84 (E 1.2107 T 2.3640 speed -0.51)
+   to PIP            col   86 dist 0.629 (E 1.1392 T 1.6440 speed 1.5e-35)
+   to BIParc         col    1 dist 4.02 (E 1.0175 T 2.3522 speed -9.6e-14)
+HG2_H dir 2 end: E 1.1662 T 1.8112 speed -0.00147 push 1
+   to BG2down        col   35 dist 3.09 (E 1.3113 T 2.1248 speed 0.69)
+   to bip_bipLow     col   66 dist 4.01 (E 1.1892 T 2.2557 speed -2.2e-12)
+   to bip_bipHigh    col    1 dist 4.18 (E 3.5376 T 2.1313 speed 5e-12)
+   to bip_zUp        col   46 dist 4.01 (E 1.1919 T 2.2554 speed -2.2e-12)
+   to bip_zDown      col  155 dist 3.03 (E 1.1372 T 2.3100 speed -0.41)
+   to PIP            col   97 dist 0.636 (E 1.2390 T 1.9507 speed 4.9e-36)
+   to BIParc         col    1 dist 4.02 (E 1.0175 T 2.3522 speed -9.6e-14)
+pairwise end distances:
+         0    0.0080    0.0060    4.0130    4.0110
+    0.0080         0    0.0140    4.0110    4.0090
+    0.0060    0.0140         0    4.0140    4.0120
+    4.0130    4.0110    4.0140         0    1.4930
+    4.0110    4.0090    4.0120    1.4930         0
+FG2 dir 2 first within 0.05 of stored BG2 at col 152 (speed 0.3444 E 1.0565), min distance before that 0.0709
+   distance profile at cols [132 137 142 147 152]: [0.831 0.728 0.539 0.304 0.021]

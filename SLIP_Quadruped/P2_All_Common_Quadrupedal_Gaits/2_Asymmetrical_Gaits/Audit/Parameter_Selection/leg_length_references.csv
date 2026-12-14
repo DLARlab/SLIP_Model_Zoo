@@ -1,0 +1,22 @@
+subject,kind,n,leg_length_m,body_length_m,ratio,ratio_range,leg_measure,body_measure,same_definition_as_model,source
+Rhodesian Ridgeback mix,dog,1 breed,,0.63,0.83,0.75 fore / 0.91 hind,limb length standing,shoulder to hip,yes,Polet & Bertram 2019 Table 2
+Dalmatian,dog,1 breed,,0.61,0.84,0.79 fore / 0.89 hind,limb length standing,shoulder to hip,yes,Polet & Bertram 2019 Table 2
+Labrador Retriever,dog,1 breed,,0.52,0.79,0.72 fore / 0.86 hind,limb length standing,shoulder to hip,yes,Polet & Bertram 2019 Table 2
+Belgian Malinois,dog,1 breed,,0.48,0.965,0.92 fore / 1.01 hind,limb length standing,shoulder to hip,yes,Polet & Bertram 2019 Table 2
+Greyhound,dog,6 animals,0.49-0.54,0.66-0.71,0.74,0.70-0.79,greater trochanter to ground,base of neck to base of tail,no (body measure longer),Hudson et al. 2012 Table 1
+Cheetah,cat,9 animals,0.48-0.60,0.63-0.83,0.76,0.67-0.83,greater trochanter to ground,base of neck to base of tail,no (body measure longer),Hudson et al. 2012 Table 1
+Domestic cat,cat,4 animals,0.21,0.32,0.66,0.54 fore / 0.77 hind; 0.89 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Serval,cat,2 animals,0.28,0.47,0.59,0.51 fore / 0.67 hind; 0.82 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Ocelot,cat,2 animals,0.26,0.47,0.55,0.47 fore / 0.63 hind; 0.79 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Lynx,cat,1 animal,0.38,0.57,0.67,0.55 fore / 0.80 hind; 0.96 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Leopard,cat,1 animal,0.42,0.74,0.56,0.45 fore / 0.67 hind; 0.90 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Cheetah,cat,3 animals,0.58,0.85,0.68,0.61 fore / 0.75 hind; 0.88 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Cougar,cat,3 animals,0.43,0.66,0.65,0.56 fore / 0.73 hind; 0.85 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Lion,cat,3 animals,0.59,0.90,0.65,0.59 fore / 0.71 hind; 0.84 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Tiger,cat,5 animals,0.56,0.85,0.66,0.60 fore / 0.72 hind; 0.88 fully extended,"joint height at footfall, walking",shoulder joint to hip joint,yes,Day & Jayne 2007 Tables 1 and 6 (ratio computed here)
+Thoroughbred horse,horse,values of a gallop model,1.33,0.96,1.39,,"shoulder joint to toe and hip joint to toe, mean of both","shoulder joint to hip joint (2D, D = 0.48 m)",yes,"Yamada et al. 2022 section 2.1, which takes them from Grossi & Canals 2010"
+MIT Mini Cheetah,robot,1,0.29,0.38,0.76,1.06 fully extended,body height in the MPC controller,hip to hip,yes,Cheetah-Software MiniCheetah.h and ConvexMPCLocomotion.cpp
+MIT Cheetah 3,robot,1,0.45,0.60,0.75,1.15 fully extended,body height in the MPC controller,hip to hip,yes,Cheetah-Software Cheetah3.h and ConvexMPCLocomotion.cpp
+ANYmal C,robot,1,0.50,0.720,0.69,0.88 fully extended,base height target (legged_gym),hip flexion axis to hip flexion axis,yes,anymal_c_simple_description urdf; legged_gym anymal_c config
+Unitree A1,robot,1,0.25,0.361,0.69,0.80 default joint pose; 1.11 fully extended,base height target (legged_gym),hip to hip,yes,unitree_ros a1 const.xacro; legged_gym a1_config.py
+Unitree Go2,robot,1,0.25,0.387,0.65,0.79 default joint pose; 1.10 fully extended,base height target (unitree_rl_gym),hip to hip,yes,unitree_ros go2 const.xacro; unitree_rl_gym go2_config.py

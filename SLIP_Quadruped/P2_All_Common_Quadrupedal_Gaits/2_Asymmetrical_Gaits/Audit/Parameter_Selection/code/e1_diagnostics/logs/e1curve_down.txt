@@ -1,0 +1,35 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+k=2 | predict | J=1.0165625 | ll=0.68 | g=-2.652570e-03 | ok | 5.787 s
+k=2 | probe | J=1.0115625 | ll=0.68 | g=-3.100659e-04 | ok | 5.454 s
+k=2 | probe | J=1.0065625 | ll=0.68 | g=+2.590901e-04 | ok | 5.150 s
+k=2 | bisect | J=1.0090625 | ll=0.68 | g=+2.159365e-04 | ok | 5.972 s
+k=2 | bisect | J=1.0103125 | ll=0.68 | g=+1.697853e-04 | ok | 6.529 s
+k=2 | bisect | J=1.0109375 | ll=0.68 | g=+1.034523e-04 | ok | 5.383 s
+k=3 | predict | J=1.00611555 | ll=0.660670297 | g=+2.015120e-04 | ok | 5.610 s
+k=3 | probe | J=1.01094797 | ll=0.659386684 | g=-1.316983e-03 | ok | 5.801 s
+k=3 | bisect | J=1.00853176 | ll=0.660028491 | g=+1.308745e-04 | ok | 5.113 s
+k=3 | bisect | J=1.00973987 | ll=0.659707588 | g=-4.811075e-04 | ok | 6.771 s
+k=3 | bisect | J=1.00913581 | ll=0.659868039 | g=-1.020110e-04 | ok | 7.028 s
+k=4 | predict | J=1.00644112 | ll=0.640091903 | g=-4.271299e-04 | ok | 5.855 s
+k=4 | probe | J=1.00147703 | ll=0.64069007 | g=+2.373477e-04 | ok | 5.417 s
+k=4 | bisect | J=1.00395907 | ll=0.640390987 | g=+1.330396e-04 | ok | 6.746 s
+k=4 | bisect | J=1.00520009 | ll=0.640241445 | g=-2.322030e-04 | ok | 5.494 s
+k=4 | bisect | J=1.00457958 | ll=0.640316216 | g=-2.160774e-04 | ok | 7.344 s
+k=5 | predict | J=0.999731926 | ll=0.6208751 | g=+2.134634e-04 | ok | 6.323 s
+k=5 | probe | J=1.00460155 | ll=0.61974075 | g=-1.233559e-03 | ok | 5.512 s
+k=5 | bisect | J=1.00216674 | ll=0.620307925 | g=+1.421466e-04 | ok | 5.095 s
+k=5 | bisect | J=1.00338415 | ll=0.620024338 | g=-3.227382e-04 | ok | 8.111 s
+k=5 | bisect | J=1.00277544 | ll=0.620166131 | g=-7.379623e-05 | ok | 10.270 s
+k=6 | predict | J=1.00069037 | ll=0.60031646 | g=-1.797179e-04 | ok | 9.938 s
+k=6 | probe | J=0.995710233 | ll=0.600761639 | g=+2.690503e-04 | ok | 4.792 s
+k=6 | bisect | J=0.998200304 | ll=0.600539049 | g=+1.876594e-04 | ok | 8.525 s
+k=6 | bisect | J=0.999445339 | ll=0.600427754 | g=+1.423863e-04 | ok | 5.202 s
+k=6 | bisect | J=1.00006786 | ll=0.600372107 | g=+1.256749e-04 | ok | 11.099 s
+k=7 | edge | J=1.00034291 | ll=0.6 | g=+3.005000e-05 | ok | 10.304 s
+k=7 | probe | J=1.00534291 | ll=0.6 | g=NaN | carry-failed | 11.122 s
+k=7 | probe | J=1.00534291 | ll=0.6 | g=NaN | carry-failed | 10.821 s
+The corrector failed (carry-failed) and the step fell below MinStep at the last accepted point (J=1.00037912, ll=0.600344283).
+total 203 s

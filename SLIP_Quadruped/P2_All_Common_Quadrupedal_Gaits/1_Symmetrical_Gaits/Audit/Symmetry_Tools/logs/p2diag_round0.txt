@@ -1,0 +1,47 @@
+pace hind vs fore: 6 of 451 columns > 1e-8
+  col 1 PC-W d 3.30e-07 (row 1) symDef 1.7e-13 pairDef 1.8e-13 | status shifted/canonical | resid H 4.8e-13 F 4.8e-13 | T 2.5204 | dT -1.1e-09
+  col 2 PC-W d 3.20e-07 (row 1) symDef 5.4e-14 pairDef 1.1e-14 | status shifted/canonical | resid H 4.8e-13 F 4.8e-13 | T 2.5204 | dT 4.5e-10
+  col 3 PC-W d 3.38e-07 (row 1) symDef 4.9e-14 pairDef 3.7e-15 | status shifted/canonical | resid H 5.1e-13 F 4.8e-13 | T 2.5203 | dT 2.1e-09
+  col 4 PC-W d 3.08e-07 (row 1) symDef 5.0e-14 pairDef 2.1e-13 | status shifted/canonical | resid H 4.4e-13 F 4.5e-13 | T 2.5201 | dT 3.5e-09
+  col 5 PC-W d 2.74e-07 (row 1) symDef 9.2e-14 pairDef 8.2e-14 | status shifted/canonical | resid H 3.9e-13 F 3.9e-13 | T 2.5198 | dT 4.5e-09
+  col 6 PC-W d 2.58e-07 (row 1) symDef 4.7e-14 pairDef 1.8e-14 | status shifted/canonical | resid H 4.1e-13 F 3.6e-13 | T 2.5194 | dT 5.7e-09
+  sample 2: Pace/kl/BD1_12_20_2_PC.mat col 387 PC cls PC | resid 8.3e-14 constr 1.2e-12 -> change 3.33e-11 | symDef 1.3e-15 pairDef 1.2e-12 | v 18.809
+  sample 7: Pace/ks/BD1_10_27_2_PC.mat col 270 PC cls PC | resid 9.8e-14 constr 1.2e-12 -> change 1.68e-06 | symDef 2.3e-15 pairDef 1.2e-12 | v 13.251
+     largest change in row 1: 1.326e+01 -> 1.326e+01
+     singular values (smallest 4 of 22): [0.0406 0.0204 0.00836 3.19e-08], largest 1.30e+02
+  sample 27: Pace/ks/BD1_10_30_2_PC.mat col 480 PC cls PC | resid 1.0e-13 constr 1.2e-12 -> change 1.90e-07 | symDef 2.8e-16 pairDef 1.2e-12 | v 23.290
+     largest change in row 1: 2.331e+01 -> 2.331e+01
+     singular values (smallest 4 of 22): [0.0431 0.0213 0.00639 6.41e-08], largest 2.81e+02
+  sample 29: Pace/ks/BD1_10_30_2_PC.mat col 296 PC cls PC | resid 8.1e-14 constr 1.2e-12 -> change 2.51e-06 | symDef 1.8e-15 pairDef 1.2e-12 | v 14.571
+     largest change in row 1: 1.458e+01 -> 1.458e+01
+     singular values (smallest 4 of 22): [0.0377 0.0191 0.00717 2.13e-08], largest 1.51e+02
+  sample 60: Trot/BD1_10_27_2_TR.mat col 415 TR cls TR | resid 6.4e-14 constr 1.7e-12 -> change 2.23e-07 | symDef 7.2e-16 pairDef 1.7e-12 | v 20.219
+     largest change in row 1: 2.023e+01 -> 2.023e+01
+     singular values (smallest 4 of 22): [0.0412 0.0205 0.00713 7.42e-08], largest 2.33e+02
+  sample 69: Trot/BD1_10_30_2_TR.mat col 337 TR cls TR | resid 5.9e-14 constr 1.0e-12 -> change 1.95e-07 | symDef 1.2e-15 pairDef 1.0e-12 | v 16.552
+     largest change in row 1: 1.656e+01 -> 1.656e+01
+     singular values (smallest 4 of 22): [0.0366 0.0186 0.00671 3.51e-08], largest 1.80e+02
+  sample 72: Pace_10_20_2.mat col 374 PC cls PC | resid 8.9e-14 constr 1.4e-12 -> change 1.74e-07 | symDef 1.3e-15 pairDef 1.4e-12 | v 16.357
+     largest change in row 1: 1.637e+01 -> 1.637e+01
+     singular values (smallest 4 of 22): [0.0472 0.023 0.0102 2.09e-08], largest 1.63e+02
+  sample 73: Pace/ll/BD1_10_20_2_PC_0.8.mat col 214 PC cls PC | resid 1.0e-13 constr 1.5e-12 -> change 5.32e-06 | symDef 3.1e-15 pairDef 1.5e-12 | v 9.962
+     largest change in row 1: 9.978e+00 -> 9.978e+00
+     singular values (smallest 4 of 22): [0.0445 0.0215 0.0079 1.49e-08], largest 1.30e+02
+  sample 78: Pace/kl/BD1_11_20_2_PC.mat col 419 PC cls PC | resid 5.9e-14 constr 1.9e-12 -> change 1.78e-07 | symDef 4.4e-16 pairDef 1.9e-12 | v 20.272
+     largest change in row 1: 2.029e+01 -> 2.029e+01
+     singular values (smallest 4 of 22): [0.0495 0.0237 0.00975 9.1e-08], largest 2.19e+02
+  sample 89: Trot/BD1_10_27_2_TR.mat col 462 TR cls TR | resid 7.2e-14 constr 1.6e-12 -> change 4.60e-07 | symDef 2.8e-16 pairDef 1.6e-12 | v 22.337
+     largest change in row 1: 2.235e+01 -> 2.235e+01
+     singular values (smallest 4 of 22): [0.047 0.0231 0.00729 3.87e-08], largest 2.57e+02
+  sample 90: Pace/kl/BD1_8_20_2_PC.mat col 339 PC cls PC | resid 5.8e-14 constr 1.0e-12 -> change 4.87e-07 | symDef 1.1e-15 pairDef 1.0e-12 | v 16.028
+     largest change in row 1: 1.605e+01 -> 1.605e+01
+     singular values (smallest 4 of 22): [0.0702 0.0309 0.0114 1.54e-08], largest 1.46e+02
+  sample 91: Pace_10_20_2.mat col 37 PC cls PC | resid 2.5e-14 constr 2.4e-12 -> change 1.44e-06 | symDef 9.4e-15 pairDef 2.4e-12 | v 0.737
+     largest change in row 11: -7.194e-01 -> -7.194e-01
+     singular values (smallest 4 of 22): [0.0986 0.069 0.0398 1.98e-09], largest 1.64e+01
+  sample 92: Pace/kl/BD1_13_20_2_PC.mat col 410 PC cls PC | resid 8.1e-14 constr 1.1e-12 -> change 5.75e-07 | symDef 1.1e-15 pairDef 1.1e-12 | v 19.971
+     largest change in row 1: 1.998e+01 -> 1.998e+01
+     singular values (smallest 4 of 22): [0.0373 0.0187 0.00868 6.6e-08], largest 2.12e+02
+  sample 99: Pace/ks/BD1_10_22_2_PC.mat col 42 PC cls PC | resid 4.4e-14 constr 1.2e-12 -> change 1.70e-05 | symDef 3.3e-15 pairDef 1.2e-12 | v 2.313
+     largest change in row 1: 2.333e+00 -> 2.333e+00
+     singular values (smallest 4 of 22): [0.096 0.0477 0.0141 1.77e-08], largest 2.94e+01

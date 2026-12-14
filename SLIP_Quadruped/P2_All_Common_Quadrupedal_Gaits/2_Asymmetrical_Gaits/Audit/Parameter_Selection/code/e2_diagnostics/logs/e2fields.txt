@@ -1,0 +1,41 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+results: double [29 583]
+floquet_results: struct [1 1]
+  Columns 1 through 4
+
+    {'indices'}    {'coordinate'}    {'accepted'}    {'reasons'}
+
+  Columns 5 through 8
+
+    {'multipliers'}    {'eigenvectors'}    {'segment'}    {'chart_change'}
+
+  Columns 9 through 12
+
+    {'trivial'}    {'bifurcations'}    {'n_stance'}    {'rank_gap'}
+
+  Column 13
+
+    {'seconds'}
+
+flags: string [1 1]
+info: struct [1 1]
+  Columns 1 through 4
+
+    {'log_file'}    {'elapsed_s'}    {'fdm_options'}    {'detection'}
+
+  Columns 5 through 8
+
+    {'n_rejected'}    {'n_not_run'}    {'runs'}    {'repeat_represent…'}
+
+C critical: struct [1 3]
+  Columns 1 through 6
+
+    {'key'}    {'type'}    {'columns'}    {'mode'}    {'ends'}    {'record'}
+
+  Columns 7 through 10
+
+    {'Zc'}    {'Para'}    {'info'}    {'seconds'}
+

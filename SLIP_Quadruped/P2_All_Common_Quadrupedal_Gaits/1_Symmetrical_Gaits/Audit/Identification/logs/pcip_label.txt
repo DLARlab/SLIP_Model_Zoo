@@ -1,0 +1,6 @@
+class string
+PCIP-W | Pacing-Walk in Place | key PC-W | v -4.83e-17 | duty [0.6723 0.6723 0.6723 0.6723] | q 1.0000 | seq '' | maxSt 4 fl 0
+ parse: valid 1 abbr PCIP-W J 0.85
+class string
+TRIP-W | Trotting-Walk in Place | key TR-W | v -4.83e-17 | duty [0.6723 0.6723 0.6723 0.6723] | q 0.5000 | seq '' | maxSt 4 fl 0
+ parse: valid 1 abbr TRIP-W J 0.85

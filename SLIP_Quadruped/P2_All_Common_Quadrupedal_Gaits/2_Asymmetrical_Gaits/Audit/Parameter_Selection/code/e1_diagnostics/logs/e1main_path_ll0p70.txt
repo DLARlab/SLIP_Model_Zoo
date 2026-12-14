@@ -1,0 +1,23 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+s=0 | J=0.9 | ll=0.7 | g=+9.815547e-04 | ok | 98.068 s
+s=0.02 | J=0.92 | ll=0.7 | g=+8.046632e-04 | ok | 100.099 s
+s=0.04 | J=0.94 | ll=0.7 | g=+5.928131e-04 | ok | 105.201 s
+s=0.06 | J=0.96 | ll=0.7 | g=+3.117616e-04 | ok | 109.601 s
+s=0.08 | J=0.98 | ll=0.7 | g=-8.556536e-02 | ok | 96.247 s
+s=0.07 | J=0.97 | ll=0.7 | g=-2.971984e-04 | ok | 116.652 s
+s=0.065 | J=0.965 | ll=0.7 | g=+2.300030e-04 | ok | 109.898 s
+s=0.0675 | J=0.9675 | ll=0.7 | g=+1.744685e-04 | ok | 110.224 s
+s=0.06875 | J=0.96875 | ll=0.7 | g=+1.472829e-04 | ok | 111.114 s
+s=0.069375 | J=0.969375 | ll=0.7 | g=-3.999875e-02 | ok | 115.502 s
+{Error using RunE1>RunMainPath (line 116)
+Could not carry the anchor to the start of ll1. Anchor carry failed at step
+22/23 (J 1.09565217, ll 0.991304348). Fixed-speed carry failed at step 2/2
+(residual 3.31292698e-05, tolerance 1e-09).
+
+Error in RunE1 (line 59)
+            RunMainPath(cfg, cfg.mainPaths(job == mainPaths));
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 

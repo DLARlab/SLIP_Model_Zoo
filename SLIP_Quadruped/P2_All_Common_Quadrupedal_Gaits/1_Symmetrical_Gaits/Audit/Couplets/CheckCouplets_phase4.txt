@@ -1,0 +1,501 @@
+CheckCouplets
+Polyline distances use the Euclidean norm on rows 1:22.
+Ray members use tracked apexes and wrapped events, with bounded endpoint overhangs.
+10_20_2
+  S0/APCIPE1_10_20_2.mat | 50 columns | max residual 7.57172e-13 (pass 1) | max |speed| 3.64626e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.37998 after column 1 | chart switches 0 | pass 1
+    Couplet defect 5.85706e-13 strides across 50 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-9.48795418e-13, 1.38829951e-12] | Algorithm stops because of numerical issues. | energy - ll 1.26170407e-10 | min duty 0.0237347405 | max duty 0.999977388 | speed 1.59694758e-17
+  S0/APCIPE1_10_20_2_hind.mat | 61 columns | max residual 7.84928e-13 (pass 1) | max |speed| 7.19767e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.33682 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 6.19265e-13 strides across 61 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.19618683e-12, 8.6617228e-10] | Algorithm stops because of numerical issues. | energy - ll 1.54329438e-10 | min duty 0.0228702389 | max duty 0.999974991 | speed -1.21548209e-16
+  S0/APCIPG1_10_20_2.mat | 61 columns | max residual 7.84928e-13 (pass 1) | max |speed| 1.05805e-13 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.47233 after column 1 | chart switches 0 | pass 1
+    Couplet defect 9.17356e-13 strides across 61 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-6.95362218e-10, 3.99940653e-13] | Algorithm stops because of numerical issues. | energy - ll 2.39594788e-10 | min duty 0.0228702389 | max duty 0.999968839 | speed -1.863046e-17
+  S0/APCIPG1_10_20_2_hind.mat | 50 columns | max residual 7.56506e-13 (pass 1) | max |speed| 1.05275e-13 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.25094 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 8.30413e-13 strides across 50 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.17639682e-13, 9.12988366e-10] | Algorithm stops because of numerical issues. | energy - ll 1.37550416e-10 | min duty 0.0237347405 | max duty 0.99997639 | speed -7.4675618e-17
+  S0/ATRIPE1_10_20_2.mat | 61 columns | max residual 7.88036e-13 (pass 1) | max |speed| 7.12543e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.33682 after column 1 | chart switches 0 | pass 1
+    Couplet defect 6.19265e-13 strides across 61 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-8.6617228e-10, 1.19729317e-12] | Algorithm stops because of numerical issues. | energy - ll 1.54329438e-10 | min duty 0.0228702389 | max duty 0.999974991 | speed -1.2250458e-16
+  S0/ATRIPE1_10_20_2_hind.mat | 50 columns | max residual 7.56728e-13 (pass 1) | max |speed| 3.64682e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.37998 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 5.85706e-13 strides across 50 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.38829951e-12, 1.03374212e-12] | Algorithm stops because of numerical issues. | energy - ll 1.26170407e-10 | min duty 0.0237347405 | max duty 0.999977388 | speed 1.59407186e-17
+  S0/ATRIPG1_10_20_2.mat | 50 columns | max residual 7.5473e-13 (pass 1) | max |speed| 1.05273e-13 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.25094 after column 1 | chart switches 0 | pass 1
+    Couplet defect 8.30413e-13 strides across 50 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-9.12988366e-10, 6.16164837e-14] | Algorithm stops because of numerical issues. | energy - ll 1.37550416e-10 | min duty 0.0237347405 | max duty 0.99997639 | speed -7.46756895e-17
+  S0/ATRIPG1_10_20_2_hind.mat | 61 columns | max residual 7.8515e-13 (pass 1) | max |speed| 1.05792e-13 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.47233 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 9.17356e-13 strides across 61 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.15778117e-12, 6.95362218e-10] | Algorithm stops because of numerical issues. | energy - ll 2.39594788e-10 | min duty 0.0228702389 | max duty 0.999968839 | speed -1.70431911e-17
+  S1/APC1_10_20_2.mat | 378 columns | max residual 9.66338e-13 (pass 1) | max |speed| 20.3776 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.07648 after column 1 | chart switches 0 | pass 1
+    Couplet defect 9.939e-13 strides across 378 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [-0.201414346, -0.00323107481] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 207.272438 | min duty 0.0924850866 | max duty 0.0924850866 | speed 20.3711625
+  S1/ATR1_10_20_2_hind.mat | 378 columns | max residual 9.66338e-13 (pass 1) | max |speed| 20.3776 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.07648 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 9.939e-13 strides across 378 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [0.00323107481, 0.201414346] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 207.272438 | min duty 0.0924850866 | max duty 0.0924850866 | speed 20.3711625
+  ATRIPE1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPG1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPE1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPG1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATR1_10_20_2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  S0 C0/C0_PKIP1_10_20_2.mat [56 57] | crossing energy 1.22332196, speed -3.64625568e-15 | default ray APCIPE1_10_20_2.mat
+    Ray APCIPE1_10_20_2.mat | covered by APCIPE1_10_20_2.mat (stored) | max 4.84872574e-11, median 0 | interior max 4.84872574e-11, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APCIPE1_10_20_2_dup2.mat | covered by APCIPE1_10_20_2.mat (both mirror) | max 0.000153853319, median 2.38841054e-09 | interior max 7.98338672e-09, overhang max 0.000153853319 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_2.mat | covered by ATRIPG1_10_20_2.mat (stored) | max 2.5737232e-09, median 0 | interior max 2.5737232e-09, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_2.mat [62 63] | crossing energy 1.24630873, speed 4.60030731e-14 | default ray APCIPG1_10_20_2.mat
+    Ray APCIPG1_10_20_2.mat | covered by APCIPG1_10_20_2.mat (stored) | max 2.08192447e-09, median 0 | interior max 3.18216412e-10, overhang max 2.08192447e-09 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray APCIPG1_10_20_2_dup2.mat | covered by APCIPG1_10_20_2.mat (both mirror) | max 0.00028919359, median 8.38451029e-05 | interior max 0.00028919359, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_2_dup2.mat | covered by ATRIPG1_10_20_2_hind.mat (both mirror) | max 0.000258114552, median 1.53281573e-09 | interior max 4.32029902e-09, overhang max 0.000258114552 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_2.mat | covered by ATRIPE1_10_20_2.mat (stored) | max 4.12663768e-09, median 0 | interior max 4.21670508e-10, overhang max 4.12663768e-09 | overhang start 0, end 1 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S1 C1/C1_PK1_10_20_2.mat [287 288] | crossing energy 10.8144622, speed 4.41753594 | default ray APC1_10_20_2.mat
+    Ray APC1_10_20_2.mat | covered by APC1_10_20_2.mat (stored) | max 3.44776312e-11, median 0 | interior max 3.44776312e-11, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APC1_10_20_2_dup2.mat | covered by APC1_10_20_2.mat (both mirror) | max 0.000709021932, median 1.20497975e-08 | interior max 5.44287215e-08, overhang max 0.000709021932 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_2.mat | covered by ATR1_10_20_2_hind.mat (stored) | max 3.44788871e-05, median 1.98797963e-06 | interior max 3.44788871e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0/PCIP_10_20_2.mat | 725 columns | max residual 4.54497e-10 (pass 1) | max |speed| 7.17922e-10 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.87568 after column 714 | chart switches 0 | pass 1
+    Label runs by energy | PCIP x597 [1.0000065, 5.2130879] | PCIP-W x128 [1.00000093, 9.91277733]
+    Energy [1.00000093, 9.91277733] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: Torso height smaller than 30% of leg length.
+    First column E - ll 4.2130879, min duty 0.0563141121 | last column E - ll 8.91277733, min duty 0.700197156
+    Symmetry defect 6.45395e-12 (pass 1) | pair defect 8.08724e-12 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 3.06781209e-07 | source distance 0.00847860672 | tolerance max(1e-3, 0.1 * source distance) 0.001 | pass 1
+  S0/TRIP_10_20_2.mat | 725 columns | max residual 7.94923e-10 (pass 1) | max |speed| 7.1224e-10 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.87568 after column 714 | chart switches 0 | pass 1
+    Unanchored columns 2
+    Label runs by energy | TRIP x597 [1.0000065, 5.2130879] | TRIP-W x128 [1.00000093, 9.91277733]
+    Energy [1.00000093, 9.91277733] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: Torso height smaller than 30% of leg length.
+    First column E - ll 4.2130879, min duty 0.0563141121 | last column E - ll 8.91277733, min duty 0.700197156
+    Symmetry defect 1.9081e-11 (pass 1) | pair defect 1.0212e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 3.06734407e-07 | source distance 0.00847784529 | tolerance max(1e-3, 0.1 * source distance) 0.001 | pass 1
+  TRIP_10_20_2.mat vs hind image | max transverse error 2.16792e-09 | max slide 5.25045e-13 | pass 1
+  Set passes 1
+10_20_1_ll0p8
+  S0/APCIPE1_10_20_1_ll0p8.mat | 47 columns | max residual 6.50147e-13 (pass 1) | max |speed| 4.94927e-13 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.27848 after column 1 | chart switches 0 | pass 1
+    Couplet defect 9.71493e-13 strides across 47 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-3.97130149e-10, 1.74414751e-10] | Algorithm stops because of numerical issues. | energy - ll 2.20868102e-10 | min duty 0.202605536 | max duty 0.999969446 | speed -1.64272068e-16
+  S0/APCIPE1_10_20_1_ll0p8_dup2_hind.mat | 98 columns | max residual 1.4205e-10 (pass 1) | max |speed| 1.69253e-12 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.2379 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 8.25737e-13 strides across 97 columns (pass 1) | 1 rejected columns 94
+    End grazing | offsets [-2.99029885e-07, 1.56166042e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.232045095 | min duty 1.87797091e-06 | max duty 0.382597881 | speed 1.4512509e-16
+  S0/APCIPE1_10_20_1_ll0p8_dup3.mat | 49 columns | max residual 6.6902e-13 (pass 1) | max |speed| 8.02108e-14 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.16392 after column 1 | chart switches 0 | pass 1
+    Couplet defect 9.90503e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-5.74572789e-12, 2.50209836e-13] | Algorithm stops because of numerical issues. | energy - ll 5.56091707e-06 | min duty 0.195630108 | max duty 0.995161533 | speed 3.19077681e-17
+    cut at state jump column 49 (dE 0.139611515, dT_rel 0.424750767)
+  S0/APCIPE1_10_20_1_ll0p8_dup5.mat | 52 columns | max residual 1.10312e-12 (pass 1) | max |speed| 6.81976e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.27241 after column 1 | chart switches 0 | pass 1
+    Couplet defect 5.0026e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.03734492e-09, 7.85674475e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.232939931 | min duty 1.41714629e-05 | max duty 0.382072132 | speed -4.77202584e-15
+  S0/APCIPG1_10_20_1_ll0p8.mat | 96 columns | max residual 1.34056e-10 (pass 1) | max |speed| 2.4274e-13 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.2914 after column 1 | chart switches 0 | pass 1
+    Couplet defect 4.54985e-13 strides across 95 columns (pass 1) | 1 rejected columns 94
+    End grazing | offsets [-9.09573733e-14, 3.90222462e-07] | Algorithm stopped: corrector solver exception. | energy - ll 0.232046863 | min duty 3.99279067e-06 | max duty 0.38259684 | speed 1.12642277e-16
+  S0/APCIPG1_10_20_1_ll0p8_dup2_hind.mat | 49 columns | max residual 1.10645e-12 (pass 1) | max |speed| 8.02376e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.37408 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 4.93556e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.9102928e-13, 9.30984389e-08] | Algorithm stopped: corrector solver exception. | energy - ll 0.232931137 | min duty 2.54065292e-06 | max duty 0.382077287 | speed 2.11364309e-16
+  S0/APCIPG1_10_20_1_ll0p8_hind.mat | 52 columns | max residual 6.7224e-13 (pass 1) | max |speed| 6.29885e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.34074 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 8.81004e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-3.93941878e-10, 3.85441994e-13] | Algorithm stopped: the corrector left the tracked apex. | energy - ll 1.09383846e-09 | min duty 0.195630131 | max duty 0.999932141 | speed 1.64644407e-16
+  S0/ATRIPE1_10_20_1_ll0p8_dup2.mat | 98 columns | max residual 1.4205e-10 (pass 1) | max |speed| 1.6927e-12 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.2379 after column 1 | chart switches 0 | pass 1
+    Couplet defect 8.25737e-13 strides across 97 columns (pass 1) | 1 rejected columns 94
+    End grazing | offsets [-2.5473377e-13, 2.99029892e-07] | Algorithm stopped: corrector solver exception. | energy - ll 0.232045095 | min duty 1.8779709e-06 | max duty 0.382597881 | speed 1.20819468e-16
+  S0/ATRIPE1_10_20_1_ll0p8_dup3_hind.mat | 49 columns | max residual 6.68909e-13 (pass 1) | max |speed| 8.02118e-14 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.16392 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 9.90503e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.82981153e-13, 5.80846684e-12] | Algorithm stops because of numerical issues. | energy - ll 5.56091707e-06 | min duty 0.195630108 | max duty 0.995161533 | speed 2.35150137e-17
+    cut at state jump column 49 (dE 0.139611515, dT_rel 0.424750767)
+  S0/ATRIPE1_10_20_1_ll0p8_dup5_hind.mat | 52 columns | max residual 1.10134e-12 (pass 1) | max |speed| 6.81976e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.27241 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 5.0026e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-7.85573967e-13, 1.03734492e-09] | Algorithm stopped: corrector solver exception. | energy - ll 0.232939931 | min duty 1.41714629e-05 | max duty 0.382072132 | speed -4.77202584e-15
+  S0/ATRIPE1_10_20_1_ll0p8_hind.mat | 47 columns | max residual 6.52034e-13 (pass 1) | max |speed| 4.94954e-13 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.27848 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 9.71493e-13 strides across 47 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.74414832e-10, 3.97130149e-10] | Algorithm stops because of numerical issues. | energy - ll 2.20868102e-10 | min duty 0.202605536 | max duty 0.999969446 | speed -1.5592693e-16
+  S0/ATRIPG1_10_20_1_ll0p8.mat | 52 columns | max residual 6.71241e-13 (pass 1) | max |speed| 6.28758e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.34074 after column 1 | chart switches 0 | pass 1
+    Couplet defect 8.81004e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-2.52847652e-13, 3.93941959e-10] | Algorithm stopped: the corrector left the tracked apex. | energy - ll 1.09383846e-09 | min duty 0.195630131 | max duty 0.999932141 | speed 1.742209e-16
+  S0/ATRIPG1_10_20_1_ll0p8_dup2.mat | 49 columns | max residual 1.10112e-12 (pass 1) | max |speed| 8.20337e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.37408 after column 1 | chart switches 0 | pass 1
+    Couplet defect 4.93556e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-9.30984313e-08, 2.15078796e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.232931137 | min duty 2.54065291e-06 | max duty 0.382077287 | speed 2.19878936e-16
+  S0/ATRIPG1_10_20_1_ll0p8_hind.mat | 96 columns | max residual 1.34056e-10 (pass 1) | max |speed| 2.42485e-13 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.2914 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 4.54985e-13 strides across 95 columns (pass 1) | 1 rejected columns 94
+    End grazing | offsets [-3.90222471e-07, 2.65235905e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.232046863 | min duty 3.99279065e-06 | max duty 0.38259684 | speed 2.73047863e-16
+  S1/APC1_10_20_1_ll0p8.mat | 330 columns | max residual 9.38805e-13 (pass 1) | max |speed| 16.5509 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 1.99342 after column 1 | chart switches 0 | pass 1
+    Couplet defect 9.74849e-13 strides across 330 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [-0.191401696, -0.00346574681] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 136.77025 | min duty 0.113107161 | max duty 0.113107161 | speed 16.5509073
+  S1/ATR1_10_20_1_ll0p8_hind.mat | 330 columns | max residual 9.38805e-13 (pass 1) | max |speed| 16.5509 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 1.99342 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 9.74849e-13 strides across 330 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [0.00346574681, 0.191401696] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 136.77025 | min duty 0.113107161 | max duty 0.113107161 | speed 16.5509073
+  ATRIPE1_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_1_ll0p8_dup3_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_1_ll0p8_dup5_hind.mat vs hind image | max transverse error 9.76993e-14 | max slide 7.87704e-17 | pass 1
+  ATRIPG1_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 4.61183e-13 | max slide 3.09253e-16 | pass 1
+  APCIPE1_10_20_1_ll0p8_dup2_hind.mat vs hind image | max transverse error 2.87133e-13 | max slide 1.68747e-16 | pass 1
+  APCIPG1_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPG1_10_20_1_ll0p8_dup2_hind.mat vs hind image | max transverse error 1.00829e-12 | max slide 2.6756e-16 | pass 1
+  ATR1_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  S0 C0/C0_PKIP1_10_20_1_ll0p8.mat [37 38] | crossing energy 0.94549642, speed 2.22213072e-15 | default ray APCIPE1_10_20_1_ll0p8.mat
+    Ray APCIPE1_10_20_1_ll0p8.mat | covered by APCIPE1_10_20_1_ll0p8.mat (stored) | max 1.38858411e-09, median 0 | interior max 1.38858411e-09, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APCIPE1_10_20_1_ll0p8_dup2.mat | covered by APCIPE1_10_20_1_ll0p8.mat (both mirror) | max 3.20230975e-05, median 1.08446794e-08 | interior max 3.20230975e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_1_ll0p8.mat | covered by ATRIPE1_10_20_1_ll0p8_hind.mat (both mirror) | max 0.00268285142, median 3.11539705e-08 | interior max 6.30818852e-08, overhang max 0.00268285142 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_1_ll0p8.mat [39 40] | crossing energy 0.95750155, speed -5.08612083e-14 | default ray APCIPE1_10_20_1_ll0p8_dup3.mat
+    Ray APCIPE1_10_20_1_ll0p8_dup3.mat | covered by APCIPE1_10_20_1_ll0p8_dup3.mat (stored) | max 5.31308494e-10, median 0 | interior max 5.31308494e-10, overhang max 0 | overhang start 0, end 1 | interior clamps 0 | pass 1
+      cut at state jump column 49 (dE 0.139611515, dT_rel 0.424750767)
+    Ray APCIPE1_10_20_1_ll0p8_dup4.mat | covered by APCIPE1_10_20_1_ll0p8_dup3.mat (both mirror) | max 0.00611548756, median 2.69349281e-05 | interior max 5.97483665e-05, overhang max 0.00611548756 | overhang start 1, end 2 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_1_ll0p8.mat | covered by ATRIPG1_10_20_1_ll0p8.mat (stored) | max 1.07763203e-09, median 0 | interior max 1.07763203e-09, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_1_ll0p8.mat [146 147] | crossing energy 1.38435869, speed -2.66764631e-15 | default ray APCIPE1_10_20_1_ll0p8_dup5.mat
+    Ray APCIPE1_10_20_1_ll0p8_dup5.mat | covered by APCIPE1_10_20_1_ll0p8_dup5.mat (stored) | max 4.79163851e-09, median 0 | interior max 4.79163851e-09, overhang max 8.9754228e-11 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray APCIPE1_10_20_1_ll0p8_dup6.mat | covered by APCIPE1_10_20_1_ll0p8_dup5.mat (both mirror) | max 0.00111797647, median 3.40821321e-05 | interior max 0.000135843269, overhang max 0.00111797647 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_1_ll0p8_dup2.mat | covered by ATRIPG1_10_20_1_ll0p8_dup2.mat (stored) | max 2.06016452e-10, median 0 | interior max 2.06016452e-10, overhang max 2.28540799e-12 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_1_ll0p8.mat [158 159] | crossing energy 1.43148037, speed 3.29084905e-15 | default ray APCIPG1_10_20_1_ll0p8.mat
+    Ray APCIPG1_10_20_1_ll0p8.mat | covered by APCIPG1_10_20_1_ll0p8.mat (stored) | max 7.36541058e-11, median 0 | interior max 7.36541058e-11, overhang max 1.4644304e-11 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APCIPG1_10_20_1_ll0p8_dup2.mat | covered by APCIPG1_10_20_1_ll0p8.mat (both mirror) | max 0.00045161295, median 3.14071904e-05 | interior max 0.00045161295, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_1_ll0p8_dup2.mat | covered by ATRIPE1_10_20_1_ll0p8_dup2.mat (stored) | max 1.73439736e-11, median 0 | interior max 1.73439736e-11, overhang max 3.78530791e-13 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_1_ll0p8_dup3.mat | covered by ATRIPG1_10_20_1_ll0p8_hind.mat (both mirror) | max 0.000566134296, median 3.79481324e-05 | interior max 0.00050657572, overhang max 0.000566134296 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S1 C1/C1_PK1_10_20_1_ll0p8.mat [379 380] | crossing energy 11.6105209, speed 4.65098806 | default ray APC1_10_20_1_ll0p8.mat
+    Ray APC1_10_20_1_ll0p8.mat | covered by APC1_10_20_1_ll0p8.mat (stored) | max 3.1033906e-11, median 0 | interior max 3.1033906e-11, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray APC1_10_20_1_ll0p8_dup2.mat | covered by APC1_10_20_1_ll0p8.mat (both mirror) | max 0.00131485404, median 2.33606031e-06 | interior max 1.39529387e-05, overhang max 0.00131485404 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_1_ll0p8.mat | covered by ATR1_10_20_1_ll0p8_hind.mat (stored) | max 0.0015096114, median 9.65968877e-07 | interior max 6.22613705e-06, overhang max 0.0015096114 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_1_ll0p8_dup2.mat | covered by ATR1_10_20_1_ll0p8_hind.mat (both mirror) | max 0.00170182659, median 1.40787474e-06 | interior max 8.42199256e-06, overhang max 0.00170182659 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0/PCIP_10_20_1_ll0p8.mat | 146 columns | max residual 6.58361e-10 (pass 1) | max |speed| 4.79306e-10 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 3.43685 after column 141 | chart switches 0 | pass 1
+    Label runs by energy | PCIP-W x146 [0.8, 12.3763649]
+    Energy [0.8, 12.3763649] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 2.38369324e-11, min duty 0.999993087 | last column E - ll 11.5763649, min duty 0.713283903
+    Symmetry defect 2.14545e-11 (pass 1) | pair defect 2.51225e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 6.88124267e-07 | source distance 0.00315671836 | tolerance max(1e-3, 0.1 * source distance) 0.001 | pass 1
+  S0/TRIP_10_20_1_ll0p8.mat | 146 columns | max residual 6.58208e-10 (pass 1) | max |speed| 4.7932e-10 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 3.43685 after column 141 | chart switches 0 | pass 1
+    Unanchored columns 5
+    Label runs by energy | TRIP-W x146 [0.8, 12.3763649]
+    Energy [0.8, 12.3763649] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 2.35845787e-11, min duty 0.999993087 | last column E - ll 11.5763649, min duty 0.713283903
+    Symmetry defect 2.14545e-11 (pass 1) | pair defect 2.51225e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 6.8812422e-07 | source distance 0.00315671836 | tolerance max(1e-3, 0.1 * source distance) 0.001 | pass 1
+  TRIP_10_20_1_ll0p8.mat vs hind image | max transverse error 1.73243e-11 | max slide 9.71608e-15 | pass 1
+  S0/TLIP_10_20_1_ll0p8.mat | 340 columns | max residual 2.05225e-10 (pass 1) | max |speed| 9.21584e-10 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 5.26485 after column 38 | chart switches 247 | pass 1
+    Label runs by energy | TLIP-W x340 [0.799928295, 7.34144446]
+    Energy [0.799928295, 7.34144446] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: no other transversal point with dy = 0 to continue on.
+    First column E - ll -7.17049476e-05, min duty 0.970117506 | last column E - ll 6.54144446, min duty 0.706250385
+    Symmetry defect 9.62896e-13 (pass 1) | pair defect 0.25 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 0.00120970681 | source distance 0.0209028241 | tolerance max(1e-3, 0.1 * source distance) 0.00209028241 | pass 1
+  S0/TLIP_10_20_1_ll0p8_hind.mat | 340 columns | max residual 1.8436e-10 (pass 1) | max |speed| 9.96558e-10 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 5.26485 after column 38 | chart switches 247 | pass 1
+    Unanchored columns 0
+    Label runs by energy | TLIP-W x340 [0.799928295, 7.34144446]
+    Energy [0.799928295, 7.34144446] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: no other transversal point with dy = 0 to continue on.
+    First column E - ll -7.17049476e-05, min duty 0.970117506 | last column E - ll 6.54144446, min duty 0.706250385
+    Symmetry defect 9.21208e-13 (pass 1) | pair defect 0.25 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 0.00120827466 | source distance 0.0209022265 | tolerance max(1e-3, 0.1 * source distance) 0.00209022265 | pass 1
+  TLIP_10_20_1_ll0p8_hind.mat vs hind image | max transverse error 9.67299e-11 | max slide 7.17685e-14 | pass 1
+  Set passes 1
+10_20_0p85_ll0p7
+  S0/APCIPE1_10_20_0p85_ll0p7.mat | 44 columns | max residual 5.97189e-13 (pass 1) | max |speed| 1.10517e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.40771 after column 1 | chart switches 0 | pass 1
+    Couplet defect 7.60511e-13 strides across 44 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.978953e-10, 6.48093934e-10] | Algorithm stopped: corrector solver exception. | energy - ll 2.32022179e-11 | min duty 0.280283015 | max duty 0.999989799 | speed -7.44028451e-17
+  S0/APCIPE1_10_20_0p85_ll0p7_dup2.mat | 49 columns | max residual 6.05627e-13 (pass 1) | max |speed| 4.42561e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.47898 after column 1 | chart switches 0 | pass 1
+    Couplet defect 7.59367e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-2.42549621e-10, 5.18598416e-10] | Algorithm stopped: corrector solver exception. | energy - ll 3.03644332e-10 | min duty 0.272832927 | max duty 0.999963208 | speed 7.20110752e-18
+  S0/APCIPE1_10_20_0p85_ll0p7_dup3.mat | 53 columns | max residual 9.88543e-13 (pass 1) | max |speed| 5.01066e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.05745 after column 1 | chart switches 0 | pass 1
+    Couplet defect 5.08079e-13 strides across 53 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-4.19147484e-10, 2.0750416e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.139527096 | min duty 9.34782023e-06 | max duty 0.454863491 | speed 1.99337463e-17
+  S0/APCIPE1_10_20_0p85_ll0p7_dup5.mat | 98 columns | max residual 1.13765e-12 (pass 1) | max |speed| 1.13157e-12 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.59931 after column 1 | chart switches 0 | pass 1
+    Couplet defect 8.5476e-13 strides across 98 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-2.42426914e-13, 1.54596862e-08] | Algorithm stopped: corrector solver exception. | energy - ll 0.13819998 | min duty 5.59783748e-06 | max duty 0.456264783 | speed 1.41031555e-14
+  S0/APCIPG1_10_20_0p85_ll0p7.mat | 42 columns | max residual 5.93969e-13 (pass 1) | max |speed| 1.358e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.33216 after column 1 | chart switches 0 | pass 1
+    Couplet defect 6.30775e-13 strides across 42 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.08343874e-08, 9.55918198e-11] | Algorithm stopped: corrector solver exception. | energy - ll 3.25126592e-11 | min duty 0.280283015 | max duty 0.999987922 | speed -2.21384606e-16
+  S0/APCIPG1_10_20_0p85_ll0p7_dup2.mat | 48 columns | max residual 6.05516e-13 (pass 1) | max |speed| 5.43747e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.37857 after column 1 | chart switches 0 | pass 1
+    Couplet defect 6.66433e-13 strides across 48 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.87572783e-12, 1.17345759e-08] | Algorithm stopped: corrector solver exception. | energy - ll 2.27484698e-13 | min duty 0.272832927 | max duty 0.999998994 | speed -9.72551066e-17
+  S0/APCIPG1_10_20_0p85_ll0p7_dup2_hind.mat | 97 columns | max residual 1.01785e-12 (pass 1) | max |speed| 1.33901e-14 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.46825 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 9.12054e-13 strides across 97 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.08221688e-08, 1.79023424e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.138197515 | min duty 1.69019203e-06 | max duty 0.4562674 | speed 2.95073317e-15
+  S0/ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat | 49 columns | max residual 6.05405e-13 (pass 1) | max |speed| 4.52619e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.47898 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 7.59367e-13 strides across 49 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-5.18598582e-10, 2.42549621e-10] | Algorithm stopped: corrector solver exception. | energy - ll 3.03644332e-10 | min duty 0.272832927 | max duty 0.999963208 | speed 7.57171458e-18
+  S0/ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat | 53 columns | max residual 9.91873e-13 (pass 1) | max |speed| 5.31681e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.05745 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 5.08079e-13 strides across 53 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-2.06516896e-13, 4.18988575e-10] | Algorithm stopped: corrector solver exception. | energy - ll 0.139527096 | min duty 9.34782023e-06 | max duty 0.454863491 | speed 1.99337463e-17
+  S0/ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat | 98 columns | max residual 1.13765e-12 (pass 1) | max |speed| 1.13151e-12 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.59931 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 8.5476e-13 strides across 98 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.54597504e-08, 2.29155382e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.13819998 | min duty 5.59783748e-06 | max duty 0.456264783 | speed 1.41031555e-14
+  S0/ATRIPE1_10_20_0p85_ll0p7_hind.mat | 44 columns | max residual 5.94413e-13 (pass 1) | max |speed| 1.10606e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.40771 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 7.60511e-13 strides across 44 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-6.48093934e-10, 1.97895383e-10] | Algorithm stopped: corrector solver exception. | energy - ll 2.32022179e-11 | min duty 0.280283015 | max duty 0.999989799 | speed -1.44212592e-16
+  S0/ATRIPG1_10_20_0p85_ll0p7_dup2.mat | 97 columns | max residual 1.01896e-12 (pass 1) | max |speed| 1.3774e-14 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.46825 after column 1 | chart switches 0 | pass 1
+    Couplet defect 9.12054e-13 strides across 97 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.80174084e-13, 1.08221697e-08] | Algorithm stopped: corrector solver exception. | energy - ll 0.138197515 | min duty 1.69019203e-06 | max duty 0.4562674 | speed 2.95073317e-15
+  S0/ATRIPG1_10_20_0p85_ll0p7_dup2_hind.mat | 48 columns | max residual 6.05183e-13 (pass 1) | max |speed| 5.43362e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.37857 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 6.66433e-13 strides across 48 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-1.17348612e-08, 1.86611381e-12] | Algorithm stopped: corrector solver exception. | energy - ll 2.27484698e-13 | min duty 0.272832927 | max duty 0.999998994 | speed -1.23155898e-16
+  S0/ATRIPG1_10_20_0p85_ll0p7_hind.mat | 42 columns | max residual 5.94969e-13 (pass 1) | max |speed| 1.3457e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.33216 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 6.30775e-13 strides across 42 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-9.55916534e-11, 1.08343876e-08] | Algorithm stopped: corrector solver exception. | energy - ll 3.25126592e-11 | min duty 0.280283015 | max duty 0.999987922 | speed -2.18255778e-16
+  S1/APC1_10_20_0p85_ll0p7.mat | 307 columns | max residual 8.1446e-13 (pass 1) | max |speed| 14.5516 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.2185 after column 1 | chart switches 0 | pass 1
+    Couplet defect 9.67759e-13 strides across 307 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [-0.183766416, -0.00333533814] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 105.693261 | min duty 0.12750534 | max duty 0.12750534 | speed 14.5515556
+  S1/ATR1_10_20_0p85_ll0p7_hind.mat | 307 columns | max residual 8.16236e-13 (pass 1) | max |speed| 14.5516 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.2185 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 9.67759e-13 strides across 307 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [0.00333533814, 0.183766416] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 105.693261 | min duty 0.12750534 | max duty 0.12750534 | speed 14.5515556
+  ATRIPE1_10_20_0p85_ll0p7_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat vs hind image | max transverse error 9.73896e-14 | max slide 3.58297e-17 | pass 1
+  ATRIPG1_10_20_0p85_ll0p7_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPG1_10_20_0p85_ll0p7_dup2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPG1_10_20_0p85_ll0p7_dup2_hind.mat vs hind image | max transverse error 1.65607e-13 | max slide 7.95936e-18 | pass 1
+  ATR1_10_20_0p85_ll0p7_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p7.mat [28 29] | crossing energy 0.81244879, speed -5.26638584e-16 | default ray APCIPE1_10_20_0p85_ll0p7.mat
+    Ray APCIPE1_10_20_0p85_ll0p7.mat | covered by APCIPE1_10_20_0p85_ll0p7.mat (stored) | max 5.26024908e-10, median 0 | interior max 5.26024908e-10, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APCIPG1_10_20_0p85_ll0p7.mat | covered by APCIPG1_10_20_0p85_ll0p7.mat (stored) | max 2.55697671e-10, median 0 | interior max 2.55697671e-10, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p7.mat | covered by ATRIPE1_10_20_0p85_ll0p7_hind.mat (stored) | max 4.62615419e-07, median 1.48655886e-10 | interior max 4.62615419e-07, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_0p85_ll0p7.mat | covered by ATRIPG1_10_20_0p85_ll0p7_hind.mat (both mirror) | max 0.0014870386, median 3.91962011e-05 | interior max 7.7119736e-05, overhang max 0.0014870386 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p7.mat [30 31] | crossing energy 0.820584357, speed 1.32603994e-16 | default ray APCIPE1_10_20_0p85_ll0p7_dup2.mat
+    Ray APCIPE1_10_20_0p85_ll0p7_dup2.mat | covered by APCIPE1_10_20_0p85_ll0p7_dup2.mat (stored) | max 1.39221407e-09, median 0 | interior max 1.39221407e-09, overhang max 1.89560866e-11 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray APCIPG1_10_20_0p85_ll0p7_dup2.mat | covered by APCIPG1_10_20_0p85_ll0p7_dup2.mat (stored) | max 8.48175126e-11, median 0 | interior max 8.48175126e-11, overhang max 0 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p7_dup2.mat | covered by ATRIPE1_10_20_0p85_ll0p7_dup2_hind.mat (both mirror) | max 0.00162258853, median 8.4849111e-05 | interior max 0.000186317688, overhang max 0.00162258853 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p7.mat [113 114] | crossing energy 1.15135626, speed -2.32657917e-15 | default ray APCIPE1_10_20_0p85_ll0p7_dup3.mat
+    Ray APCIPE1_10_20_0p85_ll0p7_dup3.mat | covered by APCIPE1_10_20_0p85_ll0p7_dup3.mat (stored) | max 7.91120379e-11, median 0 | interior max 7.91120379e-11, overhang max 0 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray APCIPE1_10_20_0p85_ll0p7_dup4.mat | covered by APCIPE1_10_20_0p85_ll0p7_dup3.mat (both mirror) | max 0.00593382497, median 1.71988921e-08 | interior max 6.10910879e-08, overhang max 0.00593382497 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p7_dup3.mat | covered by ATRIPE1_10_20_0p85_ll0p7_dup3_hind.mat (both mirror) | max 0.00497805414, median 1.42825217e-08 | interior max 5.07316874e-08, overhang max 0.00497805414 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p7.mat [121 122] | crossing energy 1.18345061, speed 8.17735445e-14 | default ray APCIPE1_10_20_0p85_ll0p7_dup5.mat
+    Ray APCIPE1_10_20_0p85_ll0p7_dup5.mat | covered by APCIPE1_10_20_0p85_ll0p7_dup5.mat (stored) | max 5.98405683e-10, median 0 | interior max 2.8905777e-10, overhang max 5.98405683e-10 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APCIPE1_10_20_0p85_ll0p7_dup6.mat | covered by APCIPE1_10_20_0p85_ll0p7_dup5.mat (both mirror) | max 0.00109803862, median 1.48939648e-05 | interior max 0.000211303014, overhang max 0.00109803862 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p7_dup4.mat | covered by ATRIPE1_10_20_0p85_ll0p7_dup5_hind.mat (both mirror) | max 0.000568249738, median 3.71318855e-05 | interior max 0.000568249738, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_0p85_ll0p7_dup2.mat | covered by ATRIPG1_10_20_0p85_ll0p7_dup2.mat (stored) | max 2.47921714e-10, median 0 | interior max 2.47921714e-10, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S1 C1/C1_PK1_10_20_0p85_ll0p7.mat [446 447] | crossing energy 12.2036392, speed 4.80291006 | default ray APC1_10_20_0p85_ll0p7.mat
+    Ray APC1_10_20_0p85_ll0p7.mat | covered by APC1_10_20_0p85_ll0p7.mat (stored) | max 3.10293397e-11, median 0 | interior max 3.10293397e-11, overhang max 3.81657538e-12 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APC1_10_20_0p85_ll0p7_dup2.mat | covered by APC1_10_20_0p85_ll0p7.mat (both mirror) | max 0.000319942067, median 8.04396422e-09 | interior max 5.16579792e-08, overhang max 0.000319942067 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_0p85_ll0p7.mat | covered by ATR1_10_20_0p85_ll0p7_hind.mat (both mirror) | max 5.18586056e-05, median 2.27024021e-06 | interior max 5.18586056e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_0p85_ll0p7_dup2.mat | covered by ATR1_10_20_0p85_ll0p7_hind.mat (stored) | max 5.95868735e-05, median 3.73349407e-08 | interior max 5.95868735e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0/PCIP_10_20_0p85_ll0p7.mat | 135 columns | max residual 6.51144e-10 (pass 1) | max |speed| 4.49423e-09 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 1.76327 after column 128 | chart switches 0 | pass 1
+    Label runs by energy | PCIP-W x135 [0.7, 9.53506959]
+    Energy [0.7, 9.53506959] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 4.19537183e-10, min duty 0.999970851 | last column E - ll 8.83506959, min duty 0.714185229
+    Symmetry defect 1.49187e-11 (pass 1) | pair defect 1.60364e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 1.25538101e-05 | source distance 0.0428906546 | tolerance max(1e-3, 0.1 * source distance) 0.00428906546 | pass 1
+  S0/TRIP_10_20_0p85_ll0p7.mat | 135 columns | max residual 6.51286e-10 (pass 1) | max |speed| 4.49423e-09 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 1.76327 after column 128 | chart switches 0 | pass 1
+    Unanchored columns 5
+    Label runs by energy | TRIP-W x135 [0.7, 9.53506959]
+    Energy [0.7, 9.53506959] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 4.19284829e-10, min duty 0.999970851 | last column E - ll 8.83506959, min duty 0.714185229
+    Symmetry defect 1.49187e-11 (pass 1) | pair defect 1.7401e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 1.25546138e-05 | source distance 0.0428906554 | tolerance max(1e-3, 0.1 * source distance) 0.00428906554 | pass 1
+  TRIP_10_20_0p85_ll0p7.mat vs hind image | max transverse error 5.21576e-12 | max slide 5.62941e-16 | pass 1
+  Set passes 1
+10_20_0p85_ll0p65
+  S0/APCIPE1_10_20_0p85_ll0p65_dup2.mat | 52 columns | max residual 9.36806e-13 (pass 1) | max |speed| 1.34732e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.26024 after column 1 | chart switches 0 | pass 1
+    Couplet defect 6.70833e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.97267196e-13, 3.43786504e-10] | Algorithm stopped: corrector solver exception. | energy - ll 0.0991496182 | min duty 1.86302638e-05 | max duty 0.505546203 | speed -1.3473168e-15
+  S0/APCIPE1_10_20_0p85_ll0p65_dup2_hind.mat | 46 columns | max residual 5.74985e-13 (pass 1) | max |speed| 3.47694e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.49464 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 7.34785e-13 strides across 46 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-2.12178215e-10, 5.10193984e-12] | Algorithm stopped: corrector solver exception. | energy - ll 1.91778926e-10 | min duty 0.310757197 | max duty 0.999970206 | speed 1.86549438e-15
+  S0/APCIPE1_10_20_0p85_ll0p65_dup3_hind.mat | 98 columns | max residual 1.01114e-12 (pass 1) | max |speed| 6.87347e-14 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.22326 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 8.56952e-13 strides across 98 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-2.65236293e-13, 1.22509431e-08] | Algorithm stopped: corrector solver exception. | energy - ll 0.0982362672 | min duty 1.09600478e-05 | max duty 0.506930851 | speed 2.44132343e-18
+  S0/APCIPE1_10_20_0p85_ll0p65_hind.mat | 41 columns | max residual 8.44419e-13 (pass 1) | max |speed| 2.15157e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.30364 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 7.25977e-13 strides across 41 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-2.86265252e-10, 7.77409825e-10] | Algorithm stopped: corrector solver exception. | energy - ll 1.17736154e-10 | min duty 0.318168727 | max duty 0.999976558 | speed -3.96438299e-16
+  S0/APCIPG1_10_20_0p85_ll0p65.mat | 42 columns | max residual 5.61107e-13 (pass 1) | max |speed| 4.48273e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.50273 after column 1 | chart switches 0 | pass 1
+    Couplet defect 1.02852e-12 strides across 42 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-4.38393938e-10, 5.20978268e-12] | Algorithm stopped: corrector solver exception. | energy - ll 2.44249065e-15 | min duty 0.318168727 | max duty 0.999999972 | speed -4.65477338e-16
+  S0/APCIPG1_10_20_0p85_ll0p65_dup2.mat | 46 columns | max residual 5.74985e-13 (pass 1) | max |speed| 4.5135e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.6225 after column 1 | chart switches 0 | pass 1
+    Couplet defect 5.39178e-13 strides across 46 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-2.1142789e-10, 6.83374302e-11] | Algorithm stopped: corrector solver exception. | energy - ll 1.35397138e-10 | min duty 0.310757197 | max duty 0.999974967 | speed 2.04250161e-15
+  S0/APCIPG1_10_20_0p85_ll0p65_dup3_hind.mat | 51 columns | max residual 9.38361e-13 (pass 1) | max |speed| 1.16059e-12 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.3879 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 8.33326e-13 strides across 51 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.31860412e-09, 1.48645184e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.099146534 | min duty 1.23055482e-05 | max duty 0.505550857 | speed -8.69198364e-16
+  S0/APCIPG1_10_20_0p85_ll0p65_dup4.mat | 98 columns | max residual 1.63535e-10 (pass 1) | max |speed| 1.31717e-14 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.31318 after column 1 | chart switches 0 | pass 1
+    Couplet defect 6.04358e-13 strides across 97 columns (pass 1) | 1 rejected columns 95
+    End grazing | offsets [-4.19144105e-07, 1.83216287e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.0982320764 | min duty 3.66855294e-06 | max duty 0.506937235 | speed 1.32024095e-17
+  S0/ATRIPE1_10_20_0p85_ll0p65.mat | 41 columns | max residual 8.43091e-13 (pass 1) | max |speed| 2.10686e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.30364 after column 1 | chart switches 0 | pass 1
+    Couplet defect 7.25977e-13 strides across 41 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-7.7740991e-10, 2.86265336e-10] | Algorithm stopped: corrector solver exception. | energy - ll 1.17736154e-10 | min duty 0.318168727 | max duty 0.999976558 | speed -4.27469864e-16
+  S0/ATRIPE1_10_20_0p85_ll0p65_dup2.mat | 46 columns | max residual 5.76983e-13 (pass 1) | max |speed| 3.48227e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.49464 after column 1 | chart switches 0 | pass 1
+    Couplet defect 7.34785e-13 strides across 46 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-5.10193984e-12, 2.12178131e-10] | Algorithm stopped: corrector solver exception. | energy - ll 1.91778926e-10 | min duty 0.310757197 | max duty 0.999970206 | speed 1.83663017e-15
+  S0/ATRIPE1_10_20_0p85_ll0p65_dup2_hind.mat | 52 columns | max residual 9.35918e-13 (pass 1) | max |speed| 1.34732e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.26024 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 6.70833e-13 strides across 52 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-3.43783237e-10, 1.81968786e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.0991496182 | min duty 1.86302638e-05 | max duty 0.505546203 | speed -1.3473168e-15
+  S0/ATRIPE1_10_20_0p85_ll0p65_dup3.mat | 98 columns | max residual 1.01164e-12 (pass 1) | max |speed| 6.87415e-14 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.22326 after column 1 | chart switches 0 | pass 1
+    Couplet defect 8.56952e-13 strides across 98 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.22510019e-08, 2.89612544e-13] | Algorithm stopped: corrector solver exception. | energy - ll 0.0982362672 | min duty 1.09600478e-05 | max duty 0.506930851 | speed 2.44132343e-18
+  S0/ATRIPG1_10_20_0p85_ll0p65_dup2_hind.mat | 46 columns | max residual 5.75096e-13 (pass 1) | max |speed| 4.51527e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.6225 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 5.39178e-13 strides across 46 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-6.83374302e-11, 2.11427975e-10] | Algorithm stopped: corrector solver exception. | energy - ll 1.35397138e-10 | min duty 0.310757197 | max duty 0.999974967 | speed 2.05048142e-15
+  S0/ATRIPG1_10_20_0p85_ll0p65_dup3.mat | 51 columns | max residual 9.36362e-13 (pass 1) | max |speed| 1.16082e-12 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.3879 after column 1 | chart switches 0 | pass 1
+    Couplet defect 8.33326e-13 strides across 51 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End grazing | offsets [-1.4269087e-13, 1.318604e-09] | Algorithm stopped: corrector solver exception. | energy - ll 0.099146534 | min duty 1.23055482e-05 | max duty 0.505550857 | speed -8.69198364e-16
+  S0/ATRIPG1_10_20_0p85_ll0p65_dup4_hind.mat | 98 columns | max residual 1.63535e-10 (pass 1) | max |speed| 1.31817e-14 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.31318 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 6.04358e-13 strides across 97 columns (pass 1) | 1 rejected columns 95
+    End grazing | offsets [-1.81289723e-13, 4.1914411e-07] | Algorithm stopped: corrector solver exception. | energy - ll 0.0982320764 | min duty 3.66855293e-06 | max duty 0.506937235 | speed 6.01199529e-17
+  S0/ATRIPG1_10_20_0p85_ll0p65_hind.mat | 42 columns | max residual 5.61662e-13 (pass 1) | max |speed| 4.4564e-15 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.50273 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 1.02852e-12 strides across 42 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End rest | offsets [-5.19570265e-12, 4.38400978e-10] | Algorithm stopped: corrector solver exception. | energy - ll 2.88657986e-15 | min duty 0.318168727 | max duty 0.999999972 | speed -7.0353659e-16
+  S1/APC1_10_20_0p85_ll0p65_dup3.mat | 303 columns | max residual 9.81437e-13 (pass 1) | max |speed| 13.5358 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.30789 after column 1 | chart switches 0 | pass 1
+    Couplet defect 9.83979e-13 strides across 303 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [0.00329861506, 0.17892526] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 91.437987 | min duty 0.136910733 | max duty 0.136910733 | speed 13.5358014
+  S1/ATR1_10_20_0p85_ll0p65_dup3_hind.mat | 303 columns | max residual 9.72555e-13 (pass 1) | max |speed| 13.5358 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.30789 after column 1 | chart switches 0 | pass 1
+    Unanchored columns 0
+    Couplet defect 9.83979e-13 strides across 303 columns (pass 1) | 0 rejected columns zeros(1,0)
+    End height | offsets [-0.17892526, -0.00329861506] | Algorithm stopped: Torso height smaller than 30% of leg length. | energy - ll 91.437987 | min duty 0.136910733 | max duty 0.136910733 | speed 13.5358014
+  ATRIPE1_10_20_0p85_ll0p65_dup2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPG1_10_20_0p85_ll0p65_hind.mat vs hind image | max transverse error 4.32987e-15 | max slide 1.86515e-19 | pass 1
+  ATRIPG1_10_20_0p85_ll0p65_dup2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATRIPG1_10_20_0p85_ll0p65_dup4_hind.mat vs hind image | max transverse error 1.95403e-14 | max slide 1.00141e-16 | pass 1
+  APCIPE1_10_20_0p85_ll0p65_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPE1_10_20_0p85_ll0p65_dup2_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  APCIPE1_10_20_0p85_ll0p65_dup3_hind.mat vs hind image | max transverse error 1.88735e-14 | max slide 3.91765e-17 | pass 1
+  APCIPG1_10_20_0p85_ll0p65_dup3_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  ATR1_10_20_0p85_ll0p65_dup3_hind.mat vs hind image | max transverse error 0 | max slide 0 | pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p65.mat [24 25] | crossing energy 0.747392481, speed 2.7837285e-16 | default ray APCIPE1_10_20_0p85_ll0p65.mat
+    Ray APCIPE1_10_20_0p85_ll0p65.mat | covered by APCIPE1_10_20_0p85_ll0p65_hind.mat (stored) | max 0.0019857136, median 2.08741452e-08 | interior max 3.68478139e-08, overhang max 0.0019857136 | overhang start 1, end 0 | interior clamps 0 | pass 1
+      cut at state jump column 37 (dE 0.000119685437, dT_rel 0.728243501)
+    Ray APCIPG1_10_20_0p85_ll0p65.mat | covered by APCIPG1_10_20_0p85_ll0p65.mat (stored) | max 1.38568486e-14, median 0 | interior max 0, overhang max 1.38568486e-14 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p65.mat | covered by ATRIPE1_10_20_0p85_ll0p65.mat (stored) | max 7.49345243e-10, median 0 | interior max 7.49345243e-10, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_0p85_ll0p65.mat | covered by ATRIPG1_10_20_0p85_ll0p65_hind.mat (both mirror) | max 7.38178094e-05, median 3.76260485e-05 | interior max 7.38178094e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p65.mat [26 27] | crossing energy 0.753968274, speed -2.68416957e-14 | default ray APCIPG1_10_20_0p85_ll0p65_dup2.mat
+    Ray APCIPG1_10_20_0p85_ll0p65_dup2.mat | covered by APCIPG1_10_20_0p85_ll0p65_dup2.mat (stored) | max 5.56255268e-10, median 0 | interior max 5.56255268e-10, overhang max 7.93859629e-11 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray APCIPG1_10_20_0p85_ll0p65_dup3.mat | covered by APCIPG1_10_20_0p85_ll0p65_dup2.mat (both mirror) | max 0.00058919031, median 7.35378036e-05 | interior max 0.000174623249, overhang max 0.00058919031 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_0p85_ll0p65_dup2.mat | covered by ATRIPG1_10_20_0p85_ll0p65_dup2_hind.mat (stored) | max 0.000245790661, median 9.27257835e-05 | interior max 0.000200471483, overhang max 0.000245790661 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p65_dup2.mat | covered by ATRIPE1_10_20_0p85_ll0p65_dup2.mat (stored) | max 5.67608594e-10, median 0 | interior max 5.67608594e-10, overhang max 3.14006516e-10 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p65.mat [98 99] | crossing energy 1.04102605, speed 5.14600402e-16 | default ray APCIPE1_10_20_0p85_ll0p65_dup2.mat
+    Ray APCIPE1_10_20_0p85_ll0p65_dup2.mat | covered by APCIPE1_10_20_0p85_ll0p65_dup2.mat (stored) | max 9.48847599e-11, median 0 | interior max 9.48847599e-11, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APCIPE1_10_20_0p85_ll0p65_dup3.mat | covered by APCIPE1_10_20_0p85_ll0p65_dup2.mat (both mirror) | max 0.00126269338, median 2.29971209e-05 | interior max 7.22574092e-05, overhang max 0.00126269338 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Ray ATRIPG1_10_20_0p85_ll0p65_dup3.mat | covered by ATRIPG1_10_20_0p85_ll0p65_dup3.mat (stored) | max 8.65200178e-11, median 0 | interior max 8.65200178e-11, overhang max 2.25101118e-11 | overhang start 1, end 1 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0 C0/C0_PKIP1_10_20_0p85_ll0p65.mat [104 105] | crossing energy 1.06683213, speed 2.43476607e-16 | default ray APCIPG1_10_20_0p85_ll0p65_dup4.mat
+    Ray APCIPG1_10_20_0p85_ll0p65_dup4.mat | covered by APCIPG1_10_20_0p85_ll0p65_dup4.mat (stored) | max 8.23496912e-11, median 0 | interior max 8.23496912e-11, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APCIPG1_10_20_0p85_ll0p65_dup5.mat | covered by APCIPG1_10_20_0p85_ll0p65_dup4.mat (both mirror) | max 0.000581929456, median 2.24754796e-05 | interior max 0.000311793837, overhang max 0.000581929456 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATRIPE1_10_20_0p85_ll0p65_dup3.mat | covered by ATRIPE1_10_20_0p85_ll0p65_dup3.mat (stored) | max 5.97619263e-11, median 0 | interior max 5.97619263e-11, overhang max 0 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S1 C1/C1_HG1_10_20_0p85_ll0p65.mat [255 256] | crossing energy 12.5994701, speed 4.89711308 | default ray APC1_10_20_0p85_ll0p65_dup3.mat
+    Ray APC1_10_20_0p85_ll0p65_dup3.mat | covered by APC1_10_20_0p85_ll0p65_dup3.mat (stored) | max 2.95220249e-11, median 0 | interior max 2.95220249e-11, overhang max 4.99859929e-12 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray APC1_10_20_0p85_ll0p65_dup4.mat | covered by APC1_10_20_0p85_ll0p65_dup3.mat (both mirror) | max 0.00103873116, median 2.36890331e-06 | interior max 1.64685982e-05, overhang max 0.00103873116 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_0p85_ll0p65_dup3.mat | covered by ATR1_10_20_0p85_ll0p65_dup3_hind.mat (stored) | max 1.26076836e-05, median 4.18439502e-08 | interior max 1.26076836e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_0p85_ll0p65_dup4.mat | covered by ATR1_10_20_0p85_ll0p65_dup3_hind.mat (both mirror) | max 0.000704387511, median 2.32294725e-06 | interior max 1.6149216e-05, overhang max 0.000704387511 | overhang start 1, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S1 C1/C1_PK1_10_20_0p85_ll0p65.mat [490 491] | crossing energy 12.5992625, speed 4.89707088 | default ray APC1_10_20_0p85_ll0p65.mat
+    Ray APC1_10_20_0p85_ll0p65.mat | covered by APC1_10_20_0p85_ll0p65_dup3.mat (both mirror) | max 4.29029302e-05, median 3.1111105e-06 | interior max 4.29029302e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray APC1_10_20_0p85_ll0p65_dup2.mat | covered by APC1_10_20_0p85_ll0p65_dup3.mat (stored) | max 4.91713536e-05, median 8.69572696e-07 | interior max 4.91713536e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_0p85_ll0p65.mat | covered by ATR1_10_20_0p85_ll0p65_dup3_hind.mat (stored) | max 6.3096473e-05, median 3.10070299e-06 | interior max 6.3096473e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Ray ATR1_10_20_0p85_ll0p65_dup2.mat | covered by ATR1_10_20_0p85_ll0p65_dup3_hind.mat (both mirror) | max 5.73765739e-05, median 1.51596607e-06 | interior max 5.73765739e-05, overhang max 0 | overhang start 0, end 0 | interior clamps 0 | pass 1
+    Group coverage pass 1
+  S0/PCIP_10_20_0p85_ll0p65.mat | 137 columns | max residual 5.57823e-10 (pass 1) | max |speed| 5.79037e-10 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.07292 after column 131 | chart switches 0 | pass 1
+    Label runs by energy | PCIP-W x137 [0.65, 8.19591381]
+    Energy [0.65, 8.19591381] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 4.653955e-11, min duty 0.999990315 | last column E - ll 7.54591381, min duty 0.714771341
+    Symmetry defect 1.28512e-11 (pass 1) | pair defect 1.31957e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 1.61735273e-05 | source distance 0.0579201173 | tolerance max(1e-3, 0.1 * source distance) 0.00579201173 | pass 1
+  S0/TRIP_10_20_0p85_ll0p65.mat | 137 columns | max residual 5.33331e-10 (pass 1) | max |speed| 7.83196e-10 (pass 1) | section pass 1 | column checks pass 1
+    Max chart step ratio 2.07292 after column 131 | chart switches 0 | pass 1
+    Unanchored columns 1
+    Label runs by energy | TRIP-W x137 [0.65, 8.19591381]
+    Energy [0.65, 8.19591381] | stop flags Algorithm stops because of numerical issues. | Algorithm stopped: the corrector left the tracked apex.
+    First column E - ll 4.62875294e-11, min duty 0.999990315 | last column E - ll 7.54591381, min duty 0.714771341
+    Symmetry defect 1.07058e-11 (pass 1) | pair defect 1.20077e-11 (pass 1)
+    left_in_place 0 | first |speed| > 1e-6 zeros(1,0) | X0 distance 1.61735275e-05 | source distance 0.0579201173 | tolerance max(1e-3, 0.1 * source distance) 0.00579201173 | pass 1
+  TRIP_10_20_0p85_ll0p65.mat vs hind image | max transverse error 7.9973e-12 | max slide 5.86309e-14 | pass 1
+  Set passes 1
+All checks pass 1

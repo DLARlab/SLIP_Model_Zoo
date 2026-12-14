@@ -1,0 +1,42 @@
+s=0 | J=1 | ll=0.8 | g=+9.001599e-04 | ok | 0.390 s
+s=0.02 | J=1 | ll=0.82 | g=+9.891033e-04 | ok | 4.039 s
+s=0.04 | J=1 | ll=0.84 | g=+1.041794e-03 | ok | 4.415 s
+s=0.06 | J=1 | ll=0.86 | g=+1.120676e-03 | ok | 4.382 s
+s=0.08 | J=1 | ll=0.88 | g=+1.189711e-03 | ok | 4.655 s
+s=0.1 | J=1 | ll=0.9 | g=+1.282155e-03 | ok | 5.041 s
+s=0.12 | J=1 | ll=0.92 | g=+1.356655e-03 | ok | 6.293 s
+s=0.14 | J=1 | ll=0.94 | g=+1.436320e-03 | ok | 9.545 s
+s=0.16 | J=1 | ll=0.96 | g=+1.507327e-03 | ok | 17.701 s
+s=0.18 | J=1 | ll=0.98 | g=+1.491305e-03 | ok | 6.088 s
+s=0.2 | J=1 | ll=1 | g=+1.466642e-03 | ok | 4.417 s
+s=0.2 | J=1 | ll=1 | g=+1.466642e-03 | ok | 0.187 s
+ll leg: no-sign-change, failedAt NaN
+at J 1.000 ll 1.000 g 1.467e-03
+s=0 | J=1 | ll=1 | g=+1.466642e-03 | ok | 0.178 s
+s=0.02 | J=1.02 | ll=1 | g=+1.405650e-03 | ok | 4.708 s
+s=0.04 | J=1.04 | ll=1 | g=+1.400314e-03 | ok | 5.775 s
+s=0.06 | J=1.06 | ll=1 | g=+1.393719e-03 | ok | 7.287 s
+s=0.08 | J=1.08 | ll=1 | g=+1.336769e-03 | ok | 12.162 s
+s=0.1 | J=1.1 | ll=1 | g=+1.289817e-03 | ok | 17.375 s
+s=0.12 | J=1.12 | ll=1 | g=+1.208159e-03 | ok | 6.344 s
+s=0.14 | J=1.14 | ll=1 | g=+1.141011e-03 | ok | 4.736 s
+s=0.16 | J=1.16 | ll=1 | g=+1.038214e-03 | ok | 4.776 s
+s=0.18 | J=1.18 | ll=1 | g=+9.311719e-04 | ok | 4.621 s
+s=0.2 | J=1.2 | ll=1 | g=+8.158444e-04 | ok | 4.844 s
+s=0.22 | J=1.22 | ll=1 | g=+6.852754e-04 | ok | 5.230 s
+s=0.24 | J=1.24 | ll=1 | g=NaN | carry-failed | 16.880 s
+s=0.23 | J=1.23 | ll=1 | g=+6.150571e-04 | ok | 6.013 s
+s=0.25 | J=1.25 | ll=1 | g=NaN | carry-failed | 10.982 s
+s=0.24 | J=1.24 | ll=1 | g=NaN | carry-failed | 15.501 s
+s=0.235 | J=1.235 | ll=1 | g=+5.413499e-04 | ok | 7.018 s
+s=0.255 | J=1.255 | ll=1 | g=NaN | carry-failed | 6.036 s
+s=0.245 | J=1.245 | ll=1 | g=NaN | carry-failed | 9.613 s
+s=0.24 | J=1.24 | ll=1 | g=NaN | carry-failed | 12.222 s
+s=0.2375 | J=1.2375 | ll=1 | g=NaN | carry-failed | 12.220 s
+{Error using *
+Not enough input arguments.
+
+Error in e1ll1b (line 11)
+fprintf('J leg at ll 1: %s, event J %.6f, bracket %.6f..%.6f, failedAt %.4g\n', r2.status, r2.ParaEvent(3), P1(3)+r2.lo.s, P1(3)+r2.hi.s*~isempty(r2.hi), r2.failedAt);
+                                                                                                                                        ^
+} 

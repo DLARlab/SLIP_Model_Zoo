@@ -45,8 +45,11 @@ SLIP_Quadruped/
 ├── 3_Numerical_Search/
 │   ├── 0_Root_Solving/         solve one orbit; seeds, noise, second seed, gait of a seed
 │   ├── 1_Continuation_Algorithm/  1D continuation, parameter transport, 2D scans
-│   └── 2_Floquet_Algorithm/    Poincaré map, Floquet matrix, analysis along a branch,
-│                               critical-orbit refinement, branch switching
+│   ├── 2_Floquet_Algorithm/    Poincaré map, Floquet matrix, analysis along a branch,
+│   │                           critical-orbit refinement, branch switching, contact margins
+│   └── 3_Event_Maps/           follow a crossing or a fixed-speed orbit to new parameters;
+│                               locate where a test function changes sign along a path,
+│                               and trace that sign change as a curve in a parameter plane
 ├── 4_Solution_Management/      gait identification, canonical apex, duplicate removal,
 │                               file names and result folders
 ├── P1_Breaking_Symmetries_Leads_to_Diverse_Qudrupedal_Gaits/   project 1 data
@@ -67,11 +70,61 @@ column is one periodic solution:
 Every stored solution is written at its **canonical apex**
 (`PoincareSectionRegulation`): the highest apex of the stride, or the apex
 with the largest pitch rate for orbits whose hind and fore mid-stances are
-0.3–0.5 of a stride apart. The continuation saves its columns this way;
+0.3–0.7 of a stride apart. The continuation saves its columns this way;
 `section_info` (1×N) records the apex choice. Other variables a file may
 hold: `flags`, `info` / `continuationInfo` (continuation log path,
 settings), `scanInfo` (2D scans), `source_file` / `source_columns`
 (provenance of sorted files).
+
+### Poincaré sections
+
+The section where a stride starts is a definition you pass around,
+built by `PoincareSection(label)`. The functions below take it as an
+argument, so a new section type can be added without changing them:
+
+| Label | The stride starts at |
+| --- | --- |
+| `apex` (= `apex/option2`, the default) | the canonical apex (above) |
+| `apex/highest` | the highest apex |
+| `apex/target` | the apex nearest the phase `TargetPhaseBL` (one value, or one per column) |
+| `touchdown/<leg>`, `liftoff/<leg>` | that leg's touchdown or liftoff; leg = `BL`, `FL`, `BR`, `FR` |
+
+At a touchdown or liftoff section:
+
+- that event's time is exactly 0;
+- rows 1–13 hold the state just **before** the resets at t = 0;
+- other events within 1e-8 of a stride are tied and also set to 0.
+
+The definition also holds the acceptance tolerances: crossing rate ≥ 1e-2,
+and other events ≥ 1e-4 of a stride away.
+
+| Job | Function |
+| --- | --- |
+| crossings of a section on one stride (time, rate, ties, mode) | `SectionCrossings(Z, Para, sec)` |
+| orbit residual at a section | `PoincareSectionResidual(Z, Para, sec)` |
+| re-anchor and polish a branch at a section | `[results, info] = PoincareSectionShift(results, sec)` |
+| check a branch at a section (on section, residual, ties, live breaks) | `[T, summary] = PoincareSectionCheck(results, sec)` |
+| return map and Floquet from any section | `SectionReturnMap_Quadruped_v2`, `SectionFloquet_Quadruped_v2` |
+
+The project data, the continuation, `FloquetAnalysis_Quadruped_v2`, the GUI
+and `Gait_Identification` still use the canonical apex.
+
+**Why BL touchdown was tested.** The canonical apex can move to another apex
+of the same orbit, which leaves breaks in the drawn branch lines. The audit
+in `P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits/Audit/Branch_Breaks/README.md`
+compares BL touchdown with the canonical apex on all 91 branch files. Its
+*Backup plan* section has the details.
+
+- **Body coordinates.** BL touchdown removes every break in them. The rate
+  of a leg whose touchdown passes through t = 0 still jumps, so continuity
+  checks use the live check, which skips those rates.
+- **Floquet.** No single section works on every orbit. A touchdown section
+  cannot be differentiated where BL is tied with BR (every bound). An apex
+  section fails near apex folds. Every section fails next to a tangential
+  touchdown, where the stride map has a real pole. A section-free
+  monodromy pencil worked on all tested columns.
+- **Review copies.** Copies of all branch files at BL touchdown are in
+  `2_Asymmetrical_Gaits/Audit/Branch_Breaks/Sections/touchdown_BL/`.
 
 ## Gaits
 
@@ -105,8 +158,8 @@ spread), never `N`. A gait whose mean speed over the stride is zero (needs
 the parameter rows) gets `IP` (in place) after the pattern: `PKIP1` is
 pronking in place, `PKIPG1` the same with gathered legs. A branch gets the most
 common label of 10 columns spread along it. In plots a branch is coloured
-by its pattern, drawn **dashed** when most of those columns have more than
-one apex per stride, dotted when extended, solid otherwise. Two seeds have
+by its pattern and drawn solid; in the GUI, right-click its name under Plotted
+Datasets to change the line style, colour or width. Two seeds have
 "the same gait" (continuation seed pairs) when pattern and suspension agree;
 the flight count may differ.
 Left/right relabellings of an orbit (e.g. BL and BR swapped) are distinct
@@ -165,6 +218,12 @@ P2_All_Common_Quadrupedal_Gaits/
     ├── C1/                     continuum 1: pronking and the gaits branching from it
     │   └── _Floquet/           spectra of the nine branches, Bifurcation_Audit/
     ├── C2/                     continuum 2: gaits with an additional flight phase
+    ├── 10_20_2/                the set of C1/ and C2/ built again as a tree (C0, C1, C2), bounding in place included
+    ├── 10_20_0p85_ll0p65/      the same tree at pitch inertia 0.85, leg length 0.65 (C0, C1, C2)
+    ├── 10_20_0p85_ll0p7/       … and leg length 0.70 (the reference set)
+    ├── 10_20_1_ll0p8/          … at pitch inertia 1.0, leg length 0.80
+    ├── Tree_Build/             scripts that build, check and compare these four trees
+    ├── Event_Maps/             where features of the tree switch in the (J, ll) plane (plan, Phase 11a)
     └── Audit/Regulation_Audit/ how the branches were regulated from 0_Road_Map
 ```
 
@@ -257,8 +316,10 @@ if ~isfolder(files.folder), mkdir(files.folder); end
 | move every branch of the current folder to a new parameter value | `ParameterVarying2D_Quadruped_v2(value, key, radius, numOPTS, runOptions)` (saves in the current folder) |
 | Floquet multipliers along a branch | `FloquetAnalysis_Quadruped_v2(results, [], [], runOptions)`; one orbit: `FiniteDifferenceMethod_Quadruped_v2` |
 | refine a crossing, switch branches | `CriticalOrbitRefinement_Quadruped_v2`, `BranchSwitching_Quadruped_v2` |
+| the daughters of a branch in one call | `BranchDaughters_Quadruped_v2(branchFile, knownFolders, outFolder, opts)` |
 | apexes, canonical apex, duplicates, mirror image | `ApexStructure`, `PoincareSectionRegulation`, `OrbitSignature`, `RegulateBranchFolder`, `MirrorOrbit` |
-| the bifurcation tree of a data folder | `BifurcationTreePlot(folder)` (reads `bifurcation_tree_edges.csv`) |
+| Poincaré sections (apex, touchdown or liftoff of a leg) | `PoincareSection`, `SectionCrossings`, `PoincareSectionResidual`, `PoincareSectionShift`, `PoincareSectionCheck`, `SectionReturnMap_Quadruped_v2`, `SectionFloquet_Quadruped_v2` |
+| the bifurcation tree of a data folder | `BifurcationTreePlot(folder)` (reads `bifurcation_tree_edges.csv`; `'Rays', 'hide'` for stored branches only) |
 | names and folders | `BranchFileName`, `BranchNameParts`, `FileValueToken`, `FileTokenValue`, `ResultFolder`, `BranchFloquetFiles` |
 
 Each function's help (`help <name>`) gives its inputs, outputs and options.
@@ -266,9 +327,14 @@ Each function's help (`help <name>`) gives its inputs, outputs and options.
 ## Open items
 
 - The bifurcation tree of the asymmetrical gaits, rooted at the gaits in
-  place (`C0`), is built (`P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits`,
-  section Bifurcation tree); what is still open is listed there and in
-  `BUILD_PLAN_Asymmetrical_Bifurcation_Tree.md`.
+  place (`C0`), is built at (10, 20, 2), at (10, 20, 0.85) with leg length 0.65 and
+  0.70, and at (10, 20, 1.0) with leg length 0.80 (`P2_All_Common_Quadrupedal_Gaits/2_Asymmetrical_Gaits`, the two sections on
+  trees); what is still open is listed there and in
+  `BUILD_PLAN_Asymmetrical_Bifurcation_Tree.md`. The reference set
+  is (10, 20, 0.85) with leg length 0.70 (`10_20_0p85_ll0p7/`).
+- `FloquetAnalysis_Quadruped_v2` also misses a +1 crossing when a complex pair becomes
+  two real multipliers within the same step (`C2_BG2_10_20_0p85_ll0p7`, columns 26–27;
+  a sign change of the product of 1 − λ over the non-trivial multipliers shows it).
 - `FloquetAnalysis_Quadruped_v2` misses a +1 crossing when a branch stores the
   critical orbit twice (two identical columns): the crossing multiplier is
   then 1 at both and is taken for the family tangent (delayed PIP, columns
@@ -279,7 +345,24 @@ Each function's help (`help <name>`) gives its inputs, outputs and options.
   tie-break (apex followed soonest by BL touchdown) is covered by a
   synthetic test only.
 - Branches whose canonical apex switches along the way (road map `G2`,
-  `F2_H`: 1–7 switches) are drawn in pieces.
+  `F2_H`: 1–7 switches) are drawn in pieces. Storing at BL touchdown
+  would remove these breaks in the body coordinates. Copies at BL
+  touchdown are ready for review
+  (`2_Asymmetrical_Gaits/Audit/Branch_Breaks/Sections/`).
+  Switching the project data over is not decided: every file would be
+  re-anchored, and readers of the stored state would need updating (GUI,
+  `Gait_Identification`, Floquet files).
+- Floquet multipliers depend on the stored section's regularity. They are
+  rejected near apex folds, at tied touchdowns and next to tangential
+  touchdowns. A section-free monodromy pencil (eig(A, B) of the
+  timing-formulation Jacobian at fixed T) worked on all 52 tested columns
+  and agrees with the accepted apex values. It is not yet in
+  `FloquetAnalysis_Quadruped_v2`. A tangential touchdown or liftoff is a
+  real pole of the multipliers at every section, not a bifurcation.
+- The suspension letter depends on which apex is sampled: 17,921 orbits
+  get a different letter at another flight apex. A per-flight-interval
+  definition (one letter per flight, none for no-flight orbits) is proposed
+  in the Branch_Breaks audit.
 - Polishing moves a point along its family by about 1e-6
   (`section_info.polish_drift`).
 - The continuation stop at dx > 25 prints "Torso speed faster than 15"

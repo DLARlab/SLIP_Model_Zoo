@@ -1,0 +1,61 @@
+
+	Student License -- for use by students to meet course requirements
+	and perform academic research at degree granting institutions only.
+
+    {'results'  }
+    {'flags'    }
+    {'seed_info'}
+
+    source_file: 'SLIP_Quadruped/P2_All_Common_Quadrupedal_Gaits/1_Symmetrical_Gaits/10_20_1_ll0p8/S1/TL_10_20_1_ll0p8.mat'
+         column: 1
+          speed: 0.0016
+      X1_energy: 0.8137
+      X2_energy: 0.8147
+
+src vs X1 rows 1:22 diff norm 0.02091
+    row        src            X1     
+    ___    ___________    ___________
+
+     1       -0.021185      -0.022864
+     2         0.78433        0.78427
+     3      -4.616e-17    -3.4442e-16
+     4     -5.1342e-13    -4.7326e-13
+     5         0.22348        0.22348
+     6       -0.055462      -0.054447
+     7        -0.20444       -0.20216
+     8        0.055462       0.054447
+     9        -0.20444       -0.20216
+    10       -0.051423      -0.054447
+    11        -0.20386       -0.20216
+    12        0.051423       0.054447
+    13        -0.20386       -0.20216
+    14          1.7462         1.7533
+    15          1.2201         1.2271
+    16          2.7538         2.7467
+    17          2.2276         2.2205
+    18          3.7331         3.7402
+    19           3.207          3.214
+    20         0.76685        0.75981
+    21         0.24072        0.23364
+    22          3.9738         3.9738
+
+raw columns 340
+min raw distance to src 4.942 at column 310
+min raw distance to X1 4.953 at column 310
+    {'results'            }
+    {'labels'             }
+    {'speeds'             }
+    {'section_info'       }
+    {'polish_info'        }
+    {'flags'              }
+    {'branch_id'          }
+    {'gait_class'         }
+    {'derived_from'       }
+    {'swap'               }
+    {'build'              }
+    {'created'            }
+    {'seed_description'   }
+    {'zero_speed_end'     }
+    {'left_in_place'      }
+    {'first_moving_column'}
+
